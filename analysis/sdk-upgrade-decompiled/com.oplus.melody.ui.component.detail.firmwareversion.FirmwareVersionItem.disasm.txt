@@ -1,0 +1,56 @@
+
+METHOD <init>(Landroid/content/Context; Lcom/oplus/melody/ui/component/detail/DetailMainViewModel; Landroidx/lifecycle/m;)V
+000000 invoke-direct v1, v2, Lcom/coui/appcompat/preference/COUIPreference;-><init>(Landroid/content/Context;)V
+000006 iput-object v2, v1, Lcom/oplus/melody/ui/component/detail/firmwareversion/FirmwareVersionItem;->mContext Landroid/content/Context;
+00000a iput-object v3, v1, Lcom/oplus/melody/ui/component/detail/firmwareversion/FirmwareVersionItem;->mViewModel Lcom/oplus/melody/ui/component/detail/DetailMainViewModel;
+00000e iput-object v4, v1, Lcom/oplus/melody/ui/component/detail/firmwareversion/FirmwareVersionItem;->mLifecycleOwner Landroidx/lifecycle/m;
+000012 const v2, 2131887573
+000018 invoke-virtual v1, v2, Landroidx/preference/Preference;->setTitle(I)V
+00001e iget-object v2, v3, Lcom/oplus/melody/ui/base/DetailBaseViewModel;->c Ljava/lang/String;
+000022 const-string v3, "OPPO O-Free"
+000026 invoke-virtual v3, v2, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+00002c move-result v2
+00002e if-eqz v2, +008h
+000032 const-string v2, "O-Free_11_327"
+000036 invoke-virtual v1, v2, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
+00003c goto +6h
+00003e const-string v2, " "
+000042 invoke-virtual v1, v2, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
+000048 iget-object v2, v1, Lcom/oplus/melody/ui/component/detail/firmwareversion/FirmwareVersionItem;->mViewModel Lcom/oplus/melody/ui/component/detail/DetailMainViewModel;
+00004c iget-object v3, v2, Lcom/oplus/melody/ui/base/DetailBaseViewModel;->b Ljava/lang/String;
+000050 invoke-virtual v2, v3, Lcom/oplus/melody/ui/component/detail/DetailMainViewModel;->m(Ljava/lang/String;)Landroidx/lifecycle/s;
+000056 move-result-object v2
+000058 iget-object v3, v1, Lcom/oplus/melody/ui/component/detail/firmwareversion/FirmwareVersionItem;->mLifecycleOwner Landroidx/lifecycle/m;
+00005c new-instance v4, Lob/c;
+000060 const/16 v0, 9
+000064 invoke-direct v4, v1, v0, Lob/c;-><init>(Ljava/lang/Object; I)V
+00006a invoke-virtual v2, v3, v4, Landroidx/lifecycle/s;->e(Landroidx/lifecycle/m; Landroidx/lifecycle/v;)V
+000070 iget-object v2, v1, Lcom/oplus/melody/ui/component/detail/firmwareversion/FirmwareVersionItem;->mViewModel Lcom/oplus/melody/ui/component/detail/DetailMainViewModel;
+000074 iget-object v3, v1, Lcom/oplus/melody/ui/component/detail/firmwareversion/FirmwareVersionItem;->mContext Landroid/content/Context;
+000078 iget-object v4, v2, Lcom/oplus/melody/ui/base/DetailBaseViewModel;->b Ljava/lang/String;
+00007c iget-object v2, v2, Lcom/oplus/melody/ui/base/DetailBaseViewModel;->c Ljava/lang/String;
+000080 invoke-static Lcom/oplus/melody/model/repository/earphone/c;->E()Lcom/oplus/melody/model/repository/earphone/c;
+000086 move-result-object v0
+000088 invoke-virtual v0, v3, v4, v2, Lcom/oplus/melody/model/repository/earphone/c;->P(Landroid/content/Context; Ljava/lang/String; Ljava/lang/String;)V
+00008e iget-object v2, v1, Lcom/oplus/melody/ui/component/detail/firmwareversion/FirmwareVersionItem;->mViewModel Lcom/oplus/melody/ui/component/detail/DetailMainViewModel;
+000092 iget-object v2, v2, Lcom/oplus/melody/ui/base/DetailBaseViewModel;->b Ljava/lang/String;
+000096 invoke-static Lcom/oplus/melody/model/repository/earphone/c;->E()Lcom/oplus/melody/model/repository/earphone/c;
+00009c move-result-object v3
+00009e invoke-virtual v3, v2, Lcom/oplus/melody/model/repository/earphone/c;->U(Ljava/lang/String;)V
+0000a4 return-void 
+
+METHOD onEarphoneDataChanged(Lva/a;)V
+000000 invoke-virtual v3, Lva/a;->getIsSpp()Z
+000006 invoke-virtual v3, Lva/a;->getEarphoneType()Ljava/lang/String;
+00000c move-result-object v0
+00000e invoke-virtual v3, Lva/a;->getDeviceVersionList()Ljava/util/List;
+000014 move-result-object v1
+000016 invoke-virtual v3, Lva/a;->getHeadsetVersionList()Ljava/util/List;
+00001c move-result-object v3
+00001e invoke-static v0, v1, v3, Lcom/oplus/melody/model/repository/earphone/T;->t(Ljava/lang/String; Ljava/util/List; Ljava/util/List;)Ljava/lang/String;
+000024 move-result-object v3
+000026 invoke-static v3, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+00002c move-result v0
+00002e if-nez v0, +005h
+000032 invoke-virtual v2, v3, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
+000038 return-void 

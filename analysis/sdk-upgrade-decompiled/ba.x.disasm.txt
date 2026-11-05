@@ -1,0 +1,1905 @@
+
+METHOD <init>()V
+000000 invoke-direct v1, LP9/c;-><init>()V
+000006 const/16 v0, 30
+00000a iput v0, v1, Lba/x;->M I
+00000e const/4 v0, 1
+000010 iput-boolean v0, v1, Lba/x;->N Z
+000014 return-void 
+
+METHOD v(Lva/a;)Ljava/lang/String;
+000000 if-nez v2, +004h
+000004 const/4 v2, 0
+000006 return-object v2
+000008 invoke-virtual v2, Lva/a;->getIsSpp()Z
+00000e invoke-virtual v2, Lva/a;->getEarphoneType()Ljava/lang/String;
+000014 move-result-object v0
+000016 invoke-virtual v2, Lva/a;->getDeviceVersionList()Ljava/util/List;
+00001c move-result-object v1
+00001e invoke-virtual v2, Lva/a;->getHeadsetVersionList()Ljava/util/List;
+000024 move-result-object v2
+000026 invoke-static v0, v1, v2, Lcom/oplus/melody/model/repository/earphone/T;->t(Ljava/lang/String; Ljava/util/List; Ljava/util/List;)Ljava/lang/String;
+00002c move-result-object v2
+00002e return-object v2
+
+METHOD A(Lcom/oplus/melody/model/repository/firmware/FirmwareDTO; Z)V
+000000 move-object/from16 v1, v16
+000004 const-string v8, "FirmwareUpgradeFragment"
+000008 if-eqz v1, +285h
+00000c invoke-virtual v15, Landroidx/fragment/app/Fragment;->isAdded()Z
+000012 move-result v2
+000014 if-nez v2, +004h
+000018 goto/16 +27dh
+00001c new-instance v2, La9/a;
+000020 const/4 v3, 1
+000022 invoke-direct v2, v1, v3, La9/a;-><init>(Ljava/lang/Object; I)V
+000028 invoke-static v8, v2, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+00002e iput-object v1, v15, Lba/x;->F Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;
+000032 iget v2, v15, Lba/x;->I I
+000036 const/4 v3, 3
+000038 if-eq v2, v3, +25bh
+00003c const/4 v9, 2
+00003e if-ne v2, v9, +004h
+000042 goto/16 +256h
+000046 iget-object v10, v15, Lba/x;->D Lva/a;
+00004a if-nez v10, +004h
+00004e goto/16 +236h
+000052 invoke-virtual v10, Lva/a;->isConnected()Z
+000058 move-result v2
+00005a if-nez v2, +008h
+00005e const-string v1, "onFirmwareVersionFound, IGNORE disconnected"
+000062 invoke-static v8, v1, Lcom/oplus/melody/common/util/u;->x(Ljava/lang/String; Ljava/lang/String;)V
+000068 return-void 
+00006a invoke-virtual v10, Lva/a;->isVersionReceived()Z
+000070 move-result v2
+000072 if-nez v2, +008h
+000076 const-string v1, "onFirmwareVersionFound, IGNORE noVersionReceived"
+00007a invoke-static v8, v1, Lcom/oplus/melody/common/util/u;->x(Ljava/lang/String; Ljava/lang/String;)V
+000080 return-void 
+000082 iget v2, v15, Lba/x;->I I
+000086 const/4 v11, 5
+000088 if-ne v2, v11, +00fh
+00008c iget-object v2, v15, Lba/x;->J Ljava/lang/String;
+000090 invoke-static v2, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+000096 move-result v2
+000098 if-eqz v2, +003h
+00009c goto +5h
+00009e iget-object v2, v15, Lba/x;->J Ljava/lang/String;
+0000a2 move-object v4, v2
+0000a4 goto +6h
+0000a6 invoke-static v10, Lba/x;->v(Lva/a;)Ljava/lang/String;
+0000ac move-result-object v2
+0000ae goto -6h
+0000b0 invoke-virtual v10, Lva/a;->getMacAddress()Ljava/lang/String;
+0000b6 move-result-object v2
+0000b8 invoke-virtual v10, Lva/a;->getDeviceVersionList()Ljava/util/List;
+0000be move-result-object v3
+0000c0 invoke-static v2, v3, Lcom/oplus/melody/model/repository/earphone/T;->g(Ljava/lang/String; Ljava/util/List;)Ljava/lang/String;
+0000c6 move-result-object v6
+0000c8 new-instance v12, Ljava/lang/StringBuilder;
+0000cc invoke-direct v12, Ljava/lang/StringBuilder;-><init>()V
+0000d2 sget-object v2, Ljava/util/Locale;->ENGLISH Ljava/util/Locale;
+0000d6 invoke-virtual v1, Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;->getSoftwareVersion()Ljava/lang/String;
+0000dc move-result-object v3
+0000de invoke-static v3, Ljava/lang/Integer;->valueOf(Ljava/lang/String;)Ljava/lang/Integer;
+0000e4 move-result-object v3
+0000e6 filled-new-array v3, [Ljava/lang/Object;
+0000ec move-result-object v3
+0000ee const/4 v13, 1
+0000f0 invoke-static v3, v13, Ljava/util/Arrays;->copyOf([Ljava/lang/Object; I)[Ljava/lang/Object;
+0000f6 move-result-object v3
+0000f8 const-string v5, "%03d"
+0000fc invoke-static v2, v5, v3, Ljava/lang/String;->format(Ljava/util/Locale; Ljava/lang/String; [Ljava/lang/Object;)Ljava/lang/String;
+000102 move-result-object v5
+000104 new-instance v2, Lba/i;
+000108 const/4 v3, 0
+00010a move/from16 v7, v17
+00010e invoke-direct/range v2 ... v7, Lba/i;-><init>(I Ljava/lang/Object; Ljava/lang/Object; Ljava/lang/Object; Z)V
+000114 invoke-static v8, v2, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+00011a invoke-static v4, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+000120 move-result v2
+000122 const/4 v3, 0
+000124 const/4 v14, 0
+000126 if-nez v2, +1cbh
+00012a invoke-static v5, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+000130 move-result v2
+000132 if-nez v2, +1c5h
+000136 invoke-static v6, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+00013c move-result v2
+00013e if-eqz v2, +004h
+000142 goto/16 +1bdh
+000146 invoke-static v5, v6, Lcom/oplus/melody/common/util/p;->b(Ljava/lang/String; Ljava/lang/String;)I
+00014c move-result v2
+00014e iget v6, v15, Lba/x;->I I
+000152 if-ne v6, v11, +00ah
+000156 iget-object v6, v15, Lba/x;->J Ljava/lang/String;
+00015a invoke-static v6, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+000160 move-result v6
+000162 if-eqz v6, +004h
+000166 if-nez v2, +01bh
+00016a const-string v2, "onFirmwareNewVersionFound version is equals current version."
+00016e invoke-static v8, v2, Lcom/oplus/melody/common/util/u;->b(Ljava/lang/String; Ljava/lang/String;)V
+000174 iput-object v3, v15, Lba/x;->J Ljava/lang/String;
+000178 invoke-virtual v15, v14, Lba/x;->B(I)V
+00017e iget-wide v2, v15, Lba/x;->K J
+000182 new-instance v5, Lba/j;
+000186 invoke-direct v5, v15, v1, v7, Lba/j;-><init>(Lba/x; Lcom/oplus/melody/model/repository/firmware/FirmwareDTO; Z)V
+00018c move-wide v1, v2
+00018e const-wide/16 v3, 1500
+000192 move-object v0, v15
+000194 invoke-virtual/range v0 ... v5, Lba/x;->w(J J LFd/a;)V
+00019a return-void 
+00019c if-gez v2, +01ah
+0001a0 const-string v1, "onFirmwareNewVersionFound new version is less than current version."
+0001a4 invoke-static v8, v1, Lcom/oplus/melody/common/util/u;->b(Ljava/lang/String; Ljava/lang/String;)V
+0001aa iput-object v3, v15, Lba/x;->J Ljava/lang/String;
+0001ae invoke-virtual v15, v14, Lba/x;->B(I)V
+0001b4 iget-wide v1, v15, Lba/x;->K J
+0001b8 new-instance v5, Lba/k;
+0001bc invoke-direct v5, v15, v7, Lba/k;-><init>(Lba/x; Z)V
+0001c2 const-wide/16 v3, 1500
+0001c6 move-object v0, v15
+0001c8 invoke-virtual/range v0 ... v5, Lba/x;->w(J J LFd/a;)V
+0001ce return-void 
+0001d0 if-eqz v4, +00eh
+0001d4 new-instance v2, Lkotlin/text/Regex;
+0001d8 const-string v6, "\."
+0001dc invoke-direct v2, v6, Lkotlin/text/Regex;-><init>(Ljava/lang/String;)V
+0001e2 invoke-virtual v2, v4, Lkotlin/text/Regex;->f(Ljava/lang/String;)Ljava/util/List;
+0001e8 move-result-object v2
+0001ea goto +2h
+0001ec move-object v2, v3
+0001ee invoke-virtual v10, Lva/a;->getEarphoneType()Ljava/lang/String;
+0001f4 move-result-object v6
+0001f6 invoke-static v6, Lcom/oplus/melody/common/util/T;->l(Ljava/lang/String;)Z
+0001fc move-result v6
+0001fe if-eqz v6, +00ah
+000202 invoke-static v5, Lcom/oplus/melody/model/repository/earphone/T;->c(Ljava/lang/String;)Ljava/lang/String;
+000208 move-result-object v2
+00020a invoke-virtual v12, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000210 goto +13h
+000212 const-string v6, "."
+000216 invoke-static v12, v5, v6, v5, v6, LVa/b;->p(Ljava/lang/StringBuilder; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+00021c if-eqz v2, +009h
+000220 invoke-interface v2, v9, Ljava/util/List;->get(I)Ljava/lang/Object;
+000226 move-result-object v2
+000228 check-cast v2, Ljava/lang/String;
+00022c goto +2h
+00022e move-object v2, v3
+000230 invoke-virtual v12, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000236 invoke-virtual v12, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+00023c move-result-object v2
+00023e invoke-static v2, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+000244 move-result v5
+000246 const-string v6, "mButtonAction"
+00024a if-nez v5, +103h
+00024e invoke-virtual v15, Landroidx/fragment/app/Fragment;->isAdded()Z
+000254 move-result v5
+000256 if-nez v5, +004h
+00025a goto/16 +0fbh
+00025e new-instance v5, LA9/G;
+000262 const/16 v7, 19
+000266 invoke-direct v5, v7, v2, v15, LA9/G;-><init>(I Ljava/lang/Object; Ljava/lang/Object;)V
+00026c invoke-static v8, v5, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000272 iput-object v2, v15, Lba/x;->J Ljava/lang/String;
+000276 iput-object v1, v15, Lba/x;->E Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;
+00027a const v5, 2131886831
+000280 invoke-virtual v15, v5, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;
+000286 move-result-object v5
+000288 const-string v7, "getString(...)"
+00028c invoke-static v5, v7, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+000292 invoke-virtual v15, v5, Lba/x;->H(Ljava/lang/String;)V
+000298 iget-object v5, v15, Lba/x;->r Landroid/widget/TextView;
+00029c const-string v7, "mNewVersion"
+0002a0 if-eqz v5, +0d4h
+0002a4 invoke-virtual v5, v2, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+0002aa iget-object v2, v15, Lba/x;->s Landroid/widget/TextView;
+0002ae if-eqz v2, +0c7h
+0002b2 const v5, 2131886825
+0002b8 filled-new-array v4, [Ljava/lang/Object;
+0002be move-result-object v4
+0002c0 invoke-virtual v15, v5, v4, Landroidx/fragment/app/Fragment;->getString(I [Ljava/lang/Object;)Ljava/lang/String;
+0002c6 move-result-object v4
+0002c8 invoke-virtual v2, v4, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+0002ce invoke-virtual v1, Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;->getUpdateInfo()Ljava/lang/String;
+0002d4 move-result-object v1
+0002d6 invoke-virtual v15, v1, Lba/x;->F(Ljava/lang/String;)V
+0002dc iget-object v1, v15, Lba/x;->v Landroid/widget/Button;
+0002e0 if-eqz v1, +0aah
+0002e4 invoke-virtual v1, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+0002ea move-result-object v1
+0002ec const v2, 2131887152
+0002f2 invoke-virtual v15, v2, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;
+0002f8 move-result-object v2
+0002fa invoke-static v1, v2, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence; Ljava/lang/CharSequence;)Z
+000300 move-result v1
+000302 if-nez v1, +015h
+000306 iget-object v1, v15, Lba/x;->v Landroid/widget/Button;
+00030a if-eqz v1, +00dh
+00030e const v2, 2131886826
+000314 invoke-virtual v15, v2, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;
+00031a move-result-object v2
+00031c invoke-virtual v1, v2, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+000322 goto +5h
+000324 invoke-static v6, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+00032a throw v3
+00032c iget-object v1, v15, Lba/x;->r Landroid/widget/TextView;
+000330 if-eqz v1, +07eh
+000334 invoke-virtual v1, v14, Landroid/view/View;->setVisibility(I)V
+00033a iget-object v1, v15, Lba/x;->v Landroid/widget/Button;
+00033e if-eqz v1, +073h
+000342 invoke-virtual v1, v14, Landroid/view/View;->setVisibility(I)V
+000348 iget-object v1, v15, Lba/x;->y Lcom/coui/appcompat/progressbar/COUIInstallLoadProgress;
+00034c if-eqz v1, +066h
+000350 const/4 v2, 4
+000352 invoke-virtual v1, v2, Landroid/view/View;->setVisibility(I)V
+000358 iget-object v1, v15, Lba/x;->x Landroid/widget/TextView;
+00035c if-eqz v1, +058h
+000360 const/16 v2, 8
+000364 invoke-virtual v1, v2, Landroid/view/View;->setVisibility(I)V
+00036a iget-object v1, v15, Lba/x;->D Lva/a;
+00036e if-eqz v1, +01ah
+000372 invoke-virtual v1, Lva/a;->getProductId()Ljava/lang/String;
+000378 move-result-object v7
+00037a invoke-virtual v1, Lva/a;->getMacAddress()Ljava/lang/String;
+000380 move-result-object v8
+000382 invoke-static v1, Lba/x;->v(Lva/a;)Ljava/lang/String;
+000388 move-result-object v11
+00038a sget-object v1, Lcom/oplus/melody/track/constant/AppConstant$OtaState;->b Lcom/oplus/melody/track/constant/AppConstant$OtaState;
+00038e invoke-virtual v1, Lcom/oplus/melody/track/constant/AppConstant$OtaState;->a()I
+000394 move-result v10
+000396 const/4 v9, 2
+000398 const-string v12, ""
+00039c invoke-static/range v7 ... v12, LZ4/e;->I(Ljava/lang/String; Ljava/lang/String; I I Ljava/lang/String; Ljava/lang/String;)V
+0003a2 iget-object v1, v15, Lba/x;->L Ljava/lang/Boolean;
+0003a6 sget-object v2, Ljava/lang/Boolean;->TRUE Ljava/lang/Boolean;
+0003aa invoke-static v1, v2, Lkotlin/jvm/internal/i;->a(Ljava/lang/Object; Ljava/lang/Object;)Z
+0003b0 move-result v1
+0003b2 if-eqz v1, +003h
+0003b6 goto +4dh
+0003b8 iput-object v2, v15, Lba/x;->L Ljava/lang/Boolean;
+0003bc iget-object v1, v15, Lba/x;->A Lcom/coui/appcompat/cardlist/COUICardListSelectedItemLayout;
+0003c0 if-eqz v1, +020h
+0003c4 invoke-virtual v1, v14, Landroid/view/View;->setVisibility(I)V
+0003ca new-instance v2, LX8/e;
+0003ce const/16 v4, 22
+0003d2 invoke-direct v2, v1, v4, LX8/e;-><init>(Ljava/lang/Object; I)V
+0003d8 invoke-virtual v1, v2, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
+0003de iget-object v1, v15, Lba/x;->q Landroid/widget/ImageView;
+0003e2 if-eqz v1, +009h
+0003e6 const v2, 2131232116
+0003ec invoke-virtual v1, v2, Landroid/widget/ImageView;->setImageResource(I)V
+0003f2 goto +2fh
+0003f4 const-string v1, "mUpdateView"
+0003f8 invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+0003fe throw v3
+000400 const-string v1, "mCardItemAttention"
+000404 invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+00040a throw v3
+00040c const-string v1, "mVersionTips"
+000410 invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000416 throw v3
+000418 const-string v1, "mUpgradeProgress"
+00041c invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000422 throw v3
+000424 invoke-static v6, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+00042a throw v3
+00042c invoke-static v7, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000432 throw v3
+000434 invoke-static v6, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+00043a throw v3
+00043c const-string v1, "mCurrentVersion"
+000440 invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000446 throw v3
+000448 invoke-static v7, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+00044e throw v3
+000450 iget-boolean v1, v15, Lba/x;->N Z
+000454 if-eqz v1, +033h
+000458 invoke-virtual v15, Landroidx/fragment/app/Fragment;->getArguments()Landroid/os/Bundle;
+00045e move-result-object v1
+000460 if-eqz v1, +02dh
+000464 const-string v2, "auto_firmware_update"
+000468 invoke-virtual v1, v2, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+00046e move-result-object v1
+000470 if-eqz v1, +025h
+000474 invoke-static v1, Ljava/lang/Boolean;->parseBoolean(Ljava/lang/String;)Z
+00047a move-result v1
+00047c if-ne v1, v13, +01fh
+000480 invoke-virtual v15, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/h;
+000486 move-result-object v1
+000488 if-eqz v1, +00bh
+00048c invoke-virtual v1, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
+000492 move-result-object v1
+000494 if-eqz v1, +005h
+000498 invoke-virtual v1, v2, Landroid/content/Intent;->removeExtra(Ljava/lang/String;)V
+00049e iput-boolean v14, v15, Lba/x;->N Z
+0004a2 iget-object v1, v15, Lba/x;->v Landroid/widget/Button;
+0004a6 if-eqz v1, +006h
+0004aa invoke-virtual v15, v1, Lba/x;->onClick(Landroid/view/View;)V
+0004b0 return-void 
+0004b2 invoke-static v6, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+0004b8 throw v3
+0004ba return-void 
+0004bc const-string v1, "onFirmwareNewVersionFound versionStr is null , showCheckNoNewVersion."
+0004c0 invoke-static v8, v1, Lcom/oplus/melody/common/util/u;->b(Ljava/lang/String; Ljava/lang/String;)V
+0004c6 iput-object v3, v15, Lba/x;->J Ljava/lang/String;
+0004ca invoke-virtual v15, v14, Lba/x;->B(I)V
+0004d0 iget-wide v1, v15, Lba/x;->K J
+0004d4 new-instance v5, Landroidx/room/coroutines/d;
+0004d8 const/4 v3, 1
+0004da invoke-direct v5, v15, v7, v3, Landroidx/room/coroutines/d;-><init>(Ljava/lang/Object; Z I)V
+0004e0 const-wide/16 v3, 1500
+0004e4 move-object v0, v15
+0004e6 invoke-virtual/range v0 ... v5, Lba/x;->w(J J LFd/a;)V
+0004ec return-void 
+0004ee new-instance v0, Ljava/lang/StringBuilder;
+0004f2 const-string v1, "onFirmwareVersionFound, IGNORE mState="
+0004f6 invoke-direct v0, v1, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+0004fc invoke-virtual v0, v2, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+000502 invoke-virtual v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+000508 move-result-object v0
+00050a invoke-static v8, v0, Lcom/oplus/melody/common/util/u;->x(Ljava/lang/String; Ljava/lang/String;)V
+000510 return-void 
+000512 new-instance v0, Ljava/lang/StringBuilder;
+000516 const-string v2, "onFirmwareVersionFound: ignore "
+00051a invoke-direct v0, v2, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+000520 invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+000526 invoke-virtual v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+00052c move-result-object v0
+00052e invoke-static v8, v0, Lcom/oplus/melody/common/util/u;->x(Ljava/lang/String; Ljava/lang/String;)V
+000534 return-void 
+
+METHOD B(I)V
+000000 iget v0, v3, Lba/x;->I I
+000004 iput v4, v3, Lba/x;->I I
+000008 if-ne v0, v4, +003h
+00000c return-void 
+00000e new-instance v1, LJ3/j;
+000012 const/4 v2, 3
+000014 invoke-direct v1, v4, v0, v2, LJ3/j;-><init>(I I I)V
+00001a const-string v4, "FirmwareUpgradeFragment"
+00001e invoke-static v4, v1, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000024 return-void 
+
+METHOD C(Lcom/oplus/melody/model/repository/firmware/FirmwareDTO; Z)V
+000000 const/4 v0, 1
+000002 const/4 v1, 2
+000004 const/4 v2, 0
+000006 invoke-virtual v12, Landroidx/fragment/app/Fragment;->isAdded()Z
+00000c move-result v3
+00000e if-nez v3, +004h
+000012 goto/16 +071h
+000016 new-instance v3, LE7/b;
+00001a const/4 v4, 6
+00001c invoke-direct v3, v14, v12, v4, LE7/b;-><init>(Z Ljava/lang/Object; I)V
+000022 const-string v4, "FirmwareUpgradeFragment"
+000026 invoke-static v4, v3, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+00002c iget-object v3, v12, Lba/x;->C Landroidx/appcompat/app/g;
+000030 if-eqz v3, +005h
+000034 invoke-virtual v3, Landroidx/appcompat/app/q;->dismiss()V
+00003a iget-object v3, v12, Lba/x;->x Landroid/widget/TextView;
+00003e const/4 v4, 0
+000040 if-eqz v3, +109h
+000044 const/16 v5, 8
+000048 if-eqz v14, +004h
+00004c move v14, v2
+00004e goto +2h
+000050 move v14, v5
+000052 invoke-virtual v3, v14, Landroid/view/View;->setVisibility(I)V
+000058 const v14, 2131886840
+00005e invoke-virtual v12, v14, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;
+000064 move-result-object v14
+000066 invoke-virtual v3, v14, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+00006c iget-object v14, v12, Lba/x;->y Lcom/coui/appcompat/progressbar/COUIInstallLoadProgress;
+000070 if-eqz v14, +0ebh
+000074 const/4 v3, 4
+000076 invoke-virtual v14, v3, Landroid/view/View;->setVisibility(I)V
+00007c iget-object v14, v12, Lba/x;->v Landroid/widget/Button;
+000080 if-eqz v14, +0ddh
+000084 invoke-virtual v14, v2, Landroid/view/View;->setVisibility(I)V
+00008a const v3, 2131886823
+000090 invoke-virtual v12, v3, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;
+000096 move-result-object v3
+000098 invoke-virtual v14, v3, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+00009e if-eqz v13, +007h
+0000a2 invoke-virtual v13, Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;->getUpdateInfo()Ljava/lang/String;
+0000a8 move-result-object v13
+0000aa goto +2h
+0000ac move-object v13, v4
+0000ae invoke-virtual v12, v13, Lba/x;->F(Ljava/lang/String;)V
+0000b4 const v13, 2131886822
+0000ba invoke-virtual v12, v13, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;
+0000c0 move-result-object v13
+0000c2 const-string v14, "getString(...)"
+0000c6 invoke-static v13, v14, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+0000cc invoke-virtual v12, v13, Lba/x;->H(Ljava/lang/String;)V
+0000d2 iget-object v13, v12, Lba/x;->r Landroid/widget/TextView;
+0000d6 if-eqz v13, +0ach
+0000da invoke-virtual v13, v5, Landroid/view/View;->setVisibility(I)V
+0000e0 iget-object v13, v12, Lba/x;->L Ljava/lang/Boolean;
+0000e4 sget-object v14, Ljava/lang/Boolean;->FALSE Ljava/lang/Boolean;
+0000e8 invoke-static v13, v14, Lkotlin/jvm/internal/i;->a(Ljava/lang/Object; Ljava/lang/Object;)Z
+0000ee move-result v13
+0000f0 if-eqz v13, +003h
+0000f4 return-void 
+0000f6 iput-object v14, v12, Lba/x;->L Ljava/lang/Boolean;
+0000fa iget-object v13, v12, Lba/x;->A Lcom/coui/appcompat/cardlist/COUICardListSelectedItemLayout;
+0000fe if-eqz v13, +092h
+000102 invoke-virtual v13, Landroid/view/View;->getVisibility()I
+000108 move-result v14
+00010a if-ne v14, v5, +003h
+00010e goto +79h
+000110 invoke-virtual v13, Landroid/view/View;->getMeasuredHeight()I
+000116 move-result v14
+000118 new-instance v3, Lkotlin/jvm/internal/Ref$IntRef;
+00011c invoke-direct v3, Lkotlin/jvm/internal/Ref$IntRef;-><init>()V
+000122 invoke-virtual v13, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+000128 move-result-object v5
+00012a const-string v6, "null cannot be cast to non-null type android.widget.LinearLayout.LayoutParams"
+00012e invoke-static v5, v6, Lkotlin/jvm/internal/i;->c(Ljava/lang/Object; Ljava/lang/String;)V
+000134 check-cast v5, Landroid/widget/LinearLayout$LayoutParams;
+000138 iget v5, v5, Landroid/widget/LinearLayout$LayoutParams;->topMargin I
+00013c iput v5, v3, Lkotlin/jvm/internal/Ref$IntRef;->element I
+000140 sget-object v5, Landroid/view/View;->ALPHA Landroid/util/Property;
+000144 const/high16 v6, 1065353216
+000148 const/4 v7, 0
+00014a new-array v8, v1, [F
+00014e fill-array-data v8, +0000089h
+000154 invoke-static v13, v5, v8, Landroid/animation/ObjectAnimator;->ofFloat(Ljava/lang/Object; Landroid/util/Property; [F)Landroid/animation/ObjectAnimator;
+00015a move-result-object v5
+00015c const-wide/16 v8, 133
+000160 invoke-virtual v5, v8, v9, Landroid/animation/ObjectAnimator;->setDuration(J)Landroid/animation/ObjectAnimator;
+000166 new-instance v8, Landroid/view/animation/PathInterpolator;
+00016a const v9, 1043207291
+000170 const v10, 1062501089
+000176 invoke-direct v8, v9, v9, v10, v10, Landroid/view/animation/PathInterpolator;-><init>(F F F F)V
+00017c invoke-virtual v5, v8, Landroid/animation/Animator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
+000182 int-to-float v8, v14
+000184 new-array v9, v1, [F
+000188 aput v8, v9, v2
+00018c aput v7, v9, v0
+000190 invoke-static v9, Landroid/animation/ValueAnimator;->ofFloat([F)Landroid/animation/ValueAnimator;
+000196 move-result-object v8
+000198 const-wide/16 v9, 400
+00019c invoke-virtual v8, v9, v10, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
+0001a2 new-instance v9, Landroid/view/animation/PathInterpolator;
+0001a6 const v10, 1050253722
+0001ac const v11, 1036831949
+0001b2 invoke-direct v9, v10, v7, v11, v6, Landroid/view/animation/PathInterpolator;-><init>(F F F F)V
+0001b8 invoke-virtual v8, v9, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
+0001be new-instance v6, Lba/d;
+0001c2 invoke-direct v6, v13, v3, v14, v2, Lba/d;-><init>(Landroid/view/View; Ljava/lang/Object; I I)V
+0001c8 invoke-virtual v8, v6, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
+0001ce new-instance v14, Landroid/animation/AnimatorSet;
+0001d2 invoke-direct v14, Landroid/animation/AnimatorSet;-><init>()V
+0001d8 new-instance v6, Lba/f;
+0001dc invoke-direct v6, v13, v3, Lba/f;-><init>(Landroid/view/View; Lkotlin/jvm/internal/Ref$IntRef;)V
+0001e2 invoke-virtual v8, v6, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
+0001e8 new-array v13, v1, [Landroid/animation/Animator;
+0001ec aput-object v8, v13, v2
+0001f0 aput-object v5, v13, v0
+0001f4 invoke-virtual v14, v13, Landroid/animation/AnimatorSet;->playTogether([Landroid/animation/Animator;)V
+0001fa invoke-virtual v14, Landroid/animation/AnimatorSet;->start()V
+000200 iget-object v13, v12, Lba/x;->q Landroid/widget/ImageView;
+000204 if-eqz v13, +009h
+000208 const v14, 2131232115
+00020e invoke-virtual v13, v14, Landroid/widget/ImageView;->setImageResource(I)V
+000214 return-void 
+000216 const-string v13, "mUpdateView"
+00021a invoke-static v13, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000220 throw v4
+000222 const-string v13, "mCardItemAttention"
+000226 invoke-static v13, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+00022c throw v4
+00022e const-string v13, "mNewVersion"
+000232 invoke-static v13, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000238 throw v4
+00023a const-string v13, "mButtonAction"
+00023e invoke-static v13, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000244 throw v4
+000246 const-string v13, "mUpgradeProgress"
+00024a invoke-static v13, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000250 throw v4
+000252 const-string v13, "mVersionTips"
+000256 invoke-static v13, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+00025c throw v4
+00025e nop 
+000260 fill-array-data-payload b'\x00\x00\x80?\x00\x00\x00\x00' | \x00\x00\x80\x3f\x00\x00\x00\x00
+
+METHOD D(I)V
+000000 invoke-virtual v1, Landroidx/fragment/app/Fragment;->isAdded()Z
+000006 move-result v0
+000008 if-eqz v0, +00fh
+00000c invoke-virtual v1, v2, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;
+000012 move-result-object v2
+000014 const-string v0, "getString(...)"
+000018 invoke-static v2, v0, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+00001e invoke-virtual v1, v2, Lba/x;->E(Ljava/lang/String;)V
+000024 return-void 
+000026 const-string v2, "FirmwareUpgradeFragment"
+00002a const-string v0, "showErrorTips: fragment not attached"
+00002e invoke-static v2, v0, Lcom/oplus/melody/common/util/u;->h(Ljava/lang/String; Ljava/lang/String;)V
+000034 return-void 
+
+METHOD E(Ljava/lang/String;)V
+000000 invoke-virtual v5, Landroidx/fragment/app/Fragment;->isAdded()Z
+000006 move-result v0
+000008 const-string v1, "FirmwareUpgradeFragment"
+00000c if-nez v0, +008h
+000010 const-string v6, "showErrorTips: fragment not attached"
+000014 invoke-static v1, v6, Lcom/oplus/melody/common/util/u;->h(Ljava/lang/String; Ljava/lang/String;)V
+00001a return-void 
+00001c iget v0, v5, Lba/x;->I I
+000020 const/4 v2, 0
+000022 const/4 v3, 5
+000024 const/4 v4, 0
+000026 if-eq v0, v3, +036h
+00002a new-instance v0, Lba/m;
+00002e const/4 v3, 1
+000030 invoke-direct v0, v5, v3, Lba/m;-><init>(Lba/x; I)V
+000036 invoke-static v1, v0, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+00003c iget-object v0, v5, Lba/x;->v Landroid/widget/Button;
+000040 if-eqz v0, +023h
+000044 invoke-virtual v0, v4, Landroid/view/View;->setVisibility(I)V
+00004a iget v1, v5, Lba/x;->I I
+00004e const/4 v3, 1
+000050 if-le v1, v3, +00ch
+000054 const v1, 2131887152
+00005a invoke-virtual v5, v1, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;
+000060 move-result-object v1
+000062 invoke-virtual v0, v1, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+000068 iget-object v0, v5, Lba/x;->y Lcom/coui/appcompat/progressbar/COUIInstallLoadProgress;
+00006c if-eqz v0, +007h
+000070 const/4 v1, 4
+000072 invoke-virtual v0, v1, Landroid/view/View;->setVisibility(I)V
+000078 goto +dh
+00007a const-string v6, "mUpgradeProgress"
+00007e invoke-static v6, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000084 throw v2
+000086 const-string v6, "mButtonAction"
+00008a invoke-static v6, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000090 throw v2
+000092 invoke-static v6, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+000098 move-result v0
+00009a const-string v1, "mVersionTips"
+00009e if-nez v0, +011h
+0000a2 iget-object v0, v5, Lba/x;->x Landroid/widget/TextView;
+0000a6 if-eqz v0, +009h
+0000aa invoke-virtual v0, v4, Landroid/view/View;->setVisibility(I)V
+0000b0 invoke-virtual v0, v6, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+0000b6 return-void 
+0000b8 invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+0000be throw v2
+0000c0 iget-object v6, v5, Lba/x;->x Landroid/widget/TextView;
+0000c4 if-eqz v6, +008h
+0000c8 const/16 v0, 8
+0000cc invoke-virtual v6, v0, Landroid/view/View;->setVisibility(I)V
+0000d2 return-void 
+0000d4 invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+0000da throw v2
+
+METHOD F(Ljava/lang/String;)V
+000000 invoke-static v4, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+000006 move-result v0
+000008 const/4 v1, 0
+00000a const-string v2, "mCardItemDescribe"
+00000e if-eqz v0, +010h
+000012 iget-object v4, v3, Lba/x;->z Lcom/coui/appcompat/cardlist/COUICardListSelectedItemLayout;
+000016 if-eqz v4, +008h
+00001a const/16 v0, 8
+00001e invoke-virtual v4, v0, Landroid/view/View;->setVisibility(I)V
+000024 return-void 
+000026 invoke-static v2, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+00002c throw v1
+00002e iget-object v0, v3, Lba/x;->z Lcom/coui/appcompat/cardlist/COUICardListSelectedItemLayout;
+000032 if-eqz v0, +014h
+000036 const/4 v2, 0
+000038 invoke-virtual v0, v2, Landroid/view/View;->setVisibility(I)V
+00003e iget-object v0, v3, Lba/x;->u Landroid/widget/TextView;
+000042 if-eqz v0, +006h
+000046 invoke-virtual v0, v4, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+00004c return-void 
+00004e const-string v4, "mUpgradeDescribe"
+000052 invoke-static v4, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000058 throw v1
+00005a invoke-static v2, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000060 throw v1
+
+METHOD G()V
+000000 iget-object v0, v4, Lba/x;->D Lva/a;
+000004 if-nez v0, +003h
+000008 return-void 
+00000a invoke-virtual v0, Lva/a;->isConnected()Z
+000010 move-result v1
+000012 if-nez v1, +010h
+000016 const-string v0, "FirmwareUpgradeFragment"
+00001a const-string v1, "mConnected is false when startDownloadFirmware, return."
+00001e invoke-static v0, v1, Lcom/oplus/melody/common/util/u;->b(Ljava/lang/String; Ljava/lang/String;)V
+000024 const v0, 2131886833
+00002a invoke-virtual v4, v0, Lba/x;->D(I)V
+000030 return-void 
+000032 new-instance v1, LP8/b;
+000036 invoke-virtual v4, Landroidx/fragment/app/Fragment;->requireActivity()Landroidx/fragment/app/h;
+00003c move-result-object v2
+00003e const-string v3, "requireActivity(...)"
+000042 invoke-static v2, v3, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+000048 invoke-direct v1, v2, LP8/b;-><init>(Landroid/content/Context;)V
+00004e invoke-virtual v0, Lva/a;->getEarphoneType()Ljava/lang/String;
+000054 move-result-object v0
+000056 const-string v2, "N"
+00005a invoke-virtual v2, v0, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+000060 move-result v0
+000062 if-eqz v0, +009h
+000066 const v0, 2131886846
+00006c invoke-virtual v1, v0, LS1/e;->n(I)V
+000072 goto +7h
+000074 const v0, 2131886845
+00007a invoke-virtual v1, v0, LS1/e;->n(I)V
+000080 new-instance v0, LAa/F;
+000084 const/16 v2, 10
+000088 invoke-direct v0, v4, v2, LAa/F;-><init>(Ljava/lang/Object; I)V
+00008e const v2, 2131887327
+000094 invoke-virtual v1, v2, v0, LS1/e;->l(I Landroid/content/DialogInterface$OnClickListener;)V
+00009a const v0, 2131887326
+0000a0 const/4 v2, 0
+0000a2 invoke-virtual v1, v0, v2, LS1/e;->h(I Landroid/content/DialogInterface$OnClickListener;)V
+0000a8 const/4 v0, 0
+0000aa invoke-virtual v1, v0, Landroidx/appcompat/app/g$a;->setCancelable(Z)Landroidx/appcompat/app/g$a;
+0000b0 invoke-virtual v1, LS1/e;->show()Landroidx/appcompat/app/g;
+0000b6 return-void 
+
+METHOD H(Ljava/lang/String;)V
+000000 const/4 v0, 2
+000002 iget-object v1, v9, Lba/x;->t Landroid/widget/TextView;
+000006 const/4 v2, 0
+000008 const-string v3, "mUpgradeTitle"
+00000c if-eqz v1, +06bh
+000010 invoke-virtual v1, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+000016 move-result-object v1
+000018 invoke-static v1, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+00001e move-result v4
+000020 if-nez v4, +060h
+000024 invoke-static v1, v10, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence; Ljava/lang/CharSequence;)Z
+00002a move-result v1
+00002c if-nez v1, +05ah
+000030 iget-object v1, v9, Lba/x;->t Landroid/widget/TextView;
+000034 if-eqz v1, +052h
+000038 sget-object v2, Landroid/view/View;->ALPHA Landroid/util/Property;
+00003c new-array v3, v0, [F
+000040 fill-array-data v3, +0000056h
+000046 invoke-static v1, v2, v3, Landroid/animation/ObjectAnimator;->ofFloat(Ljava/lang/Object; Landroid/util/Property; [F)Landroid/animation/ObjectAnimator;
+00004c move-result-object v3
+00004e const-wide/16 v4, 140
+000052 invoke-virtual v3, v4, v5, Landroid/animation/ObjectAnimator;->setDuration(J)Landroid/animation/ObjectAnimator;
+000058 new-instance v4, Landroid/view/animation/PathInterpolator;
+00005c const v5, 1043207291
+000062 const v6, 1062501089
+000068 invoke-direct v4, v5, v5, v6, v6, Landroid/view/animation/PathInterpolator;-><init>(F F F F)V
+00006e invoke-virtual v3, v4, Landroid/animation/Animator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
+000074 new-array v4, v0, [F
+000078 fill-array-data v4, +0000042h
+00007e invoke-static v1, v2, v4, Landroid/animation/ObjectAnimator;->ofFloat(Ljava/lang/Object; Landroid/util/Property; [F)Landroid/animation/ObjectAnimator;
+000084 move-result-object v2
+000086 const-wide/16 v7, 270
+00008a invoke-virtual v2, v7, v8, Landroid/animation/ObjectAnimator;->setDuration(J)Landroid/animation/ObjectAnimator;
+000090 new-instance v4, Landroid/view/animation/PathInterpolator;
+000094 invoke-direct v4, v5, v5, v6, v6, Landroid/view/animation/PathInterpolator;-><init>(F F F F)V
+00009a invoke-virtual v2, v4, Landroid/animation/Animator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
+0000a0 new-instance v4, Landroid/animation/AnimatorSet;
+0000a4 invoke-direct v4, Landroid/animation/AnimatorSet;-><init>()V
+0000aa new-instance v5, LS7/f;
+0000ae invoke-direct v5, v1, v10, v0, LS7/f;-><init>(Landroid/view/View; Ljava/lang/Object; I)V
+0000b4 invoke-virtual v2, v5, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
+0000ba new-array v10, v0, [Landroid/animation/Animator;
+0000be const/4 v0, 0
+0000c0 aput-object v3, v10, v0
+0000c4 const/4 v0, 1
+0000c6 aput-object v2, v10, v0
+0000ca invoke-virtual v4, v10, Landroid/animation/AnimatorSet;->playSequentially([Landroid/animation/Animator;)V
+0000d0 invoke-virtual v4, Landroid/animation/AnimatorSet;->start()V
+0000d6 return-void 
+0000d8 invoke-static v3, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+0000de throw v2
+0000e0 return-void 
+0000e2 invoke-static v3, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+0000e8 throw v2
+0000ea nop 
+0000ec fill-array-data-payload b'\x00\x00\x80?\x00\x00\x00\x00' | \x00\x00\x80\x3f\x00\x00\x00\x00
+0000fc fill-array-data-payload b'\x00\x00\x00\x00\x00\x00\x80?' | \x00\x00\x00\x00\x00\x00\x80\x3f
+
+METHOD onClick(Landroid/view/View;)V
+000000 const/4 v0, 0
+000002 invoke-static v0, LB9/K;->a(I)Z
+000008 move-result v0
+00000a const-string v1, "FirmwareUpgradeFragment"
+00000e if-eqz v0, +00ch
+000012 new-instance v0, LAb/e;
+000016 const/4 v2, 2
+000018 invoke-direct v0, v2, v4, LAb/e;-><init>(I Landroid/view/View;)V
+00001e invoke-static v1, v0, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000024 return-void 
+000026 if-eqz v4, +06fh
+00002a invoke-virtual v4, Landroid/view/View;->getId()I
+000030 move-result v4
+000032 const v0, 2131296448
+000038 if-ne v4, v0, +066h
+00003c const-string v4, "resetTips"
+000040 invoke-static v1, v4, Lcom/oplus/melody/common/util/u;->b(Ljava/lang/String; Ljava/lang/String;)V
+000046 iget-object v4, v3, Lba/x;->x Landroid/widget/TextView;
+00004a const/4 v0, 0
+00004c if-eqz v4, +056h
+000050 const/16 v1, 8
+000054 invoke-virtual v4, v1, Landroid/view/View;->setVisibility(I)V
+00005a const-string v1, ""
+00005e invoke-virtual v4, v1, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+000064 iget-object v4, v3, Lba/x;->v Landroid/widget/Button;
+000068 if-eqz v4, +042h
+00006c invoke-virtual v4, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+000072 move-result-object v4
+000074 const v0, 2131886823
+00007a invoke-virtual v3, v0, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;
+000080 move-result-object v0
+000082 invoke-static v4, v0, Lkotlin/jvm/internal/i;->a(Ljava/lang/Object; Ljava/lang/Object;)Z
+000088 move-result v0
+00008a if-eqz v0, +006h
+00008e invoke-virtual v3, Lba/x;->t()V
+000094 return-void 
+000096 const v0, 2131886826
+00009c invoke-virtual v3, v0, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;
+0000a2 move-result-object v0
+0000a4 invoke-static v4, v0, Lkotlin/jvm/internal/i;->a(Ljava/lang/Object; Ljava/lang/Object;)Z
+0000aa move-result v0
+0000ac if-eqz v0, +006h
+0000b0 invoke-virtual v3, Lba/x;->G()V
+0000b6 return-void 
+0000b8 const v0, 2131887152
+0000be invoke-virtual v3, v0, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;
+0000c4 move-result-object v0
+0000c6 invoke-static v4, v0, Lkotlin/jvm/internal/i;->a(Ljava/lang/Object; Ljava/lang/Object;)Z
+0000cc move-result v4
+0000ce if-eqz v4, +01bh
+0000d2 iget v4, v3, Lba/x;->I I
+0000d6 const/4 v0, 2
+0000d8 if-ge v4, v0, +006h
+0000dc invoke-virtual v3, Lba/x;->t()V
+0000e2 return-void 
+0000e4 invoke-virtual v3, Lba/x;->G()V
+0000ea return-void 
+0000ec const-string v4, "mButtonAction"
+0000f0 invoke-static v4, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+0000f6 throw v0
+0000f8 const-string v4, "mVersionTips"
+0000fc invoke-static v4, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000102 throw v0
+000104 return-void 
+
+METHOD onConfigurationChanged(Landroid/content/res/Configuration;)V
+000000 const-string v0, "newConfig"
+000004 invoke-static v2, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a invoke-super v1, v2, Landroidx/fragment/app/Fragment;->onConfigurationChanged(Landroid/content/res/Configuration;)V
+000010 iget-object v2, v1, Lba/x;->w Landroid/widget/LinearLayout;
+000014 invoke-virtual v1, v2, LP9/c;->o(Landroid/view/ViewGroup;)V
+00001a return-void 
+
+METHOD onCreateView(Landroid/view/LayoutInflater; Landroid/view/ViewGroup; Landroid/os/Bundle;)Landroid/view/View;
+000000 const-string v4, "inflater"
+000004 invoke-static v2, v4, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a const v4, 2131493212
+000010 const/4 v0, 0
+000012 invoke-virtual v2, v4, v3, v0, Landroid/view/LayoutInflater;->inflate(I Landroid/view/ViewGroup; Z)Landroid/view/View;
+000018 move-result-object v2
+00001a const-string v4, "inflate(...)"
+00001e invoke-static v2, v4, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+000024 iput-object v2, v1, Lba/x;->o Landroid/view/View;
+000028 invoke-static v3, Lkotlin/jvm/internal/i;->b(Ljava/lang/Object;)V
+00002e invoke-virtual v3, Landroid/view/View;->getRootView()Landroid/view/View;
+000034 move-result-object v2
+000036 const v3, 2131296733
+00003c invoke-virtual v2, v3, Landroid/view/View;->findViewById(I)Landroid/view/View;
+000042 move-result-object v2
+000044 const-string v3, "findViewById(...)"
+000048 invoke-static v2, v3, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+00004e iput-object v2, v1, Lba/x;->p Landroid/view/View;
+000052 iget-object v2, v1, Lba/x;->o Landroid/view/View;
+000056 if-eqz v2, +003h
+00005a return-object v2
+00005c const-string v2, "mRootView"
+000060 invoke-static v2, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000066 const/4 v2, 0
+000068 throw v2
+
+METHOD onDestroy()V
+000000 invoke-super v4, Landroidx/fragment/app/Fragment;->onDestroy()V
+000006 iget-object v0, v4, Lba/x;->P LM8/f;
+00000a if-eqz v0, +005h
+00000e invoke-virtual v0, LM8/f;->a()V
+000014 iget-object v0, v4, Lba/x;->Q LM8/f;
+000018 if-eqz v0, +005h
+00001c invoke-virtual v0, LM8/f;->a()V
+000022 iget-object v0, v4, Lba/x;->R LM8/f;
+000026 if-eqz v0, +005h
+00002a invoke-virtual v0, LM8/f;->a()V
+000030 iget-object v0, v4, Lba/x;->G Landroid/os/Handler;
+000034 if-eqz v0, +006h
+000038 const/4 v1, 0
+00003a invoke-virtual v0, v1, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
+000040 iget-object v0, v4, Lba/x;->j Ljava/lang/String;
+000044 if-eqz v0, +03eh
+000048 iget-object v1, v4, Lba/x;->m Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeViewModel;
+00004c if-eqz v1, +019h
+000050 invoke-static Ll9/a;->e()Ll9/a;
+000056 move-result-object v1
+000058 invoke-virtual v1, v0, Ll9/a;->f(Ljava/lang/String;)I
+00005e move-result v1
+000060 new-instance v2, LM7/a;
+000064 const/4 v3, 2
+000066 invoke-direct v2, v1, v0, v3, LM7/a;-><init>(I Ljava/lang/String; I)V
+00006c const-string v0, "FirmwareUpgradeViewModel"
+000070 invoke-static v0, v2, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000076 const/4 v0, 2
+000078 if-ne v1, v0, +003h
+00007c goto +22h
+00007e iget-object v0, v4, Lba/x;->j Ljava/lang/String;
+000082 invoke-static LM8/c;->f()Z
+000088 move-result v1
+00008a if-nez v1, +00eh
+00008e invoke-static v0, Lcom/oplus/melody/common/util/u;->r(Ljava/lang/String;)Ljava/lang/String;
+000094 move-result-object v0
+000096 const-string v1, "directDisconnectSpp.isSppOverLeSupport=false, addr: "
+00009a const-string v2, "m_spp_le.LeAudioConnectSppManager"
+00009e invoke-static v1, v0, v2, LA9/a;->h(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+0000a4 return-void 
+0000a6 invoke-static Ljava/util/concurrent/ForkJoinPool;->commonPool()Ljava/util/concurrent/ForkJoinPool;
+0000ac move-result-object v1
+0000ae new-instance v2, LAa/I;
+0000b2 const/4 v3, 2
+0000b4 invoke-direct v2, v0, v3, LAa/I;-><init>(Ljava/lang/String; I)V
+0000ba invoke-interface v1, v2, Ljava/util/concurrent/Executor;->execute(Ljava/lang/Runnable;)V
+0000c0 return-void 
+
+METHOD onPause()V
+000000 invoke-super v3, Landroidx/fragment/app/Fragment;->onPause()V
+000006 new-instance v0, Lba/s;
+00000a const/4 v1, 1
+00000c invoke-direct v0, v3, v1, Lba/s;-><init>(Lba/x; I)V
+000012 const-string v1, "FirmwareUpgradeFragment"
+000016 invoke-static v1, v0, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+00001c invoke-virtual v3, Landroidx/fragment/app/Fragment;->requireContext()Landroid/content/Context;
+000022 move-result-object v0
+000024 invoke-static v0, Lcom/oplus/melody/common/util/K;->t(Landroid/content/Context;)Z
+00002a move-result v0
+00002c if-eqz v0, +02eh
+000030 iget v0, v3, Lba/x;->I I
+000034 const/4 v1, 2
+000036 if-eq v0, v1, +005h
+00003a const/4 v1, 3
+00003c if-ne v0, v1, +026h
+000040 invoke-static Lcom/oplus/melody/common/util/J;->b()Z
+000046 move-result v0
+000048 if-eqz v0, +020h
+00004c new-instance v0, Landroid/content/Intent;
+000050 invoke-direct v0, Landroid/content/Intent;-><init>()V
+000056 invoke-virtual v3, Landroidx/fragment/app/Fragment;->requireContext()Landroid/content/Context;
+00005c move-result-object v1
+00005e const-string v2, "com.heytap.headset.service.FirmwareUpgradeDeamonService"
+000062 invoke-virtual v0, v1, v2, Landroid/content/Intent;->setClassName(Landroid/content/Context; Ljava/lang/String;)Landroid/content/Intent;
+000068 const-string v1, "device_info"
+00006c invoke-virtual v3, Landroidx/fragment/app/Fragment;->getArguments()Landroid/os/Bundle;
+000072 move-result-object v2
+000074 invoke-virtual v0, v1, v2, Landroid/content/Intent;->putExtra(Ljava/lang/String; Landroid/os/Bundle;)Landroid/content/Intent;
+00007a invoke-virtual v3, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
+000080 move-result-object v1
+000082 invoke-static v1, v0, Lcom/oplus/melody/common/util/ServiceUtils;->startForegroundService(Landroid/content/Context; Landroid/content/Intent;)V
+000088 return-void 
+
+METHOD onStart()V
+000000 invoke-super v4, LP9/c;->onStart()V
+000006 iget-object v0, v4, Lba/x;->j Ljava/lang/String;
+00000a if-eqz v0, +027h
+00000e invoke-static Ll9/a;->e()Ll9/a;
+000014 move-result-object v1
+000016 const/4 v2, 0
+000018 invoke-virtual v1, v0, v2, Ll9/a;->n(Ljava/lang/String; Z)V
+00001e new-instance v1, LB9/O;
+000022 const/16 v2, 15
+000026 invoke-direct v1, v0, v2, LB9/O;-><init>(Ljava/lang/String; I)V
+00002c invoke-static v1, Ljava/util/concurrent/CompletableFuture;->supplyAsync(Ljava/util/function/Supplier;)Ljava/util/concurrent/CompletableFuture;
+000032 move-result-object v0
+000034 new-instance v1, LA9/I;
+000038 const/4 v2, 6
+00003a invoke-direct v1, v4, v2, LA9/I;-><init>(Ljava/lang/Object; I)V
+000040 new-instance v2, LA9/J;
+000044 const/16 v3, 15
+000048 invoke-direct v2, v1, v3, LA9/J;-><init>(Ljava/lang/Object; I)V
+00004e sget-object v1, LM8/L$c;->b Landroidx/media3/session/m;
+000052 invoke-virtual v0, v2, v1, Ljava/util/concurrent/CompletableFuture;->whenCompleteAsync(Ljava/util/function/BiConsumer; Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+000058 return-void 
+
+METHOD onStop()V
+000000 iget-object v0, v3, Lba/x;->j Ljava/lang/String;
+000004 if-eqz v0, +00ah
+000008 invoke-static Ll9/a;->e()Ll9/a;
+00000e move-result-object v1
+000010 const/4 v2, 1
+000012 invoke-virtual v1, v0, v2, Ll9/a;->n(Ljava/lang/String; Z)V
+000018 invoke-super v3, LP9/c;->onStop()V
+00001e return-void 
+
+METHOD onViewCreated(Landroid/view/View; Landroid/os/Bundle;)V
+000000 const-string v0, "view"
+000004 invoke-static v7, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a invoke-super v6, v7, v8, LP9/c;->onViewCreated(Landroid/view/View; Landroid/os/Bundle;)V
+000010 invoke-virtual v6, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/h;
+000016 move-result-object v7
+000018 instance-of v8, v7, Landroidx/appcompat/app/h;
+00001c const/4 v0, 0
+00001e if-eqz v8, +005h
+000022 check-cast v7, Landroidx/appcompat/app/h;
+000026 goto +2h
+000028 move-object v7, v0
+00002a if-nez v7, +003h
+00002e goto +29h
+000030 invoke-virtual v7, Landroidx/appcompat/app/h;->getSupportActionBar()Landroidx/appcompat/app/a;
+000036 move-result-object v7
+000038 const/4 v8, 1
+00003a if-eqz v7, +005h
+00003e invoke-virtual v7, v8, Landroidx/appcompat/app/a;->n(Z)V
+000044 if-eqz v7, +005h
+000048 invoke-virtual v7, v8, Landroidx/appcompat/app/a;->r(Z)V
+00004e if-eqz v7, +008h
+000052 const v1, 2131886849
+000058 invoke-virtual v7, v1, Landroidx/appcompat/app/a;->t(I)V
+00005e new-instance v7, Landroid/os/Handler;
+000062 invoke-static Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+000068 move-result-object v1
+00006a invoke-direct v7, v1, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+000070 iput-object v7, v6, Lba/x;->G Landroid/os/Handler;
+000074 invoke-virtual v6, Landroidx/fragment/app/Fragment;->getArguments()Landroid/os/Bundle;
+00007a move-result-object v7
+00007c if-nez v7, +003h
+000080 return-void 
+000082 const-string v1, "device_mac_info"
+000086 invoke-virtual v7, v1, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+00008c move-result-object v1
+00008e iput-object v1, v6, Lba/x;->j Ljava/lang/String;
+000092 const-string v1, "device_name"
+000096 invoke-virtual v7, v1, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+00009c move-result-object v1
+00009e iput-object v1, v6, Lba/x;->k Ljava/lang/String;
+0000a2 const-string v1, "product_id"
+0000a6 invoke-virtual v7, v1, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+0000ac move-result-object v1
+0000ae iput-object v1, v6, Lba/x;->l Ljava/lang/String;
+0000b2 const-string v1, "product_color"
+0000b6 invoke-virtual v7, v1, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+0000bc iget-object v7, v6, Lba/x;->j Ljava/lang/String;
+0000c0 invoke-static v7, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+0000c6 move-result v7
+0000c8 if-eqz v7, +00ah
+0000cc const-string v7, "FirmwareUpgradeFragment"
+0000d0 const-string v8, "mAddress is null, finish activity !"
+0000d4 invoke-static v7, v8, Lcom/oplus/melody/common/util/u;->h(Ljava/lang/String; Ljava/lang/String;)V
+0000da return-void 
+0000dc invoke-interface v6, Landroidx/lifecycle/S;->getViewModelStore()Landroidx/lifecycle/Q;
+0000e2 move-result-object v7
+0000e4 invoke-interface v6, Landroidx/lifecycle/f;->getDefaultViewModelProviderFactory()Landroidx/lifecycle/N;
+0000ea move-result-object v1
+0000ec invoke-interface v6, Landroidx/lifecycle/f;->getDefaultViewModelCreationExtras()LV/a;
+0000f2 move-result-object v2
+0000f4 const-string v3, "store"
+0000f8 invoke-static v7, v3, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+0000fe const-string v3, "factory"
+000102 invoke-static v1, v3, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+000108 const-string v3, "defaultCreationExtras"
+00010c invoke-static v2, v3, v7, v1, v2, LA/b;->b(LV/a; Ljava/lang/String; Landroidx/lifecycle/Q; Landroidx/lifecycle/N; LV/a;)LD5/h;
+000112 move-result-object v7
+000114 const-class v1, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeViewModel;
+000118 invoke-static v1, Lkotlin/jvm/internal/k;->a(Ljava/lang/Class;)Lkotlin/jvm/internal/c;
+00011e move-result-object v1
+000120 invoke-virtual v1, Lkotlin/jvm/internal/c;->a()Ljava/lang/String;
+000126 move-result-object v2
+000128 if-eqz v2, +332h
+00012c const-string v3, "androidx.lifecycle.ViewModelProvider.DefaultKey:"
+000130 invoke-virtual v3, v2, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+000136 move-result-object v2
+000138 invoke-virtual v7, v1, v2, LD5/h;->i(Lkotlin/jvm/internal/c; Ljava/lang/String;)Landroidx/lifecycle/K;
+00013e move-result-object v7
+000140 check-cast v7, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeViewModel;
+000144 iput-object v7, v6, Lba/x;->m Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeViewModel;
+000148 invoke-static LA9/c;->f()LA9/c;
+00014e move-result-object v7
+000150 iget-object v1, v6, Lba/x;->l Ljava/lang/String;
+000154 iget-object v2, v6, Lba/x;->k Ljava/lang/String;
+000158 invoke-virtual v7, v1, v2, LA9/c;->c(Ljava/lang/String; Ljava/lang/String;)Lcom/oplus/melody/common/data/WhitelistConfigDTO;
+00015e move-result-object v7
+000160 if-eqz v7, +00eh
+000164 invoke-virtual v7, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->getFunction()Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+00016a move-result-object v7
+00016c if-eqz v7, +008h
+000170 invoke-virtual v7, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->getMinOtaBattery()I
+000176 move-result v7
+000178 iput v7, v6, Lba/x;->M I
+00017c iget-object v7, v6, Lba/x;->o Landroid/view/View;
+000180 const-string v1, "mRootView"
+000184 if-eqz v7, +300h
+000188 const v2, 2131296821
+00018e invoke-virtual v7, v2, Landroid/view/View;->findViewById(I)Landroid/view/View;
+000194 move-result-object v7
+000196 const-string v2, "findViewById(...)"
+00019a invoke-static v7, v2, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+0001a0 check-cast v7, Lcom/coui/appcompat/cardlist/COUICardListSelectedItemLayout;
+0001a4 iput-object v7, v6, Lba/x;->z Lcom/coui/appcompat/cardlist/COUICardListSelectedItemLayout;
+0001a8 const/4 v3, 4
+0001aa invoke-static v3, v7, LO9/a;->G(I Landroid/view/View;)V
+0001b0 invoke-virtual v6, v0, Lba/x;->F(Ljava/lang/String;)V
+0001b6 iget-object v7, v6, Lba/x;->o Landroid/view/View;
+0001ba if-eqz v7, +2e1h
+0001be const v4, 2131296819
+0001c4 invoke-virtual v7, v4, Landroid/view/View;->findViewById(I)Landroid/view/View;
+0001ca move-result-object v7
+0001cc invoke-static v7, v2, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+0001d2 check-cast v7, Lcom/coui/appcompat/cardlist/COUICardListSelectedItemLayout;
+0001d6 iput-object v7, v6, Lba/x;->A Lcom/coui/appcompat/cardlist/COUICardListSelectedItemLayout;
+0001da invoke-static v3, v7, LO9/a;->G(I Landroid/view/View;)V
+0001e0 iget-object v7, v6, Lba/x;->o Landroid/view/View;
+0001e4 if-eqz v7, +2c8h
+0001e8 const v4, 2131297928
+0001ee invoke-virtual v7, v4, Landroid/view/View;->findViewById(I)Landroid/view/View;
+0001f4 move-result-object v7
+0001f6 invoke-static v7, v2, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+0001fc check-cast v7, Landroid/widget/TextView;
+000200 invoke-static Ljava/util/Locale;->getDefault()Ljava/util/Locale;
+000206 move-result-object v4
+000208 invoke-static v4, Ljava/text/NumberFormat;->getInstance(Ljava/util/Locale;)Ljava/text/NumberFormat;
+00020e move-result-object v4
+000210 iget v5, v6, Lba/x;->M I
+000214 invoke-static v5, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+00021a move-result-object v5
+00021c invoke-virtual v4, v5, Ljava/text/Format;->format(Ljava/lang/Object;)Ljava/lang/String;
+000222 move-result-object v4
+000224 filled-new-array v4, [Ljava/lang/Object;
+00022a move-result-object v4
+00022c const v5, 2131886838
+000232 invoke-virtual v6, v5, v4, Landroidx/fragment/app/Fragment;->getString(I [Ljava/lang/Object;)Ljava/lang/String;
+000238 move-result-object v4
+00023a invoke-virtual v7, v4, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+000240 iget-object v7, v6, Lba/x;->o Landroid/view/View;
+000244 if-eqz v7, +294h
+000248 const v4, 2131296820
+00024e invoke-virtual v7, v4, Landroid/view/View;->findViewById(I)Landroid/view/View;
+000254 move-result-object v7
+000256 invoke-static v7, v2, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+00025c check-cast v7, Lcom/coui/appcompat/cardlist/COUICardListSelectedItemLayout;
+000260 iput-object v7, v6, Lba/x;->B Lcom/coui/appcompat/cardlist/COUICardListSelectedItemLayout;
+000264 invoke-static v3, v7, LO9/a;->G(I Landroid/view/View;)V
+00026a iget-object v7, v6, Lba/x;->o Landroid/view/View;
+00026e if-eqz v7, +27bh
+000272 const v3, 2131296394
+000278 invoke-virtual v7, v3, Landroid/view/View;->findViewById(I)Landroid/view/View;
+00027e move-result-object v7
+000280 invoke-static v7, v2, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+000286 check-cast v7, Lcom/oplus/melody/ui/widget/MelodySwitchPreference;
+00028a iput-object v7, v6, Lba/x;->n Lcom/oplus/melody/ui/widget/MelodySwitchPreference;
+00028e const v3, 2131887302
+000294 invoke-virtual v7, v3, Lcom/oplus/melody/ui/widget/MelodySwitchPreference;->setTitle(I)V
+00029a invoke-virtual v6, Landroidx/fragment/app/Fragment;->requireContext()Landroid/content/Context;
+0002a0 move-result-object v7
+0002a2 invoke-static v7, Lcom/oplus/melody/common/util/K;->t(Landroid/content/Context;)Z
+0002a8 move-result v7
+0002aa if-eqz v7, +026h
+0002ae iget-object v7, v6, Lba/x;->o Landroid/view/View;
+0002b2 if-eqz v7, +01eh
+0002b6 const v3, 2131296732
+0002bc invoke-virtual v7, v3, Landroid/view/View;->findViewById(I)Landroid/view/View;
+0002c2 move-result-object v7
+0002c4 const/16 v3, 8
+0002c8 if-eqz v7, +005h
+0002cc invoke-virtual v7, v3, Landroid/view/View;->setVisibility(I)V
+0002d2 iget-object v7, v6, Lba/x;->B Lcom/coui/appcompat/cardlist/COUICardListSelectedItemLayout;
+0002d6 if-eqz v7, +006h
+0002da invoke-virtual v7, v3, Landroid/view/View;->setVisibility(I)V
+0002e0 goto +bh
+0002e2 const-string v7, "mCardItemAutoSwitch"
+0002e6 invoke-static v7, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+0002ec throw v0
+0002ee invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+0002f4 throw v0
+0002f6 iget-object v7, v6, Lba/x;->o Landroid/view/View;
+0002fa if-eqz v7, +231h
+0002fe const v3, 2131297932
+000304 invoke-virtual v7, v3, Landroid/view/View;->findViewById(I)Landroid/view/View;
+00030a move-result-object v7
+00030c invoke-static v7, v2, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+000312 check-cast v7, Landroid/widget/ImageView;
+000316 iput-object v7, v6, Lba/x;->q Landroid/widget/ImageView;
+00031a iget-object v7, v6, Lba/x;->o Landroid/view/View;
+00031e if-eqz v7, +21bh
+000322 const v3, 2131297347
+000328 invoke-virtual v7, v3, Landroid/view/View;->findViewById(I)Landroid/view/View;
+00032e move-result-object v7
+000330 invoke-static v7, v2, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+000336 check-cast v7, Landroid/widget/TextView;
+00033a iput-object v7, v6, Lba/x;->r Landroid/widget/TextView;
+00033e iget-object v7, v6, Lba/x;->o Landroid/view/View;
+000342 if-eqz v7, +205h
+000346 const v3, 2131296639
+00034c invoke-virtual v7, v3, Landroid/view/View;->findViewById(I)Landroid/view/View;
+000352 move-result-object v7
+000354 invoke-static v7, v2, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+00035a check-cast v7, Landroid/widget/TextView;
+00035e iput-object v7, v6, Lba/x;->s Landroid/widget/TextView;
+000362 iget-object v7, v6, Lba/x;->o Landroid/view/View;
+000366 if-eqz v7, +1efh
+00036a const v3, 2131297934
+000370 invoke-virtual v7, v3, Landroid/view/View;->findViewById(I)Landroid/view/View;
+000376 move-result-object v7
+000378 invoke-static v7, v2, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+00037e check-cast v7, Landroid/widget/TextView;
+000382 iput-object v7, v6, Lba/x;->t Landroid/widget/TextView;
+000386 iget-object v7, v6, Lba/x;->o Landroid/view/View;
+00038a if-eqz v7, +1d9h
+00038e const v3, 2131297931
+000394 invoke-virtual v7, v3, Landroid/view/View;->findViewById(I)Landroid/view/View;
+00039a move-result-object v7
+00039c invoke-static v7, v2, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+0003a2 check-cast v7, Landroid/widget/TextView;
+0003a6 iget-object v7, v6, Lba/x;->o Landroid/view/View;
+0003aa if-eqz v7, +1c5h
+0003ae const v3, 2131297930
+0003b4 invoke-virtual v7, v3, Landroid/view/View;->findViewById(I)Landroid/view/View;
+0003ba move-result-object v7
+0003bc invoke-static v7, v2, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+0003c2 check-cast v7, Landroid/widget/TextView;
+0003c6 iput-object v7, v6, Lba/x;->u Landroid/widget/TextView;
+0003ca iget-object v7, v6, Lba/x;->o Landroid/view/View;
+0003ce if-eqz v7, +1afh
+0003d2 const v3, 2131296448
+0003d8 invoke-virtual v7, v3, Landroid/view/View;->findViewById(I)Landroid/view/View;
+0003de move-result-object v7
+0003e0 invoke-static v7, v2, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+0003e6 check-cast v7, Landroid/widget/Button;
+0003ea iput-object v7, v6, Lba/x;->v Landroid/widget/Button;
+0003ee invoke-virtual v6, Landroidx/fragment/app/Fragment;->requireActivity()Landroidx/fragment/app/h;
+0003f4 move-result-object v7
+0003f6 invoke-static v7, Lcom/oplus/melody/common/util/c;->b(Landroid/content/Context;)Z
+0003fc move-result v7
+0003fe if-eqz v7, +00ch
+000402 invoke-virtual v6, Landroidx/fragment/app/Fragment;->requireActivity()Landroidx/fragment/app/h;
+000408 move-result-object v7
+00040a invoke-static v7, Lcom/oplus/melody/common/util/c;->c(Landroid/content/Context;)Z
+000410 move-result v7
+000412 if-nez v7, +014h
+000416 iget-object v7, v6, Lba/x;->o Landroid/view/View;
+00041a if-eqz v7, +185h
+00041e const v3, 2131296818
+000424 invoke-virtual v7, v3, Landroid/view/View;->findViewById(I)Landroid/view/View;
+00042a move-result-object v7
+00042c check-cast v7, Landroid/widget/LinearLayout;
+000430 iput-object v7, v6, Lba/x;->w Landroid/widget/LinearLayout;
+000434 invoke-virtual v6, v7, LP9/c;->p(Landroid/view/ViewGroup;)V
+00043a iget-object v7, v6, Lba/x;->v Landroid/widget/Button;
+00043e if-eqz v7, +16dh
+000442 invoke-virtual v7, v6, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+000448 iget-object v7, v6, Lba/x;->o Landroid/view/View;
+00044c if-eqz v7, +162h
+000450 const v3, 2131297937
+000456 invoke-virtual v7, v3, Landroid/view/View;->findViewById(I)Landroid/view/View;
+00045c move-result-object v7
+00045e invoke-static v7, v2, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+000464 check-cast v7, Landroid/widget/TextView;
+000468 iput-object v7, v6, Lba/x;->x Landroid/widget/TextView;
+00046c iget-object v7, v6, Lba/x;->o Landroid/view/View;
+000470 if-eqz v7, +14ch
+000474 const v3, 2131297933
+00047a invoke-virtual v7, v3, Landroid/view/View;->findViewById(I)Landroid/view/View;
+000480 move-result-object v7
+000482 invoke-static v7, v2, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+000488 check-cast v7, Lcom/coui/appcompat/progressbar/COUIInstallLoadProgress;
+00048c iput-object v7, v6, Lba/x;->y Lcom/coui/appcompat/progressbar/COUIInstallLoadProgress;
+000490 new-instance v2, Lba/h;
+000494 invoke-direct v2, v6, Lba/h;-><init>(Lba/x;)V
+00049a invoke-virtual v7, v2, Landroid/view/View;->addOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
+0004a0 iget-object v7, v6, Lba/x;->q Landroid/widget/ImageView;
+0004a4 if-eqz v7, +12ch
+0004a8 invoke-virtual v7, v6, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+0004ae iget-object v7, v6, Lba/x;->t Landroid/widget/TextView;
+0004b2 if-eqz v7, +11fh
+0004b6 invoke-virtual v7, v6, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+0004bc iget-object v7, v6, Lba/x;->o Landroid/view/View;
+0004c0 if-eqz v7, +114h
+0004c4 const v1, 2131297205
+0004ca invoke-virtual v7, v1, Landroid/view/View;->findViewById(I)Landroid/view/View;
+0004d0 move-result-object v7
+0004d2 check-cast v7, Landroidx/core/widget/NestedScrollView;
+0004d6 new-instance v1, LOb/c;
+0004da invoke-static v7, Lkotlin/jvm/internal/i;->b(Ljava/lang/Object;)V
+0004e0 invoke-direct v1, v7, LOb/c;-><init>(Landroidx/core/widget/NestedScrollView;)V
+0004e6 iget-object v7, v6, Lba/x;->p Landroid/view/View;
+0004ea if-eqz v7, +0f9h
+0004ee invoke-virtual v1, v7, LOb/c;->a(Landroid/view/View;)V
+0004f4 iget-object v7, v6, Lba/x;->n Lcom/oplus/melody/ui/widget/MelodySwitchPreference;
+0004f8 const-string v1, "mSwitchView"
+0004fc if-eqz v7, +0ech
+000500 invoke-virtual v7, v0, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+000506 iget-object v7, v6, Lba/x;->n Lcom/oplus/melody/ui/widget/MelodySwitchPreference;
+00050a if-eqz v7, +0e1h
+00050e new-instance v0, LQ9/m;
+000512 const/4 v1, 1
+000514 invoke-direct v0, v6, v1, LQ9/m;-><init>(LP9/c; I)V
+00051a invoke-virtual v7, v0, Lcom/oplus/melody/ui/widget/MelodySwitchPreference;->setOnSwitchChangeListener(Landroid/widget/CompoundButton$OnCheckedChangeListener;)V
+000520 iget-object v7, v6, Lba/x;->m Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeViewModel;
+000524 if-eqz v7, +0d0h
+000528 iget-object v0, v6, Lba/x;->j Ljava/lang/String;
+00052c invoke-static v0, Lkotlin/jvm/internal/i;->b(Ljava/lang/Object;)V
+000532 invoke-virtual v6, Landroidx/fragment/app/Fragment;->requireActivity()Landroidx/fragment/app/h;
+000538 move-result-object v1
+00053a iget-object v2, v6, Lba/x;->k Ljava/lang/String;
+00053e new-instance v3, LB9/O;
+000542 const/16 v4, 25
+000546 invoke-direct v3, v0, v4, LB9/O;-><init>(Ljava/lang/String; I)V
+00054c const-string v4, "FirmwareUpgradeViewModel"
+000550 invoke-static v4, v3, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000556 invoke-static Lcom/oplus/melody/model/repository/earphone/c;->E()Lcom/oplus/melody/model/repository/earphone/c;
+00055c move-result-object v3
+00055e invoke-virtual v3, v1, v0, v2, Lcom/oplus/melody/model/repository/earphone/c;->P(Landroid/content/Context; Ljava/lang/String; Ljava/lang/String;)V
+000564 new-instance v1, LA9/B;
+000568 const/16 v2, 15
+00056c invoke-direct v1, v0, v2, LA9/B;-><init>(Ljava/lang/String; I)V
+000572 invoke-static v4, v1, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000578 invoke-static Lcom/oplus/melody/model/repository/earphone/c;->E()Lcom/oplus/melody/model/repository/earphone/c;
+00057e move-result-object v1
+000580 invoke-virtual v1, v0, Lcom/oplus/melody/model/repository/earphone/c;->U(Ljava/lang/String;)V
+000586 invoke-virtual v6, Landroidx/fragment/app/Fragment;->getViewLifecycleOwner()Landroidx/lifecycle/m;
+00058c move-result-object v1
+00058e new-instance v2, LAa/y;
+000592 const/16 v3, 21
+000596 invoke-direct v2, v6, v3, LAa/y;-><init>(Ljava/lang/Object; I)V
+00059c new-instance v3, Lba/x$b;
+0005a0 invoke-direct v3, v2, Lba/x$b;-><init>(LAa/y;)V
+0005a6 iget-object v7, v7, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeViewModel;->b LX8/l;
+0005aa invoke-virtual v7, v1, v3, Landroidx/lifecycle/s;->e(Landroidx/lifecycle/m; Landroidx/lifecycle/v;)V
+0005b0 iget-object v7, v6, Lba/x;->P LM8/f;
+0005b4 if-eqz v7, +005h
+0005b8 invoke-virtual v7, LM8/f;->a()V
+0005be invoke-static Lcom/oplus/melody/model/repository/earphone/c;->E()Lcom/oplus/melody/model/repository/earphone/c;
+0005c4 move-result-object v7
+0005c6 invoke-virtual v7, v0, Lcom/oplus/melody/model/repository/earphone/c;->v(Ljava/lang/String;)Landroidx/lifecycle/t;
+0005cc move-result-object v7
+0005ce new-instance v1, LV9/T;
+0005d2 const/16 v2, 28
+0005d6 invoke-direct v1, v2, LV9/T;-><init>(I)V
+0005dc invoke-static v7, v1, LM8/e;->h(Landroidx/lifecycle/s; Lm/a;)Landroidx/lifecycle/t;
+0005e2 move-result-object v7
+0005e4 invoke-static v7, LM8/e;->b(Landroidx/lifecycle/s;)Landroidx/lifecycle/t;
+0005ea move-result-object v7
+0005ec new-instance v1, LA9/y;
+0005f0 const/16 v2, 14
+0005f4 invoke-direct v1, v6, v2, LA9/y;-><init>(Ljava/lang/Object; I)V
+0005fa sget-object v2, LM8/e;->a LM8/d;
+0005fe invoke-static v7, v1, v2, LM8/e;->j(Landroidx/lifecycle/s; Landroidx/lifecycle/v; Ljava/util/concurrent/Executor;)LM8/f;
+000604 move-result-object v7
+000606 iput-object v7, v6, Lba/x;->P LM8/f;
+00060a iget-object v7, v6, Lba/x;->Q LM8/f;
+00060e if-eqz v7, +005h
+000612 invoke-virtual v7, LM8/f;->a()V
+000618 invoke-static Ll9/a;->e()Ll9/a;
+00061e move-result-object v7
+000620 invoke-virtual v7, v0, Ll9/a;->c(Ljava/lang/String;)Landroidx/lifecycle/s;
+000626 move-result-object v7
+000628 const-string v1, "getFirmwareUpgradeLiveData(...)"
+00062c invoke-static v7, v1, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+000632 invoke-static v7, LM8/e;->b(Landroidx/lifecycle/s;)Landroidx/lifecycle/t;
+000638 move-result-object v7
+00063a new-instance v1, LA9/e;
+00063e const/16 v3, 18
+000642 invoke-direct v1, v6, v3, LA9/e;-><init>(Ljava/lang/Object; I)V
+000648 invoke-static v7, v1, v2, LM8/e;->j(Landroidx/lifecycle/s; Landroidx/lifecycle/v; Ljava/util/concurrent/Executor;)LM8/f;
+00064e move-result-object v7
+000650 iput-object v7, v6, Lba/x;->Q LM8/f;
+000654 invoke-static v0, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeViewModel;->c(Ljava/lang/String;)I
+00065a move-result v7
+00065c if-nez v7, +034h
+000660 invoke-static Ll9/a;->e()Ll9/a;
+000666 move-result-object v7
+000668 invoke-virtual v7, v0, Ll9/a;->f(Ljava/lang/String;)I
+00066e move-result v7
+000670 new-instance v1, LM7/a;
+000674 const/4 v3, 2
+000676 invoke-direct v1, v7, v0, v3, LM7/a;-><init>(I Ljava/lang/String; I)V
+00067c invoke-static v4, v1, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000682 if-eq v7, v8, +006h
+000686 const/4 v8, 2
+000688 if-eq v7, v8, +003h
+00068c goto +1ch
+00068e iget-object v7, v6, Lba/x;->R LM8/f;
+000692 if-eqz v7, +005h
+000696 invoke-virtual v7, LM8/f;->a()V
+00069c invoke-static Ll9/a;->e()Ll9/a;
+0006a2 move-result-object v7
+0006a4 invoke-virtual v7, v0, Ll9/a;->d(Ljava/lang/String;)Landroidx/lifecycle/s;
+0006aa move-result-object v7
+0006ac new-instance v8, Lba/v;
+0006b0 const/4 v0, 1
+0006b2 invoke-direct v8, v6, v0, Lba/v;-><init>(Lba/x; I)V
+0006b8 invoke-static v7, v8, v2, LM8/e;->j(Landroidx/lifecycle/s; Landroidx/lifecycle/v; Ljava/util/concurrent/Executor;)LM8/f;
+0006be move-result-object v7
+0006c0 iput-object v7, v6, Lba/x;->R LM8/f;
+0006c4 invoke-static v6, LP9/f;->a(Landroidx/fragment/app/Fragment;)V
+0006ca return-void 
+0006cc invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+0006d2 throw v0
+0006d4 invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+0006da throw v0
+0006dc const-string v7, "mDividerLine"
+0006e0 invoke-static v7, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+0006e6 throw v0
+0006e8 invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+0006ee throw v0
+0006f0 const-string v7, "mUpgradeTitle"
+0006f4 invoke-static v7, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+0006fa throw v0
+0006fc const-string v7, "mUpdateView"
+000700 invoke-static v7, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000706 throw v0
+000708 invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+00070e throw v0
+000710 invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000716 throw v0
+000718 const-string v7, "mButtonAction"
+00071c invoke-static v7, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000722 throw v0
+000724 invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+00072a throw v0
+00072c invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000732 throw v0
+000734 invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+00073a throw v0
+00073c invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000742 throw v0
+000744 invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+00074a throw v0
+00074c invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000752 throw v0
+000754 invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+00075a throw v0
+00075c invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000762 throw v0
+000764 invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+00076a throw v0
+00076c invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000772 throw v0
+000774 invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+00077a throw v0
+00077c invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000782 throw v0
+000784 invoke-static v1, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+00078a throw v0
+00078c new-instance v7, Ljava/lang/IllegalArgumentException;
+000790 const-string v8, "Local and anonymous classes can not be ViewModels"
+000794 invoke-direct v7, v8, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+00079a throw v7
+
+METHOD s()V
+000000 sget-object v0, Lcom/oplus/melody/common/util/j;->a Lcom/heytap/headset/HeyMelodyApplication;
+000004 if-eqz v0, +022h
+000008 sget-object v1, Lcom/oplus/melody/common/util/K;->a Ljava/util/List;
+00000c const-string v1, "com.heytap.headset"
+000010 invoke-virtual v0, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+000016 move-result-object v0
+000018 invoke-virtual v1, v0, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+00001e move-result v0
+000020 if-eqz v0, +013h
+000024 const-string v0, "FirmwareUpgradeFragment"
+000028 const-string v1, "addKeepScreenOnFlag"
+00002c invoke-static v0, v1, Lcom/oplus/melody/common/util/u;->b(Ljava/lang/String; Ljava/lang/String;)V
+000032 new-instance v0, LX8/e;
+000036 const/16 v1, 21
+00003a invoke-direct v0, v2, v1, LX8/e;-><init>(Ljava/lang/Object; I)V
+000040 invoke-static v0, LM8/L;->d(Ljava/lang/Runnable;)V
+000046 return-void 
+000048 const-string v0, "context"
+00004c invoke-static v0, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000052 const/4 v0, 0
+000054 throw v0
+
+METHOD t()V
+000000 new-instance v0, LR7/b;
+000004 const/16 v1, 19
+000008 invoke-direct v0, v11, v1, LR7/b;-><init>(Ljava/lang/Object; I)V
+00000e const-string v1, "FirmwareUpgradeFragment"
+000012 invoke-static v1, v0, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000018 iget-object v0, v11, Lba/x;->D Lva/a;
+00001c if-nez v0, +003h
+000020 return-void 
+000022 invoke-virtual v0, Lva/a;->isConnected()Z
+000028 move-result v2
+00002a if-nez v2, +012h
+00002e new-instance v0, Lba/m;
+000032 const/4 v2, 0
+000034 invoke-direct v0, v11, v2, Lba/m;-><init>(Lba/x; I)V
+00003a invoke-static v1, v0, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000040 const v0, 2131886833
+000046 invoke-virtual v11, v0, Lba/x;->D(I)V
+00004c return-void 
+00004e const/4 v1, 0
+000050 iput-boolean v1, v11, Lba/x;->H Z
+000054 invoke-static Landroid/os/SystemClock;->elapsedRealtime()J
+00005a move-result-wide v2
+00005c iput-wide v2, v11, Lba/x;->K J
+000060 invoke-virtual v0, Lva/a;->getIsSpp()Z
+000066 move-result v2
+000068 if-eqz v2, +007h
+00006c invoke-virtual v0, Lva/a;->getDeviceVersionList()Ljava/util/List;
+000072 move-result-object v2
+000074 goto +5h
+000076 invoke-virtual v0, Lva/a;->getHeadsetVersionList()Ljava/util/List;
+00007c move-result-object v2
+00007e iget-object v3, v11, Lba/x;->m Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeViewModel;
+000082 if-eqz v3, +0afh
+000086 invoke-virtual v0, Lva/a;->getMacAddress()Ljava/lang/String;
+00008c move-result-object v5
+00008e const-string v3, "getMacAddress(...)"
+000092 invoke-static v5, v3, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+000098 invoke-virtual v0, Lva/a;->getProductId()Ljava/lang/String;
+00009e move-result-object v4
+0000a0 const-string v0, "getProductId(...)"
+0000a4 invoke-static v4, v0, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+0000aa iget-object v0, v11, Lba/x;->D Lva/a;
+0000ae invoke-static v0, Lba/x;->v(Lva/a;)Ljava/lang/String;
+0000b4 move-result-object v0
+0000b6 const-string v3, ""
+0000ba if-nez v0, +003h
+0000be move-object v0, v3
+0000c0 move-object v6, v2
+0000c2 check-cast v6, Ljava/util/Collection;
+0000c6 invoke-static v6, Lt4/d;->t(Ljava/util/Collection;)Z
+0000cc move-result v6
+0000ce const/16 v7, 304
+0000d2 if-eqz v6, +00eh
+0000d6 const-string v0, "startCheckUpgrade: versionList is empty"
+0000da invoke-static v7, v0, Lcom/oplus/melody/common/helper/MelodyException;->e(I Ljava/lang/String;)Lcom/oplus/melody/common/helper/MelodyException;
+0000e0 move-result-object v0
+0000e2 invoke-static v0, LM8/N;->b(Lcom/oplus/melody/common/helper/MelodyException;)Ljava/util/concurrent/CompletableFuture;
+0000e8 move-result-object v0
+0000ea goto/16 +05ch
+0000ee invoke-static v5, v2, Lcom/oplus/melody/model/repository/earphone/T;->h(Ljava/lang/String; Ljava/util/List;)Lcom/oplus/melody/model/repository/earphone/DeviceVersionDTO;
+0000f4 move-result-object v2
+0000f6 if-nez v2, +00dh
+0000fa const-string v0, "startCheckUpgrade: mainVersion is null"
+0000fe invoke-static v7, v0, Lcom/oplus/melody/common/helper/MelodyException;->e(I Ljava/lang/String;)Lcom/oplus/melody/common/helper/MelodyException;
+000104 move-result-object v0
+000106 invoke-static v0, LM8/N;->b(Lcom/oplus/melody/common/helper/MelodyException;)Ljava/util/concurrent/CompletableFuture;
+00010c move-result-object v0
+00010e goto +4ah
+000110 invoke-virtual v2, Lcom/oplus/melody/model/repository/earphone/DeviceVersionDTO;->getRunning()Ljava/lang/String;
+000116 move-result-object v6
+000118 if-nez v6, +004h
+00011c move-object v7, v3
+00011e goto +2h
+000120 move-object v7, v6
+000122 invoke-virtual v2, Lcom/oplus/melody/model/repository/earphone/DeviceVersionDTO;->getHardware()Ljava/lang/String;
+000128 move-result-object v6
+00012a if-nez v6, +003h
+00012e move-object v6, v3
+000130 invoke-virtual v2, Lcom/oplus/melody/model/repository/earphone/DeviceVersionDTO;->getVendorCode()Ljava/lang/String;
+000136 move-result-object v2
+000138 if-nez v2, +005h
+00013c move-object v8, v5
+00013e move-object v5, v4
+000140 goto +3h
+000142 move-object v3, v2
+000144 goto -4h
+000146 new-instance v4, Lba/y;
+00014a const/4 v9, 0
+00014c invoke-direct/range v4 ... v9, Lba/y;-><init>(Ljava/lang/Object; Ljava/lang/Object; Ljava/lang/Object; Ljava/lang/Object; I)V
+000152 move-object v10, v6
+000154 move-object v2, v7
+000156 move-object v6, v4
+000158 move-object v4, v5
+00015a move-object v5, v8
+00015c const-string v7, "FirmwareUpgradeViewModel"
+000160 invoke-static v7, v6, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000166 sget-object v6, Lcom/oplus/melody/track/constant/AppConstant$OtaState;->a Lcom/oplus/melody/track/constant/AppConstant$OtaState;
+00016a invoke-virtual v6, Lcom/oplus/melody/track/constant/AppConstant$OtaState;->a()I
+000170 move-result v7
+000172 const/4 v6, 2
+000174 const-string v9, ""
+000178 move-object v8, v0
+00017a invoke-static/range v4 ... v9, LZ4/e;->I(Ljava/lang/String; Ljava/lang/String; I I Ljava/lang/String; Ljava/lang/String;)V
+000180 move-object v6, v4
+000182 invoke-static Ll9/a;->e()Ll9/a;
+000188 move-result-object v4
+00018a move-object v8, v2
+00018c move-object v9, v3
+00018e move-object v7, v10
+000190 invoke-virtual/range v4 ... v9, Ll9/a;->l(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+000196 move-result-object v0
+000198 const-string v2, "requestFirmwareInfo(...)"
+00019c invoke-static v0, v2, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+0001a2 new-instance v2, Laa/a;
+0001a6 const/4 v3, 1
+0001a8 invoke-direct v2, v11, v3, Laa/a;-><init>(Ljava/lang/Object; I)V
+0001ae new-instance v3, LA2/a;
+0001b2 const/16 v4, 17
+0001b6 invoke-direct v3, v2, v4, LA2/a;-><init>(Ljava/lang/Object; I)V
+0001bc invoke-virtual v0, v3, Ljava/util/concurrent/CompletableFuture;->thenAccept(Ljava/util/function/Consumer;)Ljava/util/concurrent/CompletableFuture;
+0001c2 move-result-object v0
+0001c4 if-eqz v0, +00eh
+0001c8 new-instance v2, LAa/B;
+0001cc const/16 v3, 16
+0001d0 invoke-direct v2, v11, v3, LAa/B;-><init>(Ljava/lang/Object; I)V
+0001d6 invoke-virtual v0, v2, Ljava/util/concurrent/CompletableFuture;->exceptionally(Ljava/util/function/Function;)Ljava/util/concurrent/CompletableFuture;
+0001dc move-result-object v0
+0001de goto +2h
+0001e0 const/4 v0, 0
+0001e2 invoke-virtual v11, Landroidx/fragment/app/Fragment;->requireActivity()Landroidx/fragment/app/h;
+0001e8 move-result-object v2
+0001ea const-string v3, "requireActivity(...)"
+0001ee invoke-static v2, v3, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+0001f4 const v3, 2131886824
+0001fa invoke-virtual v11, v3, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;
+000200 move-result-object v3
+000202 new-instance v4, Lba/n;
+000206 invoke-direct v4, v0, v11, Lba/n;-><init>(Ljava/util/concurrent/CompletableFuture; Lba/x;)V
+00020c new-instance v0, LS1/k;
+000210 invoke-direct v0, v2, v3, LS1/k;-><init>(Landroid/content/Context; Ljava/lang/String;)V
+000216 const/4 v2, 1
+000218 iput-boolean v2, v0, LS1/k;->h Z
+00021c invoke-virtual v0, LS1/k;->a()Landroidx/appcompat/app/g;
+000222 move-result-object v0
+000224 invoke-virtual v0, v2, Landroid/app/Dialog;->setCancelable(Z)V
+00022a invoke-virtual v0, v4, Landroid/app/Dialog;->setOnCancelListener(Landroid/content/DialogInterface$OnCancelListener;)V
+000230 invoke-virtual v0, v1, Landroid/app/Dialog;->setCanceledOnTouchOutside(Z)V
+000236 invoke-virtual v0, Landroidx/activity/i;->getOnBackPressedDispatcher()Landroidx/activity/OnBackPressedDispatcher;
+00023c move-result-object v1
+00023e invoke-virtual v11, Landroidx/fragment/app/Fragment;->getViewLifecycleOwner()Landroidx/lifecycle/m;
+000244 move-result-object v2
+000246 const-string v3, "getViewLifecycleOwner(...)"
+00024a invoke-static v2, v3, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+000250 new-instance v3, Lba/x$a;
+000254 invoke-direct v3, v0, Lba/x$a;-><init>(Landroidx/appcompat/app/g;)V
+00025a invoke-virtual v1, v2, v3, Landroidx/activity/OnBackPressedDispatcher;->a(Landroidx/lifecycle/m; Landroidx/activity/r;)V
+000260 iput-object v0, v11, Lba/x;->C Landroidx/appcompat/app/g;
+000264 return-void 
+
+METHOD u()V
+000000 sget-object v0, Lcom/oplus/melody/common/util/j;->a Lcom/heytap/headset/HeyMelodyApplication;
+000004 if-eqz v0, +021h
+000008 sget-object v1, Lcom/oplus/melody/common/util/K;->a Ljava/util/List;
+00000c const-string v1, "com.heytap.headset"
+000010 invoke-virtual v0, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+000016 move-result-object v0
+000018 invoke-virtual v1, v0, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+00001e move-result v0
+000020 if-eqz v0, +012h
+000024 const-string v0, "FirmwareUpgradeFragment"
+000028 const-string v1, "clearKeepScreenOnFlag"
+00002c invoke-static v0, v1, Lcom/oplus/melody/common/util/u;->b(Ljava/lang/String; Ljava/lang/String;)V
+000032 new-instance v0, Landroidx/window/area/b;
+000036 const/4 v1, 2
+000038 invoke-direct v0, v2, v1, Landroidx/window/area/b;-><init>(Ljava/lang/Object; I)V
+00003e invoke-static v0, LM8/L;->d(Ljava/lang/Runnable;)V
+000044 return-void 
+000046 const-string v0, "context"
+00004a invoke-static v0, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000050 const/4 v0, 0
+000052 throw v0
+
+METHOD w(J J LFd/a;)V
+000000 invoke-static Landroid/os/SystemClock;->elapsedRealtime()J
+000006 move-result-wide v0
+000008 sub-long/2addr v0, v4
+00000a cmp-long v4, v0, v6
+00000e if-gez v4, +012h
+000012 iget-object v4, v3, Lba/x;->G Landroid/os/Handler;
+000016 if-eqz v4, +01bh
+00001a new-instance v5, LX8/e;
+00001e const/16 v2, 20
+000022 invoke-direct v5, v8, v2, LX8/e;-><init>(Ljava/lang/Object; I)V
+000028 sub-long/2addr v6, v0
+00002a invoke-virtual v4, v5, v6, v7, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable; J)Z
+000030 return-void 
+000032 iget-object v4, v3, Lba/x;->G Landroid/os/Handler;
+000036 if-eqz v4, +00bh
+00003a new-instance v5, Lba/o;
+00003e const/4 v6, 0
+000040 invoke-direct v5, v6, v8, Lba/o;-><init>(I LFd/a;)V
+000046 invoke-virtual v4, v5, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+00004c return-void 
+
+METHOD x(I)V
+000000 new-instance v0, LB9/J;
+000004 const/16 v1, 27
+000008 invoke-direct v0, v4, v1, LB9/J;-><init>(I I)V
+00000e const-string v1, "FirmwareUpgradeFragment"
+000012 invoke-static v1, v0, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000018 iget-object v0, v3, Lba/x;->y Lcom/coui/appcompat/progressbar/COUIInstallLoadProgress;
+00001c if-eqz v0, +024h
+000020 const/4 v1, 0
+000022 invoke-virtual v0, v1, Landroid/view/View;->setVisibility(I)V
+000028 const/4 v1, 1
+00002a invoke-virtual v0, v1, Landroid/view/View;->setEnabled(Z)V
+000030 mul-int/lit8 v4, v4, 2
+000034 div-int/lit8 v4, v4, 100
+000038 invoke-static v4, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+00003e move-result-object v1
+000040 filled-new-array v1, [Ljava/lang/Object;
+000046 move-result-object v1
+000048 const v2, 2131886827
+00004e invoke-virtual v3, v2, v1, Landroidx/fragment/app/Fragment;->getString(I [Ljava/lang/Object;)Ljava/lang/String;
+000054 move-result-object v1
+000056 invoke-virtual v0, v1, Lcom/coui/appcompat/progressbar/COUIInstallLoadProgress;->setText(Ljava/lang/String;)V
+00005c invoke-virtual v0, v4, Lcom/coui/appcompat/progressbar/COUILoadProgress;->setProgress(I)V
+000062 return-void 
+000064 const-string v4, "mUpgradeProgress"
+000068 invoke-static v4, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+00006e const/4 v4, 0
+000070 throw v4
+
+METHOD y(I)V
+000000 new-instance v0, LM8/D;
+000004 const/4 v1, 3
+000006 invoke-direct v0, v7, v6, v1, LM8/D;-><init>(I Ljava/lang/Object; I)V
+00000c const-string v1, "FirmwareUpgradeFragment"
+000010 invoke-static v1, v0, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000016 const/16 v0, 8
+00001a const/16 v1, 258
+00001e const/4 v2, 0
+000020 const/4 v3, 0
+000022 if-eq v7, v0, +068h
+000026 const/16 v0, 9
+00002a if-eq v7, v0, +064h
+00002e const/16 v0, 16
+000032 if-eq v7, v0, +03ah
+000036 const/16 v0, 18
+00003a if-eq v7, v0, +05ch
+00003e const/16 v0, 21
+000042 if-eq v7, v0, +02bh
+000046 if-eq v7, v1, +025h
+00004a iget-object v0, v6, Lba/x;->k Ljava/lang/String;
+00004e const-string v4, "OPPO Enco Air"
+000052 invoke-virtual v4, v0, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+000058 move-result v0
+00005a if-nez v0, +014h
+00005e iget-object v0, v6, Lba/x;->k Ljava/lang/String;
+000062 const-string v4, "OPPO Enco Play"
+000066 invoke-virtual v4, v0, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+00006c move-result v0
+00006e if-eqz v0, +003h
+000072 goto +8h
+000074 const v0, 2131886833
+00007a invoke-virtual v6, v0, Lba/x;->D(I)V
+000080 goto +3fh
+000082 const v0, 2131886850
+000088 invoke-virtual v6, v0, Lba/x;->D(I)V
+00008e goto +38h
+000090 invoke-virtual v6, v3, v2, Lba/x;->C(Lcom/oplus/melody/model/repository/firmware/FirmwareDTO; Z)V
+000096 goto +34h
+000098 const v0, 2131886842
+00009e invoke-virtual v6, v0, Lba/x;->D(I)V
+0000a4 goto +2dh
+0000a6 invoke-static Ljava/util/Locale;->getDefault()Ljava/util/Locale;
+0000ac move-result-object v0
+0000ae invoke-static v0, Ljava/text/NumberFormat;->getInstance(Ljava/util/Locale;)Ljava/text/NumberFormat;
+0000b4 move-result-object v0
+0000b6 iget v4, v6, Lba/x;->M I
+0000ba invoke-static v4, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+0000c0 move-result-object v4
+0000c2 invoke-virtual v0, v4, Ljava/text/Format;->format(Ljava/lang/Object;)Ljava/lang/String;
+0000c8 move-result-object v0
+0000ca filled-new-array v0, [Ljava/lang/Object;
+0000d0 move-result-object v0
+0000d2 const v4, 2131886836
+0000d8 invoke-virtual v6, v4, v0, Landroidx/fragment/app/Fragment;->getString(I [Ljava/lang/Object;)Ljava/lang/String;
+0000de move-result-object v0
+0000e0 const-string v4, "getString(...)"
+0000e4 invoke-static v0, v4, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+0000ea invoke-virtual v6, v0, Lba/x;->E(Ljava/lang/String;)V
+0000f0 goto +7h
+0000f2 const v0, 2131886834
+0000f8 invoke-virtual v6, v0, Lba/x;->D(I)V
+0000fe if-ne v7, v1, +004h
+000102 move v0, v2
+000104 goto +2h
+000106 const/4 v0, 4
+000108 invoke-virtual v6, v0, Lba/x;->B(I)V
+00010e invoke-virtual v6, Lba/x;->u()V
+000114 iget-object v0, v6, Lba/x;->D Lva/a;
+000118 if-eqz v0, +007h
+00011c invoke-virtual v0, Lva/a;->getProductId()Ljava/lang/String;
+000122 move-result-object v0
+000124 goto +2h
+000126 move-object v0, v3
+000128 iget-object v1, v6, Lba/x;->D Lva/a;
+00012c invoke-static v1, Lba/x;->v(Lva/a;)Ljava/lang/String;
+000132 move-result-object v1
+000134 iget-object v4, v6, Lba/x;->D Lva/a;
+000138 if-eqz v4, +006h
+00013c invoke-virtual v4, Lva/a;->getMacAddress()Ljava/lang/String;
+000142 move-result-object v3
+000144 invoke-static v3, LL9/a;->c(Ljava/lang/String;)Ljava/lang/String;
+00014a move-result-object v3
+00014c new-instance v4, Ljava/lang/StringBuilder;
+000150 const-string v5, "firmware manual update error, status:"
+000154 invoke-direct v4, v5, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+00015a invoke-virtual v4, v7, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+000160 const-string v7, ", product_id: "
+000164 invoke-virtual v4, v7, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+00016a invoke-virtual v4, v0, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000170 const-string v7, ", version: "
+000174 invoke-virtual v4, v7, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+00017a invoke-virtual v4, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000180 const-string v7, ", addr_id: "
+000184 invoke-virtual v4, v7, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+00018a invoke-virtual v4, v3, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000190 invoke-virtual v4, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+000196 move-result-object v7
+000198 invoke-static v2, v7, LZ4/e;->H(I Ljava/lang/String;)V
+00019e return-void 
+
+METHOD z(Lcom/oplus/melody/model/repository/firmware/FirmwareUpgradeStateDTO;)V
+000000 const-string v0, "FirmwareUpgradeFragment"
+000004 if-eqz v11, +008h
+000008 invoke-virtual v11, Lcom/oplus/melody/model/repository/firmware/FirmwareUpgradeStateDTO;->getMelodyUpgradeType()I
+00000e move-result v1
+000010 if-eqz v1, +005h
+000014 move-object v1, v10
+000016 goto/16 +13ch
+00001a invoke-virtual v10, Landroidx/fragment/app/Fragment;->isAdded()Z
+000020 move-result v1
+000022 if-nez v1, +014h
+000026 new-instance v1, Ljava/lang/StringBuilder;
+00002a const-string v2, "onFirmwareUpgradeStateChanged: fragment not added, ignore "
+00002e invoke-direct v1, v2, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+000034 invoke-virtual v1, v11, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+00003a invoke-virtual v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+000040 move-result-object v11
+000042 invoke-static v0, v11, Lcom/oplus/melody/common/util/u;->x(Ljava/lang/String; Ljava/lang/String;)V
+000048 return-void 
+00004a new-instance v1, LR7/f;
+00004e const/16 v2, 20
+000052 invoke-direct v1, v11, v2, LR7/f;-><init>(Ljava/lang/Object; I)V
+000058 invoke-static v0, v1, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+00005e invoke-virtual v11, Lcom/oplus/melody/model/repository/firmware/FirmwareUpgradeStateDTO;->getMUpgradeState()I
+000064 move-result v1
+000066 const/4 v2, 0
+000068 const/4 v3, 3
+00006a const-string v4, "mUpgradeProgress"
+00006e const/4 v5, 0
+000070 const/16 v6, 100
+000074 const/4 v7, 1
+000076 packed-switch v1, +0000117h
+00007c move-object v1, v10
+00007e goto/16 +0fbh
+000082 iget v1, v10, Lba/x;->I I
+000086 if-nez v1, +015h
+00008a new-instance v1, Ljava/lang/StringBuilder;
+00008e const-string v2, "onEventUpgradeFinish IGNORE "
+000092 invoke-direct v1, v2, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+000098 invoke-virtual v1, v11, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+00009e invoke-virtual v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+0000a4 move-result-object v11
+0000a6 invoke-static v0, v11, Lcom/oplus/melody/common/util/u;->x(Ljava/lang/String; Ljava/lang/String;)V
+0000ac move-object v1, v10
+0000ae goto +68h
+0000b0 invoke-virtual v11, Lcom/oplus/melody/model/repository/firmware/FirmwareUpgradeStateDTO;->getMUpgradeFinishStatus()I
+0000b6 move-result v11
+0000b8 if-nez v11, +03bh
+0000bc iput-boolean v7, v10, Lba/x;->O Z
+0000c0 iget-object v11, v10, Lba/x;->y Lcom/coui/appcompat/progressbar/COUIInstallLoadProgress;
+0000c4 if-eqz v11, +031h
+0000c8 invoke-virtual v11, v6, Lcom/coui/appcompat/progressbar/COUILoadProgress;->setProgress(I)V
+0000ce invoke-virtual v11, v5, Landroid/view/View;->setEnabled(Z)V
+0000d4 const v0, 2131886832
+0000da invoke-virtual v10, v0, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;
+0000e0 move-result-object v0
+0000e2 invoke-virtual v11, v0, Lcom/coui/appcompat/progressbar/COUIInstallLoadProgress;->setText(Ljava/lang/String;)V
+0000e8 iget-object v11, v10, Lba/x;->x Landroid/widget/TextView;
+0000ec if-eqz v11, +017h
+0000f0 invoke-virtual v11, v5, Landroid/view/View;->setVisibility(I)V
+0000f6 const v0, 2131886847
+0000fc invoke-virtual v10, v0, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;
+000102 move-result-object v0
+000104 invoke-virtual v11, v0, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+00010a const/4 v11, 5
+00010c invoke-virtual v10, v11, Lba/x;->B(I)V
+000112 invoke-virtual v10, Lba/x;->u()V
+000118 goto -36h
+00011a const-string v11, "mVersionTips"
+00011e invoke-static v11, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000124 throw v2
+000126 invoke-static v4, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+00012c throw v2
+00012e new-instance v1, Ljava/lang/StringBuilder;
+000132 const-string v2, "onFirmwareUpgradeStateChanged upgrade error, status = "
+000136 invoke-direct v1, v2, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+00013c invoke-virtual v1, v11, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+000142 invoke-virtual v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+000148 move-result-object v1
+00014a invoke-static v0, v1, Lcom/oplus/melody/common/util/u;->h(Ljava/lang/String; Ljava/lang/String;)V
+000150 const/16 v1, 260
+000154 if-ne v11, v1, +008h
+000158 const-string v11, "user canceled , ignore.."
+00015c invoke-static v0, v11, Lcom/oplus/melody/common/util/u;->b(Ljava/lang/String; Ljava/lang/String;)V
+000162 goto -5bh
+000164 iget-wide v2, v10, Lba/x;->K J
+000168 new-instance v6, Lba/r;
+00016c invoke-direct v6, v10, v11, Lba/r;-><init>(Lba/x; I)V
+000172 const-wide/16 v4, 700
+000176 move-object v1, v10
+000178 invoke-virtual/range v1 ... v6, Lba/x;->w(J J LFd/a;)V
+00017e iget-object v11, v1, Lba/x;->j Ljava/lang/String;
+000182 invoke-static LM8/c;->f()Z
+000188 move-result v0
+00018a if-nez v0, +00eh
+00018e invoke-static v11, Lcom/oplus/melody/common/util/u;->r(Ljava/lang/String;)Ljava/lang/String;
+000194 move-result-object v11
+000196 const-string v0, "directDisconnectSpp.isSppOverLeSupport=false, addr: "
+00019a const-string v2, "m_spp_le.LeAudioConnectSppManager"
+00019e invoke-static v0, v11, v2, LA9/a;->h(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+0001a4 return-void 
+0001a6 invoke-static Ljava/util/concurrent/ForkJoinPool;->commonPool()Ljava/util/concurrent/ForkJoinPool;
+0001ac move-result-object v0
+0001ae new-instance v2, LAa/I;
+0001b2 const/4 v3, 2
+0001b4 invoke-direct v2, v11, v3, LAa/I;-><init>(Ljava/lang/String; I)V
+0001ba invoke-interface v0, v2, Ljava/util/concurrent/Executor;->execute(Ljava/lang/Runnable;)V
+0001c0 return-void 
+0001c2 move-object v1, v10
+0001c4 invoke-virtual v11, Lcom/oplus/melody/model/repository/firmware/FirmwareUpgradeStateDTO;->getMelodyUpgradeStatus()I
+0001ca move-result v0
+0001cc const/4 v8, 2
+0001ce if-ne v0, v8, +01ch
+0001d2 iget-object v0, v1, Lba/x;->v Landroid/widget/Button;
+0001d6 if-eqz v0, +012h
+0001da const/4 v9, 4
+0001dc invoke-virtual v0, v9, Landroid/view/View;->setVisibility(I)V
+0001e2 iget-object v0, v1, Lba/x;->y Lcom/coui/appcompat/progressbar/COUIInstallLoadProgress;
+0001e6 if-eqz v0, +006h
+0001ea invoke-virtual v0, v5, Landroid/view/View;->setVisibility(I)V
+0001f0 goto +bh
+0001f2 invoke-static v4, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+0001f8 throw v2
+0001fa const-string v11, "mButtonAction"
+0001fe invoke-static v11, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000204 throw v2
+000206 invoke-virtual v11, Lcom/oplus/melody/model/repository/firmware/FirmwareUpgradeStateDTO;->getMUpgradePercent()I
+00020c move-result v11
+00020e mul-int/lit8 v11, v11, 98
+000212 div-int/2addr v11, v6
+000214 add-int/2addr v11, v8
+000216 iget-object v0, v1, Lba/x;->y Lcom/coui/appcompat/progressbar/COUIInstallLoadProgress;
+00021a if-eqz v0, +02eh
+00021e invoke-static v11, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+000224 move-result-object v2
+000226 filled-new-array v2, [Ljava/lang/Object;
+00022c move-result-object v2
+00022e const v4, 2131886827
+000234 invoke-virtual v10, v4, v2, Landroidx/fragment/app/Fragment;->getString(I [Ljava/lang/Object;)Ljava/lang/String;
+00023a move-result-object v2
+00023c invoke-virtual v0, v2, Lcom/coui/appcompat/progressbar/COUIInstallLoadProgress;->setText(Ljava/lang/String;)V
+000242 invoke-virtual v0, Lcom/coui/appcompat/progressbar/COUILoadProgress;->getProgress()I
+000248 move-result v2
+00024a if-le v11, v8, +008h
+00024e if-nez v2, +006h
+000252 invoke-virtual v0, v11, v7, Lcom/coui/appcompat/progressbar/COUILoadProgress;->a(I Z)V
+000258 goto +4h
+00025a invoke-virtual v0, v11, Lcom/coui/appcompat/progressbar/COUILoadProgress;->setProgress(I)V
+000260 iget v11, v1, Lba/x;->I I
+000264 if-eq v11, v3, +008h
+000268 invoke-virtual v10, v3, Lba/x;->B(I)V
+00026e invoke-virtual v10, Lba/x;->s()V
+000274 return-void 
+000276 invoke-static v4, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+00027c throw v2
+00027e move-object v1, v10
+000280 invoke-virtual v10, v3, Lba/x;->B(I)V
+000286 invoke-virtual v10, Lba/x;->s()V
+00028c return-void 
+00028e new-instance v2, La9/a;
+000292 const/4 v3, 2
+000294 invoke-direct v2, v11, v3, La9/a;-><init>(Ljava/lang/Object; I)V
+00029a invoke-static v0, v2, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+0002a0 return-void 
+0002a2 nop 
+0002a4 packed-switch-payload 100006 100007 100008

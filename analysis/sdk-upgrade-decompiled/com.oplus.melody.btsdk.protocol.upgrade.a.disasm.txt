@@ -1,0 +1,59 @@
+
+METHOD <init>(Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager; Lj8/b;)V
+000000 invoke-direct v0, Ljava/lang/Object;-><init>()V
+000006 iput-object v1, v0, Lcom/oplus/melody/btsdk/protocol/upgrade/a;->b Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;
+00000a iput-object v2, v0, Lcom/oplus/melody/btsdk/protocol/upgrade/a;->a Lj8/b;
+00000e return-void 
+
+METHOD a(Ljava/lang/String; Ljava/util/List;)V
+000000 iget-object v0, v6, Lcom/oplus/melody/btsdk/protocol/upgrade/a;->b Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;
+000004 const/16 v1, 257
+000008 const/4 v2, 0
+00000a const-string v3, "UpgradeManager"
+00000e if-eqz v8, +056h
+000012 invoke-interface v8, Ljava/util/List;->isEmpty()Z
+000018 move-result v4
+00001a if-eqz v4, +003h
+00001e goto +4eh
+000020 invoke-virtual v0, v7, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->c(Ljava/lang/String;)Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$a;
+000026 move-result-object v4
+000028 if-nez v4, +00bh
+00002c const-string v8, "Can't find the item when get upgrade info for device "
+000030 invoke-static v3, v8, v7, LI8/a;->m(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+000036 invoke-virtual v0, v2, v1, v7, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->f(I I Ljava/lang/Object;)V
+00003c return-void 
+00003e invoke-interface v8, Ljava/util/Collection;->stream()Ljava/util/stream/Stream;
+000044 move-result-object v8
+000046 new-instance v1, LD7/a;
+00004a const/4 v5, 6
+00004c invoke-direct v1, v5, LD7/a;-><init>(I)V
+000052 invoke-interface v8, v1, Ljava/util/stream/Stream;->filter(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+000058 move-result-object v8
+00005a new-instance v1, Lj9/d;
+00005e const/16 v5, 9
+000062 invoke-direct v1, v5, Lj9/d;-><init>(I)V
+000068 invoke-interface v8, v1, Ljava/util/stream/Stream;->map(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+00006e move-result-object v8
+000070 invoke-static Ljava/util/stream/Collectors;->toSet()Ljava/util/stream/Collector;
+000076 move-result-object v1
+000078 invoke-interface v8, v1, Ljava/util/stream/Stream;->collect(Ljava/util/stream/Collector;)Ljava/lang/Object;
+00007e move-result-object v8
+000080 check-cast v8, Ljava/util/Set;
+000084 iput-object v8, v4, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$a;->c Ljava/util/Set;
+000088 invoke-interface v8, Ljava/util/Set;->isEmpty()Z
+00008e move-result v8
+000090 if-eqz v8, +00dh
+000094 const-string v8, "No device support ota."
+000098 invoke-static v3, v8, LI8/a;->l(Ljava/lang/String; Ljava/lang/String;)V
+00009e const/16 v8, 259
+0000a2 invoke-virtual v0, v2, v8, v7, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->f(I I Ljava/lang/Object;)V
+0000a8 return-void 
+0000aa iget-object v7, v6, Lcom/oplus/melody/btsdk/protocol/upgrade/a;->a Lj8/b;
+0000ae const/4 v8, 3
+0000b0 const/4 v1, -1
+0000b2 invoke-virtual v0, v8, v1, v7, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->f(I I Ljava/lang/Object;)V
+0000b8 return-void 
+0000ba const-string v8, "Can't get upgrade information from the remote "
+0000be invoke-static v3, v8, v7, LI8/a;->m(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+0000c4 invoke-virtual v0, v2, v1, v7, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->f(I I Ljava/lang/Object;)V
+0000ca return-void 

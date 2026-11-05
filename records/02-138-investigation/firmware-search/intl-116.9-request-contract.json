@@ -1,0 +1,40 @@
+{
+  "apk": "HeyMelody-116.9.0-APKMirror.apk",
+  "request_path": "v1/earphone/firmwareInfo",
+  "request_body_fields": [
+    "platform",
+    "channel",
+    "versionCode",
+    "productId",
+    "language",
+    "softwareVersion",
+    "macAddress"
+  ],
+  "country_added_by_writer": false,
+  "hardwareVersion_added_by_writer": false,
+  "method_f_unused_arguments": [
+    "str3",
+    "str5"
+  ],
+  "channel_for_package_com_heytap_headset": "2",
+  "versionCode_is_string": true,
+  "macAddress_hash": "SHA-256 of exact MAC string UTF-8 bytes",
+  "signature": "HmacSha1 of exact serialized JSON body UTF-8 bytes, hex output",
+  "signed_headers": [
+    "Content-Type: application/json",
+    "appid: earphone",
+    "ts: current Unix milliseconds as string",
+    "nonce: UUID",
+    "sv: v1",
+    "sign: signature"
+  ],
+  "retrofit_method": "POST",
+  "retrofit_parameters": [
+    "HeaderMap",
+    "Body String"
+  ],
+  "retrofit_query_parameters": false,
+  "comparison_original_16_7_1": "Same request writer fields and signing-header algorithm as model/net/C.java f(), o(), p().",
+  "network_request_sent": false,
+  "interpretation_limit": "This verifies the static request writer and Retrofit declaration, not that an empty-data response proves any firmware version never existed."
+}

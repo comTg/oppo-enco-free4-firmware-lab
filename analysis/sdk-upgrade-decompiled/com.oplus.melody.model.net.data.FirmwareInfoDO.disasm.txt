@@ -1,0 +1,164 @@
+
+METHOD <clinit>()V
+000000 new-instance v0, Lcom/oplus/melody/model/net/data/FirmwareInfoDO$a;
+000004 invoke-direct v0, Ljava/lang/Object;-><init>()V
+00000a sput-object v0, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->CREATOR Landroid/os/Parcelable$Creator;
+00000e return-void 
+
+METHOD <init>()V
+000000 const/16 v6, 31
+000004 const/4 v7, 0
+000006 const/4 v1, 0
+000008 const/4 v2, 0
+00000a const/4 v3, 0
+00000c const/4 v4, 0
+00000e const/4 v5, 0
+000010 move-object v0, v8
+000012 invoke-direct/range v0 ... v7, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;-><init>(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/util/List; I Lkotlin/jvm/internal/e;)V
+000018 return-void 
+
+METHOD <init>(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/util/List;)V
+000000 invoke-direct v0, Lcom/oplus/melody/common/data/a;-><init>()V
+000006 iput-object v1, v0, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->name Ljava/lang/String;
+00000a iput-object v2, v0, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->productId Ljava/lang/String;
+00000e iput-object v3, v0, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->updateInfo Ljava/lang/String;
+000012 iput-object v4, v0, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->version Ljava/lang/String;
+000016 iput-object v5, v0, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->content Ljava/util/List;
+00001a return-void 
+
+METHOD <init>(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/util/List; I Lkotlin/jvm/internal/e;)V
+000000 and-int/lit8 v8, v7, 1
+000004 const/4 v0, 0
+000006 if-eqz v8, +003h
+00000a move-object v2, v0
+00000c and-int/lit8 v8, v7, 2
+000010 if-eqz v8, +003h
+000014 move-object v3, v0
+000016 and-int/lit8 v8, v7, 4
+00001a if-eqz v8, +003h
+00001e move-object v4, v0
+000020 and-int/lit8 v8, v7, 8
+000024 if-eqz v8, +003h
+000028 move-object v5, v0
+00002a and-int/lit8 v7, v7, 16
+00002e if-eqz v7, +009h
+000032 move-object v7, v0
+000034 move-object v6, v5
+000036 move-object v5, v4
+000038 move-object v4, v3
+00003a move-object v3, v2
+00003c move-object v2, v1
+00003e goto +3h
+000040 move-object v7, v6
+000042 goto -7h
+000044 invoke-direct/range v2 ... v7, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;-><init>(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/util/List;)V
+00004a return-void 
+
+METHOD copy$default(Lcom/oplus/melody/model/net/data/FirmwareInfoDO; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/util/List; I Ljava/lang/Object;)Lcom/oplus/melody/model/net/data/FirmwareInfoDO;
+000000 and-int/lit8 v7, v6, 1
+000004 if-eqz v7, +004h
+000008 iget-object v1, v0, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->name Ljava/lang/String;
+00000c and-int/lit8 v7, v6, 2
+000010 if-eqz v7, +004h
+000014 iget-object v2, v0, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->productId Ljava/lang/String;
+000018 and-int/lit8 v7, v6, 4
+00001c if-eqz v7, +004h
+000020 iget-object v3, v0, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->updateInfo Ljava/lang/String;
+000024 and-int/lit8 v7, v6, 8
+000028 if-eqz v7, +004h
+00002c iget-object v4, v0, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->version Ljava/lang/String;
+000030 and-int/lit8 v6, v6, 16
+000034 if-eqz v6, +004h
+000038 iget-object v5, v0, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->content Ljava/util/List;
+00003c move-object v6, v4
+00003e move-object v7, v5
+000040 move-object v4, v2
+000042 move-object v5, v3
+000044 move-object v2, v0
+000046 move-object v3, v1
+000048 invoke-virtual/range v2 ... v7, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->copy(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/util/List;)Lcom/oplus/melody/model/net/data/FirmwareInfoDO;
+00004e move-result-object v0
+000050 return-object v0
+
+METHOD component1()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->name Ljava/lang/String;
+000004 return-object v0
+
+METHOD component2()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->productId Ljava/lang/String;
+000004 return-object v0
+
+METHOD component3()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->updateInfo Ljava/lang/String;
+000004 return-object v0
+
+METHOD component4()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->version Ljava/lang/String;
+000004 return-object v0
+
+METHOD component5()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->content Ljava/util/List;
+000004 return-object v0
+
+METHOD copy(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/util/List;)Lcom/oplus/melody/model/net/data/FirmwareInfoDO;
+000000 new-instance v0, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;
+000004 move-object v1, v7
+000006 move-object v2, v8
+000008 move-object v3, v9
+00000a move-object v4, v10
+00000c move-object v5, v11
+00000e invoke-direct/range v0 ... v5, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;-><init>(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/util/List;)V
+000014 return-object v0
+
+METHOD describeContents()I
+000000 const/4 v0, 0
+000002 return v0
+
+METHOD getContent()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->content Ljava/util/List;
+000004 return-object v0
+
+METHOD getName()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->name Ljava/lang/String;
+000004 return-object v0
+
+METHOD getProductId()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->productId Ljava/lang/String;
+000004 return-object v0
+
+METHOD getUpdateInfo()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->updateInfo Ljava/lang/String;
+000004 return-object v0
+
+METHOD getVersion()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->version Ljava/lang/String;
+000004 return-object v0
+
+METHOD writeToParcel(Landroid/os/Parcel; I)V
+000000 const-string v0, "dest"
+000004 invoke-static v3, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a iget-object v0, v2, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->name Ljava/lang/String;
+00000e invoke-virtual v3, v0, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
+000014 iget-object v0, v2, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->productId Ljava/lang/String;
+000018 invoke-virtual v3, v0, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
+00001e iget-object v0, v2, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->updateInfo Ljava/lang/String;
+000022 invoke-virtual v3, v0, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
+000028 iget-object v0, v2, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->version Ljava/lang/String;
+00002c invoke-virtual v3, v0, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
+000032 iget-object v0, v2, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;->content Ljava/util/List;
+000036 if-nez v0, +007h
+00003a const/4 v4, 0
+00003c invoke-virtual v3, v4, Landroid/os/Parcel;->writeInt(I)V
+000042 return-void 
+000044 const/4 v1, 1
+000046 invoke-static v3, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+00004c move-result-object v0
+00004e invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+000054 move-result v1
+000056 if-eqz v1, +00ch
+00005a invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+000060 move-result-object v1
+000062 check-cast v1, Lcom/oplus/melody/model/net/data/FirmwareInfoDO$Content;
+000066 invoke-virtual v1, v3, v4, Lcom/oplus/melody/model/net/data/FirmwareInfoDO$Content;->writeToParcel(Landroid/os/Parcel; I)V
+00006c goto -fh
+00006e return-void 

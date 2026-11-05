@@ -1,0 +1,33 @@
+{
+  "target": {
+    "name": "OPPO Enco Free4",
+    "productId": "068C10",
+    "running_version_left": "138",
+    "running_version_right": "138"
+  },
+  "current_app": {
+    "version": "17.6.5",
+    "versionCode": 117006005
+  },
+  "firmware138_acquired": false,
+  "runtime": {
+    "send_to_ack_ms": [
+      326,
+      139
+    ],
+    "user_report": "仍慢，主要在提示音结束后变化",
+    "acoustic_instrument_measurement": false,
+    "restored_mode": "深度降噪"
+  },
+  "static_sample": {
+    "version": "123",
+    "program_sha256": "6b4b4a616f2b39ec2ce24640bd969009a54b8d61a2bd69d08e7fa715fb92bb69",
+    "nominal_strong_to_transparency_wait_ms": 2500,
+    "timer_ms": 1500,
+    "fadeout_ms": 450,
+    "intermediate_wait_ms": 100,
+    "fadein_ms": 450,
+    "addresses_apply_to_138": false
+  },
+  "optimization_status": "Mechanism and candidate design identified; no patch or flash; current-version image required for verification."
+}

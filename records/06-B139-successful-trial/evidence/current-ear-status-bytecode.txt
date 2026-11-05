@@ -1,0 +1,63 @@
+dex3 Lcom/oplus/melody/btsdk/api/data/StatusInfo;-><init>(I [B)V
+0000 invoke-direct            v2, Lcom/oplus/melody/common/data/a;-><init>()V
+0006 aget-byte                v0, v4, v3
+000a iput                     v0, v2, Lcom/oplus/melody/btsdk/api/data/StatusInfo;->mDeviceType I
+000e const/4                  v0, 1
+0010 add-int/2addr            v3, v0
+0012 aget-byte                v3, v4, v3
+0016 and-int/lit8             v4, v3, 1
+001a const/4                  v1, 0
+001c if-nez                   v4, +004h
+0020 move                     v4, v0
+0022 goto                     +2h
+0024 move                     v4, v1
+0026 iput-boolean             v4, v2, Lcom/oplus/melody/btsdk/api/data/StatusInfo;->mInBox Z
+002a and-int/lit8             v4, v3, 2
+002e if-eqz                   v4, +004h
+0032 move                     v4, v0
+0034 goto                     +2h
+0036 move                     v4, v1
+0038 iput-boolean             v4, v2, Lcom/oplus/melody/btsdk/api/data/StatusInfo;->mInEar Z
+003c and-int/lit8             v4, v3, 4
+0040 if-nez                   v4, +004h
+0044 move                     v4, v0
+0046 goto                     +2h
+0048 move                     v4, v1
+004a iput-boolean             v4, v2, Lcom/oplus/melody/btsdk/api/data/StatusInfo;->mCoverClose Z
+004e and-int/lit8             v3, v3, 8
+0052 if-eqz                   v3, +003h
+0056 goto                     +2h
+0058 move                     v0, v1
+005a iput-boolean             v0, v2, Lcom/oplus/melody/btsdk/api/data/StatusInfo;->mNeedSafeRemind Z
+005e return-void              
+dex3 Lcom/oplus/melody/model/repository/earphone/EarStatusDTO;->bothInBox()Z
+0000 iget                     v0, v2, Lcom/oplus/melody/model/repository/earphone/EarStatusDTO;->leftStatus I
+0004 const/4                  v1, 1
+0006 and-int/2addr            v0, v1
+0008 if-ne                    v0, v1, +008h
+000c iget                     v0, v2, Lcom/oplus/melody/model/repository/earphone/EarStatusDTO;->rightStatus I
+0010 and-int/2addr            v0, v1
+0012 if-ne                    v0, v1, +003h
+0016 return                   v1
+0018 const/4                  v0, 0
+001a return                   v0
+dex3 Lcom/oplus/melody/btsdk/multidevice/HeadsetCoreService;->P(Ljava/lang/String;)V
+0000 iget-object              v0, v4, Lcom/oplus/melody/btsdk/multidevice/HeadsetCoreService;->mPollCommandManager Lcom/oplus/melody/btsdk/protocol/commands/m;
+0004 iget-object              v1, v0, Lcom/oplus/melody/btsdk/protocol/commands/m;->c Ls8/c;
+0008 const/16                 v2, 265
+000c invoke-virtual           v1, v2, v5, Ls8/c;->c(I Ljava/lang/String;)Z
+0012 move-result              v1
+0014 if-nez                   v1, +00fh
+0018 new-instance             v0, LC9/g;
+001c const/16                 v1, 11
+0020 invoke-direct            v0, v1, LC9/g;-><init>(I)V
+0026 const-string             v1, "PollCommandManager"
+002a invoke-static            v1, v0, v5, LQ8/a;->d(Ljava/lang/String; Ljava/util/function/Supplier; Ljava/lang/String;)V
+0030 return-void              
+0032 sget-object              v1, Lw8/b;->b [B
+0036 iget-object              v3, v0, Lcom/oplus/melody/btsdk/protocol/commands/m;->b Lw8/b;
+003a invoke-virtual           v3, v5, v2, v1, Lw8/b;->a(Ljava/lang/String; I [B)Lw8/a;
+0040 move-result-object       v1
+0042 iget-object              v0, v0, Lcom/oplus/melody/btsdk/protocol/commands/m;->a Lcom/oplus/melody/btsdk/multidevice/HeadsetCoreService;
+0046 invoke-virtual           v0, v5, v1, Lcom/oplus/melody/btsdk/multidevice/HeadsetCoreService;->z0(Ljava/lang/String; Lw8/a;)Z
+004c return-void              

@@ -1,0 +1,7 @@
+{
+  "recorded_utc": "2026-11-05T09:01:21Z",
+  "firmware": "B140",
+  "feedback_verbatim": "切换正常",
+  "question_asked": "实测“先暂停 A 再播放 B”后结果如何？",
+  "scope": "User subjective report for the paused-A-then-play-B scenario only; switch delay not measured; A-playing-then-B, quick resume, calls, single-device and long-run behaviour not reported"
+}

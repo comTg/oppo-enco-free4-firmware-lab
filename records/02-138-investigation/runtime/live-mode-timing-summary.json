@@ -1,0 +1,28 @@
+{
+  "app_version": "17.6.5",
+  "app_version_code": 117006005,
+  "earbud_running_version_left": "138",
+  "earbud_running_version_right": "138",
+  "acoustic_latency_measured": false,
+  "original_mode_restored": "deep ANC",
+  "transitions": [
+    {
+      "from": "deep ANC",
+      "to": "transparency",
+      "send_phone_epoch": 1793852402.436,
+      "ack_phone_epoch": 1793852402.762,
+      "send_to_ack_ms": 326,
+      "app_success_phone_epoch": 1793852402.81,
+      "ack_mode_index": 8
+    },
+    {
+      "from": "transparency",
+      "to": "deep ANC",
+      "send_phone_epoch": 1793852408.557,
+      "ack_phone_epoch": 1793852408.696,
+      "send_to_ack_ms": 139,
+      "app_success_phone_epoch": 1793852408.749,
+      "ack_mode_index": 4
+    }
+  ]
+}

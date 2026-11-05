@@ -1,0 +1,29 @@
+{
+  "firmware": [
+    {
+      "name": "official123",
+      "ota": "firmware/official-123/1_all_123_0.bin",
+      "program": "firmware/official-123/firmware123-program.bin"
+    },
+    {
+      "name": "A123-offline-only",
+      "ota": "firmware/B123/OFFLINE_ONLY_A.ota.bin",
+      "program": "firmware/B123/OFFLINE_ONLY_A.program.bin"
+    },
+    {
+      "name": "B123-backup-only-trial",
+      "ota": "firmware/B123/OFFLINE_ONLY_B.ota.bin",
+      "program": "firmware/B123/OFFLINE_ONLY_B.program.bin"
+    },
+    {
+      "name": "B139-running",
+      "ota": "firmware/B139/EXPERIMENTAL_B139.ota.bin",
+      "program": "firmware/B139/EXPERIMENTAL_B139.program.bin"
+    },
+    {
+      "name": "B140-multipoint-running",
+      "ota": "experiments/multipoint-switch/firmware/EXPERIMENTAL_B140.ota.bin",
+      "program": "experiments/multipoint-switch/firmware/EXPERIMENTAL_B140.program.bin"
+    }
+  ]
+}

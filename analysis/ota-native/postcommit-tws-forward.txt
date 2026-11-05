@@ -1,0 +1,49 @@
+2c0e16c8 08b5         push     {r3, lr}
+2c0e16ca 064b         ldr      r3, [pc, #0x18] ; [2c0e16e4]=200bf704 
+2c0e16cc 1860         str      r0, [r3]
+2c0e16ce 17f04dff     bl       #0x2c0f956c
+2c0e16d2 00b9         cbnz     r0, #0x2c0e16d6
+2c0e16d4 08bd         pop      {r3, pc}
+2c0e16d6 0022         movs     r2, #0
+2c0e16d8 bde80840     pop.w    {r3, lr}
+2c0e16dc 0620         movs     r0, #6
+2c0e16de 1146         mov      r1, r2
+2c0e16e0 fff74abc     b.w      #0x2c0e0f78
+2c0e16e4 04f7         .byte    0x04, 0xf7
+2c0e16e6 0b20         movs     r0, #0xb
+2c0e16e8 08b5         push     {r3, lr}
+2c0e16ea 064a         ldr      r2, [pc, #0x18] ; [2c0e1704]=2c2253b9 'OTA exit'
+2c0e16ec 0649         ldr      r1, [pc, #0x18] ; [2c0e1708]=ffc11cec 
+2c0e16ee 4220         movs     r0, #0x42
+2c0e16f0 d6f00efb     bl       #0x2c1b7d10
+2c0e16f4 0021         movs     r1, #0
+2c0e16f6 0846         mov      r0, r1
+2c0e16f8 fff7d6f8     bl       #0x2c0e08a8
+2c0e16fc 0922         movs     r2, #9
+2c0e16fe 034b         ldr      r3, [pc, #0xc] ; [2c0e170c]=2009da72 
+2c0e1700 1a70         strb     r2, [r3]
+2c0e1702 08bd         pop      {r3, pc}
+2c0e1704 b953         strh     r1, [r7, r6]
+2c0e1706 222c         cmp      r4, #0x22
+2c0e1708 ec1c         adds     r4, r5, #3
+2c0e170a c1ff         .byte    0xc1, 0xff
+2c0e170c 72da         bge      #0x2c0e17f4
+2c0e170e 0920         movs     r0, #9
+2c0e1710 08b5         push     {r3, lr}
+2c0e1712 064a         ldr      r2, [pc, #0x18] ; [2c0e172c]=2c2254bd 'reset last block'
+2c0e1714 0649         ldr      r1, [pc, #0x18] ; [2c0e1730]=ffc11cec 
+2c0e1716 4220         movs     r0, #0x42
+2c0e1718 d6f0fafa     bl       #0x2c1b7d10
+2c0e171c 0021         movs     r1, #0
+2c0e171e 0846         mov      r0, r1
+2c0e1720 fff764f9     bl       #0x2c0e09ec
+2c0e1724 0922         movs     r2, #9
+2c0e1726 034b         ldr      r3, [pc, #0xc] ; [2c0e1734]=2009da72 
+2c0e1728 1a70         strb     r2, [r3]
+2c0e172a 08bd         pop      {r3, pc}
+2c0e172c bd54         strb     r5, [r7, r2]
+2c0e172e 222c         cmp      r4, #0x22
+2c0e1730 ec1c         adds     r4, r5, #3
+2c0e1732 c1ff         .byte    0xc1, 0xff
+2c0e1734 72da         bge      #0x2c0e181c
+2c0e1736 0920         movs     r0, #9

@@ -1,0 +1,12 @@
+Offsets are in firmware123-program.bin. Function-name strings are leads, not proof of a measured delay.
+001a18e8 anc_set_switching_delay
+001a2238 enco_key_delay_timeout_proc
+001a2254 enco_key_delay_timer_start
+001a248c enco_ui_gesture_set_longpress
+001a502c app_anc_switch_mode_impl
+001a5090 app_anc_switch_locally
+001a50a8 app_anc_switch
+001a50e0 anc_fadeout_impl
+001a50f4 app_anc_fadeout
+001a5104 anc_fadein_impl
+001a5114 app_anc_fadein

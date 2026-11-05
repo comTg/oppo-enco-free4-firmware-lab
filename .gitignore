@@ -1,0 +1,17 @@
+.DS_Store
+.local/
+__pycache__/
+*.pyc
+
+# 签名密钥：任何位置都不进 Git
+*.keystore
+*.jks
+
+# 手机工具构建产物
+tools/android-helper/build/
+tools/android-helper/.local/
+experiments/*/android-helper/build/
+experiments/*/android-helper/.local/
+
+# 第三方 App 安装包（OPPO 欢律）不随仓库分发，见 reference/apps/README.md
+reference/apps/*.apk

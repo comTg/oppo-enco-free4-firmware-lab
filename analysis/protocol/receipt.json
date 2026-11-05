@@ -1,0 +1,68 @@
+{
+  "method": "static source inspection plus offline encoding; no device interaction",
+  "sources": [
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p222q8/c.java",
+      "sha256": "878ec915bb45e802d6ce8c6b55291d0b9cfa1bb81275acf288eb41980378eb37"
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p195o8/a.java",
+      "sha256": "1d7d78a45c59a70fc427ed0b60d24dda68b1f1715d9db3f0603ec8a4c971e06e"
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p195o8/b.java",
+      "sha256": "ec2183babbad7da5d8b6263263ebee77d68d8d4a508d8aafed8dd24e0c4b7561"
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/E8/b.java",
+      "sha256": "297314bf47da8c9364373729800043f43ab3afd6b7df782443a9f4d96eec77a4"
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/F8/b.java",
+      "sha256": "e43b7abb11d23ad0aec71bdcf8470322b4d5c8814c68aa63c018ad6a09945349"
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p131j8/d.java",
+      "sha256": "707f467adcae0e2dbc22b7f8c12e592c52e247a6e0fb906cdf01cbab7dd8e569"
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/common/util/C0742p.java",
+      "sha256": "60170ff22c2b78f32b5017f74d6fcfdda25446f083627db2c9bd87f52a35a9a8"
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/recovery-audit/current-app/UpgradeStateMachine.java",
+      "sha256": "787078ac1fbd2ea25fffe78026fb3431f563a8da0e0f4eb7d9c06d6ca7c78950"
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/recovery-audit/current-app/FirmwareUtils.java",
+      "sha256": "a26c8aa3471da142c17454e545108803cb66cd21b2a79749aad06e2bb1b54449"
+    }
+  ],
+  "deliverables": [
+    {
+      "name": "minimal-protocol.txt",
+      "size": 12425,
+      "sha256": "c9ed2b5d0a76a6e1d9d1791880369f2a6bc4cdf8db54bfec29227aeb6d876e9d"
+    },
+    {
+      "name": "poll-command-D-bytecode.txt",
+      "size": 101785,
+      "sha256": "96dd98f2d0ff28a0dc2e0017b2334ebf449ba4700fe3e554f1e09665540cba64"
+    },
+    {
+      "name": "frame-fixtures.json",
+      "size": 5146,
+      "sha256": "20484bcd02caf60abedc96024e13286c375c719fd9a1993d8ab8d038642b3030"
+    },
+    {
+      "name": "offline_frames.py",
+      "size": 3919,
+      "sha256": "93867a4f2fc381c080dfeaa271d839761057cdd4e7668462bca7fc584e951269"
+    },
+    {
+      "name": "query-and-fragment-fixtures.json",
+      "size": 3650,
+      "sha256": "555c16b7fc931e2e12fdae4bbd22f101bf38e58bbef65c595e16ff5d8ccc3b29"
+    }
+  ]
+}

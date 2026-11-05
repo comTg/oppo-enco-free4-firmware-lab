@@ -1,0 +1,22 @@
+{
+  "created_utc": "2026-11-05T06:57:22.980844+00:00",
+  "requested_action": "single normal legacy OTA attempt with candidate B",
+  "user_instruction": "先直接试刷 B 版本 吧",
+  "user_physical_readiness": "已摘下，耳机开机且手机已连接",
+  "candidate_sha256": "b600c26e991816448ccc97b02a72e0ce70d11a198c6b6954b214a9ab85c8497e",
+  "candidate_size": 1312155,
+  "software_version_preserved": 123,
+  "recovery_verified": false,
+  "original_heymelody_preserved": true,
+  "device_pid": "068C10",
+  "preflight_version": "138.138.105",
+  "both_earbud_battery_percent": 100,
+  "helper_installed_sha256": "7fb1c42ecf66db795e698399c66e4db2eb87145d6864052b5e4a195b8b892fe5",
+  "stop_on": [
+    "nonzero rejection",
+    "malformed response",
+    "timeout",
+    "unknown resume state",
+    "failed block or image verification"
+  ]
+}

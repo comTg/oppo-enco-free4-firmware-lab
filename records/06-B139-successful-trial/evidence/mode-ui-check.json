@@ -1,0 +1,14 @@
+{
+  "checks": [
+    {
+      "snapshot": "mode-transparency.xml",
+      "selected": "通透"
+    },
+    {
+      "snapshot": "mode-deep-anc.xml",
+      "selected": "降噪"
+    }
+  ],
+  "physical_preparation": "user reported both earbuds off ears on desk",
+  "evidence_limit": "UI selected states only; acoustic latency/transients not measured"
+}

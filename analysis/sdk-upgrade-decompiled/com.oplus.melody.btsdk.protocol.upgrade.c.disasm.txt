@@ -1,0 +1,68 @@
+
+METHOD <init>(Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager; I)V
+000000 invoke-direct v0, Ljava/lang/Object;-><init>()V
+000006 iput-object v1, v0, Lcom/oplus/melody/btsdk/protocol/upgrade/c;->b Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;
+00000a iput v2, v0, Lcom/oplus/melody/btsdk/protocol/upgrade/c;->a I
+00000e return-void 
+
+METHOD a(Ljava/lang/String; Ljava/util/List;)V
+000000 iget-object v0, v9, Lcom/oplus/melody/btsdk/protocol/upgrade/c;->b Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;
+000004 const/4 v1, 0
+000006 const-string v2, "UpgradeManager"
+00000a if-eqz v11, +06ah
+00000e invoke-interface v11, Ljava/util/List;->isEmpty()Z
+000014 move-result v3
+000016 if-eqz v3, +003h
+00001a goto +62h
+00001c invoke-virtual v0, v10, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->c(Ljava/lang/String;)Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$a;
+000022 move-result-object v3
+000024 const/16 v4, 257
+000028 if-nez v3, +00bh
+00002c const-string v11, "Can't find the item when filter version for "
+000030 invoke-static v2, v11, v10, LI8/a;->m(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+000036 invoke-virtual v0, v1, v4, v10, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->f(I I Ljava/lang/Object;)V
+00003c return-void 
+00003e new-instance v5, Ljava/util/ArrayList;
+000042 invoke-direct v5, Ljava/util/ArrayList;-><init>()V
+000048 invoke-interface v11, Ljava/util/List;->iterator()Ljava/util/Iterator;
+00004e move-result-object v11
+000050 invoke-interface v11, Ljava/util/Iterator;->hasNext()Z
+000056 move-result v6
+000058 if-eqz v6, +020h
+00005c invoke-interface v11, Ljava/util/Iterator;->next()Ljava/lang/Object;
+000062 move-result-object v6
+000064 check-cast v6, Lcom/oplus/melody/btsdk/api/data/VersionInfo;
+000068 iget-object v7, v3, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$a;->c Ljava/util/Set;
+00006c invoke-virtual v6, Lcom/oplus/melody/btsdk/api/data/VersionInfo;->getDeviceType()I
+000072 move-result v8
+000074 invoke-static v8, Lb0/c;->u(I)I
+00007a move-result v8
+00007c invoke-static v8, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+000082 move-result-object v8
+000084 invoke-interface v7, v8, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+00008a move-result v7
+00008c if-eqz v7, -01eh
+000090 invoke-virtual v5, v6, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+000096 goto -23h
+000098 invoke-virtual v5, Ljava/util/ArrayList;->isEmpty()Z
+00009e move-result v11
+0000a0 if-eqz v11, +00bh
+0000a4 const-string v11, "No valid version for device "
+0000a8 invoke-static v2, v11, v10, LI8/a;->m(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+0000ae invoke-virtual v0, v1, v4, v10, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->f(I I Ljava/lang/Object;)V
+0000b4 return-void 
+0000b6 new-instance v11, LAa/o;
+0000ba const/4 v1, 7
+0000bc invoke-direct v11, v5, v1, LAa/o;-><init>(Ljava/util/ArrayList; I)V
+0000c2 invoke-static v2, v11, v10, LI8/a;->d(Ljava/lang/String; Ljava/util/function/Supplier; Ljava/lang/String;)V
+0000c8 invoke-static v10, v5, Landroid/util/Pair;->create(Ljava/lang/Object; Ljava/lang/Object;)Landroid/util/Pair;
+0000ce move-result-object v10
+0000d0 const/4 v11, 5
+0000d2 iget v1, v9, Lcom/oplus/melody/btsdk/protocol/upgrade/c;->a I
+0000d6 invoke-virtual v0, v11, v1, v10, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->f(I I Ljava/lang/Object;)V
+0000dc return-void 
+0000de const-string v11, "Can't get protocol version information from the remote."
+0000e2 invoke-static v2, v11, LI8/a;->f(Ljava/lang/String; Ljava/lang/String;)V
+0000e8 const/16 v11, 259
+0000ec invoke-virtual v0, v1, v11, v10, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->f(I I Ljava/lang/Object;)V
+0000f2 return-void 

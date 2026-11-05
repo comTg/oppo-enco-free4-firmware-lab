@@ -1,0 +1,450 @@
+
+METHOD <clinit>()V
+000000 new-instance v0, Landroid/util/SparseArray;
+000004 invoke-direct v0, Landroid/util/SparseArray;-><init>()V
+00000a const/16 v1, 768
+00000e const-string v2, "CMD_UPGRADE_SYNC_REQ"
+000012 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000018 const v1, 33536
+00001e const-string v2, "CMD_UPGRADE_SYNC_CFM"
+000022 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000028 const/16 v1, 769
+00002c const-string v2, "CMD_UPGRADE_START_REQ"
+000030 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000036 const v1, 33537
+00003c const-string v2, "CMD_UPGRADE_START_CFM"
+000040 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000046 const/16 v1, 770
+00004a const-string v2, "CMD_UPGRADE_DATA_REQ"
+00004e invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000054 const v1, 33538
+00005a const-string v2, "CMD_UPGRADE_DATA_CFM"
+00005e invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000064 const/16 v1, 771
+000068 const-string v2, "CMD_UPGRADE_BLOCK_VERIFY_REQ"
+00006c invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000072 const v1, 33539
+000078 const-string v2, "CMD_UPGRADE_BLOCK_VERIFY_CFM"
+00007c invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000082 const/16 v1, 772
+000086 const-string v2, "CMD_UPGRADE_IS_VALIDATION_DONE_REQ"
+00008a invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000090 const v1, 33540
+000096 const-string v2, "CMD_UPGRADE_IS_VALIDATION_DONE_CFM"
+00009a invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+0000a0 const/16 v1, 773
+0000a4 const-string v2, "CMD_UPGRADE_TRANSFER_COMPLETE_IND"
+0000a8 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+0000ae const v1, 33541
+0000b4 const-string v2, "CMD_UPGRADE_TRANSFER_COMPLETE_RSP"
+0000b8 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+0000be const/16 v1, 774
+0000c2 const-string v2, "CMD_UPGRADE_COMMIT_REQ"
+0000c6 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+0000cc const v1, 33542
+0000d2 const-string v2, "CMD_UPGRADE_COMMIT_CFM"
+0000d6 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+0000dc const/16 v1, 775
+0000e0 const-string v2, "CMD_UPGRADE_ABORT_REQ"
+0000e4 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+0000ea const v1, 33543
+0000f0 const-string v2, "CMD_UPGRADE_ABORT_CFM"
+0000f4 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+0000fa const/16 v1, 776
+0000fe const-string v2, "CMD_UPGRADE_ERROR_IND"
+000102 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000108 const v1, 33544
+00010e const-string v2, "CMD_UPGRADE_ERROR_RSP"
+000112 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000118 const/16 v1, 778
+00011c const-string v2, "CMD_UPGRADE_SWITCH_REQ"
+000120 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000126 const v1, 33546
+00012c const-string v2, "CMD_UPGRADE_SWITCH_CFM"
+000130 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000136 const v1, 16777217
+00013c const-string v2, "CMD_START_UPGRADE"
+000140 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000146 const v1, 16777218
+00014c const-string v2, "CMD_CANCEL_UPGRADE"
+000150 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000156 const v1, 16777219
+00015c const-string v2, "CMD_START_REQUEST"
+000160 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000166 const v1, 16777220
+00016c const-string v2, "CMD_PREPARE_TRANSFER"
+000170 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000176 const v1, 16777221
+00017c const-string v2, "CMD_DATA_REQUEST"
+000180 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000186 const v1, 16777222
+00018c const-string v2, "CMD_BLOCK_VERIFY_REQUEST"
+000190 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000196 const v1, 16777223
+00019c const-string v2, "CMD_VALIDATION_DONE_REQUEST"
+0001a0 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+0001a6 const v1, 16777224
+0001ac const-string v2, "CMD_UPGRADE_REQUEST"
+0001b0 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+0001b6 const v1, 16777225
+0001bc const-string v2, "CMD_UPGRADE_FINISH"
+0001c0 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+0001c6 const v1, 16777226
+0001cc const-string v2, "CMD_UPGRADE_SWITCH"
+0001d0 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+0001d6 const v1, 33554433
+0001dc const-string v2, "CMD_START_UPGRADE_TIMEOUT"
+0001e0 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+0001e6 const v1, 33554434
+0001ec const-string v2, "CMD_CANCEL_UPGRADE_TIMEOUT"
+0001f0 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+0001f6 const v1, 33554435
+0001fc const-string v2, "CMD_START_REQUEST_TIMEOUT"
+000200 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000206 const v1, 33554436
+00020c const-string v2, "CMD_PREPARE_TRANSFER_TIMEOUT"
+000210 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000216 const v1, 33554437
+00021c const-string v2, "CMD_DATA_REQUEST_TIMEOUT"
+000220 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000226 const v1, 33554438
+00022c const-string v2, "CMD_BLOCK_VERIFY_REQUEST_TIMEOUT"
+000230 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000236 const v1, 33554439
+00023c const-string v2, "CMD_VALIDATION_DONE_REQUEST_TIMEOUT"
+000240 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000246 const v1, 33554440
+00024c const-string v2, "CMD_UPGRADE_REQUEST_TIMEOUT"
+000250 invoke-virtual v0, v1, v2, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+000256 sput-object v0, Lq8/c;->x Landroid/util/SparseArray;
+00025a const/4 v0, 0
+00025c new-array v0, v0, [B
+000260 sput-object v0, Lq8/c;->y [B
+000264 return-void 
+
+METHOD <init>(Landroid/os/Looper; Ljava/lang/String; Lcom/oplus/melody/btsdk/multidevice/HeadsetCoreService; Lq8/a$a;)V
+000000 const-string v0, "UpgradeStateMachine"
+000004 invoke-direct v7, v0, v8, LH8/c;-><init>(Ljava/lang/String; Landroid/os/Looper;)V
+00000a new-instance v8, Lq8/c$c;
+00000e invoke-direct v8, v7, Lq8/c$c;-><init>(Lq8/c;)V
+000014 iput-object v8, v7, Lq8/c;->c Lq8/c$c;
+000018 new-instance v0, Lq8/c$d;
+00001c invoke-direct v0, v7, Lq8/c$d;-><init>(Lq8/c;)V
+000022 iput-object v0, v7, Lq8/c;->d Lq8/c$d;
+000026 new-instance v1, Lq8/c$e;
+00002a invoke-direct v1, v7, Lq8/c$e;-><init>(Lq8/c;)V
+000030 iput-object v1, v7, Lq8/c;->e Lq8/c$e;
+000034 new-instance v2, Lq8/c$g;
+000038 invoke-direct v2, v7, Lq8/c$g;-><init>(Lq8/c;)V
+00003e iput-object v2, v7, Lq8/c;->f Lq8/c$g;
+000042 new-instance v3, Lq8/c$f;
+000046 invoke-direct v3, v7, Lq8/c$f;-><init>(Lq8/c;)V
+00004c iput-object v3, v7, Lq8/c;->g Lq8/c$f;
+000050 new-instance v4, Lq8/c$b;
+000054 invoke-direct v4, v7, Lq8/c$b;-><init>(Lq8/c;)V
+00005a iput-object v4, v7, Lq8/c;->h Lq8/c$b;
+00005e const/4 v5, 0
+000060 iput-boolean v5, v7, Lq8/c;->p Z
+000064 const/4 v6, -1
+000066 iput v6, v7, Lq8/c;->q I
+00006a iput v6, v7, Lq8/c;->r I
+00006e iput v5, v7, Lq8/c;->s I
+000072 const/16 v5, 6000
+000076 iput v5, v7, Lq8/c;->t I
+00007a const/4 v5, 0
+00007c iput-object v5, v7, Lq8/c;->u Ljava/lang/Boolean;
+000080 iput-object v5, v7, Lq8/c;->v LM8/N;
+000084 iput-object v5, v7, Lq8/c;->w LM8/N;
+000088 sget-object v6, Lo8/b$a;->a Lo8/b;
+00008c iput-object v6, v7, Lq8/c;->i Lo8/b;
+000090 iput-object v9, v7, Lq8/c;->j Ljava/lang/String;
+000094 iput-object v10, v7, Lq8/c;->k Lcom/oplus/melody/btsdk/multidevice/HeadsetCoreService;
+000098 new-instance v9, Ljava/lang/ref/WeakReference;
+00009c invoke-direct v9, v11, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+0000a2 iput-object v9, v7, Lq8/c;->l Ljava/lang/ref/WeakReference;
+0000a6 new-instance v9, Landroid/util/SparseArray;
+0000aa invoke-direct v9, Landroid/util/SparseArray;-><init>()V
+0000b0 iput-object v9, v7, Lq8/c;->m Landroid/util/SparseArray;
+0000b4 iget-object v9, v7, LH8/c;->b LH8/c$c;
+0000b8 sget-object v10, LH8/c$c;->p Ljava/lang/Object;
+0000bc invoke-virtual v9, v8, v5, LH8/c$c;->a(LH8/b; LH8/b;)LH8/c$c$c;
+0000c2 invoke-virtual v7, v0, v8, LH8/c;->a(LH8/b; LH8/b;)V
+0000c8 invoke-virtual v7, v1, v8, LH8/c;->a(LH8/b; LH8/b;)V
+0000ce invoke-virtual v7, v2, v8, LH8/c;->a(LH8/b; LH8/b;)V
+0000d4 invoke-virtual v7, v3, v8, LH8/c;->a(LH8/b; LH8/b;)V
+0000da invoke-virtual v7, v4, v8, LH8/c;->a(LH8/b; LH8/b;)V
+0000e0 iget-object v9, v7, LH8/c;->b LH8/c$c;
+0000e4 iput-object v8, v9, LH8/c$c;->m LH8/b;
+0000e8 invoke-virtual v7, LH8/c;->f()V
+0000ee return-void 
+
+METHOD h(Lq8/c; Landroid/os/Message; Lq8/c$a;)V
+000000 invoke-virtual v2, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+000006 new-instance v0, LR8/e;
+00000a const/4 v1, 4
+00000c invoke-direct v0, v2, v4, v3, v1, LR8/e;-><init>(Ljava/lang/Object; Ljava/lang/Object; Ljava/lang/Object; I)V
+000012 const-string v2, "UpgradeStateMachine"
+000016 invoke-static v2, v0, LI8/a;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+00001c return-void 
+
+METHOD i(Lq8/c; I)V
+000000 iget-object v0, v3, Lq8/c;->l Ljava/lang/ref/WeakReference;
+000004 invoke-virtual v0, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
+00000a move-result-object v0
+00000c check-cast v0, Lq8/a$b;
+000010 if-eqz v0, +01dh
+000014 const/4 v1, 0
+000016 iget v2, v3, Lq8/c;->s I
+00001a if-ge v1, v2, +013h
+00001e iget-object v2, v3, Lq8/c;->o Lj8/d;
+000022 invoke-virtual v2, v1, Lj8/d;->a(I)Lcom/oplus/melody/common/util/o$b;
+000028 move-result-object v2
+00002a if-eqz v2, +008h
+00002e invoke-virtual v2, Lcom/oplus/melody/common/util/o$b;->getSizeCompress()I
+000034 move-result v2
+000036 add-int/2addr v2, v4
+000038 move v4, v2
+00003a add-int/lit8 v1, v1, 1
+00003e goto -14h
+000040 iget-object v3, v3, Lq8/c;->j Ljava/lang/String;
+000044 invoke-interface v0, v4, v3, Lq8/a$b;->b(I Ljava/lang/String;)V
+00004a return-void 
+
+METHOD j(Lq8/c; Lo8/a; I)Z
+000000 iget-object v0, v6, Lq8/c;->m Landroid/util/SparseArray;
+000004 invoke-virtual v7, Lo8/a;->a()I
+00000a move-result v1
+00000c invoke-virtual v0, v1, Landroid/util/SparseArray;->indexOfKey(I)I
+000012 move-result v1
+000014 const-string v2, "UpgradeStateMachine"
+000018 const/4 v3, 1
+00001a if-gez v1, +058h
+00001e new-instance v0, Ljava/lang/StringBuilder;
+000022 const-string v1, "onCfmReceivedFromDevice NOT_FOUND 0x"
+000026 invoke-direct v0, v1, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+00002c invoke-virtual v7, Lo8/a;->a()I
+000032 move-result v1
+000034 invoke-static v1, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
+00003a move-result-object v1
+00003c invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000042 invoke-virtual v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+000048 move-result-object v0
+00004a invoke-static v2, v0, LI8/a;->l(Ljava/lang/String; Ljava/lang/String;)V
+000050 iget-object v0, v6, Lq8/c;->u Ljava/lang/Boolean;
+000054 const/4 v1, 0
+000056 if-nez v0, +031h
+00005a sget-object v0, Lh8/a$a;->a Lh8/a;
+00005e iget-object v4, v6, Lq8/c;->j Ljava/lang/String;
+000062 invoke-virtual v0, v4, Lh8/a;->a(Ljava/lang/String;)Lcom/oplus/melody/common/data/WhitelistConfigDTO;
+000068 move-result-object v0
+00006a if-eqz v0, +020h
+00006e invoke-virtual v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->getFunction()Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+000074 move-result-object v4
+000076 if-eqz v4, +01ah
+00007a invoke-virtual v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->getFirmwareCheckCommandId()I
+000080 move-result v4
+000082 invoke-virtual v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->getMinVersion()I
+000088 move-result v0
+00008a const v5, 14000000
+000090 if-lt v0, v5, +004h
+000094 move v0, v3
+000096 goto +2h
+000098 move v0, v1
+00009a invoke-static v4, v0, Lcom/oplus/melody/common/util/T;->e(I Z)Z
+0000a0 move-result v0
+0000a2 if-eqz v0, +004h
+0000a6 move v0, v3
+0000a8 goto +2h
+0000aa move v0, v1
+0000ac invoke-static v0, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+0000b2 move-result-object v0
+0000b4 iput-object v0, v6, Lq8/c;->u Ljava/lang/Boolean;
+0000b8 iget-object v0, v6, Lq8/c;->u Ljava/lang/Boolean;
+0000bc invoke-virtual v0, Ljava/lang/Boolean;->booleanValue()Z
+0000c2 move-result v0
+0000c4 if-eqz v0, +006h
+0000c8 return v1
+0000ca invoke-virtual v0, v1, Landroid/util/SparseArray;->removeAt(I)V
+0000d0 sget-object v0, LI8/a;->a Lcom/oplus/melody/common/util/u$a;
+0000d4 invoke-static Lcom/oplus/melody/common/util/u;->l()Z
+0000da move-result v0
+0000dc if-eqz v0, +01bh
+0000e0 new-instance v0, Ljava/lang/StringBuilder;
+0000e4 const-string v1, "onCfmReceivedFromDevice 0x"
+0000e8 invoke-direct v0, v1, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+0000ee invoke-virtual v7, Lo8/a;->a()I
+0000f4 move-result v7
+0000f6 invoke-static v7, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
+0000fc move-result-object v7
+0000fe invoke-virtual v0, v7, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000104 invoke-virtual v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+00010a move-result-object v7
+00010c invoke-static v2, v7, LI8/a;->a(Ljava/lang/String; Ljava/lang/String;)V
+000112 const/high16 v7, -16777216
+000116 and-int/2addr v7, v8
+000118 const/high16 v0, 33554432
+00011c if-ne v7, v0, +005h
+000120 invoke-virtual v6, v8, LH8/c;->c(I)V
+000126 return v3
+
+METHOD k(Lq8/c; Lo8/a;)V
+000000 const/4 v0, 0
+000002 invoke-virtual v3, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+000008 new-instance v1, Lk8/a;
+00000c const/4 v2, 2
+00000e invoke-direct v1, v4, v2, Lk8/a;-><init>(Lo8/a; I)V
+000014 const-string v2, "UpgradeStateMachine"
+000018 invoke-static v2, v1, LI8/a;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+00001e const/4 v1, 1
+000020 new-array v1, v1, [B
+000024 aput-byte v0, v1, v0
+000028 iget-object v0, v3, Lq8/c;->i Lo8/b;
+00002c invoke-virtual v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+000032 invoke-static v4, v1, Lo8/b;->b(Lo8/a; [B)Lo8/a;
+000038 move-result-object v4
+00003a iget-object v0, v3, Lq8/c;->k Lcom/oplus/melody/btsdk/multidevice/HeadsetCoreService;
+00003e iget-object v3, v3, Lq8/c;->j Ljava/lang/String;
+000042 invoke-virtual v0, v3, v4, Lcom/oplus/melody/btsdk/multidevice/HeadsetCoreService;->u0(Ljava/lang/String; Lo8/a;)Z
+000048 return-void 
+
+METHOD l(Lq8/c; I [B I)Z
+000000 iget-object v0, v3, Lq8/c;->i Lo8/b;
+000004 iget-object v1, v3, Lq8/c;->j Ljava/lang/String;
+000008 invoke-virtual v0, v1, v4, v5, Lo8/b;->a(Ljava/lang/String; I [B)Lo8/a;
+00000e move-result-object v4
+000010 iget-object v5, v3, Lq8/c;->k Lcom/oplus/melody/btsdk/multidevice/HeadsetCoreService;
+000014 invoke-virtual v5, v1, v4, Lcom/oplus/melody/btsdk/multidevice/HeadsetCoreService;->u0(Ljava/lang/String; Lo8/a;)Z
+00001a move-result v5
+00001c const/4 v0, 0
+00001e const-string v1, "UpgradeStateMachine"
+000022 if-eqz v5, +034h
+000026 new-instance v5, Lk8/a;
+00002a const/4 v2, 1
+00002c invoke-direct v5, v4, v2, Lk8/a;-><init>(Lo8/a; I)V
+000032 invoke-static v1, v5, LI8/a;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000038 iget-object v5, v3, Lq8/c;->m Landroid/util/SparseArray;
+00003c invoke-virtual v4, Lo8/a;->a()I
+000042 move-result v1
+000044 invoke-virtual v5, v1, v4, Landroid/util/SparseArray;->put(I Ljava/lang/Object;)V
+00004a const/high16 v5, -16777216
+00004e and-int/2addr v5, v6
+000050 const/high16 v1, 33554432
+000054 if-ne v5, v1, +019h
+000058 invoke-virtual v3, v6, LH8/c;->c(I)V
+00005e invoke-virtual v4, Lo8/a;->a()I
+000064 move-result v4
+000066 iget-object v5, v3, LH8/c;->b LH8/c$c;
+00006a invoke-static v5, v6, v4, v0, Landroid/os/Message;->obtain(Landroid/os/Handler; I I I)Landroid/os/Message;
+000070 move-result-object v4
+000072 iget-object v3, v3, LH8/c;->b LH8/c$c;
+000076 if-nez v3, +003h
+00007a goto +6h
+00007c const-wide/16 v5, 5000
+000080 invoke-virtual v3, v4, v5, v6, Landroid/os/Handler;->sendMessageDelayed(Landroid/os/Message; J)Z
+000086 const/4 v3, 1
+000088 return v3
+00008a new-instance v3, Ljava/lang/StringBuilder;
+00008e const-string v5, "sendCommandToDevice FAILURE 0x"
+000092 invoke-direct v3, v5, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+000098 invoke-virtual v4, Lo8/a;->a()I
+00009e move-result v4
+0000a0 invoke-static v4, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
+0000a6 move-result-object v4
+0000a8 invoke-virtual v3, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0000ae invoke-virtual v3, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+0000b4 move-result-object v3
+0000b6 invoke-static v1, v3, LI8/a;->l(Ljava/lang/String; Ljava/lang/String;)V
+0000bc return v0
+
+METHOD b(Landroid/os/Message;)Ljava/lang/String;
+000000 new-instance v0, Ljava/lang/StringBuilder;
+000004 const-string v1, "msg = "
+000008 invoke-direct v0, v1, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+00000e sget-object v1, Lq8/c;->x Landroid/util/SparseArray;
+000012 iget v2, v4, Landroid/os/Message;->what I
+000016 invoke-virtual v1, v2, Landroid/util/SparseArray;->get(I)Ljava/lang/Object;
+00001c move-result-object v1
+00001e check-cast v1, Ljava/lang/String;
+000022 invoke-static v1, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+000028 move-result v2
+00002a if-eqz v2, +011h
+00002e const-string v1, "0x"
+000032 invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000038 iget v1, v4, Landroid/os/Message;->what I
+00003c invoke-static v1, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
+000042 move-result-object v1
+000044 invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+00004a goto +4h
+00004c invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000052 iget-object v1, v4, Landroid/os/Message;->obj Ljava/lang/Object;
+000056 if-eqz v1, +00ch
+00005a const-string v1, ", obj = "
+00005e invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000064 iget-object v1, v4, Landroid/os/Message;->obj Ljava/lang/Object;
+000068 invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+00006e const-string v1, ", arg1 = "
+000072 invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000078 iget v1, v4, Landroid/os/Message;->arg1 I
+00007c invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+000082 const-string v1, ", arg2 = "
+000086 invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+00008c iget v4, v4, Landroid/os/Message;->arg2 I
+000090 invoke-virtual v0, v4, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+000096 invoke-virtual v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+00009c move-result-object v4
+00009e return-object v4
+
+METHOD m(I)Ljava/util/concurrent/CompletableFuture;
+000000 iget-object v0, v5, Lq8/c;->v LM8/N;
+000004 new-instance v1, LM8/N;
+000008 const-wide/16 v2, 5000
+00000c sget-object v4, Ljava/util/concurrent/TimeUnit;->MILLISECONDS Ljava/util/concurrent/TimeUnit;
+000010 invoke-direct v1, v2, v3, v4, LM8/N;-><init>(J Ljava/util/concurrent/TimeUnit;)V
+000016 iput-object v1, v5, Lq8/c;->v LM8/N;
+00001a if-eqz v0, +006h
+00001e const/4 v1, 1
+000020 invoke-virtual v0, v1, LM8/N;->cancel(Z)Z
+000026 const v0, 16777226
+00002c invoke-virtual v5, v0, v6, LH8/c;->e(I I)V
+000032 iget-object v0, v5, Lq8/c;->v LM8/N;
+000036 new-instance v1, LCa/c;
+00003a const/4 v2, 1
+00003c invoke-direct v1, v5, v6, v2, LCa/c;-><init>(Ljava/lang/Object; I I)V
+000042 invoke-virtual v0, v1, Ljava/util/concurrent/CompletableFuture;->whenComplete(Ljava/util/function/BiConsumer;)Ljava/util/concurrent/CompletableFuture;
+000048 move-result-object v6
+00004a return-object v6
+
+METHOD n(Lj8/d; I)V
+000000 const/4 v0, 1
+000002 iput-object v7, v6, Lq8/c;->o Lj8/d;
+000006 iget v7, v7, Lj8/d;->b I
+00000a iget-object v1, v6, Lq8/c;->w LM8/N;
+00000e new-instance v2, LM8/N;
+000012 const-wide/16 v3, 5000
+000016 sget-object v5, Ljava/util/concurrent/TimeUnit;->MILLISECONDS Ljava/util/concurrent/TimeUnit;
+00001a invoke-direct v2, v3, v4, v5, LM8/N;-><init>(J Ljava/util/concurrent/TimeUnit;)V
+000020 iput-object v2, v6, Lq8/c;->w LM8/N;
+000024 if-eqz v1, +005h
+000028 invoke-virtual v1, v0, LM8/N;->cancel(Z)Z
+00002e const v1, 16777227
+000034 invoke-virtual v6, v1, v7, LH8/c;->e(I I)V
+00003a iget-object v7, v6, Lq8/c;->w LM8/N;
+00003e invoke-virtual v6, v8, Lq8/c;->m(I)Ljava/util/concurrent/CompletableFuture;
+000044 move-result-object v8
+000046 const/4 v1, 2
+000048 new-array v1, v1, [Ljava/util/concurrent/CompletableFuture;
+00004c const/4 v2, 0
+00004e aput-object v7, v1, v2
+000052 aput-object v8, v1, v0
+000056 invoke-static v1, Ljava/util/concurrent/CompletableFuture;->allOf([Ljava/util/concurrent/CompletableFuture;)Ljava/util/concurrent/CompletableFuture;
+00005c move-result-object v8
+00005e new-instance v0, LE9/b;
+000062 const/4 v1, 3
+000064 invoke-direct v0, v1, v6, v7, LE9/b;-><init>(I Ljava/lang/Object; Ljava/lang/Object;)V
+00006a invoke-virtual v8, v0, Ljava/util/concurrent/CompletableFuture;->thenAccept(Ljava/util/function/Consumer;)Ljava/util/concurrent/CompletableFuture;
+000070 move-result-object v7
+000072 new-instance v8, Lla/b;
+000076 const/4 v0, 6
+000078 invoke-direct v8, v6, v0, Lla/b;-><init>(Ljava/lang/Object; I)V
+00007e invoke-virtual v7, v8, Ljava/util/concurrent/CompletableFuture;->exceptionally(Ljava/util/function/Function;)Ljava/util/concurrent/CompletableFuture;
+000084 return-void 

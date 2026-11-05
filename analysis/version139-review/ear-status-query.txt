@@ -1,0 +1,18 @@
+17.6.5 SDK盒内状态只读查询
+
+请求：command0x0109，payload空，响应0x8109，同seq。HeadsetCoreService.P原DEX const265→w8.b.a(address,265,w8.b.b)；current-ProtocolManager.java:10 已确认此b字段为new byte[0]。受命令capability检查，旧SDK Protocol.java能力bit4对应265。
+
+响应布局（16.7 PollCommandManager.D与CommandUtil.e完整字节码）：status:u8；成功时count:u8；后接count组{deviceType:u8,statusByte:u8}。非零status、count0、长度不够、重复/缺左右项都不应作为通过。8109 handler先检查status，再e(offset1)。
+
+当前17.6.5 StatusInfo实际构造器已DEX与反编译双核对：
+- deviceType1左、2右、3盒。
+- raw statusByte bit0=0：在盒；bit0=1：出盒。
+- bit1=1：在耳。
+- bit2=0：盒盖关闭；bit2=1：盒盖打开。
+- bit3=1：安全提醒。
+
+EarStatusDTO把isInBox()布尔转成正向bit0；bothInBox()再检查左右各bit0=1。因此直接看原始8109时，应要求明确收到左右各一项且各(statusByte&1)==0，不要把DTO的正向bit直接套回原始byte。盒盖状态是独立字段，bothInBox()本身不要求闭盖。此条件表示SDK读到在盒，不是安装/可恢复/必然成功的保证。
+
+0106 BatteryInfo的充电标志与0109盒内位是不同协议字段；本次没有证明charging bit7足以替代isInBox。不要将充电、双耳连接或已离耳当作盒内状态。
+
+证据：current-ear-status-bytecode.txt（当前17.6.5 HeadsetCoreService.P、StatusInfo构造器、EarStatusDTO.bothInBox）；current-StatusInfo.java；旧16.7源码HeadsetCoreService.java:2085–2092、commands/c.java:218–236及flash-trial/protocol/poll-command-D-bytecode.txt:12C8–13AE。全程未发设备命令。

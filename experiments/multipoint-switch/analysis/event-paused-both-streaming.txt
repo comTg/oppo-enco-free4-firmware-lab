@@ -1,0 +1,69 @@
+# PAUSED path: requires both devices streaming; current device arms quick switch
+# source program sha256 64c622c10a174120219abdacf787e03511b344de46ffa2a036cf2605852e0b18
+
+2c15c392 0b21       movs r1, #0xb
+2c15c394 2846       mov r0, r5
+2c15c396 48f0a1fd   bl #0x2c1a4edc
+2c15c39a f6f7affb   bl #0x2c152afc
+2c15c39e 0128       cmp r0, #1
+2c15c3a0 7ff6bcac   bls.w #0x2c15bd1c
+2c15c3a4 0024       movs r4, #0
+2c15c3a6 2046       mov r0, r4
+2c15c3a8 87f83441   strb.w r4, [r7, #0x134]
+2c15c3ac f6f71ef8   bl #0x2c1523ec
+2c15c3b0 90f84430   ldrb.w r3, [r0, #0x44]
+2c15c3b4 002b       cmp r3, #0
+2c15c3b6 6dd0       beq #0x2c15c494
+2c15c3b8 0120       movs r0, #1
+2c15c3ba f6f717f8   bl #0x2c1523ec
+2c15c3be 90f84430   ldrb.w r3, [r0, #0x44]
+2c15c3c2 002b       cmp r3, #0
+2c15c3c4 3ff4aaac   beq.w #0x2c15bd1c
+2c15c3c8 8e4e       ldr r6, [pc, #0x238]
+2c15c3ca 2a46       mov r2, r5
+2c15c3cc 4220       movs r0, #0x42
+2c15c3ce 9049       ldr r1, [pc, #0x240]
+2c15c3d0 5bf09efc   bl #0x2c1b7d10
+2c15c3d4 96f8b322   ldrb.w r2, [r6, #0x2b3]
+2c15c3d8 bb7a       ldrb r3, [r7, #0xa]
+2c15c3da 9a42       cmp r2, r3
+2c15c3dc 00f07481   beq.w #0x2c15c6c8
+2c15c3e0 87f88540   strb.w r4, [r7, #0x85]
+2c15c3e4 96f84833   ldrb.w r3, [r6, #0x348]
+2c15c3e8 63b3       cbz r3, #0x2c15c444
+2c15c3ea 96f83a03   ldrb.w r0, [r6, #0x33a]
+2c15c3ee 20bb       cbnz r0, #0x2c15c43a
+2c15c3f0 f5f7fcff   bl #0x2c1523ec
+2c15c3f4 90f8ce00   ldrb.w r0, [r0, #0xce]
+2c15c3f8 0128       cmp r0, #1
+2c15c3fa 00f09481   beq.w #0x2c15c726
+2c15c3fe 0120       movs r0, #1
+2c15c400 f5f7f4ff   bl #0x2c1523ec
+2c15c404 90f8ce30   ldrb.w r3, [r0, #0xce]
+2c15c408 012b       cmp r3, #1
+2c15c40a 16d0       beq #0x2c15c43a
+2c15c40c 2846       mov r0, r5
+2c15c40e f5f7edff   bl #0x2c1523ec
+2c15c412 0222       movs r2, #2
+2c15c414 0346       mov r3, r0
+2c15c416 2846       mov r0, r5
+2c15c418 83f88320   strb.w r2, [r3, #0x83]
+2c15c41c f5f7e6ff   bl #0x2c1523ec
+2c15c420 0446       mov r4, r0
+2c15c422 50b1       cbz r0, #0x2c15c43a
+2c15c424 d0f89000   ldr.w r0, [r0, #0x90]
+2c15c428 38b1       cbz r0, #0x2c15c43a
+2c15c42a 57f069f8   bl #0x2c1b3500
+2c15c42e 42f21071   movw r1, #0x2710
+2c15c432 d4f89000   ldr.w r0, [r4, #0x90]
+2c15c436 57f051f8   bl #0x2c1b34dc
+2c15c43a 97f88530   ldrb.w r3, [r7, #0x85]
+2c15c43e 002b       cmp r3, #0
+2c15c440 7ff46cac   bne.w #0x2c15bd1c
+2c15c444 2846       mov r0, r5
+2c15c446 fdf7adfc   bl #0x2c159da4
+2c15c44a d7f84c01   ldr.w r0, [r7, #0x14c]
+2c15c44e 57f057f8   bl #0x2c1b3500
+2c15c452 97f91041   ldrsb.w r4, [r7, #0x110]
+2c15c456 012c       cmp r4, #1
+2c15c458 7ff460ac   bne.w #0x2c15bd1c

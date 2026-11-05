@@ -1,0 +1,209 @@
+
+METHOD <init>(Landroid/content/Context; Lcom/oplus/melody/btsdk/multidevice/HeadsetCoreService;)V
+000000 invoke-direct v2, Ljava/lang/Object;-><init>()V
+000006 new-instance v0, Ljava/lang/Object;
+00000a invoke-direct v0, Ljava/lang/Object;-><init>()V
+000010 iput-object v0, v2, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->a Ljava/lang/Object;
+000014 new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
+000018 invoke-direct v0, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
+00001e iput-object v0, v2, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->b Ljava/util/concurrent/ConcurrentHashMap;
+000022 new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
+000026 invoke-direct v0, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
+00002c iput-object v0, v2, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->c Ljava/util/concurrent/ConcurrentHashMap;
+000030 new-instance v0, Landroidx/collection/b;
+000034 const/4 v1, 0
+000036 invoke-direct v0, v1, Landroidx/collection/b;-><init>(I)V
+00003c iput-object v0, v2, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->d Landroidx/collection/b;
+000040 new-instance v0, Landroidx/collection/b;
+000044 invoke-direct v0, v1, Landroidx/collection/b;-><init>(I)V
+00004a iput-object v0, v2, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->e Landroidx/collection/b;
+00004e iput-object v3, v2, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->f Landroid/content/Context;
+000052 iput-object v4, v2, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->g Lcom/oplus/melody/btsdk/multidevice/HeadsetCoreService;
+000056 new-instance v3, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$Listener;
+00005a invoke-direct v3, v2, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$Listener;-><init>(Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;)V
+000060 iput-object v3, v2, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->h Lcom/oplus/melody/btsdk/ota/IUpgradeListener;
+000064 return-void 
+
+METHOD a(I Ljava/lang/String;)V
+000000 iget-object v0, v3, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->d Landroidx/collection/b;
+000004 monitor-enter v0
+000006 iget-object v1, v3, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->d Landroidx/collection/b;
+00000a invoke-virtual v1, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+000010 new-instance v2, Landroidx/collection/b$a;
+000014 invoke-direct v2, v1, Landroidx/collection/b$a;-><init>(Landroidx/collection/b;)V
+00001a invoke-virtual v2, Landroidx/collection/d;->hasNext()Z
+000020 move-result v1
+000022 if-eqz v1, +00eh
+000026 invoke-virtual v2, Landroidx/collection/d;->next()Ljava/lang/Object;
+00002c move-result-object v1
+00002e check-cast v1, Lcom/oplus/melody/btsdk/ota/IUpgradeListener;
+000032 invoke-interface v1, v4, v5, Lcom/oplus/melody/btsdk/ota/IUpgradeListener;->q(I Ljava/lang/String;)V
+000038 goto -fh
+00003a move-exception v4
+00003c goto +3h
+00003e monitor-exit v0
+000040 return-void 
+000042 monitor-exit v0
+000044 throw v4
+
+METHOD b(Ljava/lang/String;)V
+000000 if-nez v3, +00ah
+000004 const-string v3, "UpgradeManager"
+000008 const-string v0, "Address is not valid when cancel upgrade."
+00000c invoke-static v3, v0, LI8/a;->f(Ljava/lang/String; Ljava/lang/String;)V
+000012 return-void 
+000014 const/4 v0, 7
+000016 const/4 v1, -1
+000018 invoke-virtual v2, v0, v1, v3, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->f(I I Ljava/lang/Object;)V
+00001e return-void 
+
+METHOD c(Ljava/lang/String;)Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$a;
+000000 iget-object v0, v1, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->b Ljava/util/concurrent/ConcurrentHashMap;
+000004 invoke-virtual v0, v2, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+00000a move-result-object v2
+00000c check-cast v2, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$a;
+000010 return-object v2
+
+METHOD d()Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$b;
+000000 iget-object v0, v4, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->j Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$b;
+000004 if-nez v0, +02bh
+000008 iget-object v0, v4, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->a Ljava/lang/Object;
+00000c monitor-enter v0
+00000e iget-object v1, v4, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->j Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$b;
+000012 if-nez v1, +020h
+000016 new-instance v1, Landroid/os/HandlerThread;
+00001a const-string v2, "UpgradeManager"
+00001e const/16 v3, 10
+000022 invoke-direct v1, v2, v3, Landroid/os/HandlerThread;-><init>(Ljava/lang/String; I)V
+000028 iput-object v1, v4, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->i Landroid/os/HandlerThread;
+00002c invoke-virtual v1, Ljava/lang/Thread;->start()V
+000032 new-instance v1, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$b;
+000036 iget-object v2, v4, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->i Landroid/os/HandlerThread;
+00003a invoke-virtual v2, Landroid/os/HandlerThread;->getLooper()Landroid/os/Looper;
+000040 move-result-object v2
+000042 invoke-direct v1, v2, v4, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$b;-><init>(Landroid/os/Looper; Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;)V
+000048 iput-object v1, v4, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->j Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$b;
+00004c goto +3h
+00004e move-exception v1
+000050 goto +3h
+000052 monitor-exit v0
+000054 goto +3h
+000056 monitor-exit v0
+000058 throw v1
+00005a iget-object v0, v4, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->j Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$b;
+00005e return-object v0
+
+METHOD e(Ljava/lang/String; Ljava/util/List;)V
+000000 iget-object v0, v2, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->e Landroidx/collection/b;
+000004 if-eqz v4, +016h
+000008 invoke-interface v4, Ljava/util/List;->isEmpty()Z
+00000e move-result v1
+000010 if-eqz v1, +003h
+000014 goto +eh
+000016 invoke-virtual v0, v3, Landroidx/collection/b;->remove(Ljava/lang/Object;)Z
+00001c const/4 v0, 6
+00001e invoke-static v3, v4, Landroid/util/Pair;->create(Ljava/lang/Object; Ljava/lang/Object;)Landroid/util/Pair;
+000024 move-result-object v3
+000026 const/4 v4, -1
+000028 invoke-virtual v2, v0, v4, v3, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->f(I I Ljava/lang/Object;)V
+00002e return-void 
+000030 const-string v4, "UpgradeManager"
+000034 const-string v1, "File information list is empty."
+000038 invoke-static v4, v1, v3, LI8/a;->g(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+00003e const/4 v4, 0
+000040 const/16 v1, 258
+000044 invoke-virtual v2, v4, v1, v3, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->f(I I Ljava/lang/Object;)V
+00004a invoke-virtual v0, v3, Landroidx/collection/b;->add(Ljava/lang/Object;)Z
+000050 invoke-virtual v2, v1, v3, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->a(I Ljava/lang/String;)V
+000056 return-void 
+
+METHOD f(I I Ljava/lang/Object;)V
+000000 invoke-virtual v2, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->d()Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$b;
+000006 move-result-object v0
+000008 if-eqz v0, +00bh
+00000c const/4 v1, -1
+00000e invoke-virtual v0, v3, v4, v1, v5, Landroid/os/Handler;->obtainMessage(I I I Ljava/lang/Object;)Landroid/os/Message;
+000014 move-result-object v3
+000016 invoke-virtual v3, Landroid/os/Message;->sendToTarget()V
+00001c return-void 
+00001e const-string v4, "sendMessage handler is null, what="
+000022 const-string v5, "UpgradeManager"
+000026 invoke-static v3, v4, v5, Lb8/c;->l(I Ljava/lang/String; Ljava/lang/String;)V
+00002c return-void 
+
+METHOD g(Ljava/lang/String; Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$a;)V
+000000 const-string v0, "startUpgradeLocked "
+000004 const-string v1, " upgradeType=0x"
+000008 invoke-static v0, v6, v1, Lbb/c;->d(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Ljava/lang/StringBuilder;
+00000e move-result-object v0
+000010 iget v1, v7, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$a;->d I
+000014 invoke-static v1, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
+00001a move-result-object v1
+00001c invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000022 const-string v1, " deviceType=0x"
+000026 invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+00002c iget v1, v7, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$a;->e I
+000030 invoke-static v1, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
+000036 move-result-object v1
+000038 invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+00003e const-string v1, " file="
+000042 invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000048 iget-object v1, v7, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$a;->f Ljava/lang/String;
+00004c invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000052 invoke-virtual v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+000058 move-result-object v0
+00005a const-string v1, "UpgradeManager"
+00005e invoke-static v1, v0, LI8/a;->e(Ljava/lang/String; Ljava/lang/String;)V
+000064 iget-object v0, v7, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$a;->a Lq8/a;
+000068 if-eqz v0, +017h
+00006c iget v2, v7, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$a;->d I
+000070 iget-object v3, v0, Lq8/a;->b Ljava/lang/Object;
+000074 monitor-enter v3
+000076 iput v2, v0, Lq8/a;->i I
+00007a iget-object v0, v0, Lq8/a;->c Lq8/c;
+00007e if-eqz v0, +008h
+000082 invoke-virtual v0, v2, Lq8/c;->m(I)Ljava/util/concurrent/CompletableFuture;
+000088 goto +3h
+00008a move-exception v6
+00008c goto +3h
+00008e monitor-exit v3
+000090 goto +3h
+000092 monitor-exit v3
+000094 throw v6
+000096 iget v0, v7, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$a;->e I
+00009a iget-object v2, v5, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->b Ljava/util/concurrent/ConcurrentHashMap;
+00009e const/4 v3, 4
+0000a0 const/4 v4, 1
+0000a2 if-ne v0, v3, +030h
+0000a6 new-instance v0, Ljava/io/File;
+0000aa iget-object v3, v7, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$a;->f Ljava/lang/String;
+0000ae invoke-direct v0, v3, Ljava/io/File;-><init>(Ljava/lang/String;)V
+0000b4 invoke-virtual v0, Ljava/io/File;->exists()Z
+0000ba move-result v3
+0000bc if-nez v3, +00dh
+0000c0 new-instance v0, Lcom/oplus/melody/common/addon/a;
+0000c4 const/16 v2, 28
+0000c8 invoke-direct v0, v7, v2, Lcom/oplus/melody/common/addon/a;-><init>(Ljava/lang/Object; I)V
+0000ce invoke-static v1, v0, v6, LI8/a;->d(Ljava/lang/String; Ljava/util/function/Supplier; Ljava/lang/String;)V
+0000d4 return-void 
+0000d6 invoke-virtual v2, v6, v7, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;
+0000dc iget v7, v7, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$a;->e I
+0000e0 new-instance v1, Ljava/util/ArrayList;
+0000e4 invoke-direct v1, v4, Ljava/util/ArrayList;-><init>(I)V
+0000ea new-instance v2, Lj8/d;
+0000ee invoke-direct v2, v7, v0, Lj8/d;-><init>(I Ljava/io/File;)V
+0000f4 invoke-virtual v1, v2, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+0000fa invoke-virtual v5, v6, v1, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->e(Ljava/lang/String; Ljava/util/List;)V
+000100 return-void 
+000102 invoke-virtual v2, v6, v7, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;
+000108 invoke-virtual v5, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->d()Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$b;
+00010e move-result-object v0
+000110 if-eqz v0, +00ch
+000114 iget-object v6, v7, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$a;->a Lq8/a;
+000118 invoke-virtual v0, v4, v6, Landroid/os/Handler;->obtainMessage(I Ljava/lang/Object;)Landroid/os/Message;
+00011e move-result-object v6
+000120 invoke-virtual v6, Landroid/os/Message;->sendToTarget()V
+000126 return-void 
+000128 const-string v7, "startUpgradeLocked handler is null"
+00012c invoke-static v1, v7, v6, LI8/a;->g(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+000132 return-void 

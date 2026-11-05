@@ -1,0 +1,38 @@
+[
+  {
+    "id" : 48,
+    "kind" : "device",
+    "name" : "DELL D2720DS",
+    "running_somewhere" : 0
+  },
+  {
+    "id" : 98,
+    "kind" : "device",
+    "name" : "OPPO Enco Free4",
+    "running_somewhere" : 0
+  },
+  {
+    "id" : 92,
+    "kind" : "device",
+    "name" : "OPPO Enco Free4",
+    "running_somewhere" : 1
+  },
+  {
+    "id" : 86,
+    "kind" : "device",
+    "name" : "Mac mini扬声器",
+    "running_somewhere" : 0
+  },
+  {
+    "id" : 131,
+    "input_running" : 0,
+    "kind" : "process",
+    "output_running" : 1,
+    "pid" : 3670
+  },
+  {
+    "connected" : true,
+    "kind" : "target_bluetooth",
+    "name" : "OPPO Enco Free4"
+  }
+]

@@ -1,0 +1,244 @@
+
+METHOD <init>(Lq8/c;)V
+000000 iput-object v1, v0, Lq8/c$c;->b Lq8/c;
+000004 const-string v1, "DefaultState"
+000008 invoke-direct v0, v1, Lq8/c$a;-><init>(Ljava/lang/String;)V
+00000e return-void 
+
+METHOD a()V
+000000 return-void 
+
+METHOD b()V
+000000 return-void 
+
+METHOD c(Landroid/os/Message;)Z
+000000 const/4 v0, 2
+000002 const/4 v1, 0
+000004 const/4 v2, 1
+000006 iget-object v3, v14, Lq8/c$c;->b Lq8/c;
+00000a invoke-static v3, v15, v14, Lq8/c;->h(Lq8/c; Landroid/os/Message; Lq8/c$a;)V
+000010 iget v4, v15, Landroid/os/Message;->what I
+000014 iget-object v5, v3, Lq8/c;->h Lq8/c$b;
+000018 const v6, 16777225
+00001e const-string v7, "UpgradeStateMachine"
+000022 packed-switch v4, +00001b3h
+000028 const/16 v8, 260
+00002c const v9, 33554434
+000032 packed-switch v4, +00001c1h
+000038 const/4 v10, 4
+00003a const/4 v11, 0
+00003c packed-switch v4, +00001d2h
+000042 iget-object v12, v3, Lq8/c;->j Ljava/lang/String;
+000046 const/4 v13, 5
+000048 packed-switch v4, +00001d4h
+00004e packed-switch v4, +00001ebh
+000054 return v1
+000056 invoke-virtual v3, v6, v13, LH8/c;->e(I I)V
+00005c invoke-virtual v3, v5, LH8/c;->g(LH8/a;)V
+000062 return v2
+000064 iget-object v4, v3, Lq8/c;->w LM8/N;
+000068 iget v15, v15, Landroid/os/Message;->arg1 I
+00006c sget-object v5, Lh8/a$a;->a Lh8/a;
+000070 invoke-virtual v5, v12, Lh8/a;->a(Ljava/lang/String;)Lcom/oplus/melody/common/data/WhitelistConfigDTO;
+000076 move-result-object v5
+000078 if-eqz v5, +018h
+00007c invoke-virtual v5, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->getFunction()Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+000082 move-result-object v6
+000084 if-eqz v6, +012h
+000088 invoke-virtual v5, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->getFunction()Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+00008e move-result-object v5
+000090 invoke-virtual v5, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->getUpgradeMtu()I
+000096 move-result v5
+000098 invoke-static v5, v1, Lcom/oplus/melody/common/util/T;->e(I Z)Z
+00009e move-result v5
+0000a0 if-eqz v5, +004h
+0000a4 move v5, v2
+0000a6 goto +2h
+0000a8 move v5, v1
+0000aa new-instance v6, Lk9/a;
+0000ae invoke-direct v6, v0, v5, Lk9/a;-><init>(I Z)V
+0000b4 invoke-static v7, v6, v12, LI8/a;->d(Ljava/lang/String; Ljava/util/function/Supplier; Ljava/lang/String;)V
+0000ba if-eqz v5, +01bh
+0000be int-to-byte v15, v15
+0000c0 new-array v0, v2, [B
+0000c4 aput-byte v15, v0, v1
+0000c8 const/16 v15, 779
+0000cc invoke-static v3, v15, v0, v1, Lq8/c;->l(Lq8/c; I [B I)Z
+0000d2 move-result v15
+0000d4 if-nez v15, +159h
+0000d8 if-eqz v4, +157h
+0000dc const-string v15, "Failed to send CMD_UPGRADE_GET_MTU_REQ"
+0000e0 invoke-static v1, v15, Lcom/oplus/melody/common/helper/MelodyException;->e(I Ljava/lang/String;)Lcom/oplus/melody/common/helper/MelodyException;
+0000e6 move-result-object v15
+0000e8 invoke-virtual v4, v15, LM8/N;->completeExceptionally(Ljava/lang/Throwable;)Z
+0000ee return v2
+0000f0 if-eqz v4, +14bh
+0000f4 invoke-virtual v4, v11, LM8/N;->complete(Ljava/lang/Object;)Z
+0000fa return v2
+0000fc iget v15, v15, Landroid/os/Message;->arg1 I
+000100 iget-object v0, v3, Lq8/c;->o Lj8/d;
+000104 iget-object v4, v3, Lq8/c;->v LM8/N;
+000108 if-eqz v0, +029h
+00010c iget-object v0, v0, Lj8/d;->d Lsd/b;
+000110 invoke-interface v0, Lsd/b;->getValue()Ljava/lang/Object;
+000116 move-result-object v0
+000118 check-cast v0, Ljava/lang/Number;
+00011c invoke-virtual v0, Ljava/lang/Number;->intValue()I
+000122 move-result v0
+000124 if-lt v0, v2, +01bh
+000128 int-to-byte v15, v15
+00012a new-array v0, v2, [B
+00012e aput-byte v15, v0, v1
+000132 const/16 v15, 778
+000136 invoke-static v3, v15, v0, v1, Lq8/c;->l(Lq8/c; I [B I)Z
+00013c move-result v15
+00013e if-nez v15, +124h
+000142 if-eqz v4, +122h
+000146 const-string v15, "Failed to send CMD_UPGRADE_SWITCH_REQ"
+00014a invoke-static v1, v15, Lcom/oplus/melody/common/helper/MelodyException;->e(I Ljava/lang/String;)Lcom/oplus/melody/common/helper/MelodyException;
+000150 move-result-object v15
+000152 invoke-virtual v4, v15, LM8/N;->completeExceptionally(Ljava/lang/Throwable;)Z
+000158 return v2
+00015a if-eqz v4, +116h
+00015e invoke-virtual v4, v11, LM8/N;->complete(Ljava/lang/Object;)Z
+000164 return v2
+000166 sget-object v15, Lq8/c;->y [B
+00016a const/16 v0, 775
+00016e invoke-static v3, v0, v15, v9, Lq8/c;->l(Lq8/c; I [B I)Z
+000174 move-result v15
+000176 if-nez v15, +108h
+00017a const-string v15, "Failed to cancel upgrade, switch to complete state."
+00017e invoke-static v7, v15, v12, LI8/a;->b(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+000184 invoke-virtual v3, v6, v8, LH8/c;->e(I I)V
+00018a invoke-virtual v3, v5, LH8/c;->g(LH8/a;)V
+000190 return v2
+000192 iget-object v15, v3, Lq8/c;->o Lj8/d;
+000196 iget-object v15, v15, Lj8/d;->d Lsd/b;
+00019a invoke-interface v15, Lsd/b;->getValue()Ljava/lang/Object;
+0001a0 move-result-object v15
+0001a2 check-cast v15, Ljava/lang/Number;
+0001a6 invoke-virtual v15, Ljava/lang/Number;->intValue()I
+0001ac move-result v15
+0001ae if-ge v15, v2, +020h
+0001b2 new-array v15, v13, [B
+0001b6 iget-object v0, v3, Lq8/c;->o Lj8/d;
+0001ba iget-object v0, v0, Lj8/d;->f Lsd/b;
+0001be invoke-interface v0, Lsd/b;->getValue()Ljava/lang/Object;
+0001c4 move-result-object v0
+0001c6 check-cast v0, [B
+0001ca array-length v4, v0
+0001cc invoke-static v4, v10, Ljava/lang/Math;->min(I I)I
+0001d2 move-result v4
+0001d4 array-length v5, v0
+0001d6 sub-int/2addr v5, v4
+0001d8 invoke-static v0, v5, v15, v1, v4, Ljava/lang/System;->arraycopy(Ljava/lang/Object; I Ljava/lang/Object; I I)V
+0001de iget-object v0, v3, Lq8/c;->o Lj8/d;
+0001e2 iget v0, v0, Lj8/d;->b I
+0001e6 int-to-byte v0, v0
+0001e8 aput-byte v0, v15, v10
+0001ec goto +12h
+0001ee const/4 v15, 6
+0001f0 new-array v15, v15, [B
+0001f4 iget-object v0, v3, Lq8/c;->o Lj8/d;
+0001f8 iget v1, v0, Lj8/d;->b I
+0001fc int-to-byte v1, v1
+0001fe aput-byte v1, v15, v10
+000202 invoke-virtual v0, Lj8/d;->b()I
+000208 move-result v0
+00020a int-to-byte v0, v0
+00020c aput-byte v0, v15, v13
+000210 const/16 v0, 768
+000214 const v1, 33554433
+00021a invoke-static v3, v0, v15, v1, Lq8/c;->l(Lq8/c; I [B I)Z
+000220 iget-object v15, v3, Lq8/c;->d Lq8/c$d;
+000224 invoke-virtual v3, v15, LH8/c;->g(LH8/a;)V
+00022a return v2
+00022c iget-object v15, v15, Landroid/os/Message;->obj Ljava/lang/Object;
+000230 check-cast v15, Lo8/a;
+000234 invoke-static v3, v15, v1, Lq8/c;->j(Lq8/c; Lo8/a; I)Z
+00023a move-result v4
+00023c if-eqz v4, +045h
+000240 iget-object v4, v3, Lq8/c;->w LM8/N;
+000244 if-eqz v4, +03bh
+000248 iget-object v15, v15, Lo8/a;->d [B
+00024c if-eqz v15, +01dh
+000250 array-length v5, v15
+000252 if-lt v5, v10, +01ah
+000256 aget-byte v5, v15, v1
+00025a if-nez v5, +016h
+00025e aget-byte v5, v15, v2
+000262 iget-object v3, v3, Lq8/c;->o Lj8/d;
+000266 iget v3, v3, Lj8/d;->b I
+00026a if-ne v5, v3, +00eh
+00026e invoke-static v15, v0, v0, v2, LZ4/e;->n([B I I Z)I
+000274 move-result v15
+000276 invoke-static v15, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+00027c move-result-object v15
+00027e invoke-virtual v4, v15, LM8/N;->complete(Ljava/lang/Object;)Z
+000284 return v2
+000286 new-instance v0, Ljava/lang/StringBuilder;
+00028a const-string v3, "OTA获取MTU异常, data="
+00028e invoke-direct v0, v3, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+000294 invoke-static v15, LZb/a;->g([B)Ljava/lang/String;
+00029a move-result-object v15
+00029c invoke-virtual v0, v15, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0002a2 invoke-virtual v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+0002a8 move-result-object v15
+0002aa invoke-static v1, v15, Lcom/oplus/melody/common/helper/MelodyException;->e(I Ljava/lang/String;)Lcom/oplus/melody/common/helper/MelodyException;
+0002b0 move-result-object v15
+0002b2 invoke-virtual v4, v15, LM8/N;->completeExceptionally(Ljava/lang/Throwable;)Z
+0002b8 return v2
+0002ba const-string v15, "Receive CMD_UPGRADE_GET_MTU_CFM future is null"
+0002be invoke-static v7, v15, LI8/a;->l(Ljava/lang/String; Ljava/lang/String;)V
+0002c4 return v2
+0002c6 const-string v15, "Receive CMD_UPGRADE_GET_MTU_CFM twice!!"
+0002ca invoke-static v7, v15, LI8/a;->l(Ljava/lang/String; Ljava/lang/String;)V
+0002d0 return v2
+0002d2 iget-object v15, v15, Landroid/os/Message;->obj Ljava/lang/Object;
+0002d6 check-cast v15, Lo8/a;
+0002da invoke-static v3, v15, v1, Lq8/c;->j(Lq8/c; Lo8/a; I)Z
+0002e0 move-result v15
+0002e2 if-eqz v15, +010h
+0002e6 iget-object v15, v3, Lq8/c;->v LM8/N;
+0002ea if-eqz v15, +006h
+0002ee invoke-virtual v15, v11, LM8/N;->complete(Ljava/lang/Object;)Z
+0002f4 return v2
+0002f6 const-string v15, "Receive CMD_UPGRADE_SWITCH_CFM future is null"
+0002fa invoke-static v7, v15, LI8/a;->l(Ljava/lang/String; Ljava/lang/String;)V
+000300 return v2
+000302 const-string v15, "Receive CMD_UPGRADE_SWITCH_CFM twice!!"
+000306 invoke-static v7, v15, LI8/a;->l(Ljava/lang/String; Ljava/lang/String;)V
+00030c return v2
+00030e iget-object v15, v15, Landroid/os/Message;->obj Ljava/lang/Object;
+000312 check-cast v15, Lo8/a;
+000316 invoke-static v3, v15, v9, Lq8/c;->j(Lq8/c; Lo8/a; I)Z
+00031c move-result v15
+00031e if-nez v15, +008h
+000322 const-string v15, "Receive CMD_UPGRADE_ABORT_CFM twice!!"
+000326 invoke-static v7, v15, LI8/a;->l(Ljava/lang/String; Ljava/lang/String;)V
+00032c return v2
+00032e invoke-virtual v3, v6, v8, LH8/c;->e(I I)V
+000334 invoke-virtual v3, v5, LH8/c;->g(LH8/a;)V
+00033a return v2
+00033c iget-object v15, v15, Landroid/os/Message;->obj Ljava/lang/Object;
+000340 check-cast v15, Lo8/a;
+000344 invoke-static v3, v15, Lq8/c;->k(Lq8/c; Lo8/a;)V
+00034a iget-object v15, v15, Lo8/a;->d [B
+00034e array-length v0, v15
+000350 if-ge v0, v2, +00eh
+000354 const-string v15, "The error indication data length is not valid"
+000358 invoke-static v7, v15, LI8/a;->f(Ljava/lang/String; Ljava/lang/String;)V
+00035e invoke-virtual v3, v6, v2, LH8/c;->e(I I)V
+000364 invoke-virtual v3, v5, LH8/c;->g(LH8/a;)V
+00036a return v2
+00036c aget-byte v15, v15, v1
+000370 const-string v0, "The error indication code is "
+000374 invoke-static v15, v0, v7, Lb8/c;->l(I Ljava/lang/String; Ljava/lang/String;)V
+00037a invoke-virtual v3, v6, v15, LH8/c;->e(I I)V
+000380 invoke-virtual v3, v5, LH8/c;->g(LH8/a;)V
+000386 return v2
+000388 packed-switch-payload 300 301 302 303 304 305 306 307 308
+0003b4 packed-switch-payload 8300 8301 8302 8303 8304 8305 8306 8307 8308
+0003e0 packed-switch-payload 830a 830b
+0003f0 packed-switch-payload 1000001 1000002 1000003 1000004 1000005 1000006 1000007 1000008 1000009 100000a 100000b
+000424 packed-switch-payload 2000001 2000002 2000003 2000004 2000005 2000006 2000007 2000008

@@ -1,0 +1,148 @@
+
+METHOD <init>(Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;)V
+000000 invoke-direct v6, Lcom/oplus/melody/common/data/a;-><init>()V
+000006 invoke-virtual v7, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->isSupportSpp()Z
+00000c move-result v0
+00000e iput-boolean v0, v6, Lva/a;->mIsSpp Z
+000012 invoke-virtual v7, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getProductType()Ljava/lang/String;
+000018 move-result-object v1
+00001a iput-object v1, v6, Lva/a;->mEarphoneType Ljava/lang/String;
+00001e invoke-virtual v7, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->isVersionListReceived()Z
+000024 move-result v1
+000026 iput-boolean v1, v6, Lva/a;->mVersionReceived Z
+00002a invoke-virtual v7, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getDeviceVersionList()Ljava/util/List;
+000030 move-result-object v1
+000032 if-nez v1, +004h
+000036 sget-object v1, Ljava/util/Collections;->EMPTY_LIST Ljava/util/List;
+00003a iput-object v1, v6, Lva/a;->mDeviceVersionList Ljava/util/List;
+00003e invoke-virtual v7, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getHeadsetVersionList()Ljava/util/List;
+000044 move-result-object v1
+000046 if-nez v1, +004h
+00004a sget-object v1, Ljava/util/Collections;->EMPTY_LIST Ljava/util/List;
+00004e iput-object v1, v6, Lva/a;->mHeadsetVersionList Ljava/util/List;
+000052 invoke-virtual v7, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getProductId()Ljava/lang/String;
+000058 move-result-object v1
+00005a iput-object v1, v6, Lva/a;->mProductId Ljava/lang/String;
+00005e invoke-virtual v7, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getMacAddress()Ljava/lang/String;
+000064 move-result-object v1
+000066 iput-object v1, v6, Lva/a;->mMacAddress Ljava/lang/String;
+00006a invoke-virtual v7, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getConnectionState()I
+000070 move-result v1
+000072 const/4 v2, 2
+000074 const/4 v3, 0
+000076 const/4 v4, 1
+000078 if-ne v1, v2, +004h
+00007c move v1, v4
+00007e goto +2h
+000080 move v1, v3
+000082 iput-boolean v1, v6, Lva/a;->mConnected Z
+000086 invoke-virtual v7, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getAutoOTASwitch()I
+00008c move-result v1
+00008e const/4 v2, -1
+000090 if-ne v1, v2, +004h
+000094 move v1, v4
+000096 goto +2h
+000098 move v1, v3
+00009a iput-boolean v1, v6, Lva/a;->mAutoOTASwitchUnknown Z
+00009e invoke-static v7, Lcom/oplus/melody/model/repository/earphone/T;->o(Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;)Z
+0000a4 move-result v1
+0000a6 iput-boolean v1, v6, Lva/a;->mAutoOTASwitchOn Z
+0000aa invoke-static LA9/c;->f()LA9/c;
+0000b0 move-result-object v1
+0000b2 invoke-virtual v7, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getProductId()Ljava/lang/String;
+0000b8 move-result-object v2
+0000ba invoke-virtual v7, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getName()Ljava/lang/String;
+0000c0 move-result-object v5
+0000c2 invoke-virtual v1, v2, v5, LA9/c;->c(Ljava/lang/String; Ljava/lang/String;)Lcom/oplus/melody/common/data/WhitelistConfigDTO;
+0000c8 move-result-object v1
+0000ca if-eqz v1, +01bh
+0000ce invoke-virtual v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->getFunction()Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+0000d4 move-result-object v2
+0000d6 if-eqz v2, +015h
+0000da invoke-virtual v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->getFunction()Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+0000e0 move-result-object v2
+0000e2 invoke-virtual v2, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->getMinOtaBattery()I
+0000e8 move-result v2
+0000ea if-lez v2, +00bh
+0000ee invoke-virtual v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->getFunction()Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+0000f4 move-result-object v2
+0000f6 invoke-virtual v2, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->getMinOtaBattery()I
+0000fc move-result v2
+0000fe goto +3h
+000100 const/16 v2, 30
+000104 invoke-static v1, Lcom/oplus/melody/common/util/T;->k(Lcom/oplus/melody/common/data/WhitelistConfigDTO;)Z
+00010a move-result v1
+00010c if-eqz v1, +013h
+000110 if-eqz v0, +007h
+000114 invoke-virtual v7, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getLeftBattery()I
+00011a move-result v7
+00011c goto +5h
+00011e invoke-virtual v7, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getHeadsetLeftBattery()I
+000124 move-result v7
+000126 if-ge v7, v2, +003h
+00012a move v3, v4
+00012c iput-boolean v3, v6, Lva/a;->mOtaBatteryLow Z
+000130 return-void 
+000132 if-eqz v0, +012h
+000136 invoke-virtual v7, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getLeftBattery()I
+00013c move-result v0
+00013e if-lt v0, v2, +008h
+000142 invoke-virtual v7, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getRightBattery()I
+000148 move-result v7
+00014a if-ge v7, v2, +003h
+00014e move v3, v4
+000150 iput-boolean v3, v6, Lva/a;->mOtaBatteryLow Z
+000154 return-void 
+000156 invoke-virtual v7, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getHeadsetLeftBattery()I
+00015c move-result v0
+00015e if-lt v0, v2, +008h
+000162 invoke-virtual v7, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getHeadsetRightBattery()I
+000168 move-result v7
+00016a if-ge v7, v2, +003h
+00016e move v3, v4
+000170 iput-boolean v3, v6, Lva/a;->mOtaBatteryLow Z
+000174 return-void 
+
+METHOD getDeviceVersionList()Ljava/util/List;
+000000 iget-object v0, v1, Lva/a;->mDeviceVersionList Ljava/util/List;
+000004 return-object v0
+
+METHOD getEarphoneType()Ljava/lang/String;
+000000 iget-object v0, v1, Lva/a;->mEarphoneType Ljava/lang/String;
+000004 return-object v0
+
+METHOD getHeadsetVersionList()Ljava/util/List;
+000000 iget-object v0, v1, Lva/a;->mHeadsetVersionList Ljava/util/List;
+000004 return-object v0
+
+METHOD getIsSpp()Z
+000000 iget-boolean v0, v1, Lva/a;->mIsSpp Z
+000004 return v0
+
+METHOD getMacAddress()Ljava/lang/String;
+000000 iget-object v0, v1, Lva/a;->mMacAddress Ljava/lang/String;
+000004 return-object v0
+
+METHOD getProductId()Ljava/lang/String;
+000000 iget-object v0, v1, Lva/a;->mProductId Ljava/lang/String;
+000004 return-object v0
+
+METHOD isAutoOTASwitchUnknown()Z
+000000 iget-boolean v0, v1, Lva/a;->mAutoOTASwitchUnknown Z
+000004 return v0
+
+METHOD isConnected()Z
+000000 iget-boolean v0, v1, Lva/a;->mConnected Z
+000004 return v0
+
+METHOD isOtaAutoCheckOn()Z
+000000 iget-boolean v0, v1, Lva/a;->mAutoOTASwitchOn Z
+000004 return v0
+
+METHOD isOtaBatteryLow()Z
+000000 iget-boolean v0, v1, Lva/a;->mOtaBatteryLow Z
+000004 return v0
+
+METHOD isVersionReceived()Z
+000000 iget-boolean v0, v1, Lva/a;->mVersionReceived Z
+000004 return v0

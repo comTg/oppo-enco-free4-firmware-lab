@@ -1,0 +1,17 @@
+
+METHOD createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
+000000 const-string v0, "parcel"
+000004 invoke-static v4, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a new-instance v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EntryStrModify;
+00000e invoke-virtual v4, Landroid/os/Parcel;->readInt()I
+000014 move-result v1
+000016 invoke-virtual v4, Landroid/os/Parcel;->readInt()I
+00001c move-result v2
+00001e invoke-virtual v4, Landroid/os/Parcel;->readInt()I
+000024 move-result v4
+000026 invoke-direct v0, v1, v2, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EntryStrModify;-><init>(I I I)V
+00002c return-object v0
+
+METHOD newArray(I)[Ljava/lang/Object;
+000000 new-array v1, v1, [Lcom/oplus/melody/common/data/WhitelistConfigDTO$EntryStrModify;
+000004 return-object v1

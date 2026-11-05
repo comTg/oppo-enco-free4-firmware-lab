@@ -1,0 +1,28 @@
+{
+  "source_kind": "researcher_forum_post",
+  "researcher": "PerezChilli",
+  "post_url": "https://4pda.to/forum/index.php?showtopic=1106685&view=findpost&p=141151329",
+  "comparison_post_url": "https://4pda.to/forum/index.php?showtopic=1106685&view=findpost&p=141159663",
+  "candidate_url": "https://4pda.to/forum/dl/post/34656638/OnePlus_Buds_4_Flasher_138-aligned-debugSigned.apk.zip",
+  "candidate_filename": "OnePlus_Buds_4_Flasher_138-aligned-debugSigned.apk.zip",
+  "listed_size": "14.2 MB",
+  "listed_size_is_verified": false,
+  "publication": "2026-01-01, edited 2026-01-02",
+  "post_verified_in_chrome": true,
+  "current_browser_identity": "guest",
+  "download_attempt": "Locator file download timed out; direct navigation to the exact observed attachment URL displayed the site's 404 information-not-found page.",
+  "downloaded": false,
+  "bytes": null,
+  "sha256": null,
+  "firmware_metadata": null,
+  "researcher_claims": [
+    "The modified APK substitutes the firmwareInfo server JSON response; its DEX should therefore contain the selected firmware URL.",
+    "The comparison post claims the Buds 4, Free4 and Free4 Dynaudio 138 files have the same SHA256, but does not disclose the actual digest.",
+    "The comparison post lists version 138 build date as Sep 9 2025 15:37:10."
+  ],
+  "claims_are_not_package_verification": true,
+  "firmware_source_url_known": false,
+  "random_cdn_paths_requested": false,
+  "apk_executed": false,
+  "device_commands_sent": false
+}

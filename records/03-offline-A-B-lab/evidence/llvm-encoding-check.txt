@@ -1,0 +1,5 @@
+	.code	16
+	.p2align	1
+	movw	r0, #1500                       @ encoding: [0x40,0xf2,0xdc,0x50]
+	mov.w	r0, #500                        @ encoding: [0x4f,0xf4,0xfa,0x70]
+	nop                                     @ encoding: [0x00,0xbf]

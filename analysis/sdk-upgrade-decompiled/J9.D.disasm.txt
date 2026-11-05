@@ -1,0 +1,131 @@
+
+METHOD a(Ljava/lang/String; Lcom/oplus/melody/common/data/WhitelistConfigDTO;)Z
+000000 if-nez v5, +004h
+000004 goto/16 +06eh
+000008 const-string v0, "pall"
+00000c sget-object v1, Lcom/oplus/melody/common/util/u;->d Ljava/lang/String;
+000010 invoke-virtual v0, v1, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+000016 move-result v0
+000018 if-nez v0, +003h
+00001c goto +62h
+00001e invoke-static Lcom/oplus/melody/common/util/u;->l()Z
+000024 move-result v0
+000026 if-eqz v0, +032h
+00002a invoke-virtual v5, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->getFunction()Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+000030 move-result-object v0
+000032 if-eqz v0, +00bh
+000036 invoke-virtual v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->getFirmwareTrack()I
+00003c move-result v0
+00003e invoke-static v0, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+000044 move-result-object v0
+000046 goto +2h
+000048 const/4 v0, 0
+00004a invoke-virtual v5, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->getName()Ljava/lang/String;
+000050 move-result-object v1
+000052 new-instance v2, Ljava/lang/StringBuilder;
+000056 const-string v3, "supportTrack, cmd: "
+00005a invoke-direct v2, v3, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+000060 invoke-virtual v2, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000066 const-string v3, ", firmwareTrack: "
+00006a invoke-virtual v2, v3, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000070 invoke-virtual v2, v0, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+000076 const-string v0, ", name: "
+00007a invoke-virtual v2, v0, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000080 const-string v0, "FirmwareTrackHelper"
+000084 invoke-static v2, v1, v0, LA/b;->i(Ljava/lang/StringBuilder; Ljava/lang/String; Ljava/lang/String;)V
+00008a const-string v0, "wakeup"
+00008e invoke-static v0, v4, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence; Ljava/lang/CharSequence;)Z
+000094 move-result v0
+000096 if-nez v0, +025h
+00009a const-string v0, "mds"
+00009e invoke-static v0, v4, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence; Ljava/lang/CharSequence;)Z
+0000a4 move-result v0
+0000a6 if-nez v0, +01dh
+0000aa const-string v0, "factory_reset"
+0000ae invoke-static v0, v4, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence; Ljava/lang/CharSequence;)Z
+0000b4 move-result v4
+0000b6 if-eqz v4, +003h
+0000ba goto +13h
+0000bc invoke-virtual v5, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->getFunction()Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+0000c2 move-result-object v4
+0000c4 const/4 v5, 0
+0000c6 if-eqz v4, +007h
+0000ca invoke-virtual v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->getFirmwareTrack()I
+0000d0 move-result v4
+0000d2 goto +2h
+0000d4 move v4, v5
+0000d6 invoke-static v4, v5, Lcom/oplus/melody/common/util/T;->e(I Z)Z
+0000dc move-result v4
+0000de return v4
+0000e0 const/4 v4, 1
+0000e2 return v4
+
+METHOD b(Ljava/lang/String; LFd/l;)V
+000000 new-instance v0, Lcom/oplus/melody/track/track/Track;
+000004 const-string v1, "10610002"
+000008 invoke-direct v0, v3, v1, Lcom/oplus/melody/track/track/Track;-><init>(Ljava/lang/String; Ljava/lang/String;)V
+00000e invoke-static Ljava/util/concurrent/ForkJoinPool;->commonPool()Ljava/util/concurrent/ForkJoinPool;
+000014 move-result-object v3
+000016 new-instance v1, LAa/i;
+00001a const/4 v2, 3
+00001c invoke-direct v1, v2, v4, v0, LAa/i;-><init>(I Ljava/lang/Object; Ljava/lang/Object;)V
+000022 invoke-interface v3, v1, Ljava/util/concurrent/Executor;->execute(Ljava/lang/Runnable;)V
+000028 return-void 
+
+METHOD c(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; I I Ljava/lang/String; Ljava/lang/String; Lcom/oplus/melody/common/data/WhitelistConfigDTO;)V
+000000 invoke-static v8, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+000006 move-result v0
+000008 const-string v1, "FirmwareTrackHelper"
+00000c if-nez v0, +028h
+000010 invoke-static/range v8 ... v9, LL9/a;->d(Ljava/lang/String; Ljava/lang/String;)Z
+000016 move-result v0
+000018 if-nez v0, +003h
+00001c goto +20h
+00001e const/4 v0, 0
+000020 invoke-static v0, v15, LJ9/D;->a(Ljava/lang/String; Lcom/oplus/melody/common/data/WhitelistConfigDTO;)Z
+000026 move-result v0
+000028 if-nez v0, +008h
+00002c const-string v0, "trackFirmwareConnectDevices, supportTrack: false, return, earbudsId: "
+000030 invoke-static v0, v8, v1, LA9/a;->h(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+000036 return-void 
+000038 new-instance v0, LJ9/A;
+00003c move-object v5, v8
+00003e move-object v6, v9
+000040 move-object v7, v10
+000042 move v3, v11
+000044 move v4, v12
+000046 move-object v1, v13
+000048 move-object v2, v14
+00004a invoke-direct/range v0 ... v7, LJ9/A;-><init>(Ljava/lang/String; Ljava/lang/String; I I Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+000050 const-string v1, "firmware_connect_devices"
+000054 invoke-static v1, v0, LJ9/D;->b(Ljava/lang/String; LFd/l;)V
+00005a return-void 
+00005c const-string v0, "trackFirmwareConnectDevices, someone is null, earbudsId: "
+000060 invoke-static v0, v8, v1, LA9/a;->h(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+000066 return-void 
+
+METHOD d(I I I I Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+000000 invoke-static v13, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+000006 move-result v0
+000008 if-nez v0, +008h
+00000c invoke-static v13, v14, LL9/a;->d(Ljava/lang/String; Ljava/lang/String;)Z
+000012 move-result v0
+000014 if-nez v0, +004h
+000018 move-object v6, v13
+00001a goto +13h
+00001c new-instance v1, LJ9/B;
+000020 move v2, v9
+000022 move v3, v10
+000024 move v5, v11
+000026 move v4, v12
+000028 move-object v6, v13
+00002a move-object v7, v14
+00002c move-object v8, v15
+00002e invoke-direct/range v1 ... v8, LJ9/B;-><init>(I I I I Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+000034 const-string v9, "firmware_touch_click"
+000038 invoke-static v9, v1, LJ9/D;->b(Ljava/lang/String; LFd/l;)V
+00003e return-void 
+000040 const-string v9, "trackFirmwareTouchClick, someone is null, earbudsId: "
+000044 const-string v10, "FirmwareTrackHelper"
+000048 invoke-static v9, v6, v10, LA9/a;->h(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+00004e return-void 

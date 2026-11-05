@@ -1,0 +1,9 @@
+{
+  "operation" : "speaker",
+  "saved" : {
+    "default_output" : "88-92-CC-E5-A3-C9:output",
+    "system_output" : "88-92-CC-E5-A3-C9:output",
+    "temporary_speaker_uid" : "BuiltInSpeakerDevice"
+  },
+  "speaker_id" : 86
+}

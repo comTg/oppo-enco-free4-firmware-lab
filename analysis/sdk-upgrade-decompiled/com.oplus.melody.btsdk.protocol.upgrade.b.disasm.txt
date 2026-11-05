@@ -1,0 +1,102 @@
+
+METHOD <init>(Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager; Lj8/b;)V
+000000 invoke-direct v0, Ljava/lang/Object;-><init>()V
+000006 iput-object v1, v0, Lcom/oplus/melody/btsdk/protocol/upgrade/b;->b Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;
+00000a iput-object v2, v0, Lcom/oplus/melody/btsdk/protocol/upgrade/b;->a Lj8/b;
+00000e return-void 
+
+METHOD a(Ljava/lang/String; Ljava/util/List;)V
+000000 iget-object v0, v10, Lcom/oplus/melody/btsdk/protocol/upgrade/b;->b Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;
+000004 const/16 v1, 257
+000008 const/4 v2, 0
+00000a const-string v3, "UpgradeManager"
+00000e if-eqz v12, +0b2h
+000012 invoke-interface v12, Ljava/util/List;->isEmpty()Z
+000018 move-result v4
+00001a if-eqz v4, +004h
+00001e goto/16 +0aah
+000022 invoke-virtual v0, v11, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->c(Ljava/lang/String;)Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$a;
+000028 move-result-object v4
+00002a if-nez v4, +00bh
+00002e const-string v12, "Can't find the item when check battery"
+000032 invoke-static v3, v12, v11, LI8/a;->m(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+000038 invoke-virtual v0, v2, v1, v11, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->f(I I Ljava/lang/Object;)V
+00003e return-void 
+000040 sget-object v1, Lh8/a$a;->a Lh8/a;
+000044 invoke-virtual v1, v11, Lh8/a;->a(Ljava/lang/String;)Lcom/oplus/melody/common/data/WhitelistConfigDTO;
+00004a move-result-object v1
+00004c if-eqz v1, +02bh
+000050 invoke-virtual v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->getFunction()Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+000056 move-result-object v1
+000058 if-eqz v1, +025h
+00005c invoke-virtual v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->getMinOtaBattery()I
+000062 move-result v1
+000064 sget-object v5, LI8/a;->a Lcom/oplus/melody/common/util/u$a;
+000068 invoke-static Lcom/oplus/melody/common/util/u;->l()Z
+00006e move-result v5
+000070 if-eqz v5, +01bh
+000074 const-string v5, "minOtaBattery:"
+000078 const-string v6, " mac="
+00007c invoke-static v1, v5, v6, LVa/b;->l(I Ljava/lang/String; Ljava/lang/String;)Ljava/lang/StringBuilder;
+000082 move-result-object v5
+000084 invoke-static v11, Lcom/oplus/melody/common/util/u;->r(Ljava/lang/String;)Ljava/lang/String;
+00008a move-result-object v6
+00008c invoke-virtual v5, v6, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000092 invoke-virtual v5, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+000098 move-result-object v5
+00009a invoke-static v3, v5, LI8/a;->a(Ljava/lang/String; Ljava/lang/String;)V
+0000a0 goto +3h
+0000a2 const/16 v1, 30
+0000a6 new-instance v5, Landroidx/collection/b;
+0000aa iget-object v6, v4, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$a;->c Ljava/util/Set;
+0000ae invoke-direct v5, v6, Landroidx/collection/b;-><init>(Ljava/util/Collection;)V
+0000b4 invoke-interface v12, Ljava/util/List;->iterator()Ljava/util/Iterator;
+0000ba move-result-object v12
+0000bc invoke-interface v12, Ljava/util/Iterator;->hasNext()Z
+0000c2 move-result v6
+0000c4 if-eqz v6, +038h
+0000c8 invoke-interface v12, Ljava/util/Iterator;->next()Ljava/lang/Object;
+0000ce move-result-object v6
+0000d0 check-cast v6, Lcom/oplus/melody/btsdk/api/data/BatteryInfo;
+0000d4 iget v7, v6, Lcom/oplus/melody/btsdk/api/data/BatteryInfo;->mLevel I
+0000d8 if-ge v7, v1, -00eh
+0000dc iget v7, v6, Lcom/oplus/melody/btsdk/api/data/BatteryInfo;->mDeviceType I
+0000e0 invoke-static v7, Lb0/c;->u(I)I
+0000e6 move-result v7
+0000e8 invoke-static v7, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+0000ee move-result-object v8
+0000f0 invoke-virtual v5, v8, Landroidx/collection/b;->remove(Ljava/lang/Object;)Z
+0000f6 move-result v8
+0000f8 if-eqz v8, -01eh
+0000fc new-instance v8, Ljava/lang/StringBuilder;
+000100 const-string v9, "checkBatteryLevel "
+000104 invoke-direct v8, v9, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+00010a iget v6, v6, Lcom/oplus/melody/btsdk/api/data/BatteryInfo;->mLevel I
+00010e invoke-virtual v8, v6, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+000114 const-string v6, " remove "
+000118 invoke-virtual v8, v6, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+00011e invoke-virtual v8, v7, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+000124 invoke-virtual v8, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+00012a move-result-object v6
+00012c invoke-static v3, v6, v11, LI8/a;->m(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+000132 goto -3bh
+000134 invoke-static v5, Ljava/util/Collections;->unmodifiableSet(Ljava/util/Set;)Ljava/util/Set;
+00013a move-result-object v12
+00013c iput-object v12, v4, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$a;->c Ljava/util/Set;
+000140 invoke-interface v12, Ljava/util/Set;->isEmpty()Z
+000146 move-result v12
+000148 if-eqz v12, +00dh
+00014c const-string v12, "No device is valid after check battery."
+000150 invoke-static v3, v12, LI8/a;->l(Ljava/lang/String; Ljava/lang/String;)V
+000156 const/16 v12, 16
+00015a invoke-virtual v0, v2, v12, v11, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->f(I I Ljava/lang/Object;)V
+000160 return-void 
+000162 iget-object v11, v10, Lcom/oplus/melody/btsdk/protocol/upgrade/b;->a Lj8/b;
+000166 const/4 v12, 4
+000168 const/4 v1, 1
+00016a invoke-virtual v0, v12, v1, v11, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->f(I I Ljava/lang/Object;)V
+000170 return-void 
+000172 const-string v12, "No valid battery information."
+000176 invoke-static v3, v12, LI8/a;->f(Ljava/lang/String; Ljava/lang/String;)V
+00017c invoke-virtual v0, v2, v1, v11, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;->f(I I Ljava/lang/Object;)V
+000182 return-void 

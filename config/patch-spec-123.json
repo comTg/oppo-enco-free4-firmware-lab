@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "status": "OFFLINE_EXPERIMENT_SPEC_ONLY_NOT_VALIDATED_FOR_DEVICE",
+  "input": {
+    "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/firmware123-program.bin",
+    "program_bytes": 2327508,
+    "program_sha256": "6b4b4a616f2b39ec2ce24640bd969009a54b8d61a2bd69d08e7fa715fb92bb69",
+    "original_ota_sha256": "d734479e28d6a7cb040dd3e464c778debd5833fc28ea313f28b228ca1db14197",
+    "pid": "068C10",
+    "software_version": "123",
+    "code_base_hex": "0x2c018000"
+  },
+  "edits": [
+    {
+      "id": "specified_mode_initial_timer_500",
+      "address": 739163852,
+      "expected_hex": "40f2dc50",
+      "replacement_hex": "4ff4fa70",
+      "effect": "Change the ordinary specified-mode initial apply timer from 1500 to 500 ticks (static tick frequency1000Hz).",
+      "scope": "Normal specified-mode path from app_manage_enter_anc_mode; does not change the separate cycle/status-change1500-tick site.",
+      "raw_offset": 868044,
+      "raw_offset_hex": "0xd3ecc",
+      "address_hex": "0x2c0ebecc",
+      "before_disassembly": "movw r0, #0x5dc",
+      "after_disassembly": "mov.w r0, #0x1f4",
+      "before_updates_flags": false,
+      "after_updates_flags": false
+    },
+    {
+      "id": "anc_prompt_gate_no_retry_7_12",
+      "address": 739161372,
+      "expected_hex": "80b1",
+      "replacement_hex": "00bf",
+      "effect": "Remove only the CBZ retry branch after the prompt remaining-data predicate for current promptIDs7/12; fall through to the original application path.",
+      "scope": "Shared ANC apply timer callback. Retains promptID0x33 handling; may also affect wear/state-triggered use of this callback when prompt7/12 is active.",
+      "raw_offset": 865564,
+      "raw_offset_hex": "0xd351c",
+      "address_hex": "0x2c0eb51c",
+      "before_disassembly": "cbz r0, #0x2c0eb540",
+      "after_disassembly": "nop ",
+      "before_updates_flags": false,
+      "after_updates_flags": false
+    },
+    {
+      "id": "cycle_status_initial_timer_500",
+      "address": 739161892,
+      "expected_hex": "40f2dc50",
+      "replacement_hex": "4ff4fa70",
+      "effect": "Change the separate ordinary cycle/status-change initial apply timer from1500 to500 ticks.",
+      "scope": "app_manage_anc_status_change path; associated with cycling/state control, but every physical gesture caller has not been dynamically verified.",
+      "raw_offset": 866084,
+      "raw_offset_hex": "0xd3724",
+      "address_hex": "0x2c0eb724",
+      "before_disassembly": "movw r0, #0x5dc",
+      "after_disassembly": "mov.w r0, #0x1f4",
+      "before_updates_flags": false,
+      "after_updates_flags": false
+    }
+  ],
+  "variants": [
+    {
+      "id": "candidate_A_both_timers_500_prompt_gate_preserved",
+      "edits": [
+        "specified_mode_initial_timer_500",
+        "cycle_status_initial_timer_500"
+      ],
+      "purpose": "Shorten both identified ordinary specified-mode and cycle/status-change initial timers to500ms; keep every existing prompt predicate/retry. Prompt retries can absorb some or all of the shortened interval.",
+      "static_checks": {
+        "same_image_length": true,
+        "changed_only_approved_instruction_spans": true,
+        "protected_function_and_state_regions_unchanged": true,
+        "changed_byte_count": 8,
+        "note": "In-memory verification only; no image file was emitted, CRCs were not updated, and no OTA was repacked."
+      }
+    },
+    {
+      "id": "candidate_B_both_timers_500_prompt_7_12_decoupled",
+      "edits": [
+        "specified_mode_initial_timer_500",
+        "cycle_status_initial_timer_500",
+        "anc_prompt_gate_no_retry_7_12"
+      ],
+      "purpose": "CandidateA plus only the prompt7/12 CBZ-to-NOP edit. Retain promptID0x33 retry branch, original apply/state cleanup/TWS call paths and ANC coefficient/gain transitions. Acoustic overlap and runtime behavior remain unverified.",
+      "static_checks": {
+        "same_image_length": true,
+        "changed_only_approved_instruction_spans": true,
+        "protected_function_and_state_regions_unchanged": true,
+        "changed_byte_count": 10,
+        "note": "In-memory verification only; no image file was emitted, CRCs were not updated, and no OTA was repacked."
+      }
+    }
+  ],
+  "protected_regions": {
+    "anc_switch_mode_impl": {
+      "start_raw": "0xed6fc",
+      "end_raw_exclusive": "0xee07c",
+      "sha256": "e5f514d987ad3932f725ddfe9e3a152d1468e387f925fc44e0342cb7f8b8fe23"
+    },
+    "app_anc_fadein": {
+      "start_raw": "0xef048",
+      "end_raw_exclusive": "0xef100",
+      "sha256": "14bc38992ab2908632e44df5447027f381ce59b833d60b268d9208a37fd610b5"
+    },
+    "app_anc_fadeout": {
+      "start_raw": "0xef11c",
+      "end_raw_exclusive": "0xef1c0",
+      "sha256": "63e44a41bbc4bbea36458c868d0041b6fe2ead769d2769390c54a106a5467638"
+    },
+    "anc_apply_body_and_state_cleanup": {
+      "start_raw": "0xd351e",
+      "end_raw_exclusive": "0xd353e",
+      "sha256": "c11135eb82509fb5e2379b15480ca1e536cee15dd28c085d36419d7b497ce13a"
+    },
+    "max_prompt_0x33_retry_path": {
+      "start_raw": "0xd3564",
+      "end_raw_exclusive": "0xd3576",
+      "sha256": "68cf243cf33ebe375aa3831c9e4454342671ae8b18505c804a2817b855617c9c"
+    }
+  },
+  "limitations": [
+    "Not applicable to138; no matching138 program was examined.",
+    "No dynamic timing, sound-quality, click/pop, stability, battery, TWS, wear-state, recovery, signature, or OTA-acceptance validation.",
+    "The shared callback edit also changes behavior of other callers when prompt7/12 is active.",
+    "The command acknowledgement precedes these operations and does not prove acoustic completion.",
+    "All final CRC/hash/length updates and any repacking must be independently verified; checksum correctness does not establish installability."
+  ]
+}

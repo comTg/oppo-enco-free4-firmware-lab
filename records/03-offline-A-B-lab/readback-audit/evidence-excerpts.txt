@@ -1,0 +1,1237 @@
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/model/net/data/DevicePictureInfoDO.java:15-32
+   15 public final /* data */ class DevicePictureInfoDO extends com.oplus.melody.common.data.a implements Parcelable {
+   16     public static final Parcelable.Creator<DevicePictureInfoDO> CREATOR = new a();
+   17     private final String boxImage;
+   18     private final String boxImageInfo;
+   19     private final int color;
+   20     private final String connectedImage;
+   21     private final String connectedImageInfo;
+   22     private final String leftEarImage;
+   23     private final String leftEarImageInfo;
+   24     private final String listImage;
+   25     private final String listImageInfo;
+   26     private final String productId;
+   27     private final String rightEarImage;
+   28     private final String rightEarImageInfo;
+   29     private final String unconnectedImage;
+   30     private final String unconnectedImageInfo;
+   31     private final String upgradeImage;
+   32     private final String upgradeImageInfo;
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/model/net/data/DevicePictureInfoDO.java:82-89
+   82     /* JADX INFO: renamed from: component15, reason: from getter */
+   83     public final String getUpgradeImage() {
+   84         return this.upgradeImage;
+   85     }
+   86 
+   87     /* JADX INFO: renamed from: component16, reason: from getter */
+   88     public final String getUpgradeImageInfo() {
+   89         return this.upgradeImageInfo;
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/model/net/data/DevicePictureInfoDO.java:197-202
+  197     public final String getUpgradeImage() {
+  198         return this.upgradeImage;
+  199     }
+  200 
+  201     public final String getUpgradeImageInfo() {
+  202         return this.upgradeImageInfo;
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/model/net/data/DevicePictureInfoDO.java:215-242
+  215         dest.writeString(this.leftEarImageInfo);
+  216         dest.writeString(this.listImage);
+  217         dest.writeString(this.listImageInfo);
+  218         dest.writeString(this.rightEarImage);
+  219         dest.writeString(this.rightEarImageInfo);
+  220         dest.writeString(this.unconnectedImage);
+  221         dest.writeString(this.unconnectedImageInfo);
+  222         dest.writeString(this.upgradeImage);
+  223         dest.writeString(this.upgradeImageInfo);
+  224     }
+  225 
+  226     public DevicePictureInfoDO(String str, int i10, String str2, String str3, String str4, String str5, String str6, String str7, String str8, String str9, String str10, String str11, String str12, String str13, String str14, String str15) {
+  227         this.productId = str;
+  228         this.color = i10;
+  229         this.boxImage = str2;
+  230         this.boxImageInfo = str3;
+  231         this.connectedImage = str4;
+  232         this.connectedImageInfo = str5;
+  233         this.leftEarImage = str6;
+  234         this.leftEarImageInfo = str7;
+  235         this.listImage = str8;
+  236         this.listImageInfo = str9;
+  237         this.rightEarImage = str10;
+  238         this.rightEarImageInfo = str11;
+  239         this.unconnectedImage = str12;
+  240         this.unconnectedImageInfo = str13;
+  241         this.upgradeImage = str14;
+  242         this.upgradeImageInfo = str15;
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/model/net/C.java:199-221
+  199 
+  200     @Override // com.oplus.melody.model.net.m
+  201     public final CompletableFuture e(int i10, String str, String str2) {
+  202         androidx.collection.a aVarP = p();
+  203         ArrayList arrayList = new ArrayList();
+  204         androidx.collection.a aVar = new androidx.collection.a();
+  205         if (!TextUtils.isEmpty(str)) {
+  206             aVar.put("productId", str.toUpperCase());
+  207         }
+  208         aVar.put("language", str2);
+  209         aVar.put("color", Integer.toString(i10));
+  210         arrayList.add(aVar);
+  211         aVarP.put("imageInfoList", arrayList);
+  212         return r().thenCompose((Function<? super E, ? extends CompletionStage<U>>) new r(this, aVarP, 0));
+  213     }
+  214 
+  215     @Override // com.oplus.melody.model.net.m
+  216     public final CompletableFuture<String> f(String str, String str2, String str3, String str4, String str5, String str6) {
+  217         androidx.collection.a aVarP = p();
+  218         aVarP.put("productId", str2);
+  219         aVarP.put("language", str6);
+  220         aVarP.put("softwareVersion", str4);
+  221         aVarP.put("macAddress", C0740n.j(str));
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/model/net/r.java:25-43
+   25     @Override // java.util.function.Function
+   26     public final Object apply(Object obj) {
+   27         E e5 = (E) obj;
+   28         switch (this.f18995a) {
+   29             case 0:
+   30                 C c4 = this.f18996b;
+   31                 c4.getClass();
+   32                 Objects.requireNonNull(e5);
+   33                 return c4.o(this.f18997c, new u(e5, 2));
+   34             case 1:
+   35                 C c10 = this.f18996b;
+   36                 c10.getClass();
+   37                 Objects.requireNonNull(e5);
+   38                 return c10.o(this.f18997c, new u(e5, 0));
+   39             default:
+   40                 C c11 = this.f18996b;
+   41                 c11.getClass();
+   42                 Objects.requireNonNull(e5);
+   43                 return c11.o(this.f18997c, new t(e5, 4));
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/model/net/u.java:21-38
+   21     @Override // java.util.function.BiFunction
+   22     public final Object apply(Object obj, Object obj2) {
+   23         Map<String, String> map = (Map) obj;
+   24         String str = (String) obj2;
+   25         switch (this.f19003a) {
+   26             case 0:
+   27                 return this.f19004b.a(map, str);
+   28             case 1:
+   29                 return this.f19004b.j(map, str);
+   30             case 2:
+   31                 return this.f19004b.f(map, str);
+   32             default:
+   33                 return this.f19004b.d(map, str);
+   34         }
+   35     }
+   36 }
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/model/net/E.java:24-27
+   24 
+   25     @Ce.o("v1/earphone/firmwareImage")
+   26     CompletableFuture<String> f(@Ce.j Map<String, String> map, @Ce.a String str);
+   27 
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/model/net/m.java:34-39
+   34 
+   35     /* JADX INFO: compiled from: SmartHomeIotCallHelper.java */
+   36     public static final class b extends C0760d<List<DevicePictureInfoDO>> {
+   37         private b() {
+   38         }
+   39     }
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/btsdk/multidevice/HeadsetCoreService.java:2568-2591
+ 2568     public final void h1(int i10, int i11, String str, String str2, IUpgradeListener iUpgradeListener) {
+ 2569         StringBuilder sbK = Va.b.k(i10, i11, "startUpgrade upgradeType=", " deviceType=", " file=");
+ 2570         sbK.append(str2);
+ 2571         sbK.append(" mac=");
+ 2572         sbK.append(str);
+ 2573         I8.a.e("HeadsetCoreService", sbK.toString());
+ 2574         UpgradeManager upgradeManager = this.mUpgradeManager;
+ 2575         upgradeManager.getClass();
+ 2576         UpgradeManager.a aVar = new UpgradeManager.a();
+ 2577         aVar.f = str2;
+ 2578         aVar.f18536b = iUpgradeListener;
+ 2579         aVar.f18538d = i10;
+ 2580         aVar.f18539e = i11;
+ 2581         aVar.f18541h = new G4.b(upgradeManager.f, str2);
+ 2582         upgradeManager.f18528c.put(str, aVar);
+ 2583         UpgradeManager.b bVarD = upgradeManager.d();
+ 2584         if (bVarD == null) {
+ 2585             I8.a.g("UpgradeManager", "startUpgrade handler is null", str);
+ 2586         } else {
+ 2587             bVarD.removeMessages(9, str);
+ 2588             bVarD.obtainMessage(9, str).sendToTarget();
+ 2589         }
+ 2590     }
+ 2591 
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/btsdk/multidevice/HeadsetCoreService.java:2945-3031
+ 2945                     p154l8.b bVar = this.mDebugCommandManager;
+ 2946                     bVar.getClass();
+ 2947                     if (str != null) {
+ 2948                         ?? r11 = bVar.f24924c;
+ 2949                         switch (i17) {
+ 2950                             case 3841:
+ 2951                                 if (bArr.length > 0) {
+ 2952                                     ByteBuffer byteBufferWrap = ByteBuffer.wrap(bArr);
+ 2953                                     byte b24 = byteBufferWrap.get();
+ 2954                                     int length = bArr.length - 1;
+ 2955                                     byte[] bArr2 = new byte[length];
+ 2956                                     byteBufferWrap.get(bArr2);
+ 2957                                     DebugDataInfo debugDataInfo = new DebugDataInfo();
+ 2958                                     debugDataInfo.setType(b24);
+ 2959                                     debugDataInfo.setDataLength(length);
+ 2960                                     debugDataInfo.setData(bArr2);
+ 2961                                     r11.obtainMessage(42, 0, 0, debugDataInfo).sendToTarget();
+ 2962                                     int i21 = bVar.f24926e + length;
+ 2963                                     bVar.f24926e = i21;
+ 2964                                     bVar.f += length;
+ 2965                                     if (i21 >= 8192) {
+ 2966                                         bVar.f24922a.getClass();
+ 2967                                         bVar.f24923b.u0(str, p195o8.b.b(aVar, new byte[]{0}));
+ 2968                                         I8.a.l("DebugCommandManager", "handleRecvDebugData, response packet ok, pkgLen: " + length + ", curLen: " + bVar.f24926e + ", curTotalLen: " + bVar.f + ", totalLen: " + bVar.f24927g);
+ 2969                                         bVar.f24926e = 0;
+ 2970                                     }
+ 2971                                 } else {
+ 2972                                     I8.a.f("DebugCommandManager", "handleRecvDebugData, The length is invalid when receive debug data.");
+ 2973                                 }
+ 2974                                 break;
+ 2975                             case 3842:
+ 2976                                 if (bArr.length <= 0) {
+ 2977                                     I8.a.f("DebugCommandManager", "handleRecvDebugStop, The length is invalid when receive debug stop.");
+ 2978                                 } else if (bArr[0] == 1) {
+ 2979                                     DebugDataInfo debugDataInfo2 = new DebugDataInfo();
+ 2980                                     I8.a.c("DebugCommandManager", new com.oplus.melody.common.addon.a(bVar, 22));
+ 2981                                     r11.obtainMessage(43, 0, 0, debugDataInfo2).sendToTarget();
+ 2982                                     bVar.f24926e = 0;
+ 2983                                     bVar.f = 0;
+ 2984                                 } else {
+ 2985                                     I8.a.f("DebugCommandManager", "handleRecvDebugStop, type is not 1 or buffer is empty.");
+ 2986                                 }
+ 2987                                 break;
+ 2988                             case 3845:
+ 2989                                 if (bArr.length >= 2) {
+ 2990                                     int i22 = bArr[0] & 255;
+ 2991                                     DebugFeatureInfo debugFeatureInfo = new DebugFeatureInfo();
+ 2992                                     debugFeatureInfo.setAddress(str);
+ 2993                                     debugFeatureInfo.setType(i22);
+ 2994                                     int i23 = bArr[1] & 255;
+ 2995                                     if (bArr.length >= (i23 * 2) + 2 && i23 != 0) {
+ 2996                                         ArrayList arrayList2 = new ArrayList(i23);
+ 2997                                         int i24 = 2;
+ 2998                                         int i25 = 0;
+ 2999                                         while (i25 < i23) {
+ 3000                                             arrayList2.add(new DebugModuleInfo(i24, bArr));
+ 3001                                             i24 += 2;
+ 3002                                             i25++;
+ 3003                                             i14 = i14;
+ 3004                                         }
+ 3005                                         debugFeatureInfo.setDebugModuleList(arrayList2);
+ 3006                                         I8.a.c("DebugCommandManager", new com.oplus.melody.btsdk.protocol.commands.l(debugFeatureInfo, 21));
+ 3007                                         r11.obtainMessage(71, 0, 0, debugFeatureInfo).sendToTarget();
+ 3008                                     } else {
+ 3009                                         StringBuilder sbL = Va.b.l(i23, "handleRecvDebugFeatureInfo length not valid. number: ", ", length: ");
+ 3010                                         sbL.append(bArr.length);
+ 3011                                         I8.a.l("DebugCommandManager", sbL.toString());
+ 3012                                     }
+ 3013                                 } else {
+ 3014                                     I8.a.f("DebugCommandManager", "handleRecvDebugFeatureInfo, The length of data is not valid.");
+ 3015                                 }
+ 3016                                 break;
+ 3017                             case 36608:
+ 3018                                 if (bArr.length <= 0) {
+ 3019                                     V9.T.i(new StringBuilder("handleRecvSwitchDebug, Length invalid or debug off when receive debug switch. len: "), bArr.length, "DebugCommandManager");
+ 3020                                 } else {
+ 3021                                     int iJ = com.oplus.melody.btsdk.protocol.commands.c.j(bArr);
+ 3022                                     DebugDataInfo debugDataInfo3 = new DebugDataInfo();
+ 3023                                     debugDataInfo3.setStatus(iJ);
+ 3024                                     if (bArr.length >= 5) {
+ 3025                                         int iN = Z4.e.n(bArr, 1, 4, true);
+ 3026                                         debugDataInfo3.setDataLength(iN);
+ 3027                                         bVar.f24927g = iN;
+ 3028                                     }
+ 3029                                     I8.a.c("DebugCommandManager", new p154l8.a(debugDataInfo3, i15));
+ 3030                                     r11.obtainMessage(41, 0, 0, debugDataInfo3).sendToTarget();
+ 3031                                     bVar.f24926e = 0;
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/btsdk/multidevice/HeadsetCoreService.java:3034-3050
+ 3034                                 break;
+ 3035                             case 36611:
+ 3036                                 int iJ2 = com.oplus.melody.btsdk.protocol.commands.c.j(bArr);
+ 3037                                 if (iJ2 != 0) {
+ 3038                                     I8.a.f("DebugCommandManager", "handleRecvDiagnosticResult error. status: " + iJ2 + ", " + aVar);
+ 3039                                 } else if (bArr.length <= 1) {
+ 3040                                     I8.a.f("DebugCommandManager", "handleRecvDiagnosticResult, The length is invalid when receive diagnostic.");
+ 3041                                 } else {
+ 3042                                     String str2 = new String(bArr, 1, bArr.length - 1, StandardCharsets.UTF_8);
+ 3043                                     DiagnosisJsonDataInfo diagnosisJsonDataInfo = new DiagnosisJsonDataInfo();
+ 3044                                     diagnosisJsonDataInfo.setAddress(str);
+ 3045                                     diagnosisJsonDataInfo.setJsonData(str2);
+ 3046                                     I8.a.e("DebugCommandManager", "handleRecvDiagnosticResult, jsonData: ".concat(str2));
+ 3047                                     r11.obtainMessage(50, 0, 0, diagnosisJsonDataInfo).sendToTarget();
+ 3048                                 }
+ 3049                                 break;
+ 3050                             case 36612:
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/btsdk/multidevice/HeadsetCoreService.java:3551-3560
+ 3551     public final void l1(int i10, int i11, int i12, String str) {
+ 3552         p154l8.b bVar = this.mDebugCommandManager;
+ 3553         if (!bVar.f24925d.c(3840, str)) {
+ 3554             I8.a.d("DebugCommandManager", new h(23), str);
+ 3555             return;
+ 3556         }
+ 3557         bVar.f24923b.u0(str, bVar.f24922a.a(str, 3840, new byte[]{(byte) i10, (byte) i11, (byte) i12}));
+ 3558         bVar.f24926e = 0;
+ 3559         bVar.f = 0;
+ 3560     }
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/btsdk/multidevice/HeadsetCoreService.java:3815-3828
+ 3815     public final void t0(String str, String str2) {
+ 3816         p154l8.b bVar = this.mDebugCommandManager;
+ 3817         if (!bVar.f24925d.c(3843, str)) {
+ 3818             I8.a.d("DebugCommandManager", new m(16), str);
+ 3819             return;
+ 3820         }
+ 3821         if (TextUtils.isEmpty(str2) || !str2.contains("\"cmd\":")) {
+ 3822             I8.a.f("DebugCommandManager", "sendDiagnosticCommand， jsonData is empty or wrong, jsonCmd: " + str2);
+ 3823         } else {
+ 3824             byte[] bytes = str2.getBytes(StandardCharsets.UTF_8);
+ 3825             I8.a.c("DebugCommandManager", new X(str2, 12));
+ 3826             bVar.f24923b.u0(str, bVar.f24922a.a(str, 3843, bytes));
+ 3827         }
+ 3828     }
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/btsdk/protocol/upgrade/UpgradeManager.java:760-802
+  760                         listSingletonList = Collections.singletonList(new d(i19, new File(str13)));
+  761                     }
+  762                     upgradeManager.e(str12, listSingletonList);
+  763                     return;
+  764                 case 6:
+  765                     Pair pair2 = (Pair) message.obj;
+  766                     String str20 = (String) pair2.first;
+  767                     a aVarC2 = upgradeManager.c(str20);
+  768                     if (aVarC2 == null) {
+  769                         I8.a.f("UpgradeManager", "Can't find the item when receive check result.");
+  770                         upgradeManager.f(0, 257, str20);
+  771                         return;
+  772                     } else {
+  773                         if (aVarC2.f18535a.f((List) pair2.second, upgradeManager.f18532h)) {
+  774                             return;
+  775                         }
+  776                         I8.a.g("UpgradeManager", "Failed when start upgrade.", str20);
+  777                         upgradeManager.f(0, 257, str20);
+  778                         return;
+  779                     }
+  780                 case 7:
+  781                     String str21 = (String) message.obj;
+  782                     a aVarC3 = upgradeManager.c(str21);
+  783                     if (aVarC3 == null) {
+  784                         I8.a.b("UpgradeManager", "Can't find the item when cancel", str21);
+  785                         return;
+  786                     } else {
+  787                         removeMessages(1, aVarC3.f18535a);
+  788                         aVarC3.f18535a.b();
+  789                         return;
+  790                     }
+  791                 case 8:
+  792                     Pair pair3 = (Pair) message.obj;
+  793                     a aVarC4 = upgradeManager.c((String) pair3.first);
+  794                     if (aVarC4 != null && (aVar = aVarC4.f18535a) != null) {
+  795                         aVar.a((p195o8.a) pair3.second);
+  796                         return;
+  797                     } else {
+  798                         if (aVarC4 == null) {
+  799                             I8.a.m("UpgradeManager", "MSG_RECEIVE_PACKET itemPacket == null", (String) pair3.first);
+  800                             return;
+  801                         }
+  802                         I8.a.m("UpgradeManager", "MSG_RECEIVE_PACKET processor=" + aVarC4.f18535a, (String) pair3.first);
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p131j8/d.java:16-58
+   16 /* JADX INFO: compiled from: UpgradeFileInfo.kt */
+   17 /* JADX INFO: loaded from: classes.dex */
+   18 public final class d {
+   19 
+   20     /* JADX INFO: renamed from: a, reason: collision with root package name */
+   21     public final File f24412a;
+   22 
+   23     /* JADX INFO: renamed from: b, reason: collision with root package name */
+   24     public final int f24413b;
+   25 
+   26     /* JADX INFO: renamed from: c, reason: collision with root package name */
+   27     public final b f24414c;
+   28 
+   29     /* JADX INFO: renamed from: d, reason: collision with root package name */
+   30     public final b f24415d;
+   31 
+   32     /* JADX INFO: renamed from: e, reason: collision with root package name */
+   33     public final b f24416e;
+   34     public final b f;
+   35 
+   36     public d(int i10, File file) {
+   37         i.e(file, "file");
+   38         this.f24412a = file;
+   39         this.f24413b = i10;
+   40         final int i11 = 0;
+   41         this.f24414c = a.a(new Fd.a(this) { // from class: j8.c
+   42 
+   43             /* JADX INFO: renamed from: b, reason: collision with root package name */
+   44             public final /* synthetic */ d f24411b;
+   45 
+   46             {
+   47                 this.f24411b = this;
+   48             }
+   49 
+   50             @Override // Fd.a
+   51             public final Object invoke() {
+   52                 switch (i11) {
+   53                     case 0:
+   54                         return C0742p.e(this.f24411b.f24412a);
+   55                     default:
+   56                         byte[] bArrL = C0740n.l(this.f24411b.f24412a, "MD5");
+   57                         return bArrL == null ? new byte[0] : bArrL;
+   58                 }
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p131j8/d.java:88-112
+   88         if (i10 < 0 || i10 >= b() || (sectionList = ((C0741o) this.f24414c.getValue()).getSectionList()) == null) {
+   89             return null;
+   90         }
+   91         return sectionList.get(i10);
+   92     }
+   93 
+   94     public final int b() {
+   95         return ((Number) this.f24416e.getValue()).intValue();
+   96     }
+   97 
+   98     public final int c() {
+   99         List<C0741o.b> sectionList = ((C0741o) this.f24414c.getValue()).getSectionList();
+  100         if (sectionList == null) {
+  101             sectionList = Collections.EMPTY_LIST;
+  102         }
+  103         Iterator<C0741o.b> it = sectionList.iterator();
+  104         int sizeCompress = 0;
+  105         while (it.hasNext()) {
+  106             sizeCompress += it.next().getSizeCompress();
+  107         }
+  108         return sizeCompress;
+  109     }
+  110 }
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p222q8/a.java:177-186
+  177     @Override // p222q8.b
+  178     public final void a(p195o8.a aVar) {
+  179         synchronized (this.f26375b) {
+  180             c cVar = this.f26376c;
+  181             if (cVar != null) {
+  182                 int i10 = aVar.f25658a;
+  183                 c.HandlerC0023c handlerC0023c = cVar.f1361b;
+  184                 if (handlerC0023c != null) {
+  185                     handlerC0023c.sendMessage(Message.obtain(handlerC0023c, i10, aVar));
+  186                 }
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p222q8/a.java:208-234
+  208     public final boolean c(String str, int i10, p131j8.a aVar) {
+  209         String str2 = this.f24409a;
+  210         DeviceInfoManager deviceInfoManager = this.f26379g;
+  211         if (i10 == 1) {
+  212             DeviceInfo deviceInfoF = deviceInfoManager.f(str2);
+  213             if (deviceInfoF != null) {
+  214                 aVar.a(str, deviceInfoF.getBatteryInfo());
+  215             }
+  216         } else if (i10 == 2) {
+  217             DeviceInfo deviceInfoF2 = deviceInfoManager.f(str2);
+  218             if (deviceInfoF2 != null) {
+  219                 aVar.a(str, deviceInfoF2.getVersionInfo());
+  220                 return true;
+  221             }
+  222         } else {
+  223             if (i10 != 3) {
+  224                 return false;
+  225             }
+  226             DeviceInfo deviceInfoF3 = deviceInfoManager.f(str2);
+  227             if (deviceInfoF3 != null) {
+  228                 aVar.a(str, deviceInfoF3.getUpgradeInfo());
+  229                 return true;
+  230             }
+  231         }
+  232         return true;
+  233     }
+  234 
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p222q8/a.java:249-301
+  249     public final boolean e(d dVar, C0283a c0283a) {
+  250         File file = dVar.f24412a;
+  251         if (file == null || !file.exists()) {
+  252             I8.a.a("HeadSetProcessor", "File is not valid when start upgrade.");
+  253             return false;
+  254         }
+  255         I8.a.e("HeadSetProcessor", "startUpgrade: " + dVar);
+  256         synchronized (this.f26375b) {
+  257             try {
+  258                 if (this.f26376c != null) {
+  259                     I8.a.b("HeadSetProcessor", "Upgrade is going for device", this.f24409a);
+  260                     return false;
+  261                 }
+  262                 if (this.f26377d == null) {
+  263                     HandlerThread handlerThread = new HandlerThread("HeadSetProcessor", 10);
+  264                     this.f26377d = handlerThread;
+  265                     handlerThread.start();
+  266                 }
+  267                 c cVar = new c(this.f26377d.getLooper(), this.f24409a, this.f26378e, c0283a);
+  268                 this.f26376c = cVar;
+  269                 cVar.n(dVar, this.f26381i);
+  270                 return true;
+  271             } catch (Throwable th) {
+  272                 throw th;
+  273             }
+  274         }
+  275     }
+  276 
+  277     public final boolean f(List<d> list, IUpgradeListener iUpgradeListener) {
+  278         this.f26382j = new ArrayList<>();
+  279         for (d dVar : list) {
+  280             File file = dVar.f24412a;
+  281             if (file == null || !file.exists()) {
+  282                 I8.a.a("HeadSetProcessor", "File is not valid when start upgrade.");
+  283             } else {
+  284                 this.f26382j.add(dVar);
+  285                 this.f26383k += (long) dVar.c();
+  286             }
+  287         }
+  288         boolean zIsEmpty = this.f26382j.isEmpty();
+  289         String str = this.f24409a;
+  290         if (zIsEmpty) {
+  291             I8.a.b("HeadSetProcessor", "There's no valid files for device", str);
+  292             return false;
+  293         }
+  294         I8.a.c("HeadSetProcessor", new l(this, 25));
+  295         this.f26386n = false;
+  296         DeviceInfo deviceInfoF = this.f26379g.f(str);
+  297         if (deviceInfoF != null) {
+  298             this.f26380h = deviceInfoF.getUpgradeInfo();
+  299         }
+  300         this.f = new WeakReference<>(iUpgradeListener);
+  301         return e(this.f26382j.get(this.f26382j.size() - 1), this.f26387o);
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p222q8/c.java:124-161
+  124         sparseArray.put(ViewUtils.EDGE_TO_EDGE_FLAGS, "CMD_UPGRADE_SYNC_REQ");
+  125         sparseArray.put(33536, "CMD_UPGRADE_SYNC_CFM");
+  126         sparseArray.put(769, "CMD_UPGRADE_START_REQ");
+  127         sparseArray.put(33537, "CMD_UPGRADE_START_CFM");
+  128         sparseArray.put(770, "CMD_UPGRADE_DATA_REQ");
+  129         sparseArray.put(33538, "CMD_UPGRADE_DATA_CFM");
+  130         sparseArray.put(771, "CMD_UPGRADE_BLOCK_VERIFY_REQ");
+  131         sparseArray.put(33539, "CMD_UPGRADE_BLOCK_VERIFY_CFM");
+  132         sparseArray.put(772, "CMD_UPGRADE_IS_VALIDATION_DONE_REQ");
+  133         sparseArray.put(33540, "CMD_UPGRADE_IS_VALIDATION_DONE_CFM");
+  134         sparseArray.put(773, "CMD_UPGRADE_TRANSFER_COMPLETE_IND");
+  135         sparseArray.put(33541, "CMD_UPGRADE_TRANSFER_COMPLETE_RSP");
+  136         sparseArray.put(774, "CMD_UPGRADE_COMMIT_REQ");
+  137         sparseArray.put(33542, "CMD_UPGRADE_COMMIT_CFM");
+  138         sparseArray.put(775, "CMD_UPGRADE_ABORT_REQ");
+  139         sparseArray.put(33543, "CMD_UPGRADE_ABORT_CFM");
+  140         sparseArray.put(776, "CMD_UPGRADE_ERROR_IND");
+  141         sparseArray.put(33544, "CMD_UPGRADE_ERROR_RSP");
+  142         sparseArray.put(778, "CMD_UPGRADE_SWITCH_REQ");
+  143         sparseArray.put(33546, "CMD_UPGRADE_SWITCH_CFM");
+  144         sparseArray.put(16777217, "CMD_START_UPGRADE");
+  145         sparseArray.put(16777218, "CMD_CANCEL_UPGRADE");
+  146         sparseArray.put(16777219, "CMD_START_REQUEST");
+  147         sparseArray.put(16777220, "CMD_PREPARE_TRANSFER");
+  148         sparseArray.put(16777221, "CMD_DATA_REQUEST");
+  149         sparseArray.put(16777222, "CMD_BLOCK_VERIFY_REQUEST");
+  150         sparseArray.put(16777223, "CMD_VALIDATION_DONE_REQUEST");
+  151         sparseArray.put(16777224, "CMD_UPGRADE_REQUEST");
+  152         sparseArray.put(16777225, "CMD_UPGRADE_FINISH");
+  153         sparseArray.put(16777226, "CMD_UPGRADE_SWITCH");
+  154         sparseArray.put(33554433, "CMD_START_UPGRADE_TIMEOUT");
+  155         sparseArray.put(33554434, "CMD_CANCEL_UPGRADE_TIMEOUT");
+  156         sparseArray.put(33554435, "CMD_START_REQUEST_TIMEOUT");
+  157         sparseArray.put(33554436, "CMD_PREPARE_TRANSFER_TIMEOUT");
+  158         sparseArray.put(33554437, "CMD_DATA_REQUEST_TIMEOUT");
+  159         sparseArray.put(33554438, "CMD_BLOCK_VERIFY_REQUEST_TIMEOUT");
+  160         sparseArray.put(33554439, "CMD_VALIDATION_DONE_REQUEST_TIMEOUT");
+  161         sparseArray.put(33554440, "CMD_UPGRADE_REQUEST_TIMEOUT");
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p222q8/c.java:223-281
+  223     /* JADX WARN: Code duplicated, block: B:17:0x0055  */
+  224     public static boolean j(c cVar, p195o8.a aVar, int i10) {
+  225         boolean z6;
+  226         WhitelistConfigDTO.Function function;
+  227         SparseArray<p195o8.a> sparseArray = cVar.f26400m;
+  228         int iIndexOfKey = sparseArray.indexOfKey(aVar.a());
+  229         if (iIndexOfKey < 0) {
+  230             I8.a.l("UpgradeStateMachine", "onCfmReceivedFromDevice NOT_FOUND 0x" + Integer.toHexString(aVar.a()));
+  231             if (cVar.f26408u == null) {
+  232                 WhitelistConfigDTO whitelistConfigDTOA = p105h8.a.C0241a.f23165a.a(cVar.f26397j);
+  233                 if (whitelistConfigDTOA == null || (function = whitelistConfigDTOA.getFunction()) == null) {
+  234                     z6 = false;
+  235                 } else {
+  236                     if (T.e(function.getFirmwareCheckCommandId(), whitelistConfigDTOA.getMinVersion() >= 14000000)) {
+  237                         z6 = true;
+  238                     } else {
+  239                         z6 = false;
+  240                     }
+  241                 }
+  242                 cVar.f26408u = Boolean.valueOf(z6);
+  243             }
+  244             if (cVar.f26408u.booleanValue()) {
+  245                 return false;
+  246             }
+  247         } else {
+  248             sparseArray.removeAt(iIndexOfKey);
+  249         }
+  250         u.a aVar2 = I8.a.f1526a;
+  251         if (u.l()) {
+  252             I8.a.a("UpgradeStateMachine", "onCfmReceivedFromDevice 0x" + Integer.toHexString(aVar.a()));
+  253         }
+  254         if (((-16777216) & i10) == 33554432) {
+  255             cVar.c(i10);
+  256         }
+  257         return true;
+  258     }
+  259 
+  260     public static void k(c cVar, p195o8.a aVar) {
+  261         cVar.getClass();
+  262         I8.a.c("UpgradeStateMachine", new p142k8.a(aVar, 2));
+  263         cVar.f26396i.getClass();
+  264         cVar.f26398k.u0(cVar.f26397j, p195o8.b.b(aVar, new byte[]{0}));
+  265     }
+  266 
+  267     public static boolean l(c cVar, int i10, byte[] bArr, int i11) {
+  268         p195o8.b bVar = cVar.f26396i;
+  269         String str = cVar.f26397j;
+  270         p195o8.a aVarA = bVar.a(str, i10, bArr);
+  271         if (!cVar.f26398k.u0(str, aVarA)) {
+  272             I8.a.l("UpgradeStateMachine", "sendCommandToDevice FAILURE 0x" + Integer.toHexString(aVarA.a()));
+  273             return false;
+  274         }
+  275         I8.a.c("UpgradeStateMachine", new p142k8.a(aVarA, 1));
+  276         cVar.f26400m.put(aVarA.a(), aVarA);
+  277         if (((-16777216) & i11) != 33554432) {
+  278             return true;
+  279         }
+  280         cVar.c(i11);
+  281         Message messageObtain = Message.obtain(cVar.f1361b, i11, aVarA.a(), 0);
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p222q8/c.java:468-487
+  468                                     if (!c.j(cVar, aVar2, 0)) {
+  469                                         I8.a.l("UpgradeStateMachine", "Receive CMD_UPGRADE_GET_MTU_CFM twice!!");
+  470                                         return true;
+  471                                     }
+  472                                     N n11 = cVar.f26410w;
+  473                                     if (n11 == null) {
+  474                                         I8.a.l("UpgradeStateMachine", "Receive CMD_UPGRADE_GET_MTU_CFM future is null");
+  475                                         return true;
+  476                                     }
+  477                                     byte[] bArr3 = aVar2.f25661d;
+  478                                     if (bArr3 != null && bArr3.length >= 4 && bArr3[0] == 0 && bArr3[1] == cVar.f26402o.f24413b) {
+  479                                         n11.complete(Integer.valueOf(Z4.e.n(bArr3, 2, 2, true)));
+  480                                         return true;
+  481                                     }
+  482                                     n11.completeExceptionally(MelodyException.e(0, "OTA获取MTU异常, data=" + Zb.a.g(bArr3)));
+  483                                     return true;
+  484                                 default:
+  485                                     String str = cVar.f26397j;
+  486                                     switch (i10) {
+  487                                         case 16777217:
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p222q8/c.java:489-541
+  489                                                 bArr = new byte[5];
+  490                                                 byte[] bArr4 = (byte[]) cVar.f26402o.f.getValue();
+  491                                                 int iMin = Math.min(bArr4.length, 4);
+  492                                                 System.arraycopy(bArr4, bArr4.length - iMin, bArr, 0, iMin);
+  493                                                 bArr[4] = (byte) cVar.f26402o.f24413b;
+  494                                             } else {
+  495                                                 bArr = new byte[6];
+  496                                                 p131j8.d dVar = cVar.f26402o;
+  497                                                 bArr[4] = (byte) dVar.f24413b;
+  498                                                 bArr[5] = (byte) dVar.b();
+  499                                             }
+  500                                             c.l(cVar, ViewUtils.EDGE_TO_EDGE_FLAGS, bArr, 33554433);
+  501                                             cVar.g(cVar.f26392d);
+  502                                             return true;
+  503                                         case 16777218:
+  504                                             if (!c.l(cVar, 775, c.f26390y, 33554434)) {
+  505                                                 I8.a.b("UpgradeStateMachine", "Failed to cancel upgrade, switch to complete state.", str);
+  506                                                 cVar.e(16777225, 260);
+  507                                                 cVar.g(bVar);
+  508                                                 return true;
+  509                                             }
+  510                                             return true;
+  511                                         case 16777219:
+  512                                         case 16777220:
+  513                                         case 16777221:
+  514                                         case 16777222:
+  515                                         case 16777223:
+  516                                         case 16777224:
+  517                                         case 16777225:
+  518                                             return true;
+  519                                         case 16777226:
+  520                                             int i11 = message.arg1;
+  521                                             p131j8.d dVar2 = cVar.f26402o;
+  522                                             N n12 = cVar.f26409v;
+  523                                             if (dVar2 == null || ((Number) dVar2.f24415d.getValue()).intValue() < 1) {
+  524                                                 if (n12 != null) {
+  525                                                     n12.complete(null);
+  526                                                     return true;
+  527                                                 }
+  528                                             } else if (!c.l(cVar, 778, new byte[]{(byte) i11}, 0) && n12 != null) {
+  529                                                 n12.completeExceptionally(MelodyException.e(0, "Failed to send CMD_UPGRADE_SWITCH_REQ"));
+  530                                                 return true;
+  531                                             }
+  532                                             return true;
+  533                                         case 16777227:
+  534                                             N n13 = cVar.f26410w;
+  535                                             int i12 = message.arg1;
+  536                                             WhitelistConfigDTO whitelistConfigDTOA = p105h8.a.C0241a.f23165a.a(str);
+  537                                             boolean z6 = (whitelistConfigDTOA == null || whitelistConfigDTOA.getFunction() == null || !T.e(whitelistConfigDTOA.getFunction().getUpgradeMtu(), false)) ? false : true;
+  538                                             I8.a.d("UpgradeStateMachine", new p143k9.a(2, z6), str);
+  539                                             if (z6) {
+  540                                                 if (!c.l(cVar, 779, new byte[]{(byte) i12}, 0) && n13 != null) {
+  541                                                     n13.completeExceptionally(MelodyException.e(0, "Failed to send CMD_UPGRADE_GET_MTU_REQ"));
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p222q8/c.java:620-661
+  620                 C0741o.b bVarA = cVar.f26402o.a(cVar.f26406s);
+  621                 if (headerInfo == null || bVarA == null) {
+  622                     I8.a.f("UpgradeStateMachine", "Unable to getTransferSectionInfo=" + bVarA + " at " + cVar.f26406s + " header=" + headerInfo);
+  623                     cVar.e(16777225, 4);
+  624                     cVar.g(bVar);
+  625                     return true;
+  626                 }
+  627                 if (u.l()) {
+  628                     I8.a.e("UpgradeStateMachine", "CMD_START_REQUEST " + bVarA.getName() + " at " + cVar.f26406s);
+  629                 }
+  630                 c.i(cVar, 0);
+  631                 int i11 = ((Number) cVar.f26402o.f24415d.getValue()).intValue() >= 1 ? 142 : 6;
+  632                 ByteBuffer byteBufferOrder = ByteBuffer.allocate(i11).order(ByteOrder.LITTLE_ENDIAN);
+  633                 byteBufferOrder.put((byte) cVar.f26402o.f24413b);
+  634                 byteBufferOrder.put((byte) message.arg1);
+  635                 byteBufferOrder.putInt(bVarA.getSizeCompress());
+  636                 if (i11 > byteBufferOrder.position()) {
+  637                     byteBufferOrder.put((byte) headerInfo.getPkgType());
+  638                     byteBufferOrder.putInt(bVarA.getSizeRaw());
+  639                     byteBufferOrder.putInt(bVarA.getId());
+  640                     byteBufferOrder.putInt(headerInfo.getHashId());
+  641                     byte[] hash = bVarA.getHash();
+  642                     if (hash == null || hash.length == 0) {
+  643                         hash = new byte[32];
+  644                     } else if (hash.length != 32) {
+  645                         hash = Arrays.copyOf(hash, 32);
+  646                     }
+  647                     byteBufferOrder.put(hash);
+  648                     byteBufferOrder.put(E.a(3, bVarA.getSoftVersion()));
+  649                     byteBufferOrder.put(E.a(24, bVarA.getBuildTime()));
+  650                     byteBufferOrder.put(E.a(32, bVarA.getName()));
+  651                     byte[] hashCompress = bVarA.getHashCompress();
+  652                     if (hashCompress == null || hashCompress.length == 0) {
+  653                         hashCompress = new byte[32];
+  654                     } else if (hashCompress.length != 32) {
+  655                         hashCompress = Arrays.copyOf(hashCompress, 32);
+  656                     }
+  657                     byteBufferOrder.put(hashCompress);
+  658                 }
+  659                 c.l(cVar, 769, byteBufferOrder.array(), 33554435);
+  660                 cVar.g(cVar.f26393e);
+  661                 return true;
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p222q8/c.java:669-720
+  669             if (bArr.length == 0) {
+  670                 I8.a.f("UpgradeStateMachine", "The length of sync confirm data 0.");
+  671                 cVar.e(16777225, 2);
+  672                 cVar.g(bVar);
+  673                 return true;
+  674             }
+  675             byte b3 = bArr[0];
+  676             if (b3 != 0) {
+  677                 I8.a.f("UpgradeStateMachine", "Sync confirm is not success. status=0x" + Integer.toHexString(b3));
+  678                 cVar.e(16777225, b3);
+  679                 cVar.g(bVar);
+  680                 return true;
+  681             }
+  682             if (bArr.length < 14) {
+  683                 I8.a.f("UpgradeStateMachine", "The length of sync confirm data is not valide.");
+  684                 cVar.e(16777225, 2);
+  685                 cVar.g(bVar);
+  686                 return true;
+  687             }
+  688             int i12 = bArr[1] & 255;
+  689             int i13 = cVar.f26402o.f24413b;
+  690             if (i12 != i13) {
+  691                 I8.a.f("UpgradeStateMachine", "Current " + i13 + " type is not same with the remote :" + i12);
+  692                 cVar.e(16777225, 2);
+  693                 cVar.g(bVar);
+  694                 return true;
+  695             }
+  696             byte b10 = bArr[2];
+  697             if (b10 != 0) {
+  698                 I8.a.a("UpgradeStateMachine", "Resume point is not start, no need check the params.");
+  699                 cVar.e(16777219, b10);
+  700                 return true;
+  701             }
+  702             cVar.f26403p = bArr[3] == 1;
+  703             cVar.f26404q = Z4.e.n(bArr, 4, 4, true);
+  704             int iN = Z4.e.n(bArr, 8, 2, true);
+  705             cVar.f26405r = iN;
+  706             int i14 = cVar.f26407t;
+  707             if (i13 == 3) {
+  708                 i14 = 12388;
+  709             }
+  710             int i15 = i14 - 15;
+  711             int[] iArr = {cVar.f26404q, i15};
+  712             for (int i16 = 0; i16 < 2; i16++) {
+  713                 int i17 = iArr[i16];
+  714                 if (iN > i17) {
+  715                     iN = i17;
+  716                 }
+  717             }
+  718             cVar.f26405r = iN;
+  719             if (u.l()) {
+  720                 StringBuilder sb2 = new StringBuilder("Need block check ");
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p222q8/c.java:817-893
+  817                         I8.a.l("UpgradeStateMachine", "Receive CMD_UPGRADE_START_CFM twice!!");
+  818                         return true;
+  819                     }
+  820                     byte[] bArr = aVar.f25661d;
+  821                     if (bArr.length == 0) {
+  822                         I8.a.f("UpgradeStateMachine", "The length of start confirm data 0.");
+  823                         cVar.e(16777225, 2);
+  824                         cVar.g(bVar);
+  825                         return true;
+  826                     }
+  827                     byte b3 = bArr[0];
+  828                     if (b3 != 0) {
+  829                         p023b8.c.l(b3, "The status code of start confirm is failure, code=", "UpgradeStateMachine");
+  830                         cVar.e(16777225, 1);
+  831                         cVar.g(bVar);
+  832                         return true;
+  833                     }
+  834                     if (bArr.length < 7) {
+  835                         I8.a.f("UpgradeStateMachine", "The data length of start confirm is not valid");
+  836                         cVar.e(16777225, 2);
+  837                         cVar.g(bVar);
+  838                         return true;
+  839                     }
+  840                     byte b10 = bArr[1];
+  841                     byte b11 = bArr[2];
+  842                     if (b11 == 1) {
+  843                         I8.a.a("UpgradeStateMachine", "Resume point PRE_VALIDATE indicate the device need to be validated");
+  844                         cVar.d(16777223);
+  845                         cVar.g(gVar);
+  846                         return true;
+  847                     }
+  848                     f fVar = cVar.f26394g;
+  849                     if (b11 == 2) {
+  850                         I8.a.a("UpgradeStateMachine", "Resume point PRE_UPGRADE indicate the device need to be upgraded.");
+  851                         cVar.d(16777224);
+  852                         cVar.g(fVar);
+  853                         return true;
+  854                     }
+  855                     if (b11 != 3) {
+  856                         if (b11 != 0) {
+  857                             p023b8.c.l(b11, "Could not recognize the resume point value. ", "UpgradeStateMachine");
+  858                             cVar.e(16777225, 2);
+  859                             cVar.g(bVar);
+  860                             return true;
+  861                         }
+  862                         this.f26416c = Z4.e.n(bArr, 3, 4, true);
+  863                         I8.a.l("UpgradeStateMachine", "Resume point START indicate that the file offset is " + this.f26416c);
+  864                         if (this.f26416c >= 0) {
+  865                             cVar.d(16777220);
+  866                             return true;
+  867                         }
+  868                         cVar.e(16777225, 2);
+  869                         cVar.g(bVar);
+  870                         return true;
+  871                     }
+  872                     int i12 = cVar.f26406s + 1;
+  873                     cVar.f26406s = i12;
+  874                     if (i12 < cVar.f26402o.b()) {
+  875                         I8.a.l("UpgradeStateMachine", "Resume point POST_UPGRADE indicate sending next file " + cVar.f26406s);
+  876                         cVar.e(16777219, 0);
+  877                         cVar.g(cVar.f26392d);
+  878                         return true;
+  879                     }
+  880                     if (((Number) cVar.f26402o.f24415d.getValue()).intValue() >= 1) {
+  881                         I8.a.a("UpgradeStateMachine", "Resume point POST_UPGRADE indicate that the device need to be upgraded.");
+  882                         cVar.d(16777224);
+  883                         cVar.g(fVar);
+  884                         return true;
+  885                     }
+  886                     I8.a.a("UpgradeStateMachine", "Resume point POST_UPGRADE indicate that the device has been upgraded.");
+  887                     cVar.e(16777225, 0);
+  888                     cVar.g(bVar);
+  889                     return true;
+  890                 case 33538:
+  891                     p195o8.a aVar2 = (p195o8.a) message.obj;
+  892                     if (!c.j(cVar, aVar2, 33554437)) {
+  893                         I8.a.l("UpgradeStateMachine", "Receive CMD_UPGRADE_DATA_CFM twice!!");
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p222q8/c.java:893-955
+  893                         I8.a.l("UpgradeStateMachine", "Receive CMD_UPGRADE_DATA_CFM twice!!");
+  894                         return true;
+  895                     }
+  896                     byte[] bArr2 = aVar2.f25661d;
+  897                     if (bArr2.length == 0) {
+  898                         StringBuilder sb2 = new StringBuilder("The data length of data confirm is 0, offset = ");
+  899                         sb2.append(this.f26416c);
+  900                         sb2.append(", last size = ");
+  901                         sb2.append(this.f26417d);
+  902                         sb2.append(", total = ");
+  903                         V9.T.i(sb2, this.f, "UpgradeStateMachine");
+  904                         cVar.e(16777225, 2);
+  905                         cVar.g(bVar);
+  906                         return true;
+  907                     }
+  908                     byte b12 = bArr2[0];
+  909                     if (b12 != 0) {
+  910                         StringBuilder sbL = Va.b.l(b12, "Error occured when receiving data confirm. dataCfmStatus=", ", offset = ");
+  911                         sbL.append(this.f26416c);
+  912                         sbL.append(", last size = ");
+  913                         sbL.append(this.f26417d);
+  914                         sbL.append(", total = ");
+  915                         V9.T.i(sbL, this.f, "UpgradeStateMachine");
+  916                         cVar.e(16777225, b12);
+  917                         cVar.g(bVar);
+  918                         return true;
+  919                     }
+  920                     if (bArr2.length != 3) {
+  921                         StringBuilder sb3 = new StringBuilder("The data length of data confirm is not valid, offset = ");
+  922                         sb3.append(this.f26416c);
+  923                         sb3.append(", last size = ");
+  924                         sb3.append(this.f26417d);
+  925                         sb3.append(", total = ");
+  926                         V9.T.i(sb3, this.f, "UpgradeStateMachine");
+  927                         cVar.e(16777225, 2);
+  928                         cVar.g(bVar);
+  929                         return true;
+  930                     }
+  931                     int iN = Z4.e.n(bArr2, 1, 2, true);
+  932                     int i13 = this.f26416c + this.f26417d;
+  933                     this.f26416c = i13;
+  934                     this.f26417d = 0;
+  935                     c.i(cVar, i13);
+  936                     int i14 = this.f26416c;
+  937                     int i15 = this.f26417d;
+  938                     boolean z6 = i14 + i15 == this.f;
+  939                     if (z6 && i15 == cVar.f26405r) {
+  940                         I8.a.a("UpgradeStateMachine", "Success receive the data, need send empty request.");
+  941                         long j10 = iN;
+  942                         H8.c.HandlerC0023c handlerC0023c = cVar.f1361b;
+  943                         if (handlerC0023c != null) {
+  944                             handlerC0023c.sendMessageDelayed(Message.obtain(handlerC0023c, 16777221), j10);
+  945                             return true;
+  946                         }
+  947                     } else {
+  948                         if (cVar.f26403p && (this.f26420h == cVar.f26404q || z6)) {
+  949                             cVar.d(16777222);
+  950                             return true;
+  951                         }
+  952                         if (z6) {
+  953                             cVar.d(16777223);
+  954                             cVar.g(gVar);
+  955                             return true;
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p222q8/c.java:968-1007
+  968                         I8.a.l("UpgradeStateMachine", "Receive CMD_UPGRADE_BLOCK_VERIFY_CFM twice!!");
+  969                         return true;
+  970                     }
+  971                     byte[] bArr3 = aVar3.f25661d;
+  972                     if (bArr3.length == 0) {
+  973                         I8.a.f("UpgradeStateMachine", "The length of block verify confirm is 0");
+  974                         cVar.e(16777225, 2);
+  975                         cVar.g(bVar);
+  976                         return true;
+  977                     }
+  978                     byte b13 = bArr3[0];
+  979                     I8.a.c("UpgradeStateMachine", new n(this, b13, 13));
+  980                     if (b13 == 19 || b13 == 17) {
+  981                         int i16 = this.f26422j;
+  982                         this.f26422j = i16 + 1;
+  983                         if (i16 < 3) {
+  984                             int iN2 = b13 == 19 ? 5 <= bArr3.length ? Z4.e.n(bArr3, 1, 4, true) : -1 : this.f26416c - this.f26420h;
+  985                             if (u.l()) {
+  986                                 I8.a.a("UpgradeStateMachine", "processMessage: 0x" + Integer.toHexString(b13) + " resend offset=" + iN2 + " total=" + this.f);
+  987                             }
+  988                             if (iN2 >= 0 && iN2 < this.f) {
+  989                                 try {
+  990                                     this.f26415b.seek(this.f26418e + iN2);
+  991                                     this.f26416c = iN2;
+  992                                     this.f26420h = 0;
+  993                                     CRC32 crc32 = this.f26421i;
+  994                                     if (crc32 != null) {
+  995                                         crc32.reset();
+  996                                     }
+  997                                     cVar.d(16777221);
+  998                                     return true;
+  999                                 } catch (Exception e5) {
+ 1000                                     I8.a.f("UpgradeStateMachine", "transfer msg error " + e5);
+ 1001                                 }
+ 1002                             }
+ 1003                         }
+ 1004                     }
+ 1005                     if (b13 != 0) {
+ 1006                         I8.a.f("UpgradeStateMachine", "Block verify check failed. offset " + this.f26419g + ", status 0x" + Integer.toHexString(b13));
+ 1007                         cVar.e(16777225, b13);
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p222q8/c.java:1027-1054
+ 1027                         case 16777220:
+ 1028                             try {
+ 1029                                 p131j8.d dVar = cVar.f26402o;
+ 1030                                 File file = dVar.f24412a;
+ 1031                                 C0741o.b bVarA = dVar.a(cVar.f26406s);
+ 1032                                 if (bVarA != null) {
+ 1033                                     this.f26418e = bVarA.getOffset();
+ 1034                                     this.f = bVarA.getSizeCompress();
+ 1035                                 }
+ 1036                                 if (this.f26416c > this.f) {
+ 1037                                     I8.a.f("UpgradeStateMachine", "The offset is " + this.f26416c + " greater than that of the file " + this.f);
+ 1038                                     cVar.e(16777225, 2);
+ 1039                                     cVar.g(bVar);
+ 1040                                     return true;
+ 1041                                 }
+ 1042                                 RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r");
+ 1043                                 this.f26415b = randomAccessFile;
+ 1044                                 randomAccessFile.skipBytes(this.f26418e + this.f26416c);
+ 1045                                 if (cVar.f26403p) {
+ 1046                                     this.f26421i = new CRC32();
+ 1047                                     this.f26419g = this.f26416c;
+ 1048                                     this.f26420h = 0;
+ 1049                                 }
+ 1050                                 cVar.d(16777221);
+ 1051                                 return true;
+ 1052                             } catch (IOException unused) {
+ 1053                                 cVar.e(16777225, 1);
+ 1054                                 cVar.g(bVar);
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p222q8/c.java:1057-1085
+ 1057                         case 16777221:
+ 1058                             int i17 = cVar.f26405r;
+ 1059                             int i18 = this.f - this.f26416c;
+ 1060                             int iMin = Math.min(i17, i18);
+ 1061                             if (cVar.f26403p && (iMin = Math.min(iMin, (i10 = cVar.f26404q - this.f26420h))) < 0) {
+ 1062                                 p023b8.c.l(i10, "block left ", "UpgradeStateMachine");
+ 1063                             }
+ 1064                             if (iMin < 0) {
+ 1065                                 I8.a.f("UpgradeStateMachine", "Read size is not valid. transferSize = " + i17 + ", file left = " + i18);
+ 1066                             }
+ 1067                             if (iMin < 0) {
+ 1068                                 cVar.e(16777225, 2);
+ 1069                                 cVar.g(bVar);
+ 1070                                 return true;
+ 1071                             }
+ 1072                             byte[] bArr4 = new byte[iMin + 4];
+ 1073                             Z4.e.g(this.f26416c, 0, 4, bArr4);
+ 1074                             int i19 = iMin;
+ 1075                             int i20 = 4;
+ 1076                             while (i19 > 0) {
+ 1077                                 try {
+ 1078                                     int i21 = this.f26415b.read(bArr4, i20, i19);
+ 1079                                     if (i21 < 0) {
+ 1080                                         I8.a.f("UpgradeStateMachine", "Read failed. offset = " + (this.f26416c + i20) + ", left = " + i19 + ", readSize = " + iMin);
+ 1081                                         if (i19 > 0) {
+ 1082                                             I8.a.f("UpgradeStateMachine", "Read operation has been interrupted.");
+ 1083                                             cVar.e(16777225, 1);
+ 1084                                             cVar.g(bVar);
+ 1085                                             return true;
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p222q8/c.java:1105-1124
+ 1105                             if (i19 > 0) {
+ 1106                                 I8.a.f("UpgradeStateMachine", "Read operation has been interrupted.");
+ 1107                                 cVar.e(16777225, 1);
+ 1108                                 cVar.g(bVar);
+ 1109                                 return true;
+ 1110                             }
+ 1111                             c.l(cVar, 770, bArr4, 33554437);
+ 1112                             this.f26417d = iMin;
+ 1113                             if (cVar.f26403p) {
+ 1114                                 this.f26421i.update(bArr4, 4, iMin);
+ 1115                                 this.f26420h += iMin;
+ 1116                             }
+ 1117                             I8.a.c("UpgradeStateMachine", new l(this, 26));
+ 1118                             return true;
+ 1119                         case 16777222:
+ 1120                             byte[] bArr5 = new byte[8];
+ 1121                             Z4.e.g(this.f26419g, 0, 4, bArr5);
+ 1122                             Z4.e.g((int) this.f26421i.getValue(), 4, 4, bArr5);
+ 1123                             c.l(cVar, 771, bArr5, 33554438);
+ 1124                             return true;
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p222q8/c.java:1180-1208
+ 1180                 }
+ 1181                 if (cVar.f26401n != 1) {
+ 1182                     c.l(cVar, 774, c.f26390y, 33554440);
+ 1183                     return true;
+ 1184                 }
+ 1185                 I8.a.a("UpgradeStateMachine", "Background upgrade, just finish upgrading.");
+ 1186                 cVar.e(16777225, 0);
+ 1187                 cVar.g(bVar);
+ 1188                 return true;
+ 1189             }
+ 1190             p195o8.a aVar = (p195o8.a) message.obj;
+ 1191             if (!c.j(cVar, aVar, 33554440)) {
+ 1192                 I8.a.l("UpgradeStateMachine", "Receive CMD_UPGRADE_COMMIT_CFM twice!!");
+ 1193                 return true;
+ 1194             }
+ 1195             byte[] bArr = aVar.f25661d;
+ 1196             if (bArr.length != 1) {
+ 1197                 I8.a.f("UpgradeStateMachine", "The length of commit cfm data is not valid");
+ 1198                 cVar.e(16777225, 2);
+ 1199                 cVar.g(bVar);
+ 1200                 return true;
+ 1201             }
+ 1202             byte b3 = bArr[0];
+ 1203             I8.a.c("UpgradeStateMachine", new p222q8.d(b3, 0));
+ 1204             cVar.e(16777225, b3);
+ 1205             cVar.g(bVar);
+ 1206             return true;
+ 1207         }
+ 1208 
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p222q8/c.java:1237-1263
+ 1237             if (i10 == 773) {
+ 1238                 p195o8.a aVar = (p195o8.a) message.obj;
+ 1239                 c.k(cVar, aVar);
+ 1240                 byte[] bArr = aVar.f25661d;
+ 1241                 if (bArr.length <= 0 || bArr[0] != 0) {
+ 1242                     I8.a.f("UpgradeStateMachine", "The data of transfer complete ind is not valid " + E.c(bArr));
+ 1243                     cVar.e(16777225, 2);
+ 1244                     cVar.g(bVar);
+ 1245                     return true;
+ 1246                 }
+ 1247                 int i11 = cVar.f26406s + 1;
+ 1248                 cVar.f26406s = i11;
+ 1249                 if (i11 < cVar.f26402o.b()) {
+ 1250                     I8.a.c("UpgradeStateMachine", new p222q8.e(this, 0));
+ 1251                     cVar.e(16777219, 0);
+ 1252                     cVar.g(dVar);
+ 1253                     return true;
+ 1254                 }
+ 1255                 I8.a.a("UpgradeStateMachine", "The transfer complete ind is received, goto upgrade.");
+ 1256                 cVar.d(16777224);
+ 1257                 cVar.g(fVar);
+ 1258                 return true;
+ 1259             }
+ 1260             if (i10 != 33540) {
+ 1261                 if (i10 == 16777223) {
+ 1262                     c.l(cVar, 772, c.f26390y, 33554439);
+ 1263                     return true;
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p222q8/c.java:1283-1323
+ 1283                 I8.a.l("UpgradeStateMachine", "Receive CMD_UPGRADE_IS_VALIDATION_DONE_CFM twice!!");
+ 1284                 return true;
+ 1285             }
+ 1286             byte[] bArr2 = aVar2.f25661d;
+ 1287             if (bArr2.length < 3) {
+ 1288                 V9.T.i(new StringBuilder("Validation done cfm data length is "), bArr2.length, "UpgradeStateMachine");
+ 1289                 cVar.e(16777225, 2);
+ 1290                 cVar.g(bVar);
+ 1291                 return true;
+ 1292             }
+ 1293             byte b3 = bArr2[0];
+ 1294             if (b3 == 0) {
+ 1295                 int i12 = cVar.f26406s + 1;
+ 1296                 cVar.f26406s = i12;
+ 1297                 if (i12 < cVar.f26402o.b()) {
+ 1298                     I8.a.c("UpgradeStateMachine", new l(this, 27));
+ 1299                     cVar.e(16777219, 0);
+ 1300                     cVar.g(dVar);
+ 1301                     return true;
+ 1302                 }
+ 1303                 I8.a.a("UpgradeStateMachine", "Validation is success, goto upgrade");
+ 1304                 cVar.d(16777224);
+ 1305                 cVar.g(fVar);
+ 1306                 return true;
+ 1307             }
+ 1308             if (b3 != 2) {
+ 1309                 p023b8.c.l(b3, "Validation failed validationDoneCfmStatus=", "UpgradeStateMachine");
+ 1310                 cVar.e(16777225, 1);
+ 1311                 cVar.g(bVar);
+ 1312                 return true;
+ 1313             }
+ 1314             int iN = Z4.e.n(bArr2, 1, 2, true);
+ 1315             I8.a.l("UpgradeStateMachine", "Validation is processing, delay time = " + iN);
+ 1316             long j10 = (long) iN;
+ 1317             H8.c.HandlerC0023c handlerC0023c = cVar.f1361b;
+ 1318             if (handlerC0023c == null) {
+ 1319                 return true;
+ 1320             }
+ 1321             handlerC0023c.sendMessageDelayed(Message.obtain(handlerC0023c, 16777223), j10);
+ 1322             return true;
+ 1323         }
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p195o8/b.java:23-27
+   23         return new p195o8.a((aVar.f25658a & 32767) | 32768, aVar.f25659b & 255, bArr);
+   24     }
+   25 
+   26     public final p195o8.a a(String str, int i10, byte[] bArr) {
+   27         int iIntValue;
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p142k8/c.java:33-45
+   33 
+   34     public final boolean c(int i10, String str) {
+   35         if (!BluetoothAdapter.checkBluetoothAddress(str)) {
+   36             return false;
+   37         }
+   38         if (p008a8.a.f6467b.contains(Integer.valueOf(i10))) {
+   39             return true;
+   40         }
+   41         Set<Integer> set = this.f24494a.get(str);
+   42         return set != null && set.contains(Integer.valueOf(i10));
+   43     }
+   44 }
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/firmware123-program.strings.txt:4861-4865 (hex prefix is firmware binary file offset)
+ 4861 001a0dc0 hal_spi_norflash_erase
+ 4862 001a0dd8 hal_spi_norflash_write
+ 4863 001a0df0 hal_spi_norflash_read
+ 4864 001a0e08 hal_spi_norflash_get_id
+ 4865 001a0e20 _spi_norflash_open
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/firmware123-program.strings.txt:7924-7935 (hex prefix is firmware binary file offset)
+ 7924 001b46a4 app_tota_cmd_handler_add_waiting_rsp_timeout_supervision
+ 7925 001b46e0 %s The tota command response time-out supervisor is full!!!
+ 7926 001b471c tota app payload malloc fail.
+ 7927 001b473c totaEnv pcodeBuf malloc fail.
+ 7928 001b475c totaEnv pRxDataCacheBuffer malloc fail.
+ 7929 001b4784 totaEnv prxDataBuf malloc fail.
+ 7930 001b47ac tota rx queue FULL!!!!!!
+ 7931 001b47c8 connect success.
+ 7932 001b47dc shake hand failed.
+ 7933 001b47f0 BULK_WRITE_DATA
+ 7934 001b4800 ERASE_BURN_DATA
+ 7935 001b4810 Invalid rlen!
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/firmware123-program.strings.txt:7948-7956 (hex prefix is firmware binary file offset)
+ 7948 001b4a44 %s: norflash_api_erase err,ret = %d,addr = 0x%x.
+ 7949 001b4a78 %s nv_record is invalid!
+ 7950 001b4a94 %s: norflash_api_write err,ret = %d,addr = 0x%x.
+ 7951 001b4ac8 %s: nv_flush_state.state ERROR stat = %d.
+ 7952 001b4af4 norflash_api_read failed! ret = %d, addr = 0x%x.
+ 7953 001b4b28 _nv_record_extension_init: module register failed! result = %d.
+ 7954 001b4b68 %s: local_extension_data error!(0x%x,0x%x,0x%x,0x%x)
+ 7955 001b4ba0 cannot create nv record mutex
+ 7956 001b4bc0 %s: norflash_api_erase(0x%x) failed! ret = %d.
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/firmware123-program.strings.txt:10068-10076 (hex prefix is firmware binary file offset)
+10068 0020dd2c OTA_UPGRADE_SYS
+10069 0020dd50 OTA_UPGRADE_START
+10070 0020dd74 OTA_UPGRADE_DATA
+10071 0020dd98 OTA_UPGRADE_BLOCK_VERIFY
+10072 0020ddbc OTA_UPGRADE_IS_VALIDATION_DONE
+10073 0020dde0 OTA_UPGRADE_TRANSFER_COMPLETE
+10074 0020de04 OTA_UPGRADE_COMMIT
+10075 0020de28 OTA_UPGRADE_ABORT
+10076 0020de4c OTA_UPGRADE_ERROR
+
+### /Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/firmware123-program.strings.txt:10115-10118 (hex prefix is firmware binary file offset)
+10115 0020e3c8 SWITCH_DEBUG
+10116 0020e3ec SEND_DEBUG_DATA
+10117 0020e410 STOP_DEBUG
+10118 0020e434 DIAGNOSTIC

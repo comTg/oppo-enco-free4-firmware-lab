@@ -1,0 +1,96 @@
+
+METHOD <clinit>()V
+000000 new-instance v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList$a;
+000004 invoke-direct v0, Ljava/lang/Object;-><init>()V
+00000a sput-object v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;->CREATOR Landroid/os/Parcelable$Creator;
+00000e return-void 
+
+METHOD <init>()V
+000000 const/4 v0, 0
+000002 const/4 v1, 3
+000004 const/4 v2, 0
+000006 invoke-direct v3, v2, v0, v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;-><init>(I Ljava/util/List; I Lkotlin/jvm/internal/e;)V
+00000c return-void 
+
+METHOD <init>(I Ljava/util/List;)V
+000000 invoke-direct v0, Lcom/oplus/melody/common/data/a;-><init>()V
+000006 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;->version I
+00000a iput-object v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;->control Ljava/util/List;
+00000e return-void 
+
+METHOD <init>(I Ljava/util/List; I Lkotlin/jvm/internal/e;)V
+000000 and-int/lit8 v4, v3, 1
+000004 if-eqz v4, +003h
+000008 const/4 v1, 0
+00000a and-int/lit8 v3, v3, 2
+00000e if-eqz v3, +003h
+000012 const/4 v2, 0
+000014 invoke-direct v0, v1, v2, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;-><init>(I Ljava/util/List;)V
+00001a return-void 
+
+METHOD copy$default(Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList; I Ljava/util/List; I Ljava/lang/Object;)Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;
+000000 and-int/lit8 v4, v3, 1
+000004 if-eqz v4, +004h
+000008 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;->version I
+00000c and-int/lit8 v3, v3, 2
+000010 if-eqz v3, +004h
+000014 iget-object v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;->control Ljava/util/List;
+000018 invoke-virtual v0, v1, v2, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;->copy(I Ljava/util/List;)Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;
+00001e move-result-object v0
+000020 return-object v0
+
+METHOD component1()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;->version I
+000004 return v0
+
+METHOD component2()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;->control Ljava/util/List;
+000004 return-object v0
+
+METHOD copy(I Ljava/util/List;)Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;
+000000 new-instance v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;
+000004 invoke-direct v0, v2, v3, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;-><init>(I Ljava/util/List;)V
+00000a return-object v0
+
+METHOD describeContents()I
+000000 const/4 v0, 0
+000002 return v0
+
+METHOD getControl()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;->control Ljava/util/List;
+000004 return-object v0
+
+METHOD getVersion()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;->version I
+000004 return v0
+
+METHOD setControl(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;->control Ljava/util/List;
+000004 return-void 
+
+METHOD setVersion(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;->version I
+000004 return-void 
+
+METHOD writeToParcel(Landroid/os/Parcel; I)V
+000000 const-string v0, "dest"
+000004 invoke-static v3, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a iget v0, v2, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;->version I
+00000e invoke-virtual v3, v0, Landroid/os/Parcel;->writeInt(I)V
+000014 iget-object v0, v2, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;->control Ljava/util/List;
+000018 if-nez v0, +007h
+00001c const/4 v4, 0
+00001e invoke-virtual v3, v4, Landroid/os/Parcel;->writeInt(I)V
+000024 return-void 
+000026 const/4 v1, 1
+000028 invoke-static v3, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+00002e move-result-object v0
+000030 invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+000036 move-result v1
+000038 if-eqz v1, +00ch
+00003c invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+000042 move-result-object v1
+000044 check-cast v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;
+000048 invoke-virtual v1, v3, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->writeToParcel(Landroid/os/Parcel; I)V
+00004e goto -fh
+000050 return-void 

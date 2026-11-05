@@ -1,0 +1,67 @@
+# A2DP focus request wrapper: DELAYED sets dev+0x110=-2, dev+0x115=1
+# source program sha256 64c622c10a174120219abdacf787e03511b344de46ffa2a036cf2605852e0b18
+
+2c15ac7c 38b5       push {r3, r4, r5, lr}
+2c15ac7e 0446       mov r4, r0
+2c15ac80 20b1       cbz r0, #0x2c15ac8c
+2c15ac82 d0f84831   ldr.w r3, [r0, #0x148]
+2c15ac86 0bb1       cbz r3, #0x2c15ac8c
+2c15ac88 0022       movs r2, #0
+2c15ac8a 1a71       strb r2, [r3, #4]
+2c15ac8c 94f91031   ldrsb.w r3, [r4, #0x110]
+2c15ac90 012b       cmp r3, #1
+2c15ac92 42d0       beq #0x2c15ad1a
+2c15ac94 234a       ldr r2, [pc, #0x8c]
+2c15ac96 92f84533   ldrb.w r3, [r2, #0x345]
+2c15ac9a e3b9       cbnz r3, #0x2c15acd6
+2c15ac9c 92f84733   ldrb.w r3, [r2, #0x347]
+2c15aca0 b3b1       cbz r3, #0x2c15acd0
+2c15aca2 0122       movs r2, #1
+2c15aca4 2046       mov r0, r4
+2c15aca6 1146       mov r1, r2
+2c15aca8 fef7c4f9   bl #0x2c159034
+2c15acac 0128       cmp r0, #1
+2c15acae 1ad0       beq #0x2c15ace6
+2c15acb0 0228       cmp r0, #2
+2c15acb2 21d0       beq #0x2c15acf8
+2c15acb4 10b9       cbnz r0, #0x2c15acbc
+2c15acb6 ff23       movs r3, #0xff
+2c15acb8 84f81031   strb.w r3, [r4, #0x110]
+2c15acbc a27a       ldrb r2, [r4, #0xa]
+2c15acbe 4220       movs r0, #0x42
+2c15acc0 1949       ldr r1, [pc, #0x64]
+2c15acc2 5df025f8   bl #0x2c1b7d10
+2c15acc6 a07a       ldrb r0, [r4, #0xa]
+2c15acc8 bde83840   pop.w {r3, r4, r5, lr}
+2c15accc fff702bf   b.w #0x2c15aad4
+2c15acd0 92f84633   ldrb.w r3, [r2, #0x346]
+2c15acd4 e5e7       b #0x2c15aca2
+2c15acd6 0123       movs r3, #1
+2c15acd8 0221       movs r1, #2
+2c15acda 2046       mov r0, r4
+2c15acdc 1a46       mov r2, r3
+2c15acde fef7a9f9   bl #0x2c159034
+2c15ace2 0128       cmp r0, #1
+2c15ace4 e4d1       bne #0x2c15acb0
+2c15ace6 a07a       ldrb r0, [r4, #0xa]
+2c15ace8 fef7ceff   bl #0x2c159c88
+2c15acec 0023       movs r3, #0
+2c15acee 84f81531   strb.w r3, [r4, #0x115]
+2c15acf2 84f85530   strb.w r3, [r4, #0x55]
+2c15acf6 38bd       pop {r3, r4, r5, pc}
+2c15acf8 fe23       movs r3, #0xfe
+2c15acfa 0125       movs r5, #1
+2c15acfc 84f81031   strb.w r3, [r4, #0x110]
+2c15ad00 4220       movs r0, #0x42
+2c15ad02 a27a       ldrb r2, [r4, #0xa]
+2c15ad04 0949       ldr r1, [pc, #0x24]
+2c15ad06 84f81551   strb.w r5, [r4, #0x115]
+2c15ad0a 5df001f8   bl #0x2c1b7d10
+2c15ad0e d4f84831   ldr.w r3, [r4, #0x148]
+2c15ad12 002b       cmp r3, #0
+2c15ad14 d2d0       beq #0x2c15acbc
+2c15ad16 1d71       strb r5, [r3, #4]
+2c15ad18 d0e7       b #0x2c15acbc
+2c15ad1a a07a       ldrb r0, [r4, #0xa]
+2c15ad1c bde83840   pop.w {r3, r4, r5, lr}
+2c15ad20 fef7b2bf   b.w #0x2c159c88

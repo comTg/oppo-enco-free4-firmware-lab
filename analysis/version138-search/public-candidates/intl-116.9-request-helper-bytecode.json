@@ -1,0 +1,20 @@
+[
+  {
+    "class": "Lcom/oplus/melody/common/util/S;",
+    "method": "s",
+    "descriptor": "(Landroid/content/Context;)Z",
+    "instructions": "const-string v0, \"com.heytap.headset\"\ninvoke-virtual v1, Landroid/content/Context;->getPackageName()Ljava/lang/String;\nmove-result-object v1\ninvoke-virtual v0, v1, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\nmove-result v1\nreturn v1"
+  },
+  {
+    "class": "Lcom/oplus/melody/common/util/q;",
+    "method": "j",
+    "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+    "instructions": "invoke-static v3, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z\nmove-result v0\nconst/4 v1, 0\nif-eqz v0, +003h\nreturn-object v1\nconst-string v0, \"SHA-256\"\ninvoke-static v0, Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;\nmove-result-object v0\nsget-object v2, Ljava/nio/charset/StandardCharsets;->UTF_8 Ljava/nio/charset/Charset;\ninvoke-virtual v3, v2, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B\nmove-result-object v3\ninvoke-virtual v0, v3, Ljava/security/MessageDigest;->update([B)V\ninvoke-virtual v0, Ljava/security/MessageDigest;->digest()[B\nmove-result-object v3\ninvoke-static v3, Lcom/oplus/melody/common/util/K;->c([B)Ljava/lang/String;\nmove-result-object v3\nreturn-object v3\nmove-exception v3\nconst-string v0, \"FileUtils\"\nconst-string v2, \"hashData: $data\"\ninvoke-static v0, v2, v3, Lcom/oplus/melody/common/util/A;->g(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)V\nreturn-object v1"
+  },
+  {
+    "class": "Lcom/oplus/melody/common/util/K;",
+    "method": "c",
+    "descriptor": "([B)Ljava/lang/String;",
+    "instructions": "const-string v0, \"\"\nif-eqz v3, +00dh\narray-length v1, v3\nif-nez v1, +003h\ngoto +8h\narray-length v1, v3\nconst/4 v2, 0\ninvoke-static v3, v2, v1, v2, v0, Lcom/oplus/melody/common/util/K;->d([B I I Z Ljava/lang/String;)Ljava/lang/String;\nmove-result-object v3\nreturn-object v3\nreturn-object v0"
+  }
+]

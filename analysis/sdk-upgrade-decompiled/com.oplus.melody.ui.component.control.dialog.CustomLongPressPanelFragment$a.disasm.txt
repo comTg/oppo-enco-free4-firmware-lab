@@ -1,0 +1,21 @@
+
+METHOD <init>(Ljava/util/List;)V
+000000 invoke-direct v0, Ljava/lang/Object;-><init>()V
+000006 iput-object v1, v0, Lcom/oplus/melody/ui/component/control/dialog/CustomLongPressPanelFragment$a;->a Ljava/util/List;
+00000a return-void 
+
+METHOD compare(Ljava/lang/Object; Ljava/lang/Object;)I
+000000 check-cast v2, Ljava/lang/String;
+000004 iget-object v0, v1, Lcom/oplus/melody/ui/component/control/dialog/CustomLongPressPanelFragment$a;->a Ljava/util/List;
+000008 invoke-interface v0, v2, Ljava/util/List;->indexOf(Ljava/lang/Object;)I
+00000e move-result v2
+000010 invoke-static v2, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+000016 move-result-object v2
+000018 check-cast v3, Ljava/lang/String;
+00001c invoke-interface v0, v3, Ljava/util/List;->indexOf(Ljava/lang/Object;)I
+000022 move-result v3
+000024 invoke-static v3, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+00002a move-result-object v3
+00002c invoke-static v2, v3, Loe/c;->g(Ljava/lang/Comparable; Ljava/lang/Comparable;)I
+000032 move-result v2
+000034 return v2

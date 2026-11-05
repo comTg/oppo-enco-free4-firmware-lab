@@ -1,0 +1,12 @@
+{
+  "region": "in",
+  "host": "iot-earbuds-in.allawnos.com",
+  "http": 200,
+  "response": {
+    "code": 0,
+    "msg": "成功"
+  },
+  "versionCode": "116009000",
+  "inputPID": "068C10",
+  "inputVersion": "138"
+}

@@ -1,0 +1,57 @@
+Free4 version-123 native timing trace. This is static evidence for the downloaded 123 sample, not runtime proof for the user's 138 firmware.
+Input: ../firmware123-program.bin SHA256 6b4b4a616f2b39ec2ce24640bd969009a54b8d61a2bd69d08e7fa715fb92bb69
+Address base: 0x2C018000; function pointers also use executable alias 0x0C018000.
+
+1. RTOS timebase and delay primitive (high-confidence static identification)
+The configuration structure at VA 0x2C23ACC4 / raw 0x222CC4 matches Arm RTX osRtxConfig_t:
+flags=7, tick_freq=1000, robin_timeout=5, ISR queue data=0x20111740, max=24.
+Kernel start at 0x2C1B1F84 loads that structure; 0x2C1B1F8C reads +4 into r0 and calls tick setup 0x2C1B3588.
+0x2C1B16E4 checks exception/IRQ mask, sets SVC function pointer 0x0C1B16D1, executes SVC 0; service 0x2C1B16D0 passes the input ticks as r1 and waiting state 0x13 to thread wait 0x2C1B27A8. This matches RTX delay semantics. Vendor behavior for zero ticks differs from current upstream and was not relied upon.
+Sources: delay.txt, kernel-tick-setup.txt, rtx_os.h lines 440-449, rtx_kernel.c lines 274 and 693-695; official rtx_delay.c.
+https://raw.githubusercontent.com/ARM-software/CMSIS_5/develop/CMSIS/RTOS2/RTX/Source/rtx_delay.c
+https://raw.githubusercontent.com/ARM-software/CMSIS_5/develop/CMSIS/RTOS2/RTX/Include/rtx_os.h
+https://raw.githubusercontent.com/ARM-software/CMSIS_5/develop/CMSIS/RTOS2/RTX/Source/rtx_kernel.c
+
+2. Exact gain-ramp waits
+app_anc_fadein entry VA 0x2C107048 / raw 0xEF048:
+0x2C107084 sets iteration count r7=10; each iteration increases gain by float 0.1, updates selected ANC types, loads r0=45 at 0x2C1070BC and calls delay at 0x2C1070BE; loop branch 0x2C1070C4. Total requested waits=450 ticks=450ms at the identified tick rate, plus processing/scheduling.
+app_anc_fadeout entry VA 0x2C10711C / raw 0xEF11C:
+0x2C107140 sets r7=10; each iteration subtracts float 0.1, updates selected ANC types, loads r0=45 at 0x2C107176 and calls delay at 0x2C107178; loop branch 0x2C10717E. Total requested waits=450ms.
+Names are tied to literal pointer loads and actual code loops, not only string search.
+Sources: fadein.txt, fadeout.txt.
+
+3. Mode mapping
+The manager's readable enum names are 30-byte records at VA 0x2C225620 / raw 0x20D620:
+0 STRONG, 1 BALANCE, 2 WEAK, 3 TRANSPARENCY, 4 TALKTHRU, 5 OFF, 6 SMART, 7 NC, 8 MAX.
+enco_ui_set_noise_mode is VA 0x2C0BA2B8. It takes a mode bitmask, selects/remembers submodes and calls app_manage_enter_anc_mode at 0x2C0EBE38. Main noise-control protocol indexes from the APK/whitelist must be followed through the command handler to this bitmask; do not assume protocol index equals internal ANC mode.
+The manager input STRONG=0 reaches low-level 0x2C0C7994, branch at 0x2C0C79C6 calling 0x2C0CC314, which returns internal mode 2 for one condition, otherwise internal mode 11. The manager TRANSPARENCY=3 reaches 0x2C0C79FA calling 0x2C0CC324, which returns internal mode 5.
+Internal ANC configuration table at VA 0x2C236190 / raw 0x21E190 uses 28-byte records; final +24 field is mode type. Internal 2=type2, internal11=type1, internal5=type4. Getter 0x2C1072D8 loads that final field.
+Sources: ui-mode-map.txt, manager-lowlevel.txt, strong-trans-mode-read.txt, anc-table.txt.
+
+4. Management-layer 1.5-second delay before applying ordinary modes
+app_manage_enter_anc_mode (0x2C0EBE38) selects the manager mode; ordinary STRONG and TRANSPARENCY follow 0x2C0EBECC, which loads 1500 (0x5DC) into r0 and calls timer start/restart helper 0x2C0EAC8C at 0x2C0EBED0. Special manager modes 6/8 take different paths.
+0x2C0EAC8C uses timer descriptor at VA 0x2C225730 and calls timer stop 0x2C1B3500 then timer start 0x2C1B34DC with the requested interval.
+The descriptor's callback is 0x0C0EB505, i.e. VA 0x2C0EB504 (Thumb).
+Callback 0x2C0EB504 queries current prompt ID at 0x2C0C7188. For IDs 7,12,0x33 it checks 0x2C0DBBA0. One condition reschedules the same apply timer for 100ms at 0x2C0EB552-556; otherwise calls app_manage_anc_set at 0x2C0EB404.
+The surrounding code names app_anc_change_voice_report_delay_timeout_handler and app_anc_manage_voice_report_delay_handler, and prompt IDs, support a voice-report synchronization interpretation. Full audio-state predicate meaning was not independently proven; avoid asserting every prompt adds an exact duration.
+app_manage_anc_set eventually calls app_manage_switch_to_assigned (0x2C0EB274), which dispatches 0x2C0C7994 to choose the low-level ANC internal mode. TWS coordinator branches can also synchronize the peer.
+Sources: manager-mode.txt, manager-timer.txt, manager-timer-callback.txt, manager-anc-set.txt, manager-lowlevel.txt.
+
+5. Concrete STRONG -> TRANSPARENCY low-level path
+app_anc_switch_mode_impl entry VA 0x2C1056FC / raw 0xED6FC.
+Current type1 or type2 -> new type4 reaches 0x2C105A9C, accepted by type checks at 0x2C105AA4-AB2, then:
+0x2C105AB6-ABC: derive current selected ANC types and app_anc_fadeout (450ms).
+0x2C105AC0-AC2: delay(100ms).
+0x2C105AC6-ACC: app_anc_switch_coef(old_mode,new_mode,0).
+0x2C105AD0-ADA: additional subsystem operations.
+0x2C105ADE-AE4: optional flag-specific operations at 0x2C105F1C; returns to 0x2C105AE8.
+0x2C105AE8-AEE: derive new types and app_anc_fadein (450ms).
+Thus this 123 static path has 1000ms of explicit requested waits, before extra computation/scheduling/TWS work.
+Combined with management timer, nominal requested wait = 1500 + 450 + 100 + 450 = 2500ms. This fits the reported 2-3 seconds but remains a hypothesis for the actual 138 runtime until the current image/path is observed.
+Other branches include 600ms waits; do not add them to this particular STRONG -> TRANSPARENCY path.
+Source: anc-switch.txt lines around 995-1022.
+
+6. Optimization implications
+The strongest target is serial scheduling of ANC application after voice-report coordination, plus long software gain ramps. A smaller App response timeout cannot remove these waits.
+Simply lowering 1500ms may still encounter callback retries while a prompt remains active. Muting prompt volume need not skip its playback-state machine.
+A real optimization would need a current-version source/image and validation of separating prompt timing from ANC application while retaining adequate coefficient/gain settling. No patched image, repack, or device command was produced. Do not copy 123 offsets into 138. Signed-boot/OTA acceptance was not analyzed here.

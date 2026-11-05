@@ -1,0 +1,4356 @@
+
+METHOD <clinit>()V
+000000 new-instance v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function$a;
+000004 invoke-direct v0, Ljava/lang/Object;-><init>()V
+00000a sput-object v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->CREATOR Landroid/os/Parcelable$Creator;
+00000e return-void 
+
+METHOD <init>()V
+000000 const v128, 268435455
+000006 const/16 v129, 0
+00000a const/4 v1, 0
+00000c const/4 v2, 0
+00000e const/4 v3, 0
+000010 const/4 v4, 0
+000012 const/4 v5, 0
+000014 const/4 v6, 0
+000016 const/4 v7, 0
+000018 const/4 v8, 0
+00001a const/4 v9, 0
+00001c const/4 v10, 0
+00001e const/4 v11, 0
+000020 const/4 v12, 0
+000022 const/4 v13, 0
+000024 const/4 v14, 0
+000026 const/4 v15, 0
+000028 const/16 v16, 0
+00002c const/16 v17, 0
+000030 const/16 v18, 0
+000034 const/16 v19, 0
+000038 const/16 v20, 0
+00003c const/16 v21, 0
+000040 const/16 v22, 0
+000044 const/16 v23, 0
+000048 const/16 v24, 0
+00004c const/16 v25, 0
+000050 const/16 v26, 0
+000054 const/16 v27, 0
+000058 const/16 v28, 0
+00005c const/16 v29, 0
+000060 const/16 v30, 0
+000064 const/16 v31, 0
+000068 const/16 v32, 0
+00006c const/16 v33, 0
+000070 const/16 v34, 0
+000074 const/16 v35, 0
+000078 const/16 v36, 0
+00007c const/16 v37, 0
+000080 const/16 v38, 0
+000084 const/16 v39, 0
+000088 const/16 v40, 0
+00008c const/16 v41, 0
+000090 const/16 v42, 0
+000094 const/16 v43, 0
+000098 const/16 v44, 0
+00009c const/16 v45, 0
+0000a0 const/16 v46, 0
+0000a4 const/16 v47, 0
+0000a8 const/16 v48, 0
+0000ac const/16 v49, 0
+0000b0 const/16 v50, 0
+0000b4 const/16 v51, 0
+0000b8 const/16 v52, 0
+0000bc const/16 v53, 0
+0000c0 const/16 v54, 0
+0000c4 const/16 v55, 0
+0000c8 const/16 v56, 0
+0000cc const/16 v57, 0
+0000d0 const/16 v58, 0
+0000d4 const/16 v59, 0
+0000d8 const/16 v60, 0
+0000dc const/16 v61, 0
+0000e0 const/16 v62, 0
+0000e4 const/16 v63, 0
+0000e8 const/16 v64, 0
+0000ec const/16 v65, 0
+0000f0 const/16 v66, 0
+0000f4 const/16 v67, 0
+0000f8 const/16 v68, 0
+0000fc const/16 v69, 0
+000100 const/16 v70, 0
+000104 const/16 v71, 0
+000108 const/16 v72, 0
+00010c const/16 v73, 0
+000110 const/16 v74, 0
+000114 const/16 v75, 0
+000118 const/16 v76, 0
+00011c const/16 v77, 0
+000120 const/16 v78, 0
+000124 const/16 v79, 0
+000128 const/16 v80, 0
+00012c const/16 v81, 0
+000130 const/16 v82, 0
+000134 const/16 v83, 0
+000138 const/16 v84, 0
+00013c const/16 v85, 0
+000140 const/16 v86, 0
+000144 const/16 v87, 0
+000148 const/16 v88, 0
+00014c const/16 v89, 0
+000150 const/16 v90, 0
+000154 const/16 v91, 0
+000158 const/16 v92, 0
+00015c const/16 v93, 0
+000160 const/16 v94, 0
+000164 const/16 v95, 0
+000168 const/16 v96, 0
+00016c const/16 v97, 0
+000170 const/16 v98, 0
+000174 const/16 v99, 0
+000178 const/16 v100, 0
+00017c const/16 v101, 0
+000180 const/16 v102, 0
+000184 const/16 v103, 0
+000188 const/16 v104, 0
+00018c const/16 v105, 0
+000190 const/16 v106, 0
+000194 const/16 v107, 0
+000198 const/16 v108, 0
+00019c const/16 v109, 0
+0001a0 const/16 v110, 0
+0001a4 const/16 v111, 0
+0001a8 const/16 v112, 0
+0001ac const/16 v113, 0
+0001b0 const/16 v114, 0
+0001b4 const/16 v115, 0
+0001b8 const/16 v116, 0
+0001bc const/16 v117, 0
+0001c0 const/16 v118, 0
+0001c4 const/16 v119, 0
+0001c8 const/16 v120, 0
+0001cc const/16 v121, 0
+0001d0 const/16 v122, 0
+0001d4 const/16 v123, 0
+0001d8 const/16 v124, 0
+0001dc const/16 v125, -1
+0001e0 const/16 v126, -1
+0001e4 const/16 v127, -1
+0001e8 move-object/from16 v0, v130
+0001ec invoke-direct/range v0 ... v129, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;-><init>(I I I I I I I I I I I I I I I I I I I I I I I I I I I I I Ljava/util/List; Ljava/util/List; Ljava/util/List; Ljava/util/List; I I I Lcom/oplus/melody/common/data/WhitelistConfigDTO$PromptVolumeRange; I Ljava/util/List; Ljava/util/List; Ljava/util/List; Ljava/util/List; I Ljava/util/List; Lcom/oplus/melody/common/data/WhitelistConfigDTO$PersonalNoiseCompat; Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat; Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I I I I I I I I I Ljava/util/List; I I Ljava/util/List; Ljava/lang/Integer; Ljava/util/List; I I I I Z Ljava/util/List; I I I I I Ljava/util/List; I I I Ljava/util/List; I I I I I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I I Lkotlin/jvm/internal/e;)V
+0001f2 return-void 
+
+METHOD <init>(I I I I I I I I I I I I I I I I I I I I I I I I I I I I I Ljava/util/List; Ljava/util/List; Ljava/util/List; Ljava/util/List; I I I Lcom/oplus/melody/common/data/WhitelistConfigDTO$PromptVolumeRange; I Ljava/util/List; Ljava/util/List; Ljava/util/List; Ljava/util/List; I Ljava/util/List; Lcom/oplus/melody/common/data/WhitelistConfigDTO$PersonalNoiseCompat; Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat; Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I I I I I I I I I Ljava/util/List; I I Ljava/util/List; Ljava/lang/Integer; Ljava/util/List; I I I I Z Ljava/util/List; I I I I I Ljava/util/List; I I I Ljava/util/List; I I I I I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I)V
+000000 invoke-direct v0, Lcom/oplus/melody/common/data/a;-><init>()V
+000006 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->opsReduction I
+00000a iput v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->zenMode I
+00000e iput v3, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->batteryInfo I
+000012 iput v4, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->heyMelodyDownload I
+000016 iput v5, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->batteryRadix I
+00001a iput v6, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizer I
+00001e iput v7, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqualizer I
+000022 iput v8, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqMax I
+000026 iput v9, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->findDevice I
+00002a iput v10, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->headMotion I
+00002e iput v11, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->heyFindDevice I
+000032 iput v12, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->dolbyAtmos I
+000036 iput v13, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->fitDetection I
+00003a iput v14, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->autoFirmwareUpdate I
+00003e iput v15, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->wearDetection I
+000042 move/from16 v1, v16
+000046 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->inBoxStatus I
+00004a move/from16 v1, v17
+00004e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->clickTakePic I
+000052 move/from16 v1, v18
+000056 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->clickTakePicNew I
+00005a move/from16 v1, v19
+00005e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->headSetSoundRecord I
+000062 move/from16 v1, v20
+000066 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->immersiveRecord I
+00006a move/from16 v1, v21
+00006e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->vocalEnhance I
+000072 move/from16 v1, v22
+000076 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->personalNoise I
+00007a move/from16 v1, v23
+00007e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->functionGuide I
+000082 move/from16 v1, v24
+000086 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->fastDiscovery I
+00008a move/from16 v1, v25
+00008e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareDiscovery I
+000092 move/from16 v1, v26
+000096 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->openBoxPairing I
+00009a move/from16 v1, v27
+00009e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->holdInBoxPairing I
+0000a2 move/from16 v1, v28
+0000a6 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->pairingModeTip I
+0000aa move/from16 v1, v29
+0000ae iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hideFromUIList I
+0000b2 move-object/from16 v1, v30
+0000b6 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->control Ljava/util/List;
+0000ba move-object/from16 v1, v31
+0000be iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->callControl Ljava/util/List;
+0000c2 move-object/from16 v1, v32
+0000c6 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->musicControl Ljava/util/List;
+0000ca move-object/from16 v1, v33
+0000ce iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->controlList Ljava/util/List;
+0000d2 move/from16 v1, v34
+0000d6 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareCheckCommandId I
+0000da move/from16 v1, v35
+0000de iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareFileCheckFlags I
+0000e2 move/from16 v1, v36
+0000e6 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->promptVolume I
+0000ea move-object/from16 v1, v37
+0000ee iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->promptVolumeRange Lcom/oplus/melody/common/data/WhitelistConfigDTO$PromptVolumeRange;
+0000f2 move/from16 v1, v38
+0000f6 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->noiseReductionUIVersion I
+0000fa move-object/from16 v1, v39
+0000fe iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->noiseReductionMode Ljava/util/List;
+000102 move-object/from16 v1, v40
+000106 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerMode Ljava/util/List;
+00010a move-object/from16 v1, v41
+00010e iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerModeCompat Ljava/util/List;
+000112 move-object/from16 v1, v42
+000116 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerModeByColor Ljava/util/List;
+00011a move/from16 v1, v43
+00011e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->longPressType I
+000122 move-object/from16 v1, v44
+000126 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerModeByVersion Ljava/util/List;
+00012a move-object/from16 v1, v45
+00012e iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->personalNoiseCompat Lcom/oplus/melody/common/data/WhitelistConfigDTO$PersonalNoiseCompat;
+000132 move-object/from16 v1, v46
+000136 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiTranslateCompat Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;
+00013a move-object/from16 v1, v47
+00013e iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->introductionGuideList Ljava/util/List;
+000142 move/from16 v1, v48
+000146 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingEnhancement I
+00014a move/from16 v1, v49
+00014e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingEnhancementNew I
+000152 move/from16 v1, v50
+000156 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingJudgeDb I
+00015a move/from16 v1, v51
+00015e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->earScan I
+000162 move/from16 v1, v52
+000166 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->multiDevicesConnect I
+00016a move-object/from16 v1, v53
+00016e iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->multiConnectFunctions Ljava/util/List;
+000172 move/from16 v1, v54
+000176 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->smartCall I
+00017a move/from16 v1, v55
+00017e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->highToneQuality I
+000182 move/from16 v1, v56
+000186 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->highAudio I
+00018a move/from16 v1, v57
+00018e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->voiceWake I
+000192 move/from16 v1, v58
+000196 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->voiceCommand I
+00019a move-object/from16 v1, v59
+00019e iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->voiceCommandItems Ljava/util/List;
+0001a2 move/from16 v1, v60
+0001a6 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->incomingCallControl I
+0001aa move/from16 v1, v61
+0001ae iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->longPowerMode I
+0001b2 move/from16 v1, v62
+0001b6 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->deviceLostRemind I
+0001ba move/from16 v1, v63
+0001be iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->related I
+0001c2 move/from16 v1, v64
+0001c6 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameMode I
+0001ca move-object/from16 v1, v65
+0001ce iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameModeList Ljava/util/List;
+0001d2 move/from16 v1, v66
+0001d6 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->collectLogs I
+0001da move/from16 v1, v67
+0001de iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->controlGuideSupport I
+0001e2 move/from16 v1, v68
+0001e6 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->controlAutoVolumeSupport I
+0001ea move/from16 v1, v69
+0001ee iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->longPressVolume I
+0001f2 move/from16 v1, v70
+0001f6 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->tapLevelSetting I
+0001fa move/from16 v1, v71
+0001fe iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->diagnostic I
+000202 move/from16 v1, v72
+000206 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiSummary I
+00020a move/from16 v1, v73
+00020e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiSummaryToneSource I
+000212 move/from16 v1, v74
+000216 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiClearCall I
+00021a move/from16 v1, v75
+00021e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiTranslate I
+000222 move/from16 v1, v76
+000226 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->functionIntroductionGuide I
+00022a move/from16 v1, v77
+00022e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->bassEngineSupport I
+000232 move/from16 v1, v78
+000236 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spineHealth I
+00023a move-object/from16 v1, v79
+00023e iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialTypes Ljava/util/List;
+000242 move/from16 v1, v80
+000246 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialVip I
+00024a move/from16 v1, v81
+00024e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->supportPinch I
+000252 move-object/from16 v1, v82
+000256 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameEqPkgList Ljava/util/List;
+00025a move-object/from16 v1, v83
+00025e iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameEqualizer Ljava/lang/Integer;
+000262 move-object/from16 v1, v84
+000266 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameSoundList Ljava/util/List;
+00026a move/from16 v1, v85
+00026e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->rlmMoreFunction I
+000272 move/from16 v1, v86
+000276 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->autoSwitchLink I
+00027a move/from16 v1, v87
+00027e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->autoBTBond I
+000282 move/from16 v1, v88
+000286 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->feedback I
+00028a move/from16 v1, v89
+00028e iput-boolean v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->showTurnAutoSwitchOnDialog Z
+000292 move-object/from16 v1, v90
+000296 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->leFilterFunctions Ljava/util/List;
+00029a move/from16 v1, v91
+00029e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customDress I
+0002a2 move/from16 v1, v92
+0002a6 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->carouselDress I
+0002aa move/from16 v1, v93
+0002ae iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialDescriptionType I
+0002b2 move/from16 v1, v94
+0002b6 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->minOtaBattery I
+0002ba move/from16 v1, v95
+0002be iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialHiResMutex I
+0002c2 move-object/from16 v1, v96
+0002c6 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameSoundMutexes Ljava/util/List;
+0002ca move/from16 v1, v97
+0002ce iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->cleanGuide I
+0002d2 move/from16 v1, v98
+0002d6 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->honorWall I
+0002da move/from16 v1, v99
+0002de iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->strongNoiseReductionRealTime I
+0002e2 move-object/from16 v1, v100
+0002e6 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->dialogTags Ljava/util/List;
+0002ea move/from16 v1, v101
+0002ee iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->tutorialGuide I
+0002f2 move/from16 v1, v102
+0002f6 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->wearingVideoTutorial I
+0002fa move/from16 v1, v103
+0002fe iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->adaptiveVolume I
+000302 move/from16 v1, v104
+000306 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->adaptiveEar I
+00030a move/from16 v1, v105
+00030e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->speechPerception I
+000312 move/from16 v1, v106
+000316 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareTrack I
+00031a move/from16 v1, v107
+00031e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->meetingAssistant I
+000322 move/from16 v1, v108
+000326 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialEarphoneFirst I
+00032a move/from16 v1, v109
+00032e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->defaultSoundChannelSwitchOn I
+000332 move-object/from16 v1, v110
+000336 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqFrequency Ljava/util/List;
+00033a move/from16 v1, v111
+00033e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spyTap I
+000342 move/from16 v1, v112
+000346 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->swiftPair I
+00034a move/from16 v1, v113
+00034e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingOptimize I
+000352 move/from16 v1, v114
+000356 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqUiVersion I
+00035a move/from16 v1, v115
+00035e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->appUpdateRemindVersion I
+000362 move-object/from16 v1, v116
+000366 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->dressFilterList Ljava/util/List;
+00036a move/from16 v1, v117
+00036e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->whiteNoise I
+000372 move/from16 v1, v118
+000376 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->sleepDetection I
+00037a move/from16 v1, v119
+00037e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->deviceInfo I
+000382 move/from16 v1, v120
+000386 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->upgradeMtu I
+00038a move/from16 v1, v121
+00038e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->brLeCoexist I
+000392 move-object/from16 v1, v122
+000396 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->mutexFunctions Ljava/util/List;
+00039a move/from16 v1, v123
+00039e iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->pairingInBoxCount I
+0003a2 move/from16 v1, v124
+0003a6 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->newFunctionGuide I
+0003aa return-void 
+
+METHOD <init>(I I I I I I I I I I I I I I I I I I I I I I I I I I I I I Ljava/util/List; Ljava/util/List; Ljava/util/List; Ljava/util/List; I I I Lcom/oplus/melody/common/data/WhitelistConfigDTO$PromptVolumeRange; I Ljava/util/List; Ljava/util/List; Ljava/util/List; Ljava/util/List; I Ljava/util/List; Lcom/oplus/melody/common/data/WhitelistConfigDTO$PersonalNoiseCompat; Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat; Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I I I I I I I I I Ljava/util/List; I I Ljava/util/List; Ljava/lang/Integer; Ljava/util/List; I I I I Z Ljava/util/List; I I I I I Ljava/util/List; I I I Ljava/util/List; I I I I I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I I Lkotlin/jvm/internal/e;)V
+000000 move/from16 v0, v224
+000004 move/from16 v1, v225
+000008 move/from16 v2, v226
+00000c move/from16 v3, v227
+000010 and-int/lit8 v4, v0, 1
+000014 if-eqz v4, +004h
+000018 const/4 v4, 0
+00001a goto +3h
+00001c move/from16 v4, v100
+000020 and-int/lit8 v6, v0, 2
+000024 if-eqz v6, +004h
+000028 const/4 v6, 0
+00002a goto +3h
+00002c move/from16 v6, v101
+000030 and-int/lit8 v7, v0, 4
+000034 if-eqz v7, +004h
+000038 const/4 v7, 1
+00003a goto +3h
+00003c move/from16 v7, v102
+000040 and-int/lit8 v9, v0, 8
+000044 if-eqz v9, +004h
+000048 const/4 v9, 1
+00004a goto +3h
+00004c move/from16 v9, v103
+000050 and-int/lit8 v10, v0, 16
+000054 if-eqz v10, +005h
+000058 const/16 v10, 10
+00005c goto +3h
+00005e move/from16 v10, v104
+000062 and-int/lit8 v11, v0, 32
+000066 if-eqz v11, +004h
+00006a const/4 v11, -1
+00006c goto +3h
+00006e move/from16 v11, v105
+000072 and-int/lit8 v13, v0, 64
+000076 if-eqz v13, +004h
+00007a const/4 v13, -1
+00007c goto +3h
+00007e move/from16 v13, v106
+000082 and-int/lit16 v14, v0, 128
+000086 if-eqz v14, +004h
+00008a const/4 v14, 3
+00008c goto +3h
+00008e move/from16 v14, v107
+000092 and-int/lit16 v15, v0, 256
+000096 if-eqz v15, +004h
+00009a const/4 v15, -1
+00009c goto +3h
+00009e move/from16 v15, v108
+0000a2 and-int/lit16 v5, v0, 512
+0000a6 if-eqz v5, +004h
+0000aa const/4 v5, -1
+0000ac goto +3h
+0000ae move/from16 v5, v109
+0000b2 and-int/lit16 v8, v0, 1024
+0000b6 if-eqz v8, +004h
+0000ba const/4 v8, -1
+0000bc goto +3h
+0000be move/from16 v8, v110
+0000c2 and-int/lit16 v12, v0, 2048
+0000c6 if-eqz v12, +004h
+0000ca const/4 v12, -1
+0000cc goto +3h
+0000ce move/from16 v12, v111
+0000d2 move/from16 v16, v4
+0000d6 and-int/lit16 v4, v0, 4096
+0000da if-eqz v4, +004h
+0000de const/4 v4, -1
+0000e0 goto +3h
+0000e2 move/from16 v4, v112
+0000e6 move/from16 v102, v4
+0000ea and-int/lit16 v4, v0, 8192
+0000ee if-eqz v4, +004h
+0000f2 const/4 v4, -1
+0000f4 goto +3h
+0000f6 move/from16 v4, v113
+0000fa move/from16 v103, v4
+0000fe and-int/lit16 v4, v0, 16384
+000102 if-eqz v4, +004h
+000106 const/4 v4, -1
+000108 goto +3h
+00010a move/from16 v4, v114
+00010e const v17, 32768
+000114 and-int v18, v0, v17
+000118 if-eqz v18, +005h
+00011c const/16 v18, -1
+000120 goto +3h
+000122 move/from16 v18, v115
+000126 const/high16 v19, 65536
+00012a and-int v20, v0, v19
+00012e if-eqz v20, +005h
+000132 const/16 v20, -1
+000136 goto +3h
+000138 move/from16 v20, v116
+00013c const/high16 v21, 131072
+000140 and-int v22, v0, v21
+000144 if-eqz v22, +005h
+000148 const/16 v22, -1
+00014c goto +3h
+00014e move/from16 v22, v117
+000152 const/high16 v23, 262144
+000156 and-int v24, v0, v23
+00015a if-eqz v24, +005h
+00015e const/16 v24, -1
+000162 goto +3h
+000164 move/from16 v24, v118
+000168 const/high16 v25, 524288
+00016c and-int v25, v0, v25
+000170 if-eqz v25, +005h
+000174 const/16 v25, -1
+000178 goto +3h
+00017a move/from16 v25, v119
+00017e const/high16 v26, 1048576
+000182 and-int v26, v0, v26
+000186 if-eqz v26, +005h
+00018a const/16 v26, -1
+00018e goto +3h
+000190 move/from16 v26, v120
+000194 const/high16 v27, 2097152
+000198 and-int v27, v0, v27
+00019c if-eqz v27, +005h
+0001a0 const/16 v27, -1
+0001a4 goto +3h
+0001a6 move/from16 v27, v121
+0001aa const/high16 v28, 4194304
+0001ae and-int v28, v0, v28
+0001b2 if-eqz v28, +005h
+0001b6 const/16 v28, -1
+0001ba goto +3h
+0001bc move/from16 v28, v122
+0001c0 const/high16 v29, 8388608
+0001c4 and-int v29, v0, v29
+0001c8 if-eqz v29, +005h
+0001cc const/16 v29, 0
+0001d0 goto +3h
+0001d2 move/from16 v29, v123
+0001d6 const/high16 v30, 16777216
+0001da and-int v30, v0, v30
+0001de if-eqz v30, +005h
+0001e2 const/16 v30, -1
+0001e6 goto +3h
+0001e8 move/from16 v30, v124
+0001ec const/high16 v31, 33554432
+0001f0 and-int v31, v0, v31
+0001f4 if-eqz v31, +005h
+0001f8 const/16 v31, -1
+0001fc goto +3h
+0001fe move/from16 v31, v125
+000202 const/high16 v32, 67108864
+000206 and-int v32, v0, v32
+00020a if-eqz v32, +005h
+00020e const/16 v32, -1
+000212 goto +3h
+000214 move/from16 v32, v126
+000218 const/high16 v33, 134217728
+00021c and-int v33, v0, v33
+000220 if-eqz v33, +005h
+000224 const/16 v33, 0
+000228 goto +3h
+00022a move/from16 v33, v127
+00022e const/high16 v34, 268435456
+000232 and-int v34, v0, v34
+000236 if-eqz v34, +005h
+00023a const/16 v34, -1
+00023e goto +3h
+000240 move/from16 v34, v128
+000244 const/high16 v35, 536870912
+000248 and-int v35, v0, v35
+00024c const/16 v36, 0
+000250 if-eqz v35, +005h
+000254 move-object/from16 v35, v36
+000258 goto +3h
+00025a move-object/from16 v35, v129
+00025e const/high16 v37, 1073741824
+000262 and-int v37, v0, v37
+000266 if-eqz v37, +005h
+00026a move-object/from16 v37, v36
+00026e goto +3h
+000270 move-object/from16 v37, v130
+000274 const/high16 v38, -2147483648
+000278 and-int v0, v0, v38
+00027c if-eqz v0, +005h
+000280 move-object/from16 v0, v36
+000284 goto +3h
+000286 move-object/from16 v0, v131
+00028a and-int/lit8 v38, v1, 1
+00028e if-eqz v38, +005h
+000292 move-object/from16 v38, v36
+000296 goto +3h
+000298 move-object/from16 v38, v132
+00029c and-int/lit8 v39, v1, 2
+0002a0 if-eqz v39, +005h
+0002a4 const/16 v39, -1
+0002a8 goto +3h
+0002aa move/from16 v39, v133
+0002ae and-int/lit8 v40, v1, 4
+0002b2 if-eqz v40, +005h
+0002b6 const/16 v40, 0
+0002ba goto +3h
+0002bc move/from16 v40, v134
+0002c0 and-int/lit8 v41, v1, 8
+0002c4 if-eqz v41, +005h
+0002c8 const/16 v41, -1
+0002cc goto +3h
+0002ce move/from16 v41, v135
+0002d2 and-int/lit8 v42, v1, 16
+0002d6 if-eqz v42, +005h
+0002da move-object/from16 v42, v36
+0002de goto +3h
+0002e0 move-object/from16 v42, v136
+0002e4 and-int/lit8 v43, v1, 32
+0002e8 if-eqz v43, +005h
+0002ec const/16 v43, 1
+0002f0 goto +3h
+0002f2 move/from16 v43, v137
+0002f6 and-int/lit8 v44, v1, 64
+0002fa if-eqz v44, +005h
+0002fe move-object/from16 v44, v36
+000302 goto +3h
+000304 move-object/from16 v44, v138
+000308 move-object/from16 v104, v0
+00030c and-int/lit16 v0, v1, 128
+000310 if-eqz v0, +005h
+000314 move-object/from16 v0, v36
+000318 goto +3h
+00031a move-object/from16 v0, v139
+00031e move-object/from16 v105, v0
+000322 and-int/lit16 v0, v1, 256
+000326 if-eqz v0, +005h
+00032a move-object/from16 v0, v36
+00032e goto +3h
+000330 move-object/from16 v0, v140
+000334 move-object/from16 v106, v0
+000338 and-int/lit16 v0, v1, 512
+00033c if-eqz v0, +005h
+000340 move-object/from16 v0, v36
+000344 goto +3h
+000346 move-object/from16 v0, v141
+00034a move-object/from16 v107, v0
+00034e and-int/lit16 v0, v1, 1024
+000352 if-eqz v0, +004h
+000356 const/4 v0, 0
+000358 goto +3h
+00035a move/from16 v0, v142
+00035e move/from16 v108, v0
+000362 and-int/lit16 v0, v1, 2048
+000366 if-eqz v0, +005h
+00036a move-object/from16 v0, v36
+00036e goto +3h
+000370 move-object/from16 v0, v143
+000374 move-object/from16 v109, v0
+000378 and-int/lit16 v0, v1, 4096
+00037c if-eqz v0, +005h
+000380 move-object/from16 v0, v36
+000384 goto +3h
+000386 move-object/from16 v0, v144
+00038a move-object/from16 v110, v0
+00038e and-int/lit16 v0, v1, 8192
+000392 if-eqz v0, +005h
+000396 move-object/from16 v0, v36
+00039a goto +3h
+00039c move-object/from16 v0, v145
+0003a0 move-object/from16 v111, v0
+0003a4 and-int/lit16 v0, v1, 16384
+0003a8 if-eqz v0, +005h
+0003ac move-object/from16 v0, v36
+0003b0 goto +3h
+0003b2 move-object/from16 v0, v146
+0003b6 and-int v45, v1, v17
+0003ba if-eqz v45, +005h
+0003be const/16 v45, -1
+0003c2 goto +3h
+0003c4 move/from16 v45, v147
+0003c8 and-int v46, v1, v19
+0003cc if-eqz v46, +005h
+0003d0 const/16 v46, -1
+0003d4 goto +3h
+0003d6 move/from16 v46, v148
+0003da and-int v47, v1, v21
+0003de if-eqz v47, +005h
+0003e2 const/16 v47, -1
+0003e6 goto +3h
+0003e8 move/from16 v47, v149
+0003ec and-int v48, v1, v23
+0003f0 if-eqz v48, +005h
+0003f4 const/16 v48, -1
+0003f8 goto +3h
+0003fa move/from16 v48, v150
+0003fe const/high16 v49, 524288
+000402 and-int v49, v1, v49
+000406 if-eqz v49, +005h
+00040a const/16 v49, -1
+00040e goto +3h
+000410 move/from16 v49, v151
+000414 const/high16 v50, 1048576
+000418 and-int v50, v1, v50
+00041c if-eqz v50, +005h
+000420 move-object/from16 v50, v36
+000424 goto +3h
+000426 move-object/from16 v50, v152
+00042a const/high16 v51, 2097152
+00042e and-int v51, v1, v51
+000432 if-eqz v51, +005h
+000436 const/16 v51, -1
+00043a goto +3h
+00043c move/from16 v51, v153
+000440 const/high16 v52, 4194304
+000444 and-int v52, v1, v52
+000448 if-eqz v52, +005h
+00044c const/16 v52, -1
+000450 goto +3h
+000452 move/from16 v52, v154
+000456 const/high16 v53, 8388608
+00045a and-int v53, v1, v53
+00045e if-eqz v53, +005h
+000462 const/16 v53, -1
+000466 goto +3h
+000468 move/from16 v53, v155
+00046c const/high16 v54, 16777216
+000470 and-int v54, v1, v54
+000474 if-eqz v54, +005h
+000478 const/16 v54, -1
+00047c goto +3h
+00047e move/from16 v54, v156
+000482 const/high16 v55, 33554432
+000486 and-int v55, v1, v55
+00048a if-eqz v55, +005h
+00048e const/16 v55, -1
+000492 goto +3h
+000494 move/from16 v55, v157
+000498 const/high16 v56, 67108864
+00049c and-int v56, v1, v56
+0004a0 if-eqz v56, +005h
+0004a4 move-object/from16 v56, v36
+0004a8 goto +3h
+0004aa move-object/from16 v56, v158
+0004ae const/high16 v57, 134217728
+0004b2 and-int v57, v1, v57
+0004b6 if-eqz v57, +005h
+0004ba const/16 v57, -1
+0004be goto +3h
+0004c0 move/from16 v57, v159
+0004c4 const/high16 v58, 268435456
+0004c8 and-int v58, v1, v58
+0004cc if-eqz v58, +005h
+0004d0 const/16 v58, -1
+0004d4 goto +3h
+0004d6 move/from16 v58, v160
+0004da const/high16 v59, 536870912
+0004de and-int v59, v1, v59
+0004e2 if-eqz v59, +005h
+0004e6 const/16 v59, -1
+0004ea goto +3h
+0004ec move/from16 v59, v161
+0004f0 const/high16 v60, 1073741824
+0004f4 and-int v60, v1, v60
+0004f8 if-eqz v60, +005h
+0004fc const/16 v60, -1
+000500 goto +3h
+000502 move/from16 v60, v162
+000506 const/high16 v61, -2147483648
+00050a and-int v1, v1, v61
+00050e if-eqz v1, +004h
+000512 const/4 v1, -1
+000514 goto +3h
+000516 move/from16 v1, v163
+00051a and-int/lit8 v61, v2, 1
+00051e if-eqz v61, +005h
+000522 move-object/from16 v61, v36
+000526 goto +3h
+000528 move-object/from16 v61, v164
+00052c and-int/lit8 v62, v2, 2
+000530 if-eqz v62, +005h
+000534 const/16 v62, -1
+000538 goto +3h
+00053a move/from16 v62, v165
+00053e and-int/lit8 v63, v2, 4
+000542 if-eqz v63, +005h
+000546 const/16 v63, -1
+00054a goto +3h
+00054c move/from16 v63, v166
+000550 and-int/lit8 v64, v2, 8
+000554 if-eqz v64, +005h
+000558 const/16 v64, -1
+00055c goto +3h
+00055e move/from16 v64, v167
+000562 and-int/lit8 v65, v2, 16
+000566 if-eqz v65, +005h
+00056a const/16 v65, -1
+00056e goto +3h
+000570 move/from16 v65, v168
+000574 and-int/lit8 v66, v2, 32
+000578 if-eqz v66, +005h
+00057c const/16 v66, -1
+000580 goto +3h
+000582 move/from16 v66, v169
+000586 and-int/lit8 v67, v2, 64
+00058a if-eqz v67, +005h
+00058e const/16 v67, -1
+000592 goto +3h
+000594 move/from16 v67, v170
+000598 move-object/from16 v112, v0
+00059c and-int/lit16 v0, v2, 128
+0005a0 if-eqz v0, +004h
+0005a4 const/4 v0, -1
+0005a6 goto +3h
+0005a8 move/from16 v0, v171
+0005ac move/from16 v113, v0
+0005b0 and-int/lit16 v0, v2, 256
+0005b4 if-eqz v0, +004h
+0005b8 const/4 v0, 0
+0005ba goto +3h
+0005bc move/from16 v0, v172
+0005c0 move/from16 v114, v0
+0005c4 and-int/lit16 v0, v2, 512
+0005c8 if-eqz v0, +004h
+0005cc const/4 v0, -1
+0005ce goto +3h
+0005d0 move/from16 v0, v173
+0005d4 move/from16 v115, v0
+0005d8 and-int/lit16 v0, v2, 1024
+0005dc if-eqz v0, +004h
+0005e0 const/4 v0, -1
+0005e2 goto +3h
+0005e4 move/from16 v0, v174
+0005e8 move/from16 v116, v0
+0005ec and-int/lit16 v0, v2, 2048
+0005f0 if-eqz v0, +004h
+0005f4 const/4 v0, -1
+0005f6 goto +3h
+0005f8 move/from16 v0, v175
+0005fc move/from16 v117, v0
+000600 and-int/lit16 v0, v2, 4096
+000604 if-eqz v0, +004h
+000608 const/4 v0, -1
+00060a goto +3h
+00060c move/from16 v0, v176
+000610 move/from16 v118, v0
+000614 and-int/lit16 v0, v2, 8192
+000618 if-eqz v0, +004h
+00061c const/4 v0, -1
+00061e goto +3h
+000620 move/from16 v0, v177
+000624 move/from16 v119, v0
+000628 and-int/lit16 v0, v2, 16384
+00062c if-eqz v0, +005h
+000630 move-object/from16 v0, v36
+000634 goto +3h
+000636 move-object/from16 v0, v178
+00063a and-int v68, v2, v17
+00063e if-eqz v68, +005h
+000642 const/16 v68, 0
+000646 goto +3h
+000648 move/from16 v68, v179
+00064c and-int v69, v2, v19
+000650 if-eqz v69, +005h
+000654 const/16 v69, -1
+000658 goto +3h
+00065a move/from16 v69, v180
+00065e and-int v70, v2, v21
+000662 if-eqz v70, +005h
+000666 move-object/from16 v70, v36
+00066a goto +3h
+00066c move-object/from16 v70, v181
+000670 and-int v71, v2, v23
+000674 if-eqz v71, +005h
+000678 move-object/from16 v71, v36
+00067c goto +3h
+00067e move-object/from16 v71, v182
+000682 const/high16 v72, 524288
+000686 and-int v72, v2, v72
+00068a if-eqz v72, +005h
+00068e move-object/from16 v72, v36
+000692 goto +3h
+000694 move-object/from16 v72, v183
+000698 const/high16 v73, 1048576
+00069c and-int v73, v2, v73
+0006a0 if-eqz v73, +005h
+0006a4 const/16 v73, -1
+0006a8 goto +3h
+0006aa move/from16 v73, v184
+0006ae const/high16 v74, 2097152
+0006b2 and-int v74, v2, v74
+0006b6 if-eqz v74, +005h
+0006ba const/16 v74, -1
+0006be goto +3h
+0006c0 move/from16 v74, v185
+0006c4 const/high16 v75, 4194304
+0006c8 and-int v75, v2, v75
+0006cc if-eqz v75, +005h
+0006d0 const/16 v75, -1
+0006d4 goto +3h
+0006d6 move/from16 v75, v186
+0006da const/high16 v76, 8388608
+0006de and-int v76, v2, v76
+0006e2 if-eqz v76, +005h
+0006e6 const/16 v76, -1
+0006ea goto +3h
+0006ec move/from16 v76, v187
+0006f0 const/high16 v77, 16777216
+0006f4 and-int v77, v2, v77
+0006f8 if-eqz v77, +005h
+0006fc const/16 v77, 0
+000700 goto +3h
+000702 move/from16 v77, v188
+000706 const/high16 v78, 33554432
+00070a and-int v78, v2, v78
+00070e if-eqz v78, +005h
+000712 move-object/from16 v78, v36
+000716 goto +3h
+000718 move-object/from16 v78, v189
+00071c const/high16 v79, 67108864
+000720 and-int v79, v2, v79
+000724 if-eqz v79, +005h
+000728 const/16 v79, -1
+00072c goto +3h
+00072e move/from16 v79, v190
+000732 const/high16 v80, 134217728
+000736 and-int v80, v2, v80
+00073a if-eqz v80, +005h
+00073e const/16 v80, -1
+000742 goto +3h
+000744 move/from16 v80, v191
+000748 const/high16 v81, 268435456
+00074c and-int v81, v2, v81
+000750 if-eqz v81, +005h
+000754 const/16 v81, 1
+000758 goto +3h
+00075a move/from16 v81, v192
+00075e const/high16 v82, 536870912
+000762 and-int v82, v2, v82
+000766 if-eqz v82, +005h
+00076a const/16 v82, 30
+00076e goto +3h
+000770 move/from16 v82, v193
+000774 const/high16 v83, 1073741824
+000778 and-int v83, v2, v83
+00077c if-eqz v83, +005h
+000780 const/16 v83, -1
+000784 goto +3h
+000786 move/from16 v83, v194
+00078a const/high16 v84, -2147483648
+00078e and-int v2, v2, v84
+000792 if-eqz v2, +005h
+000796 move-object/from16 v2, v36
+00079a goto +3h
+00079c move-object/from16 v2, v195
+0007a0 and-int/lit8 v84, v3, 1
+0007a4 if-eqz v84, +005h
+0007a8 const/16 v84, 0
+0007ac goto +3h
+0007ae move/from16 v84, v196
+0007b2 and-int/lit8 v85, v3, 2
+0007b6 if-eqz v85, +005h
+0007ba const/16 v85, 0
+0007be goto +3h
+0007c0 move/from16 v85, v197
+0007c4 and-int/lit8 v86, v3, 4
+0007c8 if-eqz v86, +005h
+0007cc const/16 v86, -1
+0007d0 goto +3h
+0007d2 move/from16 v86, v198
+0007d6 and-int/lit8 v87, v3, 8
+0007da if-eqz v87, +005h
+0007de move-object/from16 v87, v36
+0007e2 goto +3h
+0007e4 move-object/from16 v87, v199
+0007e8 and-int/lit8 v88, v3, 16
+0007ec if-eqz v88, +005h
+0007f0 const/16 v88, -1
+0007f4 goto +3h
+0007f6 move/from16 v88, v200
+0007fa and-int/lit8 v89, v3, 32
+0007fe if-eqz v89, +005h
+000802 const/16 v89, -1
+000806 goto +3h
+000808 move/from16 v89, v201
+00080c and-int/lit8 v90, v3, 64
+000810 if-eqz v90, +005h
+000814 const/16 v90, -1
+000818 goto +3h
+00081a move/from16 v90, v202
+00081e move-object/from16 v120, v0
+000822 and-int/lit16 v0, v3, 128
+000826 if-eqz v0, +004h
+00082a const/4 v0, -1
+00082c goto +3h
+00082e move/from16 v0, v203
+000832 move/from16 v121, v0
+000836 and-int/lit16 v0, v3, 256
+00083a if-eqz v0, +004h
+00083e const/4 v0, -1
+000840 goto +3h
+000842 move/from16 v0, v204
+000846 move/from16 v122, v0
+00084a and-int/lit16 v0, v3, 512
+00084e if-eqz v0, +004h
+000852 const/4 v0, -1
+000854 goto +3h
+000856 move/from16 v0, v205
+00085a move/from16 v123, v0
+00085e and-int/lit16 v0, v3, 1024
+000862 if-eqz v0, +004h
+000866 const/4 v0, -1
+000868 goto +3h
+00086a move/from16 v0, v206
+00086e move/from16 v124, v0
+000872 and-int/lit16 v0, v3, 2048
+000876 if-eqz v0, +004h
+00087a const/4 v0, -1
+00087c goto +3h
+00087e move/from16 v0, v207
+000882 move/from16 v125, v0
+000886 and-int/lit16 v0, v3, 4096
+00088a if-eqz v0, +004h
+00088e const/4 v0, -1
+000890 goto +3h
+000892 move/from16 v0, v208
+000896 move/from16 v126, v0
+00089a and-int/lit16 v0, v3, 8192
+00089e if-eqz v0, +005h
+0008a2 move-object/from16 v0, v36
+0008a6 goto +3h
+0008a8 move-object/from16 v0, v209
+0008ac move-object/from16 v127, v0
+0008b0 and-int/lit16 v0, v3, 16384
+0008b4 if-eqz v0, +004h
+0008b8 const/4 v0, -1
+0008ba goto +3h
+0008bc move/from16 v0, v210
+0008c0 and-int v17, v3, v17
+0008c4 if-eqz v17, +005h
+0008c8 const/16 v17, -1
+0008cc goto +3h
+0008ce move/from16 v17, v211
+0008d2 and-int v19, v3, v19
+0008d6 if-eqz v19, +005h
+0008da const/16 v19, -1
+0008de goto +3h
+0008e0 move/from16 v19, v212
+0008e4 and-int v21, v3, v21
+0008e8 if-eqz v21, +005h
+0008ec const/16 v21, 1
+0008f0 goto +3h
+0008f2 move/from16 v21, v213
+0008f6 and-int v23, v3, v23
+0008fa if-eqz v23, +005h
+0008fe const/16 v23, 0
+000902 goto +3h
+000904 move/from16 v23, v214
+000908 const/high16 v91, 524288
+00090c and-int v91, v3, v91
+000910 if-eqz v91, +005h
+000914 move-object/from16 v91, v36
+000918 goto +3h
+00091a move-object/from16 v91, v215
+00091e const/high16 v92, 1048576
+000922 and-int v92, v3, v92
+000926 if-eqz v92, +005h
+00092a const/16 v92, 0
+00092e goto +3h
+000930 move/from16 v92, v216
+000934 const/high16 v93, 2097152
+000938 and-int v93, v3, v93
+00093c if-eqz v93, +005h
+000940 const/16 v93, -1
+000944 goto +3h
+000946 move/from16 v93, v217
+00094a const/high16 v94, 4194304
+00094e and-int v94, v3, v94
+000952 if-eqz v94, +005h
+000956 const/16 v94, -1
+00095a goto +3h
+00095c move/from16 v94, v218
+000960 const/high16 v95, 8388608
+000964 and-int v95, v3, v95
+000968 if-eqz v95, +005h
+00096c const/16 v95, -1
+000970 goto +3h
+000972 move/from16 v95, v219
+000976 const/high16 v96, 16777216
+00097a and-int v96, v3, v96
+00097e if-eqz v96, +005h
+000982 const/16 v96, -1
+000986 goto +3h
+000988 move/from16 v96, v220
+00098c const/high16 v97, 33554432
+000990 and-int v97, v3, v97
+000994 if-eqz v97, +003h
+000998 goto +3h
+00099a move-object/from16 v36, v221
+00099e const/high16 v97, 67108864
+0009a2 and-int v97, v3, v97
+0009a6 if-eqz v97, +005h
+0009aa const/16 v97, -1
+0009ae goto +3h
+0009b0 move/from16 v97, v222
+0009b4 const/high16 v98, 134217728
+0009b8 and-int v3, v3, v98
+0009bc if-eqz v3, +0fdh
+0009c0 const/16 v224, 1
+0009c4 move-object/from16 v100, v99
+0009c8 move-object/from16 v132, v104
+0009cc move-object/from16 v140, v105
+0009d0 move-object/from16 v141, v106
+0009d4 move-object/from16 v142, v107
+0009d8 move/from16 v143, v108
+0009dc move-object/from16 v144, v109
+0009e0 move-object/from16 v145, v110
+0009e4 move-object/from16 v146, v111
+0009e8 move-object/from16 v147, v112
+0009ec move/from16 v172, v113
+0009f0 move/from16 v173, v114
+0009f4 move/from16 v174, v115
+0009f8 move/from16 v175, v116
+0009fc move/from16 v176, v117
+000a00 move/from16 v177, v118
+000a04 move/from16 v178, v119
+000a08 move-object/from16 v179, v120
+000a0c move/from16 v204, v121
+000a10 move/from16 v205, v122
+000a14 move/from16 v206, v123
+000a18 move/from16 v207, v124
+000a1c move/from16 v208, v125
+000a20 move/from16 v209, v126
+000a24 move-object/from16 v210, v127
+000a28 move/from16 v211, v0
+000a2c move/from16 v164, v1
+000a30 move-object/from16 v196, v2
+000a34 move/from16 v115, v4
+000a38 move/from16 v110, v5
+000a3c move/from16 v111, v8
+000a40 move/from16 v104, v9
+000a44 move/from16 v105, v10
+000a48 move/from16 v106, v11
+000a4c move/from16 v112, v12
+000a50 move/from16 v107, v13
+000a54 move/from16 v108, v14
+000a58 move/from16 v109, v15
+000a5c move/from16 v101, v16
+000a60 move/from16 v212, v17
+000a64 move/from16 v116, v18
+000a68 move/from16 v213, v19
+000a6c move/from16 v117, v20
+000a70 move/from16 v214, v21
+000a74 move/from16 v118, v22
+000a78 move/from16 v215, v23
+000a7c move/from16 v119, v24
+000a80 move/from16 v120, v25
+000a84 move/from16 v121, v26
+000a88 move/from16 v122, v27
+000a8c move/from16 v123, v28
+000a90 move/from16 v124, v29
+000a94 move/from16 v125, v30
+000a98 move/from16 v126, v31
+000a9c move/from16 v127, v32
+000aa0 move/from16 v128, v33
+000aa4 move/from16 v129, v34
+000aa8 move-object/from16 v130, v35
+000aac move-object/from16 v222, v36
+000ab0 move-object/from16 v131, v37
+000ab4 move-object/from16 v133, v38
+000ab8 move/from16 v134, v39
+000abc move/from16 v135, v40
+000ac0 move/from16 v136, v41
+000ac4 move-object/from16 v137, v42
+000ac8 move/from16 v138, v43
+000acc move-object/from16 v139, v44
+000ad0 move/from16 v148, v45
+000ad4 move/from16 v149, v46
+000ad8 move/from16 v150, v47
+000adc move/from16 v151, v48
+000ae0 move/from16 v152, v49
+000ae4 move-object/from16 v153, v50
+000ae8 move/from16 v154, v51
+000aec move/from16 v155, v52
+000af0 move/from16 v156, v53
+000af4 move/from16 v157, v54
+000af8 move/from16 v158, v55
+000afc move-object/from16 v159, v56
+000b00 move/from16 v160, v57
+000b04 move/from16 v161, v58
+000b08 move/from16 v162, v59
+000b0c move/from16 v163, v60
+000b10 move-object/from16 v165, v61
+000b14 move/from16 v166, v62
+000b18 move/from16 v167, v63
+000b1c move/from16 v168, v64
+000b20 move/from16 v169, v65
+000b24 move/from16 v170, v66
+000b28 move/from16 v171, v67
+000b2c move/from16 v180, v68
+000b30 move/from16 v181, v69
+000b34 move-object/from16 v182, v70
+000b38 move-object/from16 v183, v71
+000b3c move-object/from16 v184, v72
+000b40 move/from16 v185, v73
+000b44 move/from16 v186, v74
+000b48 move/from16 v187, v75
+000b4c move/from16 v188, v76
+000b50 move/from16 v189, v77
+000b54 move-object/from16 v190, v78
+000b58 move/from16 v191, v79
+000b5c move/from16 v192, v80
+000b60 move/from16 v193, v81
+000b64 move/from16 v194, v82
+000b68 move/from16 v195, v83
+000b6c move/from16 v197, v84
+000b70 move/from16 v198, v85
+000b74 move/from16 v199, v86
+000b78 move-object/from16 v200, v87
+000b7c move/from16 v201, v88
+000b80 move/from16 v202, v89
+000b84 move/from16 v203, v90
+000b88 move-object/from16 v216, v91
+000b8c move/from16 v217, v92
+000b90 move/from16 v218, v93
+000b94 move/from16 v219, v94
+000b98 move/from16 v220, v95
+000b9c move/from16 v221, v96
+000ba0 move/from16 v223, v97
+000ba4 move/from16 v113, v102
+000ba8 move/from16 v114, v103
+000bac move/from16 v102, v6
+000bb0 move/from16 v103, v7
+000bb4 goto +5h
+000bb6 move/from16 v224, v223
+000bba goto/16 -0fbh
+000bbe invoke-direct/range v100 ... v224, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;-><init>(I I I I I I I I I I I I I I I I I I I I I I I I I I I I I Ljava/util/List; Ljava/util/List; Ljava/util/List; Ljava/util/List; I I I Lcom/oplus/melody/common/data/WhitelistConfigDTO$PromptVolumeRange; I Ljava/util/List; Ljava/util/List; Ljava/util/List; Ljava/util/List; I Ljava/util/List; Lcom/oplus/melody/common/data/WhitelistConfigDTO$PersonalNoiseCompat; Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat; Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I I I I I I I I I Ljava/util/List; I I Ljava/util/List; Ljava/lang/Integer; Ljava/util/List; I I I I Z Ljava/util/List; I I I I I Ljava/util/List; I I I Ljava/util/List; I I I I I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I)V
+000bc4 return-void 
+
+METHOD c(LB9/n; Ljava/lang/Object;)I
+000000 invoke-static v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->getEqualizerModeByColorId$lambda$5(LFd/l; Ljava/lang/Object;)I
+000006 move-result v0
+000008 return v0
+
+METHOD component83()Ljava/lang/Integer;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameEqualizer Ljava/lang/Integer;
+000004 return-object v0
+
+METHOD copy$default(Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function; I I I I I I I I I I I I I I I I I I I I I I I I I I I I I Ljava/util/List; Ljava/util/List; Ljava/util/List; Ljava/util/List; I I I Lcom/oplus/melody/common/data/WhitelistConfigDTO$PromptVolumeRange; I Ljava/util/List; Ljava/util/List; Ljava/util/List; Ljava/util/List; I Ljava/util/List; Lcom/oplus/melody/common/data/WhitelistConfigDTO$PersonalNoiseCompat; Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat; Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I I I I I I I I I Ljava/util/List; I I Ljava/util/List; Ljava/lang/Integer; Ljava/util/List; I I I I Z Ljava/util/List; I I I I I Ljava/util/List; I I I Ljava/util/List; I I I I I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I I Ljava/lang/Object;)Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+000000 move-object/from16 v0, v24
+000004 move/from16 v1, v149
+000008 move/from16 v2, v150
+00000c move/from16 v3, v151
+000010 move/from16 v4, v152
+000014 and-int/lit8 v5, v1, 1
+000018 if-eqz v5, +005h
+00001c iget v5, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->opsReduction I
+000020 goto +3h
+000022 move/from16 v5, v25
+000026 and-int/lit8 v6, v1, 2
+00002a if-eqz v6, +005h
+00002e iget v6, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->zenMode I
+000032 goto +3h
+000034 move/from16 v6, v26
+000038 and-int/lit8 v7, v1, 4
+00003c if-eqz v7, +005h
+000040 iget v7, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->batteryInfo I
+000044 goto +3h
+000046 move/from16 v7, v27
+00004a and-int/lit8 v8, v1, 8
+00004e if-eqz v8, +005h
+000052 iget v8, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->heyMelodyDownload I
+000056 goto +3h
+000058 move/from16 v8, v28
+00005c and-int/lit8 v9, v1, 16
+000060 if-eqz v9, +005h
+000064 iget v9, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->batteryRadix I
+000068 goto +3h
+00006a move/from16 v9, v29
+00006e and-int/lit8 v10, v1, 32
+000072 if-eqz v10, +005h
+000076 iget v10, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizer I
+00007a goto +3h
+00007c move/from16 v10, v30
+000080 and-int/lit8 v11, v1, 64
+000084 if-eqz v11, +005h
+000088 iget v11, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqualizer I
+00008c goto +3h
+00008e move/from16 v11, v31
+000092 and-int/lit16 v12, v1, 128
+000096 if-eqz v12, +005h
+00009a iget v12, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqMax I
+00009e goto +3h
+0000a0 move/from16 v12, v32
+0000a4 and-int/lit16 v13, v1, 256
+0000a8 if-eqz v13, +005h
+0000ac iget v13, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->findDevice I
+0000b0 goto +3h
+0000b2 move/from16 v13, v33
+0000b6 and-int/lit16 v14, v1, 512
+0000ba if-eqz v14, +005h
+0000be iget v14, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->headMotion I
+0000c2 goto +3h
+0000c4 move/from16 v14, v34
+0000c8 and-int/lit16 v15, v1, 1024
+0000cc if-eqz v15, +005h
+0000d0 iget v15, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->heyFindDevice I
+0000d4 goto +3h
+0000d6 move/from16 v15, v35
+0000da move/from16 v25, v5
+0000de and-int/lit16 v5, v1, 2048
+0000e2 if-eqz v5, +005h
+0000e6 iget v5, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->dolbyAtmos I
+0000ea goto +3h
+0000ec move/from16 v5, v36
+0000f0 move/from16 v26, v5
+0000f4 and-int/lit16 v5, v1, 4096
+0000f8 if-eqz v5, +005h
+0000fc iget v5, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->fitDetection I
+000100 goto +3h
+000102 move/from16 v5, v37
+000106 move/from16 v27, v5
+00010a and-int/lit16 v5, v1, 8192
+00010e if-eqz v5, +005h
+000112 iget v5, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->autoFirmwareUpdate I
+000116 goto +3h
+000118 move/from16 v5, v38
+00011c move/from16 v28, v5
+000120 and-int/lit16 v5, v1, 16384
+000124 if-eqz v5, +005h
+000128 iget v5, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->wearDetection I
+00012c goto +3h
+00012e move/from16 v5, v39
+000132 const v16, 32768
+000138 and-int v17, v1, v16
+00013c if-eqz v17, +005h
+000140 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->inBoxStatus I
+000144 goto +3h
+000146 move/from16 v1, v40
+00014a const/high16 v17, 65536
+00014e and-int v18, v149, v17
+000152 move/from16 v29, v1
+000156 if-eqz v18, +005h
+00015a iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->clickTakePic I
+00015e goto +3h
+000160 move/from16 v1, v41
+000164 const/high16 v18, 131072
+000168 and-int v19, v149, v18
+00016c move/from16 v30, v1
+000170 if-eqz v19, +005h
+000174 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->clickTakePicNew I
+000178 goto +3h
+00017a move/from16 v1, v42
+00017e const/high16 v19, 262144
+000182 and-int v20, v149, v19
+000186 move/from16 v31, v1
+00018a if-eqz v20, +005h
+00018e iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->headSetSoundRecord I
+000192 goto +3h
+000194 move/from16 v1, v43
+000198 const/high16 v20, 524288
+00019c and-int v21, v149, v20
+0001a0 move/from16 v32, v1
+0001a4 if-eqz v21, +005h
+0001a8 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->immersiveRecord I
+0001ac goto +3h
+0001ae move/from16 v1, v44
+0001b2 const/high16 v21, 1048576
+0001b6 and-int v22, v149, v21
+0001ba move/from16 v33, v1
+0001be if-eqz v22, +005h
+0001c2 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->vocalEnhance I
+0001c6 goto +3h
+0001c8 move/from16 v1, v45
+0001cc const/high16 v22, 2097152
+0001d0 and-int v23, v149, v22
+0001d4 move/from16 v34, v1
+0001d8 if-eqz v23, +005h
+0001dc iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->personalNoise I
+0001e0 goto +3h
+0001e2 move/from16 v1, v46
+0001e6 const/high16 v23, 4194304
+0001ea and-int v23, v149, v23
+0001ee move/from16 v35, v1
+0001f2 if-eqz v23, +005h
+0001f6 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->functionGuide I
+0001fa goto +3h
+0001fc move/from16 v1, v47
+000200 const/high16 v23, 8388608
+000204 and-int v23, v149, v23
+000208 move/from16 v36, v1
+00020c if-eqz v23, +005h
+000210 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->fastDiscovery I
+000214 goto +3h
+000216 move/from16 v1, v48
+00021a const/high16 v23, 16777216
+00021e and-int v23, v149, v23
+000222 move/from16 v37, v1
+000226 if-eqz v23, +005h
+00022a iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareDiscovery I
+00022e goto +3h
+000230 move/from16 v1, v49
+000234 const/high16 v23, 33554432
+000238 and-int v23, v149, v23
+00023c move/from16 v38, v1
+000240 if-eqz v23, +005h
+000244 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->openBoxPairing I
+000248 goto +3h
+00024a move/from16 v1, v50
+00024e const/high16 v23, 67108864
+000252 and-int v23, v149, v23
+000256 move/from16 v39, v1
+00025a if-eqz v23, +005h
+00025e iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->holdInBoxPairing I
+000262 goto +3h
+000264 move/from16 v1, v51
+000268 const/high16 v23, 134217728
+00026c and-int v23, v149, v23
+000270 move/from16 v40, v1
+000274 if-eqz v23, +005h
+000278 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->pairingModeTip I
+00027c goto +3h
+00027e move/from16 v1, v52
+000282 const/high16 v23, 268435456
+000286 and-int v23, v149, v23
+00028a move/from16 v41, v1
+00028e if-eqz v23, +005h
+000292 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hideFromUIList I
+000296 goto +3h
+000298 move/from16 v1, v53
+00029c const/high16 v23, 536870912
+0002a0 and-int v23, v149, v23
+0002a4 move/from16 v42, v1
+0002a8 if-eqz v23, +005h
+0002ac iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->control Ljava/util/List;
+0002b0 goto +3h
+0002b2 move-object/from16 v1, v54
+0002b6 const/high16 v23, 1073741824
+0002ba and-int v23, v149, v23
+0002be move-object/from16 v43, v1
+0002c2 if-eqz v23, +005h
+0002c6 iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->callControl Ljava/util/List;
+0002ca goto +3h
+0002cc move-object/from16 v1, v55
+0002d0 const/high16 v23, -2147483648
+0002d4 and-int v23, v149, v23
+0002d8 move-object/from16 v44, v1
+0002dc if-eqz v23, +005h
+0002e0 iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->musicControl Ljava/util/List;
+0002e4 goto +3h
+0002e6 move-object/from16 v1, v56
+0002ea and-int/lit8 v23, v2, 1
+0002ee move-object/from16 v45, v1
+0002f2 if-eqz v23, +005h
+0002f6 iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->controlList Ljava/util/List;
+0002fa goto +3h
+0002fc move-object/from16 v1, v57
+000300 and-int/lit8 v23, v2, 2
+000304 move-object/from16 v46, v1
+000308 if-eqz v23, +005h
+00030c iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareCheckCommandId I
+000310 goto +3h
+000312 move/from16 v1, v58
+000316 and-int/lit8 v23, v2, 4
+00031a move/from16 v47, v1
+00031e if-eqz v23, +005h
+000322 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareFileCheckFlags I
+000326 goto +3h
+000328 move/from16 v1, v59
+00032c and-int/lit8 v23, v2, 8
+000330 move/from16 v48, v1
+000334 if-eqz v23, +005h
+000338 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->promptVolume I
+00033c goto +3h
+00033e move/from16 v1, v60
+000342 and-int/lit8 v23, v2, 16
+000346 move/from16 v49, v1
+00034a if-eqz v23, +005h
+00034e iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->promptVolumeRange Lcom/oplus/melody/common/data/WhitelistConfigDTO$PromptVolumeRange;
+000352 goto +3h
+000354 move-object/from16 v1, v61
+000358 and-int/lit8 v23, v2, 32
+00035c move-object/from16 v50, v1
+000360 if-eqz v23, +005h
+000364 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->noiseReductionUIVersion I
+000368 goto +3h
+00036a move/from16 v1, v62
+00036e and-int/lit8 v23, v2, 64
+000372 move/from16 v51, v1
+000376 if-eqz v23, +005h
+00037a iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->noiseReductionMode Ljava/util/List;
+00037e goto +3h
+000380 move-object/from16 v1, v63
+000384 move-object/from16 v52, v1
+000388 and-int/lit16 v1, v2, 128
+00038c if-eqz v1, +005h
+000390 iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerMode Ljava/util/List;
+000394 goto +3h
+000396 move-object/from16 v1, v64
+00039a move-object/from16 v53, v1
+00039e and-int/lit16 v1, v2, 256
+0003a2 if-eqz v1, +005h
+0003a6 iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerModeCompat Ljava/util/List;
+0003aa goto +3h
+0003ac move-object/from16 v1, v65
+0003b0 move-object/from16 v54, v1
+0003b4 and-int/lit16 v1, v2, 512
+0003b8 if-eqz v1, +005h
+0003bc iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerModeByColor Ljava/util/List;
+0003c0 goto +3h
+0003c2 move-object/from16 v1, v66
+0003c6 move-object/from16 v55, v1
+0003ca and-int/lit16 v1, v2, 1024
+0003ce if-eqz v1, +005h
+0003d2 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->longPressType I
+0003d6 goto +3h
+0003d8 move/from16 v1, v67
+0003dc move/from16 v56, v1
+0003e0 and-int/lit16 v1, v2, 2048
+0003e4 if-eqz v1, +005h
+0003e8 iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerModeByVersion Ljava/util/List;
+0003ec goto +3h
+0003ee move-object/from16 v1, v68
+0003f2 move-object/from16 v57, v1
+0003f6 and-int/lit16 v1, v2, 4096
+0003fa if-eqz v1, +005h
+0003fe iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->personalNoiseCompat Lcom/oplus/melody/common/data/WhitelistConfigDTO$PersonalNoiseCompat;
+000402 goto +3h
+000404 move-object/from16 v1, v69
+000408 move-object/from16 v58, v1
+00040c and-int/lit16 v1, v2, 8192
+000410 if-eqz v1, +005h
+000414 iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiTranslateCompat Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;
+000418 goto +3h
+00041a move-object/from16 v1, v70
+00041e move-object/from16 v59, v1
+000422 and-int/lit16 v1, v2, 16384
+000426 if-eqz v1, +005h
+00042a iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->introductionGuideList Ljava/util/List;
+00042e goto +3h
+000430 move-object/from16 v1, v71
+000434 and-int v23, v2, v16
+000438 move-object/from16 v60, v1
+00043c if-eqz v23, +005h
+000440 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingEnhancement I
+000444 goto +3h
+000446 move/from16 v1, v72
+00044a and-int v23, v2, v17
+00044e move/from16 v61, v1
+000452 if-eqz v23, +005h
+000456 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingEnhancementNew I
+00045a goto +3h
+00045c move/from16 v1, v73
+000460 and-int v23, v2, v18
+000464 move/from16 v62, v1
+000468 if-eqz v23, +005h
+00046c iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingJudgeDb I
+000470 goto +3h
+000472 move/from16 v1, v74
+000476 and-int v23, v2, v19
+00047a move/from16 v63, v1
+00047e if-eqz v23, +005h
+000482 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->earScan I
+000486 goto +3h
+000488 move/from16 v1, v75
+00048c and-int v23, v2, v20
+000490 move/from16 v64, v1
+000494 if-eqz v23, +005h
+000498 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->multiDevicesConnect I
+00049c goto +3h
+00049e move/from16 v1, v76
+0004a2 and-int v23, v2, v21
+0004a6 move/from16 v65, v1
+0004aa if-eqz v23, +005h
+0004ae iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->multiConnectFunctions Ljava/util/List;
+0004b2 goto +3h
+0004b4 move-object/from16 v1, v77
+0004b8 and-int v23, v2, v22
+0004bc move-object/from16 v66, v1
+0004c0 if-eqz v23, +005h
+0004c4 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->smartCall I
+0004c8 goto +3h
+0004ca move/from16 v1, v78
+0004ce const/high16 v23, 4194304
+0004d2 and-int v23, v2, v23
+0004d6 move/from16 v67, v1
+0004da if-eqz v23, +005h
+0004de iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->highToneQuality I
+0004e2 goto +3h
+0004e4 move/from16 v1, v79
+0004e8 const/high16 v23, 8388608
+0004ec and-int v23, v2, v23
+0004f0 move/from16 v68, v1
+0004f4 if-eqz v23, +005h
+0004f8 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->highAudio I
+0004fc goto +3h
+0004fe move/from16 v1, v80
+000502 const/high16 v23, 16777216
+000506 and-int v23, v2, v23
+00050a move/from16 v69, v1
+00050e if-eqz v23, +005h
+000512 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->voiceWake I
+000516 goto +3h
+000518 move/from16 v1, v81
+00051c const/high16 v23, 33554432
+000520 and-int v23, v2, v23
+000524 move/from16 v70, v1
+000528 if-eqz v23, +005h
+00052c iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->voiceCommand I
+000530 goto +3h
+000532 move/from16 v1, v82
+000536 const/high16 v23, 67108864
+00053a and-int v23, v2, v23
+00053e move/from16 v71, v1
+000542 if-eqz v23, +005h
+000546 iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->voiceCommandItems Ljava/util/List;
+00054a goto +3h
+00054c move-object/from16 v1, v83
+000550 const/high16 v23, 134217728
+000554 and-int v23, v2, v23
+000558 move-object/from16 v72, v1
+00055c if-eqz v23, +005h
+000560 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->incomingCallControl I
+000564 goto +3h
+000566 move/from16 v1, v84
+00056a const/high16 v23, 268435456
+00056e and-int v23, v2, v23
+000572 move/from16 v73, v1
+000576 if-eqz v23, +005h
+00057a iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->longPowerMode I
+00057e goto +3h
+000580 move/from16 v1, v85
+000584 const/high16 v23, 536870912
+000588 and-int v23, v2, v23
+00058c move/from16 v74, v1
+000590 if-eqz v23, +005h
+000594 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->deviceLostRemind I
+000598 goto +3h
+00059a move/from16 v1, v86
+00059e const/high16 v23, 1073741824
+0005a2 and-int v23, v2, v23
+0005a6 move/from16 v75, v1
+0005aa if-eqz v23, +005h
+0005ae iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->related I
+0005b2 goto +3h
+0005b4 move/from16 v1, v87
+0005b8 const/high16 v23, -2147483648
+0005bc and-int v2, v2, v23
+0005c0 if-eqz v2, +005h
+0005c4 iget v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameMode I
+0005c8 goto +3h
+0005ca move/from16 v2, v88
+0005ce and-int/lit8 v23, v3, 1
+0005d2 move/from16 v76, v1
+0005d6 if-eqz v23, +005h
+0005da iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameModeList Ljava/util/List;
+0005de goto +3h
+0005e0 move-object/from16 v1, v89
+0005e4 and-int/lit8 v23, v3, 2
+0005e8 move-object/from16 v77, v1
+0005ec if-eqz v23, +005h
+0005f0 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->collectLogs I
+0005f4 goto +3h
+0005f6 move/from16 v1, v90
+0005fa and-int/lit8 v23, v3, 4
+0005fe move/from16 v78, v1
+000602 if-eqz v23, +005h
+000606 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->controlGuideSupport I
+00060a goto +3h
+00060c move/from16 v1, v91
+000610 and-int/lit8 v23, v3, 8
+000614 move/from16 v79, v1
+000618 if-eqz v23, +005h
+00061c iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->controlAutoVolumeSupport I
+000620 goto +3h
+000622 move/from16 v1, v92
+000626 and-int/lit8 v23, v3, 16
+00062a move/from16 v80, v1
+00062e if-eqz v23, +005h
+000632 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->longPressVolume I
+000636 goto +3h
+000638 move/from16 v1, v93
+00063c and-int/lit8 v23, v3, 32
+000640 move/from16 v81, v1
+000644 if-eqz v23, +005h
+000648 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->tapLevelSetting I
+00064c goto +3h
+00064e move/from16 v1, v94
+000652 and-int/lit8 v23, v3, 64
+000656 move/from16 v82, v1
+00065a if-eqz v23, +005h
+00065e iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->diagnostic I
+000662 goto +3h
+000664 move/from16 v1, v95
+000668 move/from16 v83, v1
+00066c and-int/lit16 v1, v3, 128
+000670 if-eqz v1, +005h
+000674 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiSummary I
+000678 goto +3h
+00067a move/from16 v1, v96
+00067e move/from16 v84, v1
+000682 and-int/lit16 v1, v3, 256
+000686 if-eqz v1, +005h
+00068a iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiSummaryToneSource I
+00068e goto +3h
+000690 move/from16 v1, v97
+000694 move/from16 v85, v1
+000698 and-int/lit16 v1, v3, 512
+00069c if-eqz v1, +005h
+0006a0 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiClearCall I
+0006a4 goto +3h
+0006a6 move/from16 v1, v98
+0006aa move/from16 v86, v1
+0006ae and-int/lit16 v1, v3, 1024
+0006b2 if-eqz v1, +005h
+0006b6 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiTranslate I
+0006ba goto +3h
+0006bc move/from16 v1, v99
+0006c0 move/from16 v87, v1
+0006c4 and-int/lit16 v1, v3, 2048
+0006c8 if-eqz v1, +005h
+0006cc iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->functionIntroductionGuide I
+0006d0 goto +3h
+0006d2 move/from16 v1, v100
+0006d6 move/from16 v88, v1
+0006da and-int/lit16 v1, v3, 4096
+0006de if-eqz v1, +005h
+0006e2 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->bassEngineSupport I
+0006e6 goto +3h
+0006e8 move/from16 v1, v101
+0006ec move/from16 v89, v1
+0006f0 and-int/lit16 v1, v3, 8192
+0006f4 if-eqz v1, +005h
+0006f8 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spineHealth I
+0006fc goto +3h
+0006fe move/from16 v1, v102
+000702 move/from16 v90, v1
+000706 and-int/lit16 v1, v3, 16384
+00070a if-eqz v1, +005h
+00070e iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialTypes Ljava/util/List;
+000712 goto +3h
+000714 move-object/from16 v1, v103
+000718 and-int v23, v3, v16
+00071c move-object/from16 v91, v1
+000720 if-eqz v23, +005h
+000724 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialVip I
+000728 goto +3h
+00072a move/from16 v1, v104
+00072e and-int v23, v3, v17
+000732 move/from16 v92, v1
+000736 if-eqz v23, +005h
+00073a iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->supportPinch I
+00073e goto +3h
+000740 move/from16 v1, v105
+000744 and-int v23, v3, v18
+000748 move/from16 v93, v1
+00074c if-eqz v23, +005h
+000750 iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameEqPkgList Ljava/util/List;
+000754 goto +3h
+000756 move-object/from16 v1, v106
+00075a and-int v23, v3, v19
+00075e move-object/from16 v94, v1
+000762 if-eqz v23, +005h
+000766 iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameEqualizer Ljava/lang/Integer;
+00076a goto +3h
+00076c move-object/from16 v1, v107
+000770 and-int v23, v3, v20
+000774 move-object/from16 v95, v1
+000778 if-eqz v23, +005h
+00077c iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameSoundList Ljava/util/List;
+000780 goto +3h
+000782 move-object/from16 v1, v108
+000786 and-int v23, v3, v21
+00078a move-object/from16 v96, v1
+00078e if-eqz v23, +005h
+000792 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->rlmMoreFunction I
+000796 goto +3h
+000798 move/from16 v1, v109
+00079c and-int v23, v3, v22
+0007a0 move/from16 v97, v1
+0007a4 if-eqz v23, +005h
+0007a8 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->autoSwitchLink I
+0007ac goto +3h
+0007ae move/from16 v1, v110
+0007b2 const/high16 v23, 4194304
+0007b6 and-int v23, v3, v23
+0007ba move/from16 v98, v1
+0007be if-eqz v23, +005h
+0007c2 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->autoBTBond I
+0007c6 goto +3h
+0007c8 move/from16 v1, v111
+0007cc const/high16 v23, 8388608
+0007d0 and-int v23, v3, v23
+0007d4 move/from16 v99, v1
+0007d8 if-eqz v23, +005h
+0007dc iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->feedback I
+0007e0 goto +3h
+0007e2 move/from16 v1, v112
+0007e6 const/high16 v23, 16777216
+0007ea and-int v23, v3, v23
+0007ee move/from16 v100, v1
+0007f2 if-eqz v23, +005h
+0007f6 iget-boolean v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->showTurnAutoSwitchOnDialog Z
+0007fa goto +3h
+0007fc move/from16 v1, v113
+000800 const/high16 v23, 33554432
+000804 and-int v23, v3, v23
+000808 move/from16 v101, v1
+00080c if-eqz v23, +005h
+000810 iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->leFilterFunctions Ljava/util/List;
+000814 goto +3h
+000816 move-object/from16 v1, v114
+00081a const/high16 v23, 67108864
+00081e and-int v23, v3, v23
+000822 move-object/from16 v102, v1
+000826 if-eqz v23, +005h
+00082a iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customDress I
+00082e goto +3h
+000830 move/from16 v1, v115
+000834 const/high16 v23, 134217728
+000838 and-int v23, v3, v23
+00083c move/from16 v103, v1
+000840 if-eqz v23, +005h
+000844 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->carouselDress I
+000848 goto +3h
+00084a move/from16 v1, v116
+00084e const/high16 v23, 268435456
+000852 and-int v23, v3, v23
+000856 move/from16 v104, v1
+00085a if-eqz v23, +005h
+00085e iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialDescriptionType I
+000862 goto +3h
+000864 move/from16 v1, v117
+000868 const/high16 v23, 536870912
+00086c and-int v23, v3, v23
+000870 move/from16 v105, v1
+000874 if-eqz v23, +005h
+000878 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->minOtaBattery I
+00087c goto +3h
+00087e move/from16 v1, v118
+000882 const/high16 v23, 1073741824
+000886 and-int v23, v3, v23
+00088a move/from16 v106, v1
+00088e if-eqz v23, +005h
+000892 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialHiResMutex I
+000896 goto +3h
+000898 move/from16 v1, v119
+00089c const/high16 v23, -2147483648
+0008a0 and-int v3, v3, v23
+0008a4 if-eqz v3, +005h
+0008a8 iget-object v3, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameSoundMutexes Ljava/util/List;
+0008ac goto +3h
+0008ae move-object/from16 v3, v120
+0008b2 and-int/lit8 v23, v4, 1
+0008b6 move/from16 v107, v1
+0008ba if-eqz v23, +005h
+0008be iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->cleanGuide I
+0008c2 goto +3h
+0008c4 move/from16 v1, v121
+0008c8 and-int/lit8 v23, v4, 2
+0008cc move/from16 v108, v1
+0008d0 if-eqz v23, +005h
+0008d4 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->honorWall I
+0008d8 goto +3h
+0008da move/from16 v1, v122
+0008de and-int/lit8 v23, v4, 4
+0008e2 move/from16 v109, v1
+0008e6 if-eqz v23, +005h
+0008ea iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->strongNoiseReductionRealTime I
+0008ee goto +3h
+0008f0 move/from16 v1, v123
+0008f4 and-int/lit8 v23, v4, 8
+0008f8 move/from16 v110, v1
+0008fc if-eqz v23, +005h
+000900 iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->dialogTags Ljava/util/List;
+000904 goto +3h
+000906 move-object/from16 v1, v124
+00090a and-int/lit8 v23, v4, 16
+00090e move-object/from16 v111, v1
+000912 if-eqz v23, +005h
+000916 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->tutorialGuide I
+00091a goto +3h
+00091c move/from16 v1, v125
+000920 and-int/lit8 v23, v4, 32
+000924 move/from16 v112, v1
+000928 if-eqz v23, +005h
+00092c iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->wearingVideoTutorial I
+000930 goto +3h
+000932 move/from16 v1, v126
+000936 and-int/lit8 v23, v4, 64
+00093a move/from16 v113, v1
+00093e if-eqz v23, +005h
+000942 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->adaptiveVolume I
+000946 goto +3h
+000948 move/from16 v1, v127
+00094c move/from16 v114, v1
+000950 and-int/lit16 v1, v4, 128
+000954 if-eqz v1, +005h
+000958 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->adaptiveEar I
+00095c goto +3h
+00095e move/from16 v1, v128
+000962 move/from16 v115, v1
+000966 and-int/lit16 v1, v4, 256
+00096a if-eqz v1, +005h
+00096e iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->speechPerception I
+000972 goto +3h
+000974 move/from16 v1, v129
+000978 move/from16 v116, v1
+00097c and-int/lit16 v1, v4, 512
+000980 if-eqz v1, +005h
+000984 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareTrack I
+000988 goto +3h
+00098a move/from16 v1, v130
+00098e move/from16 v117, v1
+000992 and-int/lit16 v1, v4, 1024
+000996 if-eqz v1, +005h
+00099a iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->meetingAssistant I
+00099e goto +3h
+0009a0 move/from16 v1, v131
+0009a4 move/from16 v118, v1
+0009a8 and-int/lit16 v1, v4, 2048
+0009ac if-eqz v1, +005h
+0009b0 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialEarphoneFirst I
+0009b4 goto +3h
+0009b6 move/from16 v1, v132
+0009ba move/from16 v119, v1
+0009be and-int/lit16 v1, v4, 4096
+0009c2 if-eqz v1, +005h
+0009c6 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->defaultSoundChannelSwitchOn I
+0009ca goto +3h
+0009cc move/from16 v1, v133
+0009d0 move/from16 v120, v1
+0009d4 and-int/lit16 v1, v4, 8192
+0009d8 if-eqz v1, +005h
+0009dc iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqFrequency Ljava/util/List;
+0009e0 goto +3h
+0009e2 move-object/from16 v1, v134
+0009e6 move-object/from16 v121, v1
+0009ea and-int/lit16 v1, v4, 16384
+0009ee if-eqz v1, +005h
+0009f2 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spyTap I
+0009f6 goto +3h
+0009f8 move/from16 v1, v135
+0009fc and-int v16, v4, v16
+000a00 move/from16 v122, v1
+000a04 if-eqz v16, +005h
+000a08 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->swiftPair I
+000a0c goto +3h
+000a0e move/from16 v1, v136
+000a12 and-int v16, v4, v17
+000a16 move/from16 v123, v1
+000a1a if-eqz v16, +005h
+000a1e iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingOptimize I
+000a22 goto +3h
+000a24 move/from16 v1, v137
+000a28 and-int v16, v4, v18
+000a2c move/from16 v124, v1
+000a30 if-eqz v16, +005h
+000a34 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqUiVersion I
+000a38 goto +3h
+000a3a move/from16 v1, v138
+000a3e and-int v16, v4, v19
+000a42 move/from16 v125, v1
+000a46 if-eqz v16, +005h
+000a4a iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->appUpdateRemindVersion I
+000a4e goto +3h
+000a50 move/from16 v1, v139
+000a54 and-int v16, v4, v20
+000a58 move/from16 v126, v1
+000a5c if-eqz v16, +005h
+000a60 iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->dressFilterList Ljava/util/List;
+000a64 goto +3h
+000a66 move-object/from16 v1, v140
+000a6a and-int v16, v4, v21
+000a6e move-object/from16 v127, v1
+000a72 if-eqz v16, +005h
+000a76 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->whiteNoise I
+000a7a goto +3h
+000a7c move/from16 v1, v141
+000a80 and-int v16, v4, v22
+000a84 move/from16 v128, v1
+000a88 if-eqz v16, +005h
+000a8c iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->sleepDetection I
+000a90 goto +3h
+000a92 move/from16 v1, v142
+000a96 const/high16 v16, 4194304
+000a9a and-int v16, v4, v16
+000a9e move/from16 v129, v1
+000aa2 if-eqz v16, +005h
+000aa6 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->deviceInfo I
+000aaa goto +3h
+000aac move/from16 v1, v143
+000ab0 const/high16 v16, 8388608
+000ab4 and-int v16, v4, v16
+000ab8 move/from16 v130, v1
+000abc if-eqz v16, +005h
+000ac0 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->upgradeMtu I
+000ac4 goto +3h
+000ac6 move/from16 v1, v144
+000aca const/high16 v16, 16777216
+000ace and-int v16, v4, v16
+000ad2 move/from16 v131, v1
+000ad6 if-eqz v16, +005h
+000ada iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->brLeCoexist I
+000ade goto +3h
+000ae0 move/from16 v1, v145
+000ae4 const/high16 v16, 33554432
+000ae8 and-int v16, v4, v16
+000aec move/from16 v132, v1
+000af0 if-eqz v16, +005h
+000af4 iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->mutexFunctions Ljava/util/List;
+000af8 goto +3h
+000afa move-object/from16 v1, v146
+000afe const/high16 v16, 67108864
+000b02 and-int v16, v4, v16
+000b06 move-object/from16 v133, v1
+000b0a if-eqz v16, +005h
+000b0e iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->pairingInBoxCount I
+000b12 goto +3h
+000b14 move/from16 v1, v147
+000b18 const/high16 v16, 134217728
+000b1c and-int v4, v4, v16
+000b20 if-eqz v4, +0ffh
+000b24 iget v4, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->newFunctionGuide I
+000b28 move/from16 v149, v4
+000b2c move/from16 v134, v120
+000b30 move-object/from16 v135, v121
+000b34 move/from16 v136, v122
+000b38 move/from16 v137, v123
+000b3c move/from16 v138, v124
+000b40 move/from16 v139, v125
+000b44 move/from16 v140, v126
+000b48 move-object/from16 v141, v127
+000b4c move/from16 v142, v128
+000b50 move/from16 v143, v129
+000b54 move/from16 v144, v130
+000b58 move/from16 v145, v131
+000b5c move/from16 v146, v132
+000b60 move-object/from16 v147, v133
+000b64 move/from16 v148, v1
+000b68 move-object/from16 v121, v3
+000b6c move/from16 v120, v107
+000b70 move/from16 v122, v108
+000b74 move/from16 v123, v109
+000b78 move/from16 v124, v110
+000b7c move-object/from16 v125, v111
+000b80 move/from16 v126, v112
+000b84 move/from16 v127, v113
+000b88 move/from16 v128, v114
+000b8c move/from16 v129, v115
+000b90 move/from16 v130, v116
+000b94 move/from16 v131, v117
+000b98 move/from16 v132, v118
+000b9c move/from16 v133, v119
+000ba0 move-object/from16 v107, v94
+000ba4 move-object/from16 v108, v95
+000ba8 move-object/from16 v109, v96
+000bac move/from16 v110, v97
+000bb0 move/from16 v111, v98
+000bb4 move/from16 v112, v99
+000bb8 move/from16 v113, v100
+000bbc move/from16 v114, v101
+000bc0 move-object/from16 v115, v102
+000bc4 move/from16 v116, v103
+000bc8 move/from16 v117, v104
+000bcc move/from16 v118, v105
+000bd0 move/from16 v119, v106
+000bd4 move/from16 v94, v81
+000bd8 move/from16 v95, v82
+000bdc move/from16 v96, v83
+000be0 move/from16 v97, v84
+000be4 move/from16 v98, v85
+000be8 move/from16 v99, v86
+000bec move/from16 v100, v87
+000bf0 move/from16 v101, v88
+000bf4 move/from16 v102, v89
+000bf8 move/from16 v103, v90
+000bfc move-object/from16 v104, v91
+000c00 move/from16 v105, v92
+000c04 move/from16 v106, v93
+000c08 move/from16 v89, v2
+000c0c move/from16 v81, v69
+000c10 move/from16 v82, v70
+000c14 move/from16 v83, v71
+000c18 move-object/from16 v84, v72
+000c1c move/from16 v85, v73
+000c20 move/from16 v86, v74
+000c24 move/from16 v87, v75
+000c28 move/from16 v88, v76
+000c2c move-object/from16 v90, v77
+000c30 move/from16 v91, v78
+000c34 move/from16 v92, v79
+000c38 move/from16 v93, v80
+000c3c move-object/from16 v69, v57
+000c40 move-object/from16 v70, v58
+000c44 move-object/from16 v71, v59
+000c48 move-object/from16 v72, v60
+000c4c move/from16 v73, v61
+000c50 move/from16 v74, v62
+000c54 move/from16 v75, v63
+000c58 move/from16 v76, v64
+000c5c move/from16 v77, v65
+000c60 move-object/from16 v78, v66
+000c64 move/from16 v79, v67
+000c68 move/from16 v80, v68
+000c6c move-object/from16 v57, v45
+000c70 move-object/from16 v58, v46
+000c74 move/from16 v59, v47
+000c78 move/from16 v60, v48
+000c7c move/from16 v61, v49
+000c80 move-object/from16 v62, v50
+000c84 move/from16 v63, v51
+000c88 move-object/from16 v64, v52
+000c8c move-object/from16 v65, v53
+000c90 move-object/from16 v66, v54
+000c94 move-object/from16 v67, v55
+000c98 move/from16 v68, v56
+000c9c move/from16 v45, v33
+000ca0 move/from16 v46, v34
+000ca4 move/from16 v47, v35
+000ca8 move/from16 v48, v36
+000cac move/from16 v49, v37
+000cb0 move/from16 v50, v38
+000cb4 move/from16 v51, v39
+000cb8 move/from16 v52, v40
+000cbc move/from16 v53, v41
+000cc0 move/from16 v54, v42
+000cc4 move-object/from16 v55, v43
+000cc8 move-object/from16 v56, v44
+000ccc move/from16 v40, v5
+000cd0 move/from16 v33, v12
+000cd4 move/from16 v34, v13
+000cd8 move/from16 v35, v14
+000cdc move/from16 v36, v15
+000ce0 move/from16 v37, v26
+000ce4 move/from16 v38, v27
+000ce8 move/from16 v39, v28
+000cec move/from16 v41, v29
+000cf0 move/from16 v42, v30
+000cf4 move/from16 v43, v31
+000cf8 move/from16 v44, v32
+000cfc move/from16 v27, v6
+000d00 move/from16 v28, v7
+000d04 move/from16 v29, v8
+000d08 move/from16 v30, v9
+000d0c move/from16 v31, v10
+000d10 move/from16 v32, v11
+000d14 move/from16 v26, v25
+000d18 move-object/from16 v25, v0
+000d1c goto +5h
+000d1e move/from16 v149, v148
+000d22 goto/16 -0fbh
+000d26 invoke-virtual/range v25 ... v149, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->copy(I I I I I I I I I I I I I I I I I I I I I I I I I I I I I Ljava/util/List; Ljava/util/List; Ljava/util/List; Ljava/util/List; I I I Lcom/oplus/melody/common/data/WhitelistConfigDTO$PromptVolumeRange; I Ljava/util/List; Ljava/util/List; Ljava/util/List; Ljava/util/List; I Ljava/util/List; Lcom/oplus/melody/common/data/WhitelistConfigDTO$PersonalNoiseCompat; Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat; Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I I I I I I I I I Ljava/util/List; I I Ljava/util/List; Ljava/lang/Integer; Ljava/util/List; I I I I Z Ljava/util/List; I I I I I Ljava/util/List; I I I Ljava/util/List; I I I I I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I)Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+000d2c move-result-object v0
+000d2e return-object v0
+
+METHOD d(Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;)I
+000000 invoke-static v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->getEqualizerModeByColorId$lambda$4(Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;)I
+000006 move-result v0
+000008 return v0
+
+METHOD getEqualizerModeByColorId$lambda$4(Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;)I
+000000 invoke-virtual v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->getOrder()I
+000006 move-result v0
+000008 return v0
+
+METHOD getEqualizerModeByColorId$lambda$5(LFd/l; Ljava/lang/Object;)I
+000000 invoke-interface v0, v1, LFd/l;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+000006 move-result-object v0
+000008 check-cast v0, Ljava/lang/Number;
+00000c invoke-virtual v0, Ljava/lang/Number;->intValue()I
+000012 move-result v0
+000014 return v0
+
+METHOD getGameEqualizer$annotations()V
+000000 return-void 
+
+METHOD getHeyFindDevice$annotations()V
+000000 return-void 
+
+METHOD component1()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->opsReduction I
+000004 return v0
+
+METHOD component10()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->headMotion I
+000004 return v0
+
+METHOD component100()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->dialogTags Ljava/util/List;
+000004 return-object v0
+
+METHOD component101()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->tutorialGuide I
+000004 return v0
+
+METHOD component102()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->wearingVideoTutorial I
+000004 return v0
+
+METHOD component103()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->adaptiveVolume I
+000004 return v0
+
+METHOD component104()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->adaptiveEar I
+000004 return v0
+
+METHOD component105()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->speechPerception I
+000004 return v0
+
+METHOD component106()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareTrack I
+000004 return v0
+
+METHOD component107()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->meetingAssistant I
+000004 return v0
+
+METHOD component108()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialEarphoneFirst I
+000004 return v0
+
+METHOD component109()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->defaultSoundChannelSwitchOn I
+000004 return v0
+
+METHOD component11()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->heyFindDevice I
+000004 return v0
+
+METHOD component110()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqFrequency Ljava/util/List;
+000004 return-object v0
+
+METHOD component111()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spyTap I
+000004 return v0
+
+METHOD component112()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->swiftPair I
+000004 return v0
+
+METHOD component113()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingOptimize I
+000004 return v0
+
+METHOD component114()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqUiVersion I
+000004 return v0
+
+METHOD component115()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->appUpdateRemindVersion I
+000004 return v0
+
+METHOD component116()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->dressFilterList Ljava/util/List;
+000004 return-object v0
+
+METHOD component117()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->whiteNoise I
+000004 return v0
+
+METHOD component118()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->sleepDetection I
+000004 return v0
+
+METHOD component119()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->deviceInfo I
+000004 return v0
+
+METHOD component12()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->dolbyAtmos I
+000004 return v0
+
+METHOD component120()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->upgradeMtu I
+000004 return v0
+
+METHOD component121()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->brLeCoexist I
+000004 return v0
+
+METHOD component122()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->mutexFunctions Ljava/util/List;
+000004 return-object v0
+
+METHOD component123()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->pairingInBoxCount I
+000004 return v0
+
+METHOD component124()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->newFunctionGuide I
+000004 return v0
+
+METHOD component13()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->fitDetection I
+000004 return v0
+
+METHOD component14()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->autoFirmwareUpdate I
+000004 return v0
+
+METHOD component15()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->wearDetection I
+000004 return v0
+
+METHOD component16()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->inBoxStatus I
+000004 return v0
+
+METHOD component17()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->clickTakePic I
+000004 return v0
+
+METHOD component18()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->clickTakePicNew I
+000004 return v0
+
+METHOD component19()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->headSetSoundRecord I
+000004 return v0
+
+METHOD component2()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->zenMode I
+000004 return v0
+
+METHOD component20()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->immersiveRecord I
+000004 return v0
+
+METHOD component21()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->vocalEnhance I
+000004 return v0
+
+METHOD component22()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->personalNoise I
+000004 return v0
+
+METHOD component23()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->functionGuide I
+000004 return v0
+
+METHOD component24()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->fastDiscovery I
+000004 return v0
+
+METHOD component25()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareDiscovery I
+000004 return v0
+
+METHOD component26()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->openBoxPairing I
+000004 return v0
+
+METHOD component27()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->holdInBoxPairing I
+000004 return v0
+
+METHOD component28()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->pairingModeTip I
+000004 return v0
+
+METHOD component29()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hideFromUIList I
+000004 return v0
+
+METHOD component3()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->batteryInfo I
+000004 return v0
+
+METHOD component30()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->control Ljava/util/List;
+000004 return-object v0
+
+METHOD component31()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->callControl Ljava/util/List;
+000004 return-object v0
+
+METHOD component32()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->musicControl Ljava/util/List;
+000004 return-object v0
+
+METHOD component33()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->controlList Ljava/util/List;
+000004 return-object v0
+
+METHOD component34()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareCheckCommandId I
+000004 return v0
+
+METHOD component35()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareFileCheckFlags I
+000004 return v0
+
+METHOD component36()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->promptVolume I
+000004 return v0
+
+METHOD component37()Lcom/oplus/melody/common/data/WhitelistConfigDTO$PromptVolumeRange;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->promptVolumeRange Lcom/oplus/melody/common/data/WhitelistConfigDTO$PromptVolumeRange;
+000004 return-object v0
+
+METHOD component38()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->noiseReductionUIVersion I
+000004 return v0
+
+METHOD component39()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->noiseReductionMode Ljava/util/List;
+000004 return-object v0
+
+METHOD component4()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->heyMelodyDownload I
+000004 return v0
+
+METHOD component40()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerMode Ljava/util/List;
+000004 return-object v0
+
+METHOD component41()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerModeCompat Ljava/util/List;
+000004 return-object v0
+
+METHOD component42()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerModeByColor Ljava/util/List;
+000004 return-object v0
+
+METHOD component43()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->longPressType I
+000004 return v0
+
+METHOD component44()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerModeByVersion Ljava/util/List;
+000004 return-object v0
+
+METHOD component45()Lcom/oplus/melody/common/data/WhitelistConfigDTO$PersonalNoiseCompat;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->personalNoiseCompat Lcom/oplus/melody/common/data/WhitelistConfigDTO$PersonalNoiseCompat;
+000004 return-object v0
+
+METHOD component46()Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiTranslateCompat Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;
+000004 return-object v0
+
+METHOD component47()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->introductionGuideList Ljava/util/List;
+000004 return-object v0
+
+METHOD component48()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingEnhancement I
+000004 return v0
+
+METHOD component49()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingEnhancementNew I
+000004 return v0
+
+METHOD component5()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->batteryRadix I
+000004 return v0
+
+METHOD component50()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingJudgeDb I
+000004 return v0
+
+METHOD component51()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->earScan I
+000004 return v0
+
+METHOD component52()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->multiDevicesConnect I
+000004 return v0
+
+METHOD component53()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->multiConnectFunctions Ljava/util/List;
+000004 return-object v0
+
+METHOD component54()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->smartCall I
+000004 return v0
+
+METHOD component55()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->highToneQuality I
+000004 return v0
+
+METHOD component56()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->highAudio I
+000004 return v0
+
+METHOD component57()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->voiceWake I
+000004 return v0
+
+METHOD component58()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->voiceCommand I
+000004 return v0
+
+METHOD component59()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->voiceCommandItems Ljava/util/List;
+000004 return-object v0
+
+METHOD component6()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizer I
+000004 return v0
+
+METHOD component60()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->incomingCallControl I
+000004 return v0
+
+METHOD component61()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->longPowerMode I
+000004 return v0
+
+METHOD component62()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->deviceLostRemind I
+000004 return v0
+
+METHOD component63()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->related I
+000004 return v0
+
+METHOD component64()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameMode I
+000004 return v0
+
+METHOD component65()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameModeList Ljava/util/List;
+000004 return-object v0
+
+METHOD component66()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->collectLogs I
+000004 return v0
+
+METHOD component67()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->controlGuideSupport I
+000004 return v0
+
+METHOD component68()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->controlAutoVolumeSupport I
+000004 return v0
+
+METHOD component69()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->longPressVolume I
+000004 return v0
+
+METHOD component7()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqualizer I
+000004 return v0
+
+METHOD component70()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->tapLevelSetting I
+000004 return v0
+
+METHOD component71()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->diagnostic I
+000004 return v0
+
+METHOD component72()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiSummary I
+000004 return v0
+
+METHOD component73()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiSummaryToneSource I
+000004 return v0
+
+METHOD component74()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiClearCall I
+000004 return v0
+
+METHOD component75()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiTranslate I
+000004 return v0
+
+METHOD component76()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->functionIntroductionGuide I
+000004 return v0
+
+METHOD component77()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->bassEngineSupport I
+000004 return v0
+
+METHOD component78()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spineHealth I
+000004 return v0
+
+METHOD component79()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialTypes Ljava/util/List;
+000004 return-object v0
+
+METHOD component8()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqMax I
+000004 return v0
+
+METHOD component80()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialVip I
+000004 return v0
+
+METHOD component81()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->supportPinch I
+000004 return v0
+
+METHOD component82()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameEqPkgList Ljava/util/List;
+000004 return-object v0
+
+METHOD component84()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameSoundList Ljava/util/List;
+000004 return-object v0
+
+METHOD component85()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->rlmMoreFunction I
+000004 return v0
+
+METHOD component86()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->autoSwitchLink I
+000004 return v0
+
+METHOD component87()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->autoBTBond I
+000004 return v0
+
+METHOD component88()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->feedback I
+000004 return v0
+
+METHOD component89()Z
+000000 iget-boolean v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->showTurnAutoSwitchOnDialog Z
+000004 return v0
+
+METHOD component9()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->findDevice I
+000004 return v0
+
+METHOD component90()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->leFilterFunctions Ljava/util/List;
+000004 return-object v0
+
+METHOD component91()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customDress I
+000004 return v0
+
+METHOD component92()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->carouselDress I
+000004 return v0
+
+METHOD component93()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialDescriptionType I
+000004 return v0
+
+METHOD component94()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->minOtaBattery I
+000004 return v0
+
+METHOD component95()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialHiResMutex I
+000004 return v0
+
+METHOD component96()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameSoundMutexes Ljava/util/List;
+000004 return-object v0
+
+METHOD component97()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->cleanGuide I
+000004 return v0
+
+METHOD component98()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->honorWall I
+000004 return v0
+
+METHOD component99()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->strongNoiseReductionRealTime I
+000004 return v0
+
+METHOD copy(I I I I I I I I I I I I I I I I I I I I I I I I I I I I I Ljava/util/List; Ljava/util/List; Ljava/util/List; Ljava/util/List; I I I Lcom/oplus/melody/common/data/WhitelistConfigDTO$PromptVolumeRange; I Ljava/util/List; Ljava/util/List; Ljava/util/List; Ljava/util/List; I Ljava/util/List; Lcom/oplus/melody/common/data/WhitelistConfigDTO$PersonalNoiseCompat; Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat; Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I I I I I I I I I Ljava/util/List; I I Ljava/util/List; Ljava/lang/Integer; Ljava/util/List; I I I I Z Ljava/util/List; I I I I I Ljava/util/List; I I I Ljava/util/List; I I I I I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I)Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+000000 new-instance v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+000004 move/from16 v1, v126
+000008 move/from16 v2, v127
+00000c move/from16 v3, v128
+000010 move/from16 v4, v129
+000014 move/from16 v5, v130
+000018 move/from16 v6, v131
+00001c move/from16 v7, v132
+000020 move/from16 v8, v133
+000024 move/from16 v9, v134
+000028 move/from16 v10, v135
+00002c move/from16 v11, v136
+000030 move/from16 v12, v137
+000034 move/from16 v13, v138
+000038 move/from16 v14, v139
+00003c move/from16 v15, v140
+000040 move/from16 v16, v141
+000044 move/from16 v17, v142
+000048 move/from16 v18, v143
+00004c move/from16 v19, v144
+000050 move/from16 v20, v145
+000054 move/from16 v21, v146
+000058 move/from16 v22, v147
+00005c move/from16 v23, v148
+000060 move/from16 v24, v149
+000064 move/from16 v25, v150
+000068 move/from16 v26, v151
+00006c move/from16 v27, v152
+000070 move/from16 v28, v153
+000074 move/from16 v29, v154
+000078 move-object/from16 v30, v155
+00007c move-object/from16 v31, v156
+000080 move-object/from16 v32, v157
+000084 move-object/from16 v33, v158
+000088 move/from16 v34, v159
+00008c move/from16 v35, v160
+000090 move/from16 v36, v161
+000094 move-object/from16 v37, v162
+000098 move/from16 v38, v163
+00009c move-object/from16 v39, v164
+0000a0 move-object/from16 v40, v165
+0000a4 move-object/from16 v41, v166
+0000a8 move-object/from16 v42, v167
+0000ac move/from16 v43, v168
+0000b0 move-object/from16 v44, v169
+0000b4 move-object/from16 v45, v170
+0000b8 move-object/from16 v46, v171
+0000bc move-object/from16 v47, v172
+0000c0 move/from16 v48, v173
+0000c4 move/from16 v49, v174
+0000c8 move/from16 v50, v175
+0000cc move/from16 v51, v176
+0000d0 move/from16 v52, v177
+0000d4 move-object/from16 v53, v178
+0000d8 move/from16 v54, v179
+0000dc move/from16 v55, v180
+0000e0 move/from16 v56, v181
+0000e4 move/from16 v57, v182
+0000e8 move/from16 v58, v183
+0000ec move-object/from16 v59, v184
+0000f0 move/from16 v60, v185
+0000f4 move/from16 v61, v186
+0000f8 move/from16 v62, v187
+0000fc move/from16 v63, v188
+000100 move/from16 v64, v189
+000104 move-object/from16 v65, v190
+000108 move/from16 v66, v191
+00010c move/from16 v67, v192
+000110 move/from16 v68, v193
+000114 move/from16 v69, v194
+000118 move/from16 v70, v195
+00011c move/from16 v71, v196
+000120 move/from16 v72, v197
+000124 move/from16 v73, v198
+000128 move/from16 v74, v199
+00012c move/from16 v75, v200
+000130 move/from16 v76, v201
+000134 move/from16 v77, v202
+000138 move/from16 v78, v203
+00013c move-object/from16 v79, v204
+000140 move/from16 v80, v205
+000144 move/from16 v81, v206
+000148 move-object/from16 v82, v207
+00014c move-object/from16 v83, v208
+000150 move-object/from16 v84, v209
+000154 move/from16 v85, v210
+000158 move/from16 v86, v211
+00015c move/from16 v87, v212
+000160 move/from16 v88, v213
+000164 move/from16 v89, v214
+000168 move-object/from16 v90, v215
+00016c move/from16 v91, v216
+000170 move/from16 v92, v217
+000174 move/from16 v93, v218
+000178 move/from16 v94, v219
+00017c move/from16 v95, v220
+000180 move-object/from16 v96, v221
+000184 move/from16 v97, v222
+000188 move/from16 v98, v223
+00018c move/from16 v99, v224
+000190 move-object/from16 v100, v225
+000194 move/from16 v101, v226
+000198 move/from16 v102, v227
+00019c move/from16 v103, v228
+0001a0 move/from16 v104, v229
+0001a4 move/from16 v105, v230
+0001a8 move/from16 v106, v231
+0001ac move/from16 v107, v232
+0001b0 move/from16 v108, v233
+0001b4 move/from16 v109, v234
+0001b8 move-object/from16 v110, v235
+0001bc move/from16 v111, v236
+0001c0 move/from16 v112, v237
+0001c4 move/from16 v113, v238
+0001c8 move/from16 v114, v239
+0001cc move/from16 v115, v240
+0001d0 move-object/from16 v116, v241
+0001d4 move/from16 v117, v242
+0001d8 move/from16 v118, v243
+0001dc move/from16 v119, v244
+0001e0 move/from16 v120, v245
+0001e4 move/from16 v121, v246
+0001e8 move-object/from16 v122, v247
+0001ec move/from16 v123, v248
+0001f0 move/from16 v124, v249
+0001f4 invoke-direct/range v0 ... v124, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;-><init>(I I I I I I I I I I I I I I I I I I I I I I I I I I I I I Ljava/util/List; Ljava/util/List; Ljava/util/List; Ljava/util/List; I I I Lcom/oplus/melody/common/data/WhitelistConfigDTO$PromptVolumeRange; I Ljava/util/List; Ljava/util/List; Ljava/util/List; Ljava/util/List; I Ljava/util/List; Lcom/oplus/melody/common/data/WhitelistConfigDTO$PersonalNoiseCompat; Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat; Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I I I I I I I I I Ljava/util/List; I I Ljava/util/List; Ljava/lang/Integer; Ljava/util/List; I I I I Z Ljava/util/List; I I I I I Ljava/util/List; I I I Ljava/util/List; I I I I I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I)V
+0001fa return-object v0
+
+METHOD describeContents()I
+000000 const/4 v0, 0
+000002 return v0
+
+METHOD getAdaptiveEar()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->adaptiveEar I
+000004 return v0
+
+METHOD getAdaptiveVolume()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->adaptiveVolume I
+000004 return v0
+
+METHOD getAiClearCall()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiClearCall I
+000004 return v0
+
+METHOD getAiSummary()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiSummary I
+000004 return v0
+
+METHOD getAiSummaryToneSource()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiSummaryToneSource I
+000004 return v0
+
+METHOD getAiTranslate()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiTranslate I
+000004 return v0
+
+METHOD getAiTranslateCompat()Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiTranslateCompat Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;
+000004 return-object v0
+
+METHOD getAppUpdateRemindVersion()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->appUpdateRemindVersion I
+000004 return v0
+
+METHOD getAutoBTBond()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->autoBTBond I
+000004 return v0
+
+METHOD getAutoFirmwareUpdate()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->autoFirmwareUpdate I
+000004 return v0
+
+METHOD getAutoSwitchLink()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->autoSwitchLink I
+000004 return v0
+
+METHOD getBassEngineSupport()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->bassEngineSupport I
+000004 return v0
+
+METHOD getBatteryInfo()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->batteryInfo I
+000004 return v0
+
+METHOD getBatteryRadix()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->batteryRadix I
+000004 return v0
+
+METHOD getBrLeCoexist()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->brLeCoexist I
+000004 return v0
+
+METHOD getCallControl()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->callControl Ljava/util/List;
+000004 return-object v0
+
+METHOD getCarouselDress()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->carouselDress I
+000004 return v0
+
+METHOD getCleanGuide()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->cleanGuide I
+000004 return v0
+
+METHOD getClickTakePic()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->clickTakePic I
+000004 return v0
+
+METHOD getClickTakePicNew()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->clickTakePicNew I
+000004 return v0
+
+METHOD getCollectLogs()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->collectLogs I
+000004 return v0
+
+METHOD getControl()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->control Ljava/util/List;
+000004 return-object v0
+
+METHOD getControlAutoVolumeSupport()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->controlAutoVolumeSupport I
+000004 return v0
+
+METHOD getControlGuideSupport()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->controlGuideSupport I
+000004 return v0
+
+METHOD getControlList()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->controlList Ljava/util/List;
+000004 return-object v0
+
+METHOD getCustomDress()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customDress I
+000004 return v0
+
+METHOD getCustomEqFrequency()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqFrequency Ljava/util/List;
+000004 return-object v0
+
+METHOD getCustomEqMax()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqMax I
+000004 return v0
+
+METHOD getCustomEqUiVersion()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqUiVersion I
+000004 return v0
+
+METHOD getCustomEqualizer()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqualizer I
+000004 return v0
+
+METHOD getDefaultSoundChannelSwitchOn()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->defaultSoundChannelSwitchOn I
+000004 return v0
+
+METHOD getDeviceInfo()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->deviceInfo I
+000004 return v0
+
+METHOD getDeviceLostRemind()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->deviceLostRemind I
+000004 return v0
+
+METHOD getDiagnostic()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->diagnostic I
+000004 return v0
+
+METHOD getDialogTags()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->dialogTags Ljava/util/List;
+000004 return-object v0
+
+METHOD getDolbyAtmos()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->dolbyAtmos I
+000004 return v0
+
+METHOD getDressFilterList()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->dressFilterList Ljava/util/List;
+000004 return-object v0
+
+METHOD getEarScan()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->earScan I
+000004 return v0
+
+METHOD getEqualizer()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizer I
+000004 return v0
+
+METHOD getEqualizerMode()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerMode Ljava/util/List;
+000004 return-object v0
+
+METHOD getEqualizerModeByColor()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerModeByColor Ljava/util/List;
+000004 return-object v0
+
+METHOD getEqualizerModeByColorId(I)Ljava/util/List;
+000000 new-instance v0, Ljava/util/ArrayList;
+000004 invoke-direct v0, Ljava/util/ArrayList;-><init>()V
+00000a iget-object v1, v5, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerModeCompat Ljava/util/List;
+00000e if-eqz v1, +007h
+000012 check-cast v1, Ljava/util/Collection;
+000016 invoke-virtual v0, v1, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
+00001c iget-object v1, v5, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerModeByColor Ljava/util/List;
+000020 if-eqz v1, +027h
+000024 check-cast v1, Ljava/lang/Iterable;
+000028 new-instance v2, Ljava/util/ArrayList;
+00002c invoke-direct v2, Ljava/util/ArrayList;-><init>()V
+000032 invoke-interface v1, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+000038 move-result-object v1
+00003a invoke-interface v1, Ljava/util/Iterator;->hasNext()Z
+000040 move-result v3
+000042 if-eqz v3, +013h
+000046 invoke-interface v1, Ljava/util/Iterator;->next()Ljava/lang/Object;
+00004c move-result-object v3
+00004e move-object v4, v3
+000050 check-cast v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;
+000054 invoke-virtual v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->getColorId()I
+00005a move-result v4
+00005c if-ne v4, v6, -011h
+000060 invoke-virtual v2, v3, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+000066 goto -16h
+000068 invoke-virtual v0, v2, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
+00006e iget-object v6, v5, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerModeByVersion Ljava/util/List;
+000072 if-eqz v6, +037h
+000076 sget-object v1, Lcom/oplus/melody/common/util/j;->a Lcom/heytap/headset/HeyMelodyApplication;
+00007a if-eqz v1, +02ch
+00007e invoke-static v1, Lcom/oplus/melody/common/util/K;->j(Lcom/heytap/headset/HeyMelodyApplication;)I
+000084 move-result v1
+000086 check-cast v6, Ljava/lang/Iterable;
+00008a new-instance v2, Ljava/util/ArrayList;
+00008e invoke-direct v2, Ljava/util/ArrayList;-><init>()V
+000094 invoke-interface v6, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+00009a move-result-object v6
+00009c invoke-interface v6, Ljava/util/Iterator;->hasNext()Z
+0000a2 move-result v3
+0000a4 if-eqz v3, +013h
+0000a8 invoke-interface v6, Ljava/util/Iterator;->next()Ljava/lang/Object;
+0000ae move-result-object v3
+0000b0 move-object v4, v3
+0000b2 check-cast v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;
+0000b6 invoke-virtual v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->getMinAppVersion()I
+0000bc move-result v4
+0000be if-lt v1, v4, -011h
+0000c2 invoke-virtual v2, v3, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+0000c8 goto -16h
+0000ca invoke-virtual v0, v2, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
+0000d0 goto +8h
+0000d2 const-string v6, "context"
+0000d6 invoke-static v6, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+0000dc const/4 v6, 0
+0000de throw v6
+0000e0 iget-object v6, v5, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerMode Ljava/util/List;
+0000e4 if-eqz v6, +007h
+0000e8 check-cast v6, Ljava/util/Collection;
+0000ec invoke-virtual v0, v6, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
+0000f2 new-instance v6, LB9/n;
+0000f6 const/4 v1, 2
+0000f8 invoke-direct v6, v1, LB9/n;-><init>(I)V
+0000fe new-instance v1, LL8/d;
+000102 invoke-direct v1, v6, LL8/d;-><init>(LB9/n;)V
+000108 invoke-static v1, Ljava/util/Comparator;->comparingInt(Ljava/util/function/ToIntFunction;)Ljava/util/Comparator;
+00010e move-result-object v6
+000110 const-string v1, "comparingInt(...)"
+000114 invoke-static v6, v1, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+00011a invoke-static v0, v6, Ltd/o;->k(Ljava/util/List; Ljava/util/Comparator;)V
+000120 return-object v0
+
+METHOD getEqualizerModeByVersion()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerModeByVersion Ljava/util/List;
+000004 return-object v0
+
+METHOD getEqualizerModeCompat()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerModeCompat Ljava/util/List;
+000004 return-object v0
+
+METHOD getFastDiscovery()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->fastDiscovery I
+000004 return v0
+
+METHOD getFeedback()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->feedback I
+000004 return v0
+
+METHOD getFindDevice()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->findDevice I
+000004 return v0
+
+METHOD getFirmwareCheckCommandId()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareCheckCommandId I
+000004 return v0
+
+METHOD getFirmwareDiscovery()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareDiscovery I
+000004 return v0
+
+METHOD getFirmwareFileCheckFlags()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareFileCheckFlags I
+000004 return v0
+
+METHOD getFirmwareTrack()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareTrack I
+000004 return v0
+
+METHOD getFitDetection()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->fitDetection I
+000004 return v0
+
+METHOD getFunctionGuide()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->functionGuide I
+000004 return v0
+
+METHOD getFunctionIntroductionGuide()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->functionIntroductionGuide I
+000004 return v0
+
+METHOD getGameEqPkgList()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameEqPkgList Ljava/util/List;
+000004 return-object v0
+
+METHOD getGameMode()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameMode I
+000004 return v0
+
+METHOD getGameModeList()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameModeList Ljava/util/List;
+000004 return-object v0
+
+METHOD getGameSoundList()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameSoundList Ljava/util/List;
+000004 return-object v0
+
+METHOD getGameSoundMutexes()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameSoundMutexes Ljava/util/List;
+000004 return-object v0
+
+METHOD getHeadMotion()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->headMotion I
+000004 return v0
+
+METHOD getHeadSetSoundRecord()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->headSetSoundRecord I
+000004 return v0
+
+METHOD getHearingEnhancement()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingEnhancement I
+000004 return v0
+
+METHOD getHearingEnhancementNew()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingEnhancementNew I
+000004 return v0
+
+METHOD getHearingJudgeDb()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingJudgeDb I
+000004 return v0
+
+METHOD getHearingOptimize()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingOptimize I
+000004 return v0
+
+METHOD getHeyFindDevice()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->heyFindDevice I
+000004 return v0
+
+METHOD getHeyMelodyDownload()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->heyMelodyDownload I
+000004 return v0
+
+METHOD getHideFromUIList()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hideFromUIList I
+000004 return v0
+
+METHOD getHighAudio()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->highAudio I
+000004 return v0
+
+METHOD getHighToneQuality()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->highToneQuality I
+000004 return v0
+
+METHOD getHoldInBoxPairing()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->holdInBoxPairing I
+000004 return v0
+
+METHOD getHonorWall()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->honorWall I
+000004 return v0
+
+METHOD getImmersiveRecord()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->immersiveRecord I
+000004 return v0
+
+METHOD getInBoxStatus()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->inBoxStatus I
+000004 return v0
+
+METHOD getIncomingCallControl()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->incomingCallControl I
+000004 return v0
+
+METHOD getIntroductionGuideList()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->introductionGuideList Ljava/util/List;
+000004 return-object v0
+
+METHOD getLeFilterFunctions()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->leFilterFunctions Ljava/util/List;
+000004 return-object v0
+
+METHOD getLongPowerMode()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->longPowerMode I
+000004 return v0
+
+METHOD getLongPressType()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->longPressType I
+000004 return v0
+
+METHOD getLongPressVolume()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->longPressVolume I
+000004 return v0
+
+METHOD getMeetingAssistant()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->meetingAssistant I
+000004 return v0
+
+METHOD getMinOtaBattery()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->minOtaBattery I
+000004 return v0
+
+METHOD getMultiConnectFunctions()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->multiConnectFunctions Ljava/util/List;
+000004 return-object v0
+
+METHOD getMultiDevicesConnect()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->multiDevicesConnect I
+000004 return v0
+
+METHOD getMusicControl()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->musicControl Ljava/util/List;
+000004 return-object v0
+
+METHOD getMutexFunctions()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->mutexFunctions Ljava/util/List;
+000004 return-object v0
+
+METHOD getNewFunctionGuide()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->newFunctionGuide I
+000004 return v0
+
+METHOD getNoiseReductionMode()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->noiseReductionMode Ljava/util/List;
+000004 return-object v0
+
+METHOD getNoiseReductionUIVersion()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->noiseReductionUIVersion I
+000004 return v0
+
+METHOD getOpenBoxPairing()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->openBoxPairing I
+000004 return v0
+
+METHOD getOpsReduction()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->opsReduction I
+000004 return v0
+
+METHOD getPairingInBoxCount()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->pairingInBoxCount I
+000004 return v0
+
+METHOD getPairingModeTip()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->pairingModeTip I
+000004 return v0
+
+METHOD getPersonalNoise()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->personalNoise I
+000004 return v0
+
+METHOD getPersonalNoiseCompat()Lcom/oplus/melody/common/data/WhitelistConfigDTO$PersonalNoiseCompat;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->personalNoiseCompat Lcom/oplus/melody/common/data/WhitelistConfigDTO$PersonalNoiseCompat;
+000004 return-object v0
+
+METHOD getPromptVolume()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->promptVolume I
+000004 return v0
+
+METHOD getPromptVolumeRange()Lcom/oplus/melody/common/data/WhitelistConfigDTO$PromptVolumeRange;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->promptVolumeRange Lcom/oplus/melody/common/data/WhitelistConfigDTO$PromptVolumeRange;
+000004 return-object v0
+
+METHOD getRelated()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->related I
+000004 return v0
+
+METHOD getRlmMoreFunction()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->rlmMoreFunction I
+000004 return v0
+
+METHOD getShowTurnAutoSwitchOnDialog()Z
+000000 iget-boolean v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->showTurnAutoSwitchOnDialog Z
+000004 return v0
+
+METHOD getSleepDetection()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->sleepDetection I
+000004 return v0
+
+METHOD getSmartCall()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->smartCall I
+000004 return v0
+
+METHOD getSpatialDescriptionType()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialDescriptionType I
+000004 return v0
+
+METHOD getSpatialEarphoneFirst()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialEarphoneFirst I
+000004 return v0
+
+METHOD getSpatialHiResMutex()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialHiResMutex I
+000004 return v0
+
+METHOD getSpatialTypes()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialTypes Ljava/util/List;
+000004 return-object v0
+
+METHOD getSpatialVip()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialVip I
+000004 return v0
+
+METHOD getSpeechPerception()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->speechPerception I
+000004 return v0
+
+METHOD getSpineHealth()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spineHealth I
+000004 return v0
+
+METHOD getSpyTap()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spyTap I
+000004 return v0
+
+METHOD getStrongNoiseReductionRealTime()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->strongNoiseReductionRealTime I
+000004 return v0
+
+METHOD getSupportPinch()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->supportPinch I
+000004 return v0
+
+METHOD getSwiftPair()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->swiftPair I
+000004 return v0
+
+METHOD getTapLevelSetting()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->tapLevelSetting I
+000004 return v0
+
+METHOD getTutorialGuide()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->tutorialGuide I
+000004 return v0
+
+METHOD getUpgradeMtu()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->upgradeMtu I
+000004 return v0
+
+METHOD getVocalEnhance()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->vocalEnhance I
+000004 return v0
+
+METHOD getVoiceCommand()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->voiceCommand I
+000004 return v0
+
+METHOD getVoiceCommandItems()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->voiceCommandItems Ljava/util/List;
+000004 return-object v0
+
+METHOD getVoiceWake()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->voiceWake I
+000004 return v0
+
+METHOD getWearDetection()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->wearDetection I
+000004 return v0
+
+METHOD getWearingVideoTutorial()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->wearingVideoTutorial I
+000004 return v0
+
+METHOD getWhiteNoise()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->whiteNoise I
+000004 return v0
+
+METHOD getZenMode()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->zenMode I
+000004 return v0
+
+METHOD setAdaptiveEar(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->adaptiveEar I
+000004 return-void 
+
+METHOD setAdaptiveVolume(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->adaptiveVolume I
+000004 return-void 
+
+METHOD setAiClearCall(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiClearCall I
+000004 return-void 
+
+METHOD setAiSummary(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiSummary I
+000004 return-void 
+
+METHOD setAiSummaryToneSource(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiSummaryToneSource I
+000004 return-void 
+
+METHOD setAiTranslate(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiTranslate I
+000004 return-void 
+
+METHOD setAiTranslateCompat(Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiTranslateCompat Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;
+000004 return-void 
+
+METHOD setAppUpdateRemindVersion(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->appUpdateRemindVersion I
+000004 return-void 
+
+METHOD setAutoBTBond(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->autoBTBond I
+000004 return-void 
+
+METHOD setAutoFirmwareUpdate(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->autoFirmwareUpdate I
+000004 return-void 
+
+METHOD setAutoSwitchLink(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->autoSwitchLink I
+000004 return-void 
+
+METHOD setBassEngineSupport(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->bassEngineSupport I
+000004 return-void 
+
+METHOD setBatteryInfo(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->batteryInfo I
+000004 return-void 
+
+METHOD setBatteryRadix(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->batteryRadix I
+000004 return-void 
+
+METHOD setBrLeCoexist(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->brLeCoexist I
+000004 return-void 
+
+METHOD setCallControl(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->callControl Ljava/util/List;
+000004 return-void 
+
+METHOD setCarouselDress(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->carouselDress I
+000004 return-void 
+
+METHOD setCleanGuide(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->cleanGuide I
+000004 return-void 
+
+METHOD setClickTakePic(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->clickTakePic I
+000004 return-void 
+
+METHOD setClickTakePicNew(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->clickTakePicNew I
+000004 return-void 
+
+METHOD setCollectLogs(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->collectLogs I
+000004 return-void 
+
+METHOD setControl(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->control Ljava/util/List;
+000004 return-void 
+
+METHOD setControlAutoVolumeSupport(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->controlAutoVolumeSupport I
+000004 return-void 
+
+METHOD setControlGuideSupport(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->controlGuideSupport I
+000004 return-void 
+
+METHOD setControlList(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->controlList Ljava/util/List;
+000004 return-void 
+
+METHOD setCustomDress(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customDress I
+000004 return-void 
+
+METHOD setCustomEqFrequency(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqFrequency Ljava/util/List;
+000004 return-void 
+
+METHOD setCustomEqMax(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqMax I
+000004 return-void 
+
+METHOD setCustomEqUiVersion(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqUiVersion I
+000004 return-void 
+
+METHOD setCustomEqualizer(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqualizer I
+000004 return-void 
+
+METHOD setDefaultSoundChannelSwitchOn(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->defaultSoundChannelSwitchOn I
+000004 return-void 
+
+METHOD setDeviceInfo(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->deviceInfo I
+000004 return-void 
+
+METHOD setDeviceLostRemind(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->deviceLostRemind I
+000004 return-void 
+
+METHOD setDiagnostic(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->diagnostic I
+000004 return-void 
+
+METHOD setDialogTags(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->dialogTags Ljava/util/List;
+000004 return-void 
+
+METHOD setDolbyAtmos(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->dolbyAtmos I
+000004 return-void 
+
+METHOD setDressFilterList(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->dressFilterList Ljava/util/List;
+000004 return-void 
+
+METHOD setEarScan(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->earScan I
+000004 return-void 
+
+METHOD setEqualizer(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizer I
+000004 return-void 
+
+METHOD setEqualizerMode(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerMode Ljava/util/List;
+000004 return-void 
+
+METHOD setEqualizerModeByColor(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerModeByColor Ljava/util/List;
+000004 return-void 
+
+METHOD setEqualizerModeByVersion(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerModeByVersion Ljava/util/List;
+000004 return-void 
+
+METHOD setEqualizerModeCompat(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerModeCompat Ljava/util/List;
+000004 return-void 
+
+METHOD setFastDiscovery(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->fastDiscovery I
+000004 return-void 
+
+METHOD setFeedback(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->feedback I
+000004 return-void 
+
+METHOD setFindDevice(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->findDevice I
+000004 return-void 
+
+METHOD setFirmwareCheckCommandId(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareCheckCommandId I
+000004 return-void 
+
+METHOD setFirmwareDiscovery(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareDiscovery I
+000004 return-void 
+
+METHOD setFirmwareFileCheckFlags(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareFileCheckFlags I
+000004 return-void 
+
+METHOD setFirmwareTrack(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareTrack I
+000004 return-void 
+
+METHOD setFitDetection(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->fitDetection I
+000004 return-void 
+
+METHOD setFunctionGuide(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->functionGuide I
+000004 return-void 
+
+METHOD setFunctionIntroductionGuide(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->functionIntroductionGuide I
+000004 return-void 
+
+METHOD setGameEqPkgList(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameEqPkgList Ljava/util/List;
+000004 return-void 
+
+METHOD setGameMode(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameMode I
+000004 return-void 
+
+METHOD setGameModeList(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameModeList Ljava/util/List;
+000004 return-void 
+
+METHOD setGameSoundList(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameSoundList Ljava/util/List;
+000004 return-void 
+
+METHOD setGameSoundMutexes(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameSoundMutexes Ljava/util/List;
+000004 return-void 
+
+METHOD setHeadMotion(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->headMotion I
+000004 return-void 
+
+METHOD setHeadSetSoundRecord(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->headSetSoundRecord I
+000004 return-void 
+
+METHOD setHearingEnhancement(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingEnhancement I
+000004 return-void 
+
+METHOD setHearingEnhancementNew(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingEnhancementNew I
+000004 return-void 
+
+METHOD setHearingJudgeDb(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingJudgeDb I
+000004 return-void 
+
+METHOD setHearingOptimize(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingOptimize I
+000004 return-void 
+
+METHOD setHeyFindDevice(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->heyFindDevice I
+000004 return-void 
+
+METHOD setHeyMelodyDownload(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->heyMelodyDownload I
+000004 return-void 
+
+METHOD setHideFromUIList(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hideFromUIList I
+000004 return-void 
+
+METHOD setHighAudio(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->highAudio I
+000004 return-void 
+
+METHOD setHighToneQuality(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->highToneQuality I
+000004 return-void 
+
+METHOD setHoldInBoxPairing(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->holdInBoxPairing I
+000004 return-void 
+
+METHOD setHonorWall(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->honorWall I
+000004 return-void 
+
+METHOD setImmersiveRecord(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->immersiveRecord I
+000004 return-void 
+
+METHOD setInBoxStatus(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->inBoxStatus I
+000004 return-void 
+
+METHOD setIncomingCallControl(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->incomingCallControl I
+000004 return-void 
+
+METHOD setIntroductionGuideList(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->introductionGuideList Ljava/util/List;
+000004 return-void 
+
+METHOD setLeFilterFunctions(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->leFilterFunctions Ljava/util/List;
+000004 return-void 
+
+METHOD setLongPowerMode(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->longPowerMode I
+000004 return-void 
+
+METHOD setLongPressType(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->longPressType I
+000004 return-void 
+
+METHOD setLongPressVolume(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->longPressVolume I
+000004 return-void 
+
+METHOD setMeetingAssistant(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->meetingAssistant I
+000004 return-void 
+
+METHOD setMinOtaBattery(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->minOtaBattery I
+000004 return-void 
+
+METHOD setMultiConnectFunctions(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->multiConnectFunctions Ljava/util/List;
+000004 return-void 
+
+METHOD setMultiDevicesConnect(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->multiDevicesConnect I
+000004 return-void 
+
+METHOD setMusicControl(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->musicControl Ljava/util/List;
+000004 return-void 
+
+METHOD setMutexFunctions(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->mutexFunctions Ljava/util/List;
+000004 return-void 
+
+METHOD setNewFunctionGuide(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->newFunctionGuide I
+000004 return-void 
+
+METHOD setNoiseReductionMode(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->noiseReductionMode Ljava/util/List;
+000004 return-void 
+
+METHOD setNoiseReductionUIVersion(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->noiseReductionUIVersion I
+000004 return-void 
+
+METHOD setOpenBoxPairing(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->openBoxPairing I
+000004 return-void 
+
+METHOD setOpsReduction(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->opsReduction I
+000004 return-void 
+
+METHOD setPairingInBoxCount(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->pairingInBoxCount I
+000004 return-void 
+
+METHOD setPairingModeTip(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->pairingModeTip I
+000004 return-void 
+
+METHOD setPersonalNoise(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->personalNoise I
+000004 return-void 
+
+METHOD setPersonalNoiseCompat(Lcom/oplus/melody/common/data/WhitelistConfigDTO$PersonalNoiseCompat;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->personalNoiseCompat Lcom/oplus/melody/common/data/WhitelistConfigDTO$PersonalNoiseCompat;
+000004 return-void 
+
+METHOD setPromptVolume(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->promptVolume I
+000004 return-void 
+
+METHOD setPromptVolumeRange(Lcom/oplus/melody/common/data/WhitelistConfigDTO$PromptVolumeRange;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->promptVolumeRange Lcom/oplus/melody/common/data/WhitelistConfigDTO$PromptVolumeRange;
+000004 return-void 
+
+METHOD setRelated(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->related I
+000004 return-void 
+
+METHOD setRlmMoreFunction(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->rlmMoreFunction I
+000004 return-void 
+
+METHOD setShowTurnAutoSwitchOnDialog(Z)V
+000000 iput-boolean v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->showTurnAutoSwitchOnDialog Z
+000004 return-void 
+
+METHOD setSleepDetection(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->sleepDetection I
+000004 return-void 
+
+METHOD setSmartCall(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->smartCall I
+000004 return-void 
+
+METHOD setSpatialDescriptionType(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialDescriptionType I
+000004 return-void 
+
+METHOD setSpatialEarphoneFirst(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialEarphoneFirst I
+000004 return-void 
+
+METHOD setSpatialHiResMutex(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialHiResMutex I
+000004 return-void 
+
+METHOD setSpatialTypes(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialTypes Ljava/util/List;
+000004 return-void 
+
+METHOD setSpatialVip(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialVip I
+000004 return-void 
+
+METHOD setSpeechPerception(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->speechPerception I
+000004 return-void 
+
+METHOD setSpineHealth(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spineHealth I
+000004 return-void 
+
+METHOD setSpyTap(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spyTap I
+000004 return-void 
+
+METHOD setStrongNoiseReductionRealTime(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->strongNoiseReductionRealTime I
+000004 return-void 
+
+METHOD setSupportPinch(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->supportPinch I
+000004 return-void 
+
+METHOD setSwiftPair(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->swiftPair I
+000004 return-void 
+
+METHOD setTapLevelSetting(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->tapLevelSetting I
+000004 return-void 
+
+METHOD setTutorialGuide(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->tutorialGuide I
+000004 return-void 
+
+METHOD setUpgradeMtu(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->upgradeMtu I
+000004 return-void 
+
+METHOD setVocalEnhance(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->vocalEnhance I
+000004 return-void 
+
+METHOD setVoiceCommand(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->voiceCommand I
+000004 return-void 
+
+METHOD setVoiceCommandItems(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->voiceCommandItems Ljava/util/List;
+000004 return-void 
+
+METHOD setVoiceWake(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->voiceWake I
+000004 return-void 
+
+METHOD setWearDetection(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->wearDetection I
+000004 return-void 
+
+METHOD setWearingVideoTutorial(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->wearingVideoTutorial I
+000004 return-void 
+
+METHOD setWhiteNoise(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->whiteNoise I
+000004 return-void 
+
+METHOD setZenMode(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->zenMode I
+000004 return-void 
+
+METHOD writeToParcel(Landroid/os/Parcel; I)V
+000000 const-string v0, "dest"
+000004 invoke-static v5, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->opsReduction I
+00000e invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000014 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->zenMode I
+000018 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00001e iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->batteryInfo I
+000022 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000028 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->heyMelodyDownload I
+00002c invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000032 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->batteryRadix I
+000036 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00003c iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizer I
+000040 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000046 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqualizer I
+00004a invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000050 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqMax I
+000054 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00005a iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->findDevice I
+00005e invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000064 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->headMotion I
+000068 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00006e iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->heyFindDevice I
+000072 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000078 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->dolbyAtmos I
+00007c invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000082 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->fitDetection I
+000086 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00008c iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->autoFirmwareUpdate I
+000090 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000096 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->wearDetection I
+00009a invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0000a0 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->inBoxStatus I
+0000a4 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0000aa iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->clickTakePic I
+0000ae invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0000b4 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->clickTakePicNew I
+0000b8 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0000be iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->headSetSoundRecord I
+0000c2 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0000c8 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->immersiveRecord I
+0000cc invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0000d2 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->vocalEnhance I
+0000d6 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0000dc iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->personalNoise I
+0000e0 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0000e6 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->functionGuide I
+0000ea invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0000f0 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->fastDiscovery I
+0000f4 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0000fa iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareDiscovery I
+0000fe invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000104 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->openBoxPairing I
+000108 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00010e iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->holdInBoxPairing I
+000112 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000118 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->pairingModeTip I
+00011c invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000122 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hideFromUIList I
+000126 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00012c iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->control Ljava/util/List;
+000130 const/4 v1, 1
+000132 const/4 v2, 0
+000134 if-nez v0, +006h
+000138 invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+00013e goto +15h
+000140 invoke-static v5, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+000146 move-result-object v0
+000148 invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+00014e move-result v3
+000150 if-eqz v3, +00ch
+000154 invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+00015a move-result-object v3
+00015c check-cast v3, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;
+000160 invoke-virtual v3, v5, v6, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->writeToParcel(Landroid/os/Parcel; I)V
+000166 goto -fh
+000168 iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->callControl Ljava/util/List;
+00016c if-nez v0, +006h
+000170 invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+000176 goto +15h
+000178 invoke-static v5, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+00017e move-result-object v0
+000180 invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+000186 move-result v3
+000188 if-eqz v3, +00ch
+00018c invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+000192 move-result-object v3
+000194 check-cast v3, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;
+000198 invoke-virtual v3, v5, v6, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->writeToParcel(Landroid/os/Parcel; I)V
+00019e goto -fh
+0001a0 iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->musicControl Ljava/util/List;
+0001a4 if-nez v0, +006h
+0001a8 invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+0001ae goto +15h
+0001b0 invoke-static v5, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+0001b6 move-result-object v0
+0001b8 invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+0001be move-result v3
+0001c0 if-eqz v3, +00ch
+0001c4 invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+0001ca move-result-object v3
+0001cc check-cast v3, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;
+0001d0 invoke-virtual v3, v5, v6, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->writeToParcel(Landroid/os/Parcel; I)V
+0001d6 goto -fh
+0001d8 iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->controlList Ljava/util/List;
+0001dc if-nez v0, +006h
+0001e0 invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+0001e6 goto +15h
+0001e8 invoke-static v5, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+0001ee move-result-object v0
+0001f0 invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+0001f6 move-result v3
+0001f8 if-eqz v3, +00ch
+0001fc invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+000202 move-result-object v3
+000204 check-cast v3, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;
+000208 invoke-virtual v3, v5, v6, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;->writeToParcel(Landroid/os/Parcel; I)V
+00020e goto -fh
+000210 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareCheckCommandId I
+000214 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00021a iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareFileCheckFlags I
+00021e invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000224 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->promptVolume I
+000228 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00022e iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->promptVolumeRange Lcom/oplus/melody/common/data/WhitelistConfigDTO$PromptVolumeRange;
+000232 if-nez v0, +006h
+000236 invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+00023c goto +7h
+00023e invoke-virtual v5, v1, Landroid/os/Parcel;->writeInt(I)V
+000244 invoke-virtual v0, v5, v6, Lcom/oplus/melody/common/data/WhitelistConfigDTO$PromptVolumeRange;->writeToParcel(Landroid/os/Parcel; I)V
+00024a iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->noiseReductionUIVersion I
+00024e invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000254 iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->noiseReductionMode Ljava/util/List;
+000258 if-nez v0, +006h
+00025c invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+000262 goto +15h
+000264 invoke-static v5, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+00026a move-result-object v0
+00026c invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+000272 move-result v3
+000274 if-eqz v3, +00ch
+000278 invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+00027e move-result-object v3
+000280 check-cast v3, Lcom/oplus/melody/common/data/WhitelistConfigDTO$NoiseReductionMode;
+000284 invoke-virtual v3, v5, v6, Lcom/oplus/melody/common/data/WhitelistConfigDTO$NoiseReductionMode;->writeToParcel(Landroid/os/Parcel; I)V
+00028a goto -fh
+00028c iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerMode Ljava/util/List;
+000290 if-nez v0, +006h
+000294 invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+00029a goto +15h
+00029c invoke-static v5, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+0002a2 move-result-object v0
+0002a4 invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+0002aa move-result v3
+0002ac if-eqz v3, +00ch
+0002b0 invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+0002b6 move-result-object v3
+0002b8 check-cast v3, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;
+0002bc invoke-virtual v3, v5, v6, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->writeToParcel(Landroid/os/Parcel; I)V
+0002c2 goto -fh
+0002c4 iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerModeCompat Ljava/util/List;
+0002c8 if-nez v0, +006h
+0002cc invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+0002d2 goto +15h
+0002d4 invoke-static v5, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+0002da move-result-object v0
+0002dc invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+0002e2 move-result v3
+0002e4 if-eqz v3, +00ch
+0002e8 invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+0002ee move-result-object v3
+0002f0 check-cast v3, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;
+0002f4 invoke-virtual v3, v5, v6, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->writeToParcel(Landroid/os/Parcel; I)V
+0002fa goto -fh
+0002fc iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerModeByColor Ljava/util/List;
+000300 if-nez v0, +006h
+000304 invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+00030a goto +15h
+00030c invoke-static v5, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+000312 move-result-object v0
+000314 invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+00031a move-result v3
+00031c if-eqz v3, +00ch
+000320 invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+000326 move-result-object v3
+000328 check-cast v3, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;
+00032c invoke-virtual v3, v5, v6, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->writeToParcel(Landroid/os/Parcel; I)V
+000332 goto -fh
+000334 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->longPressType I
+000338 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00033e iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->equalizerModeByVersion Ljava/util/List;
+000342 if-nez v0, +006h
+000346 invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+00034c goto +15h
+00034e invoke-static v5, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+000354 move-result-object v0
+000356 invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+00035c move-result v3
+00035e if-eqz v3, +00ch
+000362 invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+000368 move-result-object v3
+00036a check-cast v3, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;
+00036e invoke-virtual v3, v5, v6, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->writeToParcel(Landroid/os/Parcel; I)V
+000374 goto -fh
+000376 iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->personalNoiseCompat Lcom/oplus/melody/common/data/WhitelistConfigDTO$PersonalNoiseCompat;
+00037a if-nez v0, +006h
+00037e invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+000384 goto +7h
+000386 invoke-virtual v5, v1, Landroid/os/Parcel;->writeInt(I)V
+00038c invoke-virtual v0, v5, v6, Lcom/oplus/melody/common/data/WhitelistConfigDTO$PersonalNoiseCompat;->writeToParcel(Landroid/os/Parcel; I)V
+000392 iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiTranslateCompat Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;
+000396 if-nez v0, +006h
+00039a invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+0003a0 goto +7h
+0003a2 invoke-virtual v5, v1, Landroid/os/Parcel;->writeInt(I)V
+0003a8 invoke-virtual v0, v5, v6, Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;->writeToParcel(Landroid/os/Parcel; I)V
+0003ae iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->introductionGuideList Ljava/util/List;
+0003b2 if-nez v0, +006h
+0003b6 invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+0003bc goto +19h
+0003be invoke-static v5, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+0003c4 move-result-object v0
+0003c6 invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+0003cc move-result v3
+0003ce if-eqz v3, +010h
+0003d2 invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+0003d8 move-result-object v3
+0003da check-cast v3, Ljava/lang/Number;
+0003de invoke-virtual v3, Ljava/lang/Number;->intValue()I
+0003e4 move-result v3
+0003e6 invoke-virtual v5, v3, Landroid/os/Parcel;->writeInt(I)V
+0003ec goto -13h
+0003ee iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingEnhancement I
+0003f2 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0003f8 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingEnhancementNew I
+0003fc invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000402 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingJudgeDb I
+000406 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00040c iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->earScan I
+000410 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000416 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->multiDevicesConnect I
+00041a invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000420 iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->multiConnectFunctions Ljava/util/List;
+000424 if-nez v0, +006h
+000428 invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+00042e goto +15h
+000430 invoke-static v5, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+000436 move-result-object v0
+000438 invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+00043e move-result v3
+000440 if-eqz v3, +00ch
+000444 invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+00044a move-result-object v3
+00044c check-cast v3, Lcom/oplus/melody/common/data/WhitelistConfigDTO$MultiConnectFunction;
+000450 invoke-virtual v3, v5, v6, Lcom/oplus/melody/common/data/WhitelistConfigDTO$MultiConnectFunction;->writeToParcel(Landroid/os/Parcel; I)V
+000456 goto -fh
+000458 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->smartCall I
+00045c invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000462 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->highToneQuality I
+000466 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00046c iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->highAudio I
+000470 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000476 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->voiceWake I
+00047a invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000480 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->voiceCommand I
+000484 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00048a iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->voiceCommandItems Ljava/util/List;
+00048e if-nez v0, +006h
+000492 invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+000498 goto +19h
+00049a invoke-static v5, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+0004a0 move-result-object v0
+0004a2 invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+0004a8 move-result v3
+0004aa if-eqz v3, +010h
+0004ae invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+0004b4 move-result-object v3
+0004b6 check-cast v3, Ljava/lang/Number;
+0004ba invoke-virtual v3, Ljava/lang/Number;->intValue()I
+0004c0 move-result v3
+0004c2 invoke-virtual v5, v3, Landroid/os/Parcel;->writeInt(I)V
+0004c8 goto -13h
+0004ca iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->incomingCallControl I
+0004ce invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0004d4 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->longPowerMode I
+0004d8 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0004de iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->deviceLostRemind I
+0004e2 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0004e8 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->related I
+0004ec invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0004f2 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameMode I
+0004f6 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0004fc iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameModeList Ljava/util/List;
+000500 if-nez v0, +006h
+000504 invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+00050a goto +15h
+00050c invoke-static v5, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+000512 move-result-object v0
+000514 invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+00051a move-result v3
+00051c if-eqz v3, +00ch
+000520 invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+000526 move-result-object v3
+000528 check-cast v3, Lcom/oplus/melody/common/data/WhitelistConfigDTO$GameMode;
+00052c invoke-virtual v3, v5, v6, Lcom/oplus/melody/common/data/WhitelistConfigDTO$GameMode;->writeToParcel(Landroid/os/Parcel; I)V
+000532 goto -fh
+000534 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->collectLogs I
+000538 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00053e iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->controlGuideSupport I
+000542 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000548 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->controlAutoVolumeSupport I
+00054c invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000552 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->longPressVolume I
+000556 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00055c iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->tapLevelSetting I
+000560 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000566 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->diagnostic I
+00056a invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000570 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiSummary I
+000574 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00057a iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiSummaryToneSource I
+00057e invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000584 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiClearCall I
+000588 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00058e iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->aiTranslate I
+000592 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000598 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->functionIntroductionGuide I
+00059c invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0005a2 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->bassEngineSupport I
+0005a6 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0005ac iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spineHealth I
+0005b0 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0005b6 iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialTypes Ljava/util/List;
+0005ba if-nez v0, +006h
+0005be invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+0005c4 goto +19h
+0005c6 invoke-static v5, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+0005cc move-result-object v0
+0005ce invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+0005d4 move-result v3
+0005d6 if-eqz v3, +010h
+0005da invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+0005e0 move-result-object v3
+0005e2 check-cast v3, Ljava/lang/Number;
+0005e6 invoke-virtual v3, Ljava/lang/Number;->intValue()I
+0005ec move-result v3
+0005ee invoke-virtual v5, v3, Landroid/os/Parcel;->writeInt(I)V
+0005f4 goto -13h
+0005f6 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialVip I
+0005fa invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000600 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->supportPinch I
+000604 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00060a iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameEqPkgList Ljava/util/List;
+00060e invoke-virtual v5, v0, Landroid/os/Parcel;->writeStringList(Ljava/util/List;)V
+000614 iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameEqualizer Ljava/lang/Integer;
+000618 if-nez v0, +006h
+00061c invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+000622 goto +bh
+000624 invoke-virtual v5, v1, Landroid/os/Parcel;->writeInt(I)V
+00062a invoke-virtual v0, Ljava/lang/Integer;->intValue()I
+000630 move-result v0
+000632 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000638 iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameSoundList Ljava/util/List;
+00063c if-nez v0, +006h
+000640 invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+000646 goto +15h
+000648 invoke-static v5, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+00064e move-result-object v0
+000650 invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+000656 move-result v3
+000658 if-eqz v3, +00ch
+00065c invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+000662 move-result-object v3
+000664 check-cast v3, Lcom/oplus/melody/common/data/WhitelistConfigDTO$GameSound;
+000668 invoke-virtual v3, v5, v6, Lcom/oplus/melody/common/data/WhitelistConfigDTO$GameSound;->writeToParcel(Landroid/os/Parcel; I)V
+00066e goto -fh
+000670 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->rlmMoreFunction I
+000674 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00067a iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->autoSwitchLink I
+00067e invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000684 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->autoBTBond I
+000688 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00068e iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->feedback I
+000692 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000698 iget-boolean v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->showTurnAutoSwitchOnDialog Z
+00069c invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0006a2 iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->leFilterFunctions Ljava/util/List;
+0006a6 if-nez v0, +006h
+0006aa invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+0006b0 goto +15h
+0006b2 invoke-static v5, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+0006b8 move-result-object v0
+0006ba invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+0006c0 move-result v3
+0006c2 if-eqz v3, +00ch
+0006c6 invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+0006cc move-result-object v3
+0006ce check-cast v3, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;
+0006d2 invoke-virtual v3, v5, v6, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->writeToParcel(Landroid/os/Parcel; I)V
+0006d8 goto -fh
+0006da iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customDress I
+0006de invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0006e4 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->carouselDress I
+0006e8 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0006ee iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialDescriptionType I
+0006f2 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0006f8 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->minOtaBattery I
+0006fc invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000702 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialHiResMutex I
+000706 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00070c iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->gameSoundMutexes Ljava/util/List;
+000710 if-nez v0, +006h
+000714 invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+00071a goto +19h
+00071c invoke-static v5, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+000722 move-result-object v0
+000724 invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+00072a move-result v3
+00072c if-eqz v3, +010h
+000730 invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+000736 move-result-object v3
+000738 check-cast v3, Ljava/lang/Number;
+00073c invoke-virtual v3, Ljava/lang/Number;->intValue()I
+000742 move-result v3
+000744 invoke-virtual v5, v3, Landroid/os/Parcel;->writeInt(I)V
+00074a goto -13h
+00074c iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->cleanGuide I
+000750 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000756 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->honorWall I
+00075a invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000760 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->strongNoiseReductionRealTime I
+000764 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00076a iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->dialogTags Ljava/util/List;
+00076e if-nez v0, +006h
+000772 invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+000778 goto +19h
+00077a invoke-static v5, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+000780 move-result-object v0
+000782 invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+000788 move-result v3
+00078a if-eqz v3, +010h
+00078e invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+000794 move-result-object v3
+000796 check-cast v3, Ljava/lang/Number;
+00079a invoke-virtual v3, Ljava/lang/Number;->intValue()I
+0007a0 move-result v3
+0007a2 invoke-virtual v5, v3, Landroid/os/Parcel;->writeInt(I)V
+0007a8 goto -13h
+0007aa iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->tutorialGuide I
+0007ae invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0007b4 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->wearingVideoTutorial I
+0007b8 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0007be iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->adaptiveVolume I
+0007c2 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0007c8 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->adaptiveEar I
+0007cc invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0007d2 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->speechPerception I
+0007d6 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0007dc iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->firmwareTrack I
+0007e0 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0007e6 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->meetingAssistant I
+0007ea invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0007f0 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spatialEarphoneFirst I
+0007f4 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0007fa iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->defaultSoundChannelSwitchOn I
+0007fe invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000804 iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqFrequency Ljava/util/List;
+000808 if-nez v0, +006h
+00080c invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+000812 goto +19h
+000814 invoke-static v5, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+00081a move-result-object v0
+00081c invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+000822 move-result v3
+000824 if-eqz v3, +010h
+000828 invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+00082e move-result-object v3
+000830 check-cast v3, Ljava/lang/Number;
+000834 invoke-virtual v3, Ljava/lang/Number;->intValue()I
+00083a move-result v3
+00083c invoke-virtual v5, v3, Landroid/os/Parcel;->writeInt(I)V
+000842 goto -13h
+000844 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->spyTap I
+000848 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00084e iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->swiftPair I
+000852 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000858 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->hearingOptimize I
+00085c invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000862 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->customEqUiVersion I
+000866 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00086c iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->appUpdateRemindVersion I
+000870 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000876 iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->dressFilterList Ljava/util/List;
+00087a if-nez v0, +006h
+00087e invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+000884 goto +15h
+000886 invoke-static v5, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+00088c move-result-object v0
+00088e invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+000894 move-result v1
+000896 if-eqz v1, +00ch
+00089a invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+0008a0 move-result-object v1
+0008a2 check-cast v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$DressFilter;
+0008a6 invoke-virtual v1, v5, v6, Lcom/oplus/melody/common/data/WhitelistConfigDTO$DressFilter;->writeToParcel(Landroid/os/Parcel; I)V
+0008ac goto -fh
+0008ae iget v6, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->whiteNoise I
+0008b2 invoke-virtual v5, v6, Landroid/os/Parcel;->writeInt(I)V
+0008b8 iget v6, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->sleepDetection I
+0008bc invoke-virtual v5, v6, Landroid/os/Parcel;->writeInt(I)V
+0008c2 iget v6, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->deviceInfo I
+0008c6 invoke-virtual v5, v6, Landroid/os/Parcel;->writeInt(I)V
+0008cc iget v6, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->upgradeMtu I
+0008d0 invoke-virtual v5, v6, Landroid/os/Parcel;->writeInt(I)V
+0008d6 iget v6, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->brLeCoexist I
+0008da invoke-virtual v5, v6, Landroid/os/Parcel;->writeInt(I)V
+0008e0 iget-object v6, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->mutexFunctions Ljava/util/List;
+0008e4 invoke-virtual v5, v6, Landroid/os/Parcel;->writeStringList(Ljava/util/List;)V
+0008ea iget v6, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->pairingInBoxCount I
+0008ee invoke-virtual v5, v6, Landroid/os/Parcel;->writeInt(I)V
+0008f4 iget v6, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->newFunctionGuide I
+0008f8 invoke-virtual v5, v6, Landroid/os/Parcel;->writeInt(I)V
+0008fe return-void 

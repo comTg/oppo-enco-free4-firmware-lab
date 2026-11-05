@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "date_client": "2026-11-04",
+  "created_utc": "2026-11-05T07:57:42.927695+00:00",
+  "archive_root": "/Volumes/HK 1/vetoer/code/mygit/oppo-enco-free4-firmware-lab",
+  "source_workspace": "/Users/admin/Documents/Codex/2026-11-04/4",
+  "copied_files_verified": 805,
+  "portable_test_path_adjustments": 1,
+  "validated_firmware_images": 4,
+  "rebuild_outputs_identical": 6,
+  "codec_checks": 300,
+  "engine_scenarios": 26,
+  "protocol_scenarios": 8,
+  "android_unsigned_build_passed": true,
+  "prebuilt_signed_apk_asset_matches": true,
+  "wire_reassembled_matches_B139": true,
+  "user_feedback": "无异常，明显变快",
+  "device_firmware_changed_during_archiving": false,
+  "original_workspace_preserved": true,
+  "git_initialized_committed_or_pushed": false,
+  "runtime_and_private_signing_key_not_copied": true
+}

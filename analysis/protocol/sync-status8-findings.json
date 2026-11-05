@@ -1,0 +1,54 @@
+{
+  "sample": {
+    "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/firmware123-program.bin",
+    "sha256": "6b4b4a616f2b39ec2ce24640bd969009a54b8d61a2bd69d08e7fa715fb92bb69",
+    "base": "0x2c018000",
+    "scope": "Static analysis of original 123 application only; no device commands. Current 138 application/bootloader unavailable."
+  },
+  "observed_first_trial": {
+    "request_command": "0x0300",
+    "sequence": 6,
+    "request_payload_hex": "5ca2cd1601",
+    "response_command": "0x8300",
+    "response_payload_hex": "08010001808e0000d0115ca2cd16",
+    "decoded": {
+      "status": 8,
+      "type": 1,
+      "resume": 0,
+      "block_check": 1,
+      "block_size": 36480,
+      "transfer_size": 4560,
+      "file_id": "5ca2cd16"
+    },
+    "stage": "SYNC only; no START/DATA/COMMIT in this first trial, per parent runtime evidence"
+  },
+  "sdk_mapping": {
+    "named_status_enum": "No named enum found; concrete status branch and resource readback instead.",
+    "actual_17_6_5": "FirmwareUpgradeFragment.java J(int), lines718-719: status8 or9 => melody_common_firmware_upgrade_device_busy.",
+    "old_16_7_1": "p025ba/x.java y(int): same branch.",
+    "sync_status_propagation": "p222q8/c.java lines675-680 passes nonzero SYNC payload[0] directly to CMD_UPGRADE_FINISH. HeadsetCoreService.java q(int,String), lines3716-3726 stores this as mUpgradeFinishStatus.",
+    "zh_CN": "请求失败，请暂停音乐或挂断通话后重试",
+    "en": "Request failed. Pause your music playback or end your call and try again.",
+    "resource_readback": "sync-status8-sdk-text.json"
+  },
+  "native_123_return": {
+    "normal_sync_type1": "0x2c0e00b0..00b4 sets internal mode0, mask7 via0x2c0e2338. Internal mode0 uses default table0x2009db1c; init slot+4 =>0x0c0e1f69.",
+    "return8": "0x2c0e1f68 init reads blocked flags byte0x200bf71a and mask byte0x200bf719; if blocked&mask!=0, bit0 is priority status9, then blocked&6!=0 branches0x2c0e2008→0x2c0e205e movs r5,#8. It returns before starting transfer.",
+    "permission_api": "0x2c0e06b8 tails to0x2c0e235c: (bit_index,0) ORs blocked bit; (bit_index,1) clears blocked bit.",
+    "evidence": "recovery-audit/native/sync-status8-return.txt; normal-ota-validation.txt"
+  },
+  "native_123_busy_sources": [
+    {
+      "source": "A2DP stream state",
+      "chain": "enco_audio_a2dp_stream_on0x2c0e98e4→registered callback0x2c0a6758(r1=1); start subbranch0x2c0a67c4..67c8 calls permission(2,0). Other start subbranch starts5000-tick timer, descriptor0x2c220450 name ENCO_OTA_CHECEK_A2DP, callback0x0c0a65e5→permission(1,0).",
+      "clear": "STOP callback(r1=0),0x2c0a681a..6836 stops timer and calls permission(1,1),permission(2,1). 0x2c0e9998 invokes callback with r1=0.",
+      "important": "The5000-tick timer SETS busy bit1; waiting5s is not a proven cure. Stream STOP clears it."
+    },
+    {
+      "source": "Acoustic operations",
+      "chain": "enco_anc_acoustic_devcies_status_update0x2c0c86b8 for IDs0 or3, state1→permission(1,0), state0→permission(1,1). ID0 start from named enco_leak_detect_start0x2c0c7e5c via0x2c0c7efa(0,1), stop0x2c0c7e0e(0,0); ID3 start from named enco_adapt_eq_ecd_start via0x2c0caefa(3,1), stops0x2c0cb370/0x2c0cb5ec(3,0).",
+      "limit": "Do not assign an unverified current UI operation name to ECD or conclude this was the actual138 cause."
+    }
+  ],
+  "conclusion": "The device status8 is the SDK device-busy result, not client general error8 and not evidence of antirollback. Pause music/end calls is an explicitly supported normal condition adjustment. Exact current138 blocking bit and any other138 policy are unknown."
+}

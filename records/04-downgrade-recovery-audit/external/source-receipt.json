@@ -1,0 +1,74 @@
+{
+  "created_utc": "2026-11-05T06:08:47.105335+00:00",
+  "mode": "read-only public document research",
+  "official": {
+    "guide_detail_url": "https://support.oppo.com/cn/user-guide/#/detail?brandCode=11&equipmentModelId=1912313752840327169",
+    "guide_preview_url": "https://support.oppo.com/cn/user-guide/#/viewer?fileId=1912319621374636034",
+    "download_url": "https://sow-cms.oppo.com/oppo-api/officialWebsiteEquipmentUserManual/v1/getFile?id=1912319621374636034",
+    "model_selection": "OPPO Enco Free4 真无线降噪耳机, separate from 丹拿版",
+    "displayed_update_date": "2025-04-16",
+    "pages_observed_in_official_pdf_viewer": 1,
+    "filename": "OPPO-Enco-Free4-standard-quick-guide-official.pdf",
+    "bytes": 2072137,
+    "sha256": "bf066093d98157fbce7d288e066b944c24473e581eb24fbf46dd939341c7f03e",
+    "evidence_sections": [
+      "耳机功能设置与升级",
+      "配对连接",
+      "恢复出厂设置"
+    ]
+  },
+  "researcher_sources": [
+    {
+      "post_number": 2719,
+      "post_id": 141151329,
+      "url": "https://4pda.to/forum/index.php?showtopic=1106685&view=findpost&p=141151329"
+    },
+    {
+      "post_number": 2711,
+      "post_id": 141139766,
+      "url": "https://4pda.to/forum/index.php?showtopic=1106685&view=findpost&p=141139766"
+    },
+    {
+      "post_number": 2724,
+      "post_id": 141152914,
+      "url": "https://4pda.to/forum/index.php?showtopic=1106685&view=findpost&p=141152914"
+    },
+    {
+      "post_number": 2726,
+      "post_id": 141154167,
+      "url": "https://4pda.to/forum/index.php?showtopic=1106685&view=findpost&p=141154167"
+    },
+    {
+      "post_number": 2727,
+      "post_id": 141155132,
+      "url": "https://4pda.to/forum/index.php?showtopic=1106685&view=findpost&p=141155132"
+    },
+    {
+      "post_number": 2728,
+      "post_id": 141155624,
+      "url": "https://4pda.to/forum/index.php?showtopic=1106685&view=findpost&p=141155624"
+    },
+    {
+      "post_number": 2731,
+      "post_id": 141157744,
+      "url": "https://4pda.to/forum/index.php?showtopic=1106685&view=findpost&p=141157744"
+    },
+    {
+      "post_number": 2740,
+      "post_id": 141159663,
+      "url": "https://4pda.to/forum/index.php?showtopic=1106685&view=findpost&p=141159663"
+    },
+    {
+      "post_number": 2741,
+      "post_id": 141160099,
+      "url": "https://4pda.to/forum/index.php?showtopic=1106685&view=findpost&p=141160099"
+    }
+  ],
+  "scope_limits": [
+    "No OPPO customer-service message sent.",
+    "No APK installation or earbud command.",
+    "4PDA topic search keyword кирпич reached a human verification page; no verification attempted.",
+    "No exhaustive traversal of all 208 forum pages.",
+    "No reliable Free4-standard hard-brick recovery procedure found within the reviewed material; absence is bounded."
+  ]
+}

@@ -1,0 +1,53 @@
+2c0d9060 10b5         push     {r4, lr}
+2c0d9062 88b0         sub      sp, #0x20
+2c0d9064 8446         mov      ip, r0
+2c0d9066 0a98         ldr      r0, [sp, #0x28]
+2c0d9068 dff838e0     ldr.w    lr, [pc, #0x38] ; [2c0d90a4]=20074610 
+2c0d906c 0690         str      r0, [sp, #0x18]
+2c0d906e def800e0     ldr.w    lr, [lr]
+2c0d9072 cdf81ce0     str.w    lr, [sp, #0x1c]
+2c0d9076 4ff0000e     mov.w    lr, #0
+2c0d907a 0593         str      r3, [sp, #0x14]
+2c0d907c 0123         movs     r3, #1
+2c0d907e 01a8         add      r0, sp, #4
+2c0d9080 cde90312     strd     r1, r2, [sp, #0xc]
+2c0d9084 0193         str      r3, [sp, #4]
+2c0d9086 adf808c0     strh.w   ip, [sp, #8]
+2c0d908a fff783ff     bl       #0x2c0d8f94
+2c0d908e 054b         ldr      r3, [pc, #0x14] ; [2c0d90a4]=20074610 
+2c0d9090 1a68         ldr      r2, [r3]
+2c0d9092 079b         ldr      r3, [sp, #0x1c]
+2c0d9094 5a40         eors     r2, r3
+2c0d9096 4ff00003     mov.w    r3, #0
+2c0d909a 01d1         bne      #0x2c0d90a0
+2c0d909c 08b0         add      sp, #0x20
+2c0d909e 10bd         pop      {r4, pc}
+2c0d90a0 bbf772fb     bl       #0x2c094788
+2c0d90a4 1046         mov      r0, r2
+2c0d90a6 0720         movs     r0, #7
+2c0d90a8 38b5         push     {r3, r4, r5, lr}
+2c0d90aa 0546         mov      r5, r0
+2c0d90ac 0c46         mov      r4, r1
+2c0d90ae f4f781fc     bl       #0x2c0cd9b4
+2c0d90b2 0123         movs     r3, #1
+2c0d90b4 024a         ldr      r2, [pc, #8] ; [2c0d90c0]=2c224c8c 
+2c0d90b6 0020         movs     r0, #0
+2c0d90b8 2a60         str      r2, [r5]
+2c0d90ba 2360         str      r3, [r4]
+2c0d90bc 38bd         pop      {r3, r4, r5, pc}
+2c0d90be 00bf         nop      
+2c0d90c0 8c4c         ldr      r4, [pc, #0x230] ; [2c0d92f4]=0f08f1be 
+2c0d90c2 222c         cmp      r4, #0x22
+2c0d90c4 8c46         mov      ip, r1
+2c0d90c6 08b5         push     {r3, lr}
+2c0d90c8 8646         mov      lr, r0
+2c0d90ca 1346         mov      r3, r2
+2c0d90cc 7146         mov      r1, lr
+2c0d90ce 6246         mov      r2, ip
+2c0d90d0 0120         movs     r0, #1
+2c0d90d2 f4f79ffc     bl       #0x2c0cda14
+2c0d90d6 0028         cmp      r0, #0
+2c0d90d8 14bf         ite      ne
+2c0d90da 0220         movne    r0, #2
+2c0d90dc 0020         moveq    r0, #0
+2c0d90de 08bd         pop      {r3, pc}

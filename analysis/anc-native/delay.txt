@@ -1,0 +1,23 @@
+2c1b16ce 00bf         nop      
+2c1b16d0 08b9         cbnz     r0, #0x2c1b16d6
+2c1b16d2 0020         movs     r0, #0
+2c1b16d4 7047         bx       lr
+2c1b16d6 08b5         push     {r3, lr}
+2c1b16d8 0146         mov      r1, r0
+2c1b16da 1320         movs     r0, #0x13
+2c1b16dc 01f064f8     bl       #0x2c1b27a8
+2c1b16e0 0020         movs     r0, #0
+2c1b16e2 08bd         pop      {r3, pc}
+2c1b16e4 eff30583     mrs      r3, ipsr
+2c1b16e8 4bb9         cbnz     r3, #0x2c1b16fe
+2c1b16ea eff31083     mrs      r3, primask
+2c1b16ee 33b9         cbnz     r3, #0x2c1b16fe
+2c1b16f0 eff31183     mrs      r3, basepri
+2c1b16f4 1bb9         cbnz     r3, #0x2c1b16fe
+2c1b16f6 dff80cc0     ldr.w    ip, [pc, #0xc] ; [2c1b1704]=0c1b16d1 
+2c1b16fa 00df         svc      #0
+2c1b16fc 7047         bx       lr
+2c1b16fe 6ff00500     mvn      r0, #5
+2c1b1702 7047         bx       lr
+2c1b1704 d116         asrs     r1, r2, #0x1b
+2c1b1706 1b0c         lsrs     r3, r3, #0x10

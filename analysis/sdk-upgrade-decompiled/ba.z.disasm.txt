@@ -1,0 +1,128 @@
+
+METHOD <init>(Ljava/lang/Object; I)V
+000000 iput v2, v0, Lba/z;->a I
+000004 iput-object v1, v0, Lba/z;->b Ljava/lang/Object;
+000008 invoke-direct v0, Lcom/oplus/melody/model/repository/zenmode/c;-><init>()V
+00000e return-void 
+
+METHOD a(Ljava/lang/String; Ljava/lang/String;)V
+000000 iget v0, v3, Lba/z;->a I
+000004 packed-switch v0, +0000024h
+00000a return-void 
+00000c new-instance v0, Landroid/os/Bundle;
+000010 invoke-direct v0, Landroid/os/Bundle;-><init>()V
+000016 const-string v1, "event"
+00001a const/4 v2, 5
+00001c invoke-virtual v0, v1, v2, Landroid/os/BaseBundle;->putInt(Ljava/lang/String; I)V
+000022 const-string v1, "arg1"
+000026 invoke-virtual v0, v1, v4, Landroid/os/BaseBundle;->putString(Ljava/lang/String; Ljava/lang/String;)V
+00002c const-string v4, "arg2"
+000030 invoke-virtual v0, v4, v5, Landroid/os/BaseBundle;->putString(Ljava/lang/String; Ljava/lang/String;)V
+000036 sget-object v4, LM8/F;->c LM8/o;
+00003a iget-object v4, v3, Lba/z;->b Ljava/lang/Object;
+00003e check-cast v4, Landroid/os/Message;
+000042 invoke-static v4, v0, LM8/F;->g(Landroid/os/Message; Landroid/os/Bundle;)V
+000048 return-void 
+00004a nop 
+00004c packed-switch-payload 1
+
+METHOD b(Ljava/lang/String; I Ljava/lang/String;)V
+000000 iget v0, v3, Lba/z;->a I
+000004 packed-switch v0, +0000028h
+00000a return-void 
+00000c new-instance v0, Landroid/os/Bundle;
+000010 invoke-direct v0, Landroid/os/Bundle;-><init>()V
+000016 const-string v1, "event"
+00001a const/4 v2, 4
+00001c invoke-virtual v0, v1, v2, Landroid/os/BaseBundle;->putInt(Ljava/lang/String; I)V
+000022 const-string v1, "arg1"
+000026 invoke-virtual v0, v1, v4, Landroid/os/BaseBundle;->putString(Ljava/lang/String; Ljava/lang/String;)V
+00002c const-string v4, "arg2"
+000030 invoke-virtual v0, v4, v5, Landroid/os/BaseBundle;->putInt(Ljava/lang/String; I)V
+000036 const-string v4, "arg3"
+00003a invoke-virtual v0, v4, v6, Landroid/os/BaseBundle;->putString(Ljava/lang/String; Ljava/lang/String;)V
+000040 sget-object v4, LM8/F;->c LM8/o;
+000044 iget-object v4, v3, Lba/z;->b Ljava/lang/Object;
+000048 check-cast v4, Landroid/os/Message;
+00004c invoke-static v4, v0, LM8/F;->g(Landroid/os/Message; Landroid/os/Bundle;)V
+000052 return-void 
+000054 packed-switch-payload 1
+
+METHOD c(Ljava/lang/String;)V
+000000 iget v0, v3, Lba/z;->a I
+000004 packed-switch v0, +000001eh
+00000a return-void 
+00000c new-instance v0, Landroid/os/Bundle;
+000010 invoke-direct v0, Landroid/os/Bundle;-><init>()V
+000016 const-string v1, "event"
+00001a const/4 v2, 3
+00001c invoke-virtual v0, v1, v2, Landroid/os/BaseBundle;->putInt(Ljava/lang/String; I)V
+000022 const-string v1, "arg1"
+000026 invoke-virtual v0, v1, v4, Landroid/os/BaseBundle;->putString(Ljava/lang/String; Ljava/lang/String;)V
+00002c sget-object v4, LM8/F;->c LM8/o;
+000030 iget-object v4, v3, Lba/z;->b Ljava/lang/Object;
+000034 check-cast v4, Landroid/os/Message;
+000038 invoke-static v4, v0, LM8/F;->g(Landroid/os/Message; Landroid/os/Bundle;)V
+00003e return-void 
+000040 packed-switch-payload 1
+
+METHOD d(I Ljava/lang/String;)V
+000000 iget-object v0, v4, Lba/z;->b Ljava/lang/Object;
+000004 iget v1, v4, Lba/z;->a I
+000008 packed-switch v1, +000002ch
+00000e new-instance v1, Landroid/os/Bundle;
+000012 invoke-direct v1, Landroid/os/Bundle;-><init>()V
+000018 const-string v2, "event"
+00001c const/4 v3, 1
+00001e invoke-virtual v1, v2, v3, Landroid/os/BaseBundle;->putInt(Ljava/lang/String; I)V
+000024 const-string v2, "arg1"
+000028 invoke-virtual v1, v2, v6, Landroid/os/BaseBundle;->putString(Ljava/lang/String; Ljava/lang/String;)V
+00002e const-string v6, "arg2"
+000032 invoke-virtual v1, v6, v5, Landroid/os/BaseBundle;->putInt(Ljava/lang/String; I)V
+000038 sget-object v5, LM8/F;->c LM8/o;
+00003c check-cast v0, Landroid/os/Message;
+000040 invoke-static v0, v1, LM8/F;->g(Landroid/os/Message; Landroid/os/Bundle;)V
+000046 return-void 
+000048 check-cast v0, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeViewModel;
+00004c iget-object v6, v0, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeViewModel;->b LX8/l;
+000050 invoke-static v5, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+000056 move-result-object v5
+000058 invoke-virtual v6, v5, LX8/l;->m(Ljava/lang/Object;)Z
+00005e return-void 
+000060 packed-switch-payload 0
+
+METHOD e(I)V
+000000 iget v0, v3, Lba/z;->a I
+000004 packed-switch v0, +000001eh
+00000a return-void 
+00000c new-instance v0, Landroid/os/Bundle;
+000010 invoke-direct v0, Landroid/os/Bundle;-><init>()V
+000016 const-string v1, "event"
+00001a const/4 v2, 2
+00001c invoke-virtual v0, v1, v2, Landroid/os/BaseBundle;->putInt(Ljava/lang/String; I)V
+000022 const-string v1, "arg1"
+000026 invoke-virtual v0, v1, v4, Landroid/os/BaseBundle;->putInt(Ljava/lang/String; I)V
+00002c sget-object v4, LM8/F;->c LM8/o;
+000030 iget-object v4, v3, Lba/z;->b Ljava/lang/Object;
+000034 check-cast v4, Landroid/os/Message;
+000038 invoke-static v4, v0, LM8/F;->g(Landroid/os/Message; Landroid/os/Bundle;)V
+00003e return-void 
+000040 packed-switch-payload 1
+
+METHOD f(Ljava/lang/String;)V
+000000 iget v0, v3, Lba/z;->a I
+000004 packed-switch v0, +000001eh
+00000a return-void 
+00000c new-instance v0, Landroid/os/Bundle;
+000010 invoke-direct v0, Landroid/os/Bundle;-><init>()V
+000016 const-string v1, "event"
+00001a const/4 v2, 0
+00001c invoke-virtual v0, v1, v2, Landroid/os/BaseBundle;->putInt(Ljava/lang/String; I)V
+000022 const-string v1, "arg1"
+000026 invoke-virtual v0, v1, v4, Landroid/os/BaseBundle;->putString(Ljava/lang/String; Ljava/lang/String;)V
+00002c sget-object v4, LM8/F;->c LM8/o;
+000030 iget-object v4, v3, Lba/z;->b Ljava/lang/Object;
+000034 check-cast v4, Landroid/os/Message;
+000038 invoke-static v4, v0, LM8/F;->g(Landroid/os/Message; Landroid/os/Bundle;)V
+00003e return-void 
+000040 packed-switch-payload 1

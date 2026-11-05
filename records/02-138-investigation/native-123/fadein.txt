@@ -1,0 +1,69 @@
+2c107048 f8b5         push     {r3, r4, r5, r6, r7, lr}
+2c10704a 0546         mov      r5, r0
+2c10704c 2c4a         ldr      r2, [pc, #0xb0] ; [2c107100]=2c1bd114 'app_anc_fadein'
+2c10704e 2b46         mov      r3, r5
+2c107050 2c49         ldr      r1, [pc, #0xb0] ; [2c107104]=ffc199d4 
+2c107052 2ded028b     vpush    {d8}
+2c107056 4320         movs     r0, #0x43
+2c107058 b0f05afe     bl       #0x2c1b7d10
+2c10705c 2b46         mov      r3, r5
+2c10705e 4320         movs     r0, #0x43
+2c107060 294a         ldr      r2, [pc, #0xa4] ; [2c107108]=2c1bd104 'anc_fadein_impl'
+2c107062 2a49         ldr      r1, [pc, #0xa8] ; [2c10710c]=ffc19a24 
+2c107064 0024         movs     r4, #0
+2c107066 0126         movs     r6, #1
+2c107068 b0f052fe     bl       #0x2c1b7d10
+2c10706c f7ee000a     vmov.f32 s1, #1.000000e+00
+2c107070 06fa04f0     lsl.w    r0, r6, r4
+2c107074 b0ee600a     vmov.f32 s0, s1
+2c107078 c0b2         uxtb     r0, r0
+2c10707a 0134         adds     r4, #1
+2c10707c fff7f4fd     bl       #0x2c106c68
+2c107080 082c         cmp      r4, #8
+2c107082 f3d1         bne      #0x2c10706c
+2c107084 0a27         movs     r7, #0xa
+2c107086 9fed228a     vldr     s16, [pc, #0x88] ; [2c107110]=00000000 
+2c10708a dfed228a     vldr     s17, [pc, #0x88] ; [2c107114]=3dcccccd 
+2c10708e 0126         movs     r6, #1
+2c107090 edb2         uxtb     r5, r5
+2c107092 38ee288a     vadd.f32 s16, s16, s17
+2c107096 0024         movs     r4, #0
+2c107098 01e0         b        #0x2c10709e
+2c10709a 082c         cmp      r4, #8
+2c10709c 0ed0         beq      #0x2c1070bc
+2c10709e 06fa04f1     lsl.w    r1, r6, r4
+2c1070a2 2940         ands     r1, r5
+2c1070a4 04f10104     add.w    r4, r4, #1
+2c1070a8 f7d0         beq      #0x2c10709a
+2c1070aa f0ee480a     vmov.f32 s1, s16
+2c1070ae b0ee480a     vmov.f32 s0, s16
+2c1070b2 0120         movs     r0, #1
+2c1070b4 fff710ff     bl       #0x2c106ed8
+2c1070b8 082c         cmp      r4, #8
+2c1070ba f0d1         bne      #0x2c10709e
+2c1070bc 2d20         movs     r0, #0x2d
+2c1070be aaf011fb     bl       #0x2c1b16e4
+2c1070c2 013f         subs     r7, #1
+2c1070c4 e5d1         bne      #0x2c107092
+2c1070c6 0124         movs     r4, #1
+2c1070c8 01e0         b        #0x2c1070ce
+2c1070ca 082f         cmp      r7, #8
+2c1070cc 0ed0         beq      #0x2c1070ec
+2c1070ce 04fa07f1     lsl.w    r1, r4, r7
+2c1070d2 2940         ands     r1, r5
+2c1070d4 07f10107     add.w    r7, r7, #1
+2c1070d8 f7d0         beq      #0x2c1070ca
+2c1070da f7ee000a     vmov.f32 s1, #1.000000e+00
+2c1070de 0120         movs     r0, #1
+2c1070e0 b0ee600a     vmov.f32 s0, s1
+2c1070e4 fff7f8fe     bl       #0x2c106ed8
+2c1070e8 082f         cmp      r7, #8
+2c1070ea f0d1         bne      #0x2c1070ce
+2c1070ec 4220         movs     r0, #0x42
+2c1070ee 064a         ldr      r2, [pc, #0x18] ; [2c107108]=2c1bd104 'anc_fadein_impl'
+2c1070f0 0949         ldr      r1, [pc, #0x24] ; [2c107118]=ffc19a38 
+2c1070f2 b0f00dfe     bl       #0x2c1b7d10
+2c1070f6 bdec028b     vpop     {d8}
+2c1070fa 0020         movs     r0, #0
+2c1070fc f8bd         pop      {r3, r4, r5, r6, r7, pc}
+2c1070fe 00bf         nop      

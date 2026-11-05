@@ -1,0 +1,61 @@
+{
+  "status": "B_TRANSFERRED_BACKUP_REPORTED_NOT_RUNNING",
+  "raw_response_hex": "0006312c322c3133382c312c332c3132332c322c322c3133382c322c332c3132332c332c312c30312c332c322c313035",
+  "version_records": [
+    {
+      "device_type": 1,
+      "version_type": 2,
+      "version": "138"
+    },
+    {
+      "device_type": 1,
+      "version_type": 3,
+      "version": "123"
+    },
+    {
+      "device_type": 2,
+      "version_type": 2,
+      "version": "138"
+    },
+    {
+      "device_type": 2,
+      "version_type": 3,
+      "version": "123"
+    },
+    {
+      "device_type": 3,
+      "version_type": 1,
+      "version": "01"
+    },
+    {
+      "device_type": 3,
+      "version_type": 2,
+      "version": "105"
+    }
+  ],
+  "earbuds": [
+    {
+      "device_type": 1,
+      "running": "138",
+      "backup": "123"
+    },
+    {
+      "device_type": 2,
+      "running": "138",
+      "backup": "123"
+    }
+  ],
+  "case_hardware": "01",
+  "case_running": "105",
+  "candidate_fully_transmitted": true,
+  "all_2626_data_confirmed": true,
+  "all_36_blocks_confirmed": true,
+  "validation_status": 0,
+  "commit_status": 0,
+  "B_execution_verified": false,
+  "B_acoustic_speed_tested": false,
+  "reliable_recovery_verified": false,
+  "user_case_cycle_report": "已入盒合盖并重新取出，手机已连接",
+  "type_mapping_source": "17.6.5 DeviceVersionDTO.fromVersionList: 2 running; 3 backup",
+  "no_third_OTA_attempt": true
+}

@@ -1,0 +1,21 @@
+{
+  "scope": "offline codec only; no Bluetooth, Android API, device commands",
+  "java": "OpenJDK17 /opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home",
+  "result": "CodecTest PASS:300checks",
+  "coverage": [
+    "15 complete independent golden frames",
+    "two-frame 660/561 independent golden",
+    "fragment header split",
+    "FSN wrap255->0",
+    "maximum65540byte TLV",
+    "coalesced and split InputStream",
+    "invalid marker/varint/length/control/reserved/FSN",
+    "truncated frame and fragment EOF",
+    "failed-reader cannot resume",
+    "single encode obeys660or tighter limit"
+  ],
+  "source_sha256": {
+    "src/cn/local/free4trial/OpoCodec.java": "357c0d68a4a8115cb8c46f1dc646de36df474b11f70d73e754b35ef5125cc612",
+    "test/CodecTest.java": "f46ae5f491162b12672156e4eeff69b15cae0043fda97ec1cd42fd561acbaccd"
+  }
+}

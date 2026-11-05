@@ -1,0 +1,30 @@
+{
+  "scope": "build only; no device actions",
+  "files": [
+    {
+      "path": "assets/B.ota.bin",
+      "size": 1312155,
+      "sha256": "b600c26e991816448ccc97b02a72e0ce70d11a198c6b6954b214a9ab85c8497e"
+    },
+    {
+      "path": "build/free4-b-trial.apk",
+      "size": 1352139,
+      "sha256": "7fb1c42ecf66db795e698399c66e4db2eb87145d6864052b5e4a195b8b892fe5"
+    },
+    {
+      "path": "src/cn/local/free4trial/MainActivity.java",
+      "size": 8277,
+      "sha256": "e22f6c7af6cc79337a246104cbee7eae13c76069f7dd523cedd21004e4482fdb"
+    },
+    {
+      "path": "src/cn/local/free4trial/OpoCodec.java",
+      "size": 9905,
+      "sha256": "357c0d68a4a8115cb8c46f1dc646de36df474b11f70d73e754b35ef5125cc612"
+    },
+    {
+      "path": "src/cn/local/free4trial/TrialEngine.java",
+      "size": 13880,
+      "sha256": "0b9b8728817b0e2cba64fce7ca130c57b01534e169e6b27e6946dac12307717b"
+    }
+  ]
+}

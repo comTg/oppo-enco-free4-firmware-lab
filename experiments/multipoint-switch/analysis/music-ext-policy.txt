@@ -1,0 +1,63 @@
+# app_bt_audio_music_ext_policy: focus arbitration between current holder (r0) and new request (r1)
+# source program sha256 64c622c10a174120219abdacf787e03511b344de46ffa2a036cf2605852e0b18
+
+2c158c3c 70b5       push {r4, r5, r6, lr}
+2c158c3e 0446       mov r4, r0
+2c158c40 214a       ldr r2, [pc, #0x84]
+2c158c42 0e46       mov r6, r1
+2c158c44 4220       movs r0, #0x42
+2c158c46 2149       ldr r1, [pc, #0x84]
+2c158c48 5ff062f8   bl #0x2c1b7d10
+2c158c4c a079       ldrb r0, [r4, #6]
+2c158c4e f9f7cdfb   bl #0x2c1523ec
+2c158c52 90f84420   ldrb.w r2, [r0, #0x44]
+2c158c56 f2b1       cbz r2, #0x2c158c96
+2c158c58 757a       ldrb r5, [r6, #9]
+2c158c5a e91e       subs r1, r5, #3
+2c158c5c 0129       cmp r1, #1
+2c158c5e 25d9       bls #0x2c158cac
+2c158c60 1b49       ldr r1, [pc, #0x6c]
+2c158c62 0346       mov r3, r0
+2c158c64 91f83813   ldrb.w r1, [r1, #0x338]
+2c158c68 41b1       cbz r1, #0x2c158c7c
+2c158c6a 627a       ldrb r2, [r4, #9]
+2c158c6c 012a       cmp r2, #1
+2c158c6e 14d0       beq #0x2c158c9a
+2c158c70 93f91001   ldrsb.w r0, [r3, #0x110]
+2c158c74 0138       subs r0, #1
+2c158c76 18bf       it ne
+2c158c78 0120       movne r0, #1
+2c158c7a 70bd       pop {r4, r5, r6, pc}
+2c158c7c 617a       ldrb r1, [r4, #9]
+2c158c7e 0129       cmp r1, #1
+2c158c80 01d1       bne #0x2c158c86
+2c158c82 012d       cmp r5, #1
+2c158c84 18d0       beq #0x2c158cb8
+2c158c86 93f87c30   ldrb.w r3, [r3, #0x7c]
+2c158c8a 1249       ldr r1, [pc, #0x48]
+2c158c8c 4320       movs r0, #0x43
+2c158c8e 5ff03ff8   bl #0x2c1b7d10
+2c158c92 0120       movs r0, #1
+2c158c94 70bd       pop {r4, r5, r6, pc}
+2c158c96 0120       movs r0, #1
+2c158c98 70bd       pop {r4, r5, r6, pc}
+2c158c9a 012d       cmp r5, #1
+2c158c9c e8d1       bne #0x2c158c70
+2c158c9e a279       ldrb r2, [r4, #6]
+2c158ca0 0d49       ldr r1, [pc, #0x34]
+2c158ca2 4220       movs r0, #0x42
+2c158ca4 5ff034f8   bl #0x2c1b7d10
+2c158ca8 2846       mov r0, r5
+2c158caa 70bd       pop {r4, r5, r6, pc}
+2c158cac 0b49       ldr r1, [pc, #0x2c]
+2c158cae 4120       movs r0, #0x41
+2c158cb0 5ff02ef8   bl #0x2c1b7d10
+2c158cb4 0120       movs r0, #1
+2c158cb6 70bd       pop {r4, r5, r6, pc}
+2c158cb8 b279       ldrb r2, [r6, #6]
+2c158cba 0949       ldr r1, [pc, #0x24]
+2c158cbc 4220       movs r0, #0x42
+2c158cbe 5ff027f8   bl #0x2c1b7d10
+2c158cc2 0220       movs r0, #2
+2c158cc4 70bd       pop {r4, r5, r6, pc}
+2c158cc6 00bf       nop

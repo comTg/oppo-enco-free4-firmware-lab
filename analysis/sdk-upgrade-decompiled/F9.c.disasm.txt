@@ -1,0 +1,23 @@
+
+METHOD <init>(I Landroid/content/Context;)V
+000000 invoke-direct v0, Ljava/lang/Object;-><init>()V
+000006 iput v1, v0, LF9/c;->a I
+00000a iput-object v2, v0, LF9/c;->b Landroid/content/Context;
+00000e return-void 
+
+METHOD run()V
+000000 iget v0, v4, LF9/c;->a I
+000004 const/16 v1, 14
+000008 const/4 v2, 0
+00000a iget-object v3, v4, LF9/c;->b Landroid/content/Context;
+00000e if-ne v0, v1, +00dh
+000012 const v0, 2131887265
+000018 invoke-static v3, v0, v2, Landroid/widget/Toast;->makeText(Landroid/content/Context; I I)Landroid/widget/Toast;
+00001e move-result-object v0
+000020 invoke-virtual v0, Landroid/widget/Toast;->show()V
+000026 return-void 
+000028 const v0, 2131887267
+00002e invoke-static v3, v0, v2, Landroid/widget/Toast;->makeText(Landroid/content/Context; I I)Landroid/widget/Toast;
+000034 move-result-object v0
+000036 invoke-virtual v0, Landroid/widget/Toast;->show()V
+00003c return-void 

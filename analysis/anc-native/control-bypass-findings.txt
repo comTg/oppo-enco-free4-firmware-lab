@@ -1,0 +1,37 @@
+Follow-up: known normal control paths versus the 1500ms ANC manager delay (static analysis of version 123 only).
+
+Current 138 runtime evidence supplied by parent: 0x0404 payload 01 01 04 selects transparency; 01 01 02 selects remembered ANC. These are bitmaps, not enum values 4 and 2. CurrentNoiseModeInfo.getData() serializes action=1, type=1, followed by a bitmask. Thus 04 means protocolIndex2; 02 means protocolIndex1.
+
+Normal handler:
+The exported function table includes executable pointer 0x0C0BC57D at raw0x23574C; function 0x2C0BC57C is identified by its own 'ela_set_noise_mode' logging name.
+ela_set_noise_mode(0x2C0BC57C), after ordinary eligibility checks, calls enco_ui_set_noise_mode(0x2C0BA2B8) at0x2C0BC596 with only the mode bitmask. No fast, skipPrompt, bypassTimer parameter is present on this path.
+enco_ui_set_noise_mode dispatches all supported main and child mode selections into app_manage_enter_anc_mode(0x2C0EBE38) through tailcall0x2C0BA308, with r0=selected remembered mode mask, r1=current-state value, r2=1. r2 is a behavior/reporting argument, not a supplied extra field of the normal command.
+
+Main versus child mode requests:
+- Main transparency protocolIndex2 = mask0x0004:0x2C0BA2F0-F6 reads remembered transparency submode from0x2009CE6A, then follows0x2C0BA2F8-308.
+- Transparency child protocolIndex8 = mask0x0100: sign test0x2C0BA33C-33E branches to0x2C0BA38C. It stores remembered transparency mask2 (0x2C0BA38E-392) and then the same0x2C0BA2F8-308. It becomes manager TRANSPARENCY=3 at0x2C0EBFCC-FD0.
+- Main ANC protocolIndex1 = mask0x0002:0x2C0BA324-326 ->0x2C0BA36A-36C loads remembered ANC submode from0x2009CE69, then same entry.
+- Deep ANC child protocolIndex4 = mask0x0010:0x2C0BA32C-32E ->0x2C0BA370 sets remembered ANC mask8 via0x2C0BA372-37A, then same entry. Mask8 becomes manager STRONG=0 at0x2C0EC014-046.
+- Main modes (mask&0x807 !=0) set global enco_ui_set_anc_change_mode flag0x200B2E2A=1; supported child modes (mask&0x13F8 !=0) set it0. This flag affects voice-report choice, not the common1500ms timer test.
+Conclusion: choosing supported child protocolIndex8 or4 is not a known bypass. The remembered subtype values correspond to the already selected ordinary mode and still merge into the same manager/timer path.
+
+Conditional nature of1500ms:
+app_manage_enter_anc_mode has explicit eligibility, priority/state, and TWS-related branches. It is therefore not valid to say every packet in all states unconditionally waits1500ms. But after a normal successful selection, its branch0x2C0EBEC2-C A only treats manager modes6(SMART) and8(MAX) specially. Ordinary STRONG0 and TRANSPARENCY3 fall through0x2C0EBECC-D0:load1500 then start/restart apply timer.
+No prompt-volume value is read in this timer decision. Using the subtype flag0 does not enter the special6/8 path.
+The timer descriptor0x2C225730 points to callback0x0C0EB505. This callback further checks currently playing prompt ID7/12/0x33 and may reschedule100ms before applying ANC.
+
+Prompt volume0:
+The normal tone-volume getter ela_get_earbuds_tone_vol(0x2C0BB3AC) accepts saved valid volume0..10; setter0x2C0BB590 stores volume|0x80 and forwards a volume setting. Another general UI-volume getter0x2C0BAF24 only accepts1..10 and falls back to6 for0/invalid. These are different layers; do not assume all prompts are muted by sending0.
+More importantly, neither ordinary selection's1500ms decision nor the apply callback's prompt-ID/playback predicate checks that volume. Therefore no static evidence shows that volume0 bypasses the initial1500ms or forces immediate application. Whether the playback subsystem completely suppresses a zero-volume prompt remains unverified, but even that would not remove the explicit initial timer.
+
+Type2/level:
+The APK's CurrentNoiseModeInfo has type2/level parsing and serialization. The production writer found in M7/a.java:70-79 sets type1 for direct mode selection. A global call-site search of the decompiled16.7.1 sources did not find construction of a type2 CurrentNoiseModeInfo. Generic NoiseReductionInfo also has old action/type/value paths for support/cycle/legacy control, but those send command0x0404 as well and do not establish an independent Free4 fast handler.
+Free4 current official whitelist gives noiseReductionUIVersion2 and explicit main/child protocol indexes; it supplies no capability declaring type2/level as a mode-toggle alternative. Do not send it as a speed tweak without a documented accepted meaning and current firmware readback.
+
+anc_switch_byspp:
+The string names regions0x2C14667E/66FE inside a different SPP/factory-style dispatcher. The shown paths enable/disable low-level ANC, codec clocks, gain/coefficient operations and respond using command0x6801. They do not preserve the normal manager mode/TWS state path, and there is no verified current Free4 production capability or normal App call that exposes them as a fast mode switch. They are not a usable proposed optimization.
+
+Overall conclusion:
+Within the inspected, semantically known normal interfaces there is no verified control-side path that skips the manager1500ms while preserving ordinary coefficient/gain transitions. Main and supported child requests use the same path. App-side conveniences can remove a human long-press wait but cannot be claimed to remove the measured post-ACK transition. A current138 image/runtime trace is still needed before claiming a firmware patch or an alternative command improves the actual device.
+
+Evidence: ela-set-noise.txt; ui-mode-map.txt; manager-mode.txt; manager-select-tail.txt; manager-timer.txt; manager-timer-callback.txt; prompt-volume-read.txt; prompt-volume-set.txt; ela-prompt-volume.txt; public-control-callers.json; anc-spp-handler.txt. No device commands were sent by this worker.

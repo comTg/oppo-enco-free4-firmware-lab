@@ -1,0 +1,7 @@
+{
+  "operation" : "restore",
+  "result" : {
+    "default_output" : "already_original",
+    "system_output" : "already_original"
+  }
+}

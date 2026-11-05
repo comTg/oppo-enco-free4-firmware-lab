@@ -1,0 +1,37 @@
+
+METHOD createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
+000000 const-string v0, "parcel"
+000004 invoke-static v10, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a invoke-virtual v10, Landroid/os/Parcel;->readString()Ljava/lang/String;
+000010 move-result-object v2
+000012 invoke-virtual v10, Landroid/os/Parcel;->readString()Ljava/lang/String;
+000018 move-result-object v3
+00001a invoke-virtual v10, Landroid/os/Parcel;->readString()Ljava/lang/String;
+000020 move-result-object v4
+000022 invoke-virtual v10, Landroid/os/Parcel;->readString()Ljava/lang/String;
+000028 move-result-object v5
+00002a invoke-virtual v10, Landroid/os/Parcel;->readInt()I
+000030 move-result v0
+000032 if-nez v0, +005h
+000036 const/4 v10, 0
+000038 move-object v6, v10
+00003a goto +16h
+00003c invoke-virtual v10, Landroid/os/Parcel;->readInt()I
+000042 move-result v0
+000044 new-instance v1, Ljava/util/ArrayList;
+000048 invoke-direct v1, v0, Ljava/util/ArrayList;-><init>(I)V
+00004e const/4 v6, 0
+000050 if-eq v6, v0, +00ah
+000054 sget-object v7, Lcom/oplus/melody/model/net/data/FirmwareInfoDO$Content;->CREATOR Landroid/os/Parcelable$Creator;
+000058 const/4 v8, 1
+00005a invoke-static v7, v10, v1, v6, v8, LA/b;->a(Landroid/os/Parcelable$Creator; Landroid/os/Parcel; Ljava/util/ArrayList; I I)I
+000060 move-result v6
+000062 goto -9h
+000064 move-object v6, v1
+000066 new-instance v1, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;
+00006a invoke-direct/range v1 ... v6, Lcom/oplus/melody/model/net/data/FirmwareInfoDO;-><init>(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/util/List;)V
+000070 return-object v1
+
+METHOD newArray(I)[Ljava/lang/Object;
+000000 new-array v1, v1, [Lcom/oplus/melody/model/net/data/FirmwareInfoDO;
+000004 return-object v1

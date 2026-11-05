@@ -1,0 +1,21 @@
+
+METHOD <init>()V
+000000 invoke-direct v1, Lcom/oplus/melody/ui/base/BaseViewModel;-><init>()V
+000006 new-instance v0, LX8/l;
+00000a invoke-direct v0, LX8/l;-><init>()V
+000010 iput-object v0, v1, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeViewModel;->b LX8/l;
+000014 return-void 
+
+METHOD c(Ljava/lang/String;)I
+000000 const-string v0, "macAddress"
+000004 invoke-static v3, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a invoke-static Ll9/a;->e()Ll9/a;
+000010 move-result-object v0
+000012 invoke-virtual v0, v3, Ll9/a;->g(Ljava/lang/String;)I
+000018 move-result v0
+00001a new-instance v1, LI8/e;
+00001e const/4 v2, 1
+000020 invoke-direct v1, v0, v3, v2, LI8/e;-><init>(I Ljava/lang/String; I)V
+000026 const-string v3, "FirmwareUpgradeViewModel"
+00002a invoke-static v3, v1, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000030 return v0

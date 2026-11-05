@@ -1,0 +1,65 @@
+{
+  "input_verified": true,
+  "edits": [
+    {
+      "id": "specified_mode_initial_timer_500",
+      "address_hex": "0x2c0ebecc",
+      "raw_offset_hex": "0xd3ecc",
+      "expected_hex": "40f2dc50",
+      "replacement_hex": "4ff4fa70",
+      "before_disassembly": "movw r0, #0x5dc",
+      "after_disassembly": "mov.w r0, #0x1f4"
+    },
+    {
+      "id": "anc_prompt_gate_no_retry_7_12",
+      "address_hex": "0x2c0eb51c",
+      "raw_offset_hex": "0xd351c",
+      "expected_hex": "80b1",
+      "replacement_hex": "00bf",
+      "before_disassembly": "cbz r0, #0x2c0eb540",
+      "after_disassembly": "nop "
+    },
+    {
+      "id": "cycle_status_initial_timer_500",
+      "address_hex": "0x2c0eb724",
+      "raw_offset_hex": "0xd3724",
+      "expected_hex": "40f2dc50",
+      "replacement_hex": "4ff4fa70",
+      "before_disassembly": "movw r0, #0x5dc",
+      "after_disassembly": "mov.w r0, #0x1f4"
+    }
+  ],
+  "variants": [
+    {
+      "id": "candidate_A_both_timers_500_prompt_gate_preserved",
+      "edits": [
+        "specified_mode_initial_timer_500",
+        "cycle_status_initial_timer_500"
+      ],
+      "purpose": "Shorten both identified ordinary specified-mode and cycle/status-change initial timers to500ms; keep every existing prompt predicate/retry. Prompt retries can absorb some or all of the shortened interval.",
+      "static_checks": {
+        "same_image_length": true,
+        "changed_only_approved_instruction_spans": true,
+        "protected_function_and_state_regions_unchanged": true,
+        "changed_byte_count": 8,
+        "note": "In-memory verification only; no image file was emitted, CRCs were not updated, and no OTA was repacked."
+      }
+    },
+    {
+      "id": "candidate_B_both_timers_500_prompt_7_12_decoupled",
+      "edits": [
+        "specified_mode_initial_timer_500",
+        "cycle_status_initial_timer_500",
+        "anc_prompt_gate_no_retry_7_12"
+      ],
+      "purpose": "CandidateA plus only the prompt7/12 CBZ-to-NOP edit. Retain promptID0x33 retry branch, original apply/state cleanup/TWS call paths and ANC coefficient/gain transitions. Acoustic overlap and runtime behavior remain unverified.",
+      "static_checks": {
+        "same_image_length": true,
+        "changed_only_approved_instruction_spans": true,
+        "protected_function_and_state_regions_unchanged": true,
+        "changed_byte_count": 10,
+        "note": "In-memory verification only; no image file was emitted, CRCs were not updated, and no OTA was repacked."
+      }
+    }
+  ]
+}

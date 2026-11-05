@@ -1,0 +1,55 @@
+{
+  "sample": {
+    "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/firmware123-program.bin",
+    "sha256": "6b4b4a616f2b39ec2ce24640bd969009a54b8d61a2bd69d08e7fa715fb92bb69",
+    "base": "0x2c018000",
+    "scope": "Static analysis of original 123 application only; no device commands. Current 138 application/bootloader unavailable."
+  },
+  "runtime_input_from_parent": {
+    "commit_time_UTC": "2026-11-05T07:04:04Z",
+    "validation_cfm": "0304 seq110 RX000000",
+    "commit_cfm": "0306 seq111 RX00",
+    "firmware_wire_sha256": "b600c26e991816448ccc97b02a72e0ce70d11a198c6b6954b214a9ab85c8497e",
+    "limitation": "These are parent-supplied runtime observations, not independently captured by this child."
+  },
+  "app_standard_protocol0": {
+    "update": "17.6.5 UpgradeStateMachine.java UpdateState lines1148-1204: on CMD_UPGRADE_REQUEST if mode !=1 send0306 with empty payload. 8306 must have1byte; passes status to CMD_UPGRADE_FINISH and enters CompleteState. No subsequent reboot command in this standard state path.",
+    "complete": "CompleteState lines342-394 invokes listener, cancels request timers, unregisters command listeners, clears pending map and returns Idle. 16.7.1 p222q8/c.java has matching control flow.",
+    "ui": "FirmwareUpgradeFragment.java lines809-856: success enters waiting-disconnect/reconnect phase, shows Restarting..., success text, optionally disconnects SPP for SPP-over-LE. Observer lines1726-1757 waits for actual disconnected then reconnected state; y() lines1994-2041 checks connected+both ears connected before completion. No further reboot opcode is issued in these reviewed methods.",
+    "resources": {
+      "complete_restart": "正在重启...",
+      "success_tips": "升级成功，耳机将断连重启",
+      "out_out_box": "耳机已出盒，升级失败"
+    },
+    "case_status": "I(EarStatusDTO) lines665 onward checks bothInBox during transfer state2/3 for nonspecial device families. Postcommit waiting path reviewed here observes disconnect/reconnect, not a proven close/open-case activation requirement."
+  },
+  "native_123_normal_type1": {
+    "selection": "SYNC payload type1→0x2c0e00b0 r1=7;0x2c0e00b2 r0=0;call2338 sets internal mode0 and mask7. Table selector2314 uses default table0x2009db1c for internal mode0. Do not confuse SYNC type1 with internal mode1.",
+    "entry": "0306→TBB index6 at0x2c0e0732→0x2c0e0822. Saves response template0x200bf484; starts temporary SCO mute via0x2c0e2728; loads table+0x30 and passes callback0x0c0dfdbd. Default +0x30 is0x0c0e1c99.",
+    "tws": "0x2c0e1c98→0x2c0e16c8 stores callback0x200bf704; when0x2c0f956c predicate is true, sends internal opcode6 using0x2c0e0f78. ROM table0x2c225488 names it OTA upgrade sync: send0x0c0e0915, receive0x0c0e0a79, confirm0x0c0e0a39, timeout5000, timeout-handler0x0c0e0959. Function14ec dispatches table+0x28 for confirmations.",
+    "cfm_before_install": "Opcode6 confirmation handler0x2c0e0a38 starts3000-tick timer with callback0x0c0e0ae1, then invokes saved callback(0). Callback0x2c0dfdbc writes status to response and sends8306 via0x2c0ee5b0. Timer0x2c0e0ae0 later calls selected table+0x34, default0x0c0e2775. Thus8306=0 precedes the actual metadata/install decision.",
+    "peer_side": "Opcode6 receive handler0x2c0e0a78 also starts same3000-tick timer and replies internal opcode6 using registered sender0x200bf6f4.",
+    "direct_alternative": "Internal mode1/2 tables use+0x30=0x0c0e17a1: callback(0) immediately, then table+0x34. This is a separate branch, not the default SYNC type1 mapping.",
+    "metadata_checks": "0x2c0e2774 requires staged magicBE57EC1C, nonzero identical PID, matching CHIP string, matching valid MFR, compatible HW byte. SW compare288a..2894 and2914..291e checks equality; equal SW orFF-marked staged digits returns0 without scheduling OTA shutdown. Other metadata mismatch paths return1. CFM already sent cannot represent these later results.",
+    "shutdown_request": "When SW differs and digits notFF,0x2c0e28ae..28e8 marks OTA reason, calls temporary mute, sets config0x63, stores reason string OTA, writes5A5A5A5A at0x2c0c736c, and posts deferred callback0x0c0b1505 with delay1000 through0x2c0d9060. Callback0x2c0b1504 performs common audio/link shutdown calls and tails to0x2c0b0b3c. This is an application shutdown request, not proof bootloader installed the new image.",
+    "timing": "The timer-start wrapper0x2c0a6524 and kernel1000Hz were analyzed in earlier native-trace/findings.txt;3000ticks nominal3s. The additional event delay is1000units in0x2c0d9060; treat nominal1s as wrapper interpretation rather than wallclock guarantee.",
+    "evidence_files": [
+      "postcommit-table-handler.txt",
+      "postcommit-alt-handler.txt",
+      "postcommit-tws-forward.txt",
+      "postcommit-tws-opcode6.txt",
+      "postcommit-decision-exact.txt",
+      "postcommit-shutdown-callback.txt",
+      "postcommit-timer-wrapper.txt",
+      "ota-control.txt"
+    ]
+  },
+  "limits_and_observation": "138 implementation and bootloader are unavailable. The observed8306=0 proves acceptance of commit request, not actual reboot/installation or B execution. Standard reviewed App has no extra reboot opcode. A read-only version query after normal link release/reconnection is the relevant observation; do not infer reset from helper socket closure or force unknown reboot/power commands.",
+  "free4_case_condition_current_app": {
+    "whitelist": "version138-search/free4-whitelist-records.json first entry PID068C10 has type T1.",
+    "Y_n": "Actual17.6.5 DEX common/util/Y.n only matches S or N; Free4T1 is not exempt from the transfer-time I() box-status watcher.",
+    "Y_o": "Actual17.6.5 DEX Y.o matches T1,T2 orY.k(str); T1 follows Fragment direct-connect callback branch checking both-ear connected and, if earStatus is available, bothInBox.",
+    "limit": "This is the normal App transfer prerequisite/check. It is not proof of a postcommit activation step or current138 firmware internal install condition.",
+    "evidence": "current-Y-no-bytecode.txt; FirmwareUpgradeFragment.java lines383-435 and665 onward."
+  }
+}

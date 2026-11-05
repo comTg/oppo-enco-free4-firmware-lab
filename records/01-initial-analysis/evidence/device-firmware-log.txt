@@ -1,0 +1,12 @@
+I/Melody_MelodyCompletableFutureCache(17374): compute new requestFirmwareInfo(88:92:*****:A3:C9,068C10,,138,,zh-CN)
+I/Melody_FirmwareRepository(17374): requestFirmwareInfo(88:92:*****:A3:C9,068C10,,138,,zh-CN) version=123
+W/Melody_FirmwareRepository(17374): convertFirmwareInfo MATCH name=1_all_123_0.bin
+W/Melody_FirmwareRepository(17374): convertFirmwareInfo MATCH name=1_all_123_0.bin
+I/Melody_MelodyCompletableFutureCache(17374): compute new requestFirmwareInfo(88:92:*****:A3:C9,068C10,,138,,zh-CN)
+I/Melody_FirmwareRepository(17374): requestFirmwareInfo(88:92:*****:A3:C9,068C10,,138,,zh-CN) version=123
+W/Melody_FirmwareRepository(17374): convertFirmwareInfo MATCH name=1_all_123_0.bin
+I/Melody_MelodyCompletableFutureCache(17374): compute new requestFirmwareInfo(88:92:*****:A3:C9,068C10,,138,,zh-CN)
+I/Melody_FirmwareRepository(17374): requestFirmwareInfo(88:92:*****:A3:C9,068C10,,138,,zh-CN) version=123
+W/Melody_FirmwareRepository(17374): convertFirmwareInfo MATCH name=1_all_123_0.bin
+W/Melody_FirmwareRepository(17374): convertFirmwareInfo MATCH name=1_all_123_0.bin
+W/Melody_FirmwareRepository(17374): convertFirmwareInfo MATCH name=1_all_123_0.bin

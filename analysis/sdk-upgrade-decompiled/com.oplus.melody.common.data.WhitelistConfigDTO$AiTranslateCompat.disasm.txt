@@ -1,0 +1,61 @@
+
+METHOD <clinit>()V
+000000 new-instance v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat$a;
+000004 invoke-direct v0, Ljava/lang/Object;-><init>()V
+00000a sput-object v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;->CREATOR Landroid/os/Parcelable$Creator;
+00000e return-void 
+
+METHOD <init>()V
+000000 const/4 v0, 1
+000002 const/4 v1, 0
+000004 const/4 v2, 0
+000006 invoke-direct v3, v2, v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;-><init>(Z I Lkotlin/jvm/internal/e;)V
+00000c return-void 
+
+METHOD <init>(Z)V
+000000 invoke-direct v0, Lcom/oplus/melody/common/data/a;-><init>()V
+000006 iput-boolean v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;->needCheckLeSupport Z
+00000a return-void 
+
+METHOD <init>(Z I Lkotlin/jvm/internal/e;)V
+000000 and-int/lit8 v2, v2, 1
+000004 if-eqz v2, +003h
+000008 const/4 v1, 0
+00000a invoke-direct v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;-><init>(Z)V
+000010 return-void 
+
+METHOD copy$default(Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat; Z I Ljava/lang/Object;)Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;
+000000 and-int/lit8 v2, v2, 1
+000004 if-eqz v2, +004h
+000008 iget-boolean v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;->needCheckLeSupport Z
+00000c invoke-virtual v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;->copy(Z)Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;
+000012 move-result-object v0
+000014 return-object v0
+
+METHOD component1()Z
+000000 iget-boolean v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;->needCheckLeSupport Z
+000004 return v0
+
+METHOD copy(Z)Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;
+000000 new-instance v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;
+000004 invoke-direct v0, v2, Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;-><init>(Z)V
+00000a return-object v0
+
+METHOD describeContents()I
+000000 const/4 v0, 0
+000002 return v0
+
+METHOD getNeedCheckLeSupport()Z
+000000 iget-boolean v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;->needCheckLeSupport Z
+000004 return v0
+
+METHOD setNeedCheckLeSupport(Z)V
+000000 iput-boolean v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;->needCheckLeSupport Z
+000004 return-void 
+
+METHOD writeToParcel(Landroid/os/Parcel; I)V
+000000 const-string v2, "dest"
+000004 invoke-static v1, v2, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a iget-boolean v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;->needCheckLeSupport Z
+00000e invoke-virtual v1, v2, Landroid/os/Parcel;->writeInt(I)V
+000014 return-void 

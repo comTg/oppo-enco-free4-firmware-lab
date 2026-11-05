@@ -1,0 +1,265 @@
+{
+  "created_at_utc": "2026-11-05T04:43:05.518594+00:00",
+  "scope": "Static source and firmware strings only; no device commands, settings changes, or live readback.",
+  "files": [
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/model/net/data/DevicePictureInfoDO.java",
+      "size": 16629,
+      "sha256": "3cba92df095fa7f71f9c4fe1140882d4f6ebb138a2d40ac0b4761a012bf5b89b",
+      "excerpt_ranges": [
+        [
+          15,
+          32
+        ],
+        [
+          82,
+          89
+        ],
+        [
+          197,
+          202
+        ],
+        [
+          215,
+          242
+        ]
+      ]
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/model/net/C.java",
+      "size": 22607,
+      "sha256": "3021538d8b81066a2842fa8c45885454f5600f60c94f85327987120f2f3e3ce5",
+      "excerpt_ranges": [
+        [
+          199,
+          221
+        ]
+      ]
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/model/net/r.java",
+      "size": 1550,
+      "sha256": "9a4739d6899ad22bfea8e96696e8712c8f4a98528d790c92e4d64a5e5d613565",
+      "excerpt_ranges": [
+        [
+          25,
+          43
+        ]
+      ]
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/model/net/u.java",
+      "size": 1124,
+      "sha256": "14a7c2e76b2f638f62d9e85610375ee962329725f6a8b5197a803f735bda4f43",
+      "excerpt_ranges": [
+        [
+          21,
+          38
+        ]
+      ]
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/model/net/E.java",
+      "size": 1966,
+      "sha256": "1f95706084824f85d1973667731b5d43738a2bdfe1865d2ff03fb23514b64205",
+      "excerpt_ranges": [
+        [
+          24,
+          27
+        ]
+      ]
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/model/net/m.java",
+      "size": 4947,
+      "sha256": "8c838159561dede9b1cb11ad879ac4ec33b8731bae3c45626cbcc0ae2a1ad301",
+      "excerpt_ranges": [
+        [
+          34,
+          39
+        ]
+      ]
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/btsdk/multidevice/HeadsetCoreService.java",
+      "size": 215102,
+      "sha256": "eb545241788687b6529c0d0616a7374b442a81a184b9fc61176b16cc6787a115",
+      "excerpt_ranges": [
+        [
+          2568,
+          2591
+        ],
+        [
+          2945,
+          3031
+        ],
+        [
+          3034,
+          3050
+        ],
+        [
+          3551,
+          3560
+        ],
+        [
+          3815,
+          3828
+        ]
+      ]
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/com/oplus/melody/btsdk/protocol/upgrade/UpgradeManager.java",
+      "size": 60776,
+      "sha256": "da9ce594889bf50a3af2f72b254759c42e4873a7ff88ca64e00b7972bc3498e6",
+      "excerpt_ranges": [
+        [
+          760,
+          802
+        ]
+      ]
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p131j8/d.java",
+      "size": 3467,
+      "sha256": "707f467adcae0e2dbc22b7f8c12e592c52e247a6e0fb906cdf01cbab7dd8e569",
+      "excerpt_ranges": [
+        [
+          16,
+          58
+        ],
+        [
+          88,
+          112
+        ]
+      ]
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p222q8/a.java",
+      "size": 10635,
+      "sha256": "9146f02ce9f26f0f6e3d4bfb2fb754c8e281f92ce0d8b366100b20bf98d78d44",
+      "excerpt_ranges": [
+        [
+          177,
+          186
+        ],
+        [
+          208,
+          234
+        ],
+        [
+          249,
+          301
+        ]
+      ]
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p222q8/c.java",
+      "size": 58068,
+      "sha256": "878ec915bb45e802d6ce8c6b55291d0b9cfa1bb81275acf288eb41980378eb37",
+      "excerpt_ranges": [
+        [
+          124,
+          161
+        ],
+        [
+          223,
+          281
+        ],
+        [
+          468,
+          487
+        ],
+        [
+          489,
+          541
+        ],
+        [
+          620,
+          661
+        ],
+        [
+          669,
+          720
+        ],
+        [
+          817,
+          893
+        ],
+        [
+          893,
+          955
+        ],
+        [
+          968,
+          1007
+        ],
+        [
+          1027,
+          1054
+        ],
+        [
+          1057,
+          1085
+        ],
+        [
+          1105,
+          1124
+        ],
+        [
+          1180,
+          1208
+        ],
+        [
+          1237,
+          1263
+        ],
+        [
+          1283,
+          1323
+        ]
+      ]
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p195o8/b.java",
+      "size": 1500,
+      "sha256": "ec2183babbad7da5d8b6263263ebee77d68d8d4a508d8aafed8dd24e0c4b7561",
+      "excerpt_ranges": [
+        [
+          23,
+          27
+        ]
+      ]
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources/p142k8/c.java",
+      "size": 1331,
+      "sha256": "7f436a9638e44d6c55c9f93b2f5edc14f1c511e6333ec51e3455fd67dd073b35",
+      "excerpt_ranges": [
+        [
+          33,
+          45
+        ]
+      ]
+    },
+    {
+      "path": "/Users/admin/Downloads/com.heytap.headset_16.7.1.apk",
+      "size": 26869583,
+      "sha256": "3c221d9dad0dcd98921da9a8be631d69eb1abba2a4ccce6f46845df5a14581f8"
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/1_all_123_0.bin",
+      "size": 1312151,
+      "sha256": "d734479e28d6a7cb040dd3e464c778debd5833fc28ea313f28b228ca1db14197"
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/firmware123-program.bin",
+      "size": 2327508,
+      "sha256": "6b4b4a616f2b39ec2ce24640bd969009a54b8d61a2bd69d08e7fa715fb92bb69"
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/firmware123-program.strings.txt",
+      "size": 265549,
+      "sha256": "02ae2e648154a1129f526e22ea9c93e4cc1e6ce3818a4d7e7b17b300adcffe29"
+    }
+  ]
+}

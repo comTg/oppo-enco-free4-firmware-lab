@@ -1,0 +1,129 @@
+
+METHOD <clinit>()V
+000000 new-instance v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child$a;
+000004 invoke-direct v0, Ljava/lang/Object;-><init>()V
+00000a sput-object v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->CREATOR Landroid/os/Parcelable$Creator;
+00000e return-void 
+
+METHOD <init>()V
+000000 const/16 v5, 15
+000004 const/4 v6, 0
+000006 const/4 v1, 0
+000008 const/4 v2, 0
+00000a const/4 v3, 0
+00000c const/4 v4, 0
+00000e move-object v0, v7
+000010 invoke-direct/range v0 ... v6, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;-><init>(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; I Lkotlin/jvm/internal/e;)V
+000016 return-void 
+
+METHOD <init>(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+000000 invoke-direct v0, Lcom/oplus/melody/common/data/a;-><init>()V
+000006 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->id Ljava/lang/String;
+00000a iput-object v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->name Ljava/lang/String;
+00000e iput-object v3, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->brand Ljava/lang/String;
+000012 iput-object v4, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->uuid Ljava/lang/String;
+000016 return-void 
+
+METHOD <init>(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; I Lkotlin/jvm/internal/e;)V
+000000 and-int/lit8 v7, v6, 1
+000004 const/4 v0, 0
+000006 if-eqz v7, +003h
+00000a move-object v2, v0
+00000c and-int/lit8 v7, v6, 2
+000010 if-eqz v7, +003h
+000014 move-object v3, v0
+000016 and-int/lit8 v7, v6, 4
+00001a if-eqz v7, +003h
+00001e move-object v4, v0
+000020 and-int/lit8 v6, v6, 8
+000024 if-eqz v6, +003h
+000028 move-object v5, v0
+00002a invoke-direct v1, v2, v3, v4, v5, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;-><init>(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+000030 return-void 
+
+METHOD copy$default(Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; I Ljava/lang/Object;)Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;
+000000 and-int/lit8 v6, v5, 1
+000004 if-eqz v6, +004h
+000008 iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->id Ljava/lang/String;
+00000c and-int/lit8 v6, v5, 2
+000010 if-eqz v6, +004h
+000014 iget-object v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->name Ljava/lang/String;
+000018 and-int/lit8 v6, v5, 4
+00001c if-eqz v6, +004h
+000020 iget-object v3, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->brand Ljava/lang/String;
+000024 and-int/lit8 v5, v5, 8
+000028 if-eqz v5, +004h
+00002c iget-object v4, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->uuid Ljava/lang/String;
+000030 invoke-virtual v0, v1, v2, v3, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->copy(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;
+000036 move-result-object v0
+000038 return-object v0
+
+METHOD component1()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->id Ljava/lang/String;
+000004 return-object v0
+
+METHOD component2()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->name Ljava/lang/String;
+000004 return-object v0
+
+METHOD component3()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->brand Ljava/lang/String;
+000004 return-object v0
+
+METHOD component4()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->uuid Ljava/lang/String;
+000004 return-object v0
+
+METHOD copy(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;
+000000 new-instance v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;
+000004 invoke-direct v0, v2, v3, v4, v5, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;-><init>(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+00000a return-object v0
+
+METHOD describeContents()I
+000000 const/4 v0, 0
+000002 return v0
+
+METHOD getBrand()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->brand Ljava/lang/String;
+000004 return-object v0
+
+METHOD getId()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->id Ljava/lang/String;
+000004 return-object v0
+
+METHOD getName()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->name Ljava/lang/String;
+000004 return-object v0
+
+METHOD getUuid()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->uuid Ljava/lang/String;
+000004 return-object v0
+
+METHOD setBrand(Ljava/lang/String;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->brand Ljava/lang/String;
+000004 return-void 
+
+METHOD setId(Ljava/lang/String;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->id Ljava/lang/String;
+000004 return-void 
+
+METHOD setName(Ljava/lang/String;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->name Ljava/lang/String;
+000004 return-void 
+
+METHOD setUuid(Ljava/lang/String;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->uuid Ljava/lang/String;
+000004 return-void 
+
+METHOD writeToParcel(Landroid/os/Parcel; I)V
+000000 const-string v2, "dest"
+000004 invoke-static v1, v2, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a iget-object v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->id Ljava/lang/String;
+00000e invoke-virtual v1, v2, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
+000014 iget-object v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->name Ljava/lang/String;
+000018 invoke-virtual v1, v2, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
+00001e iget-object v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->brand Ljava/lang/String;
+000022 invoke-virtual v1, v2, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
+000028 iget-object v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->uuid Ljava/lang/String;
+00002c invoke-virtual v1, v2, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
+000032 return-void 

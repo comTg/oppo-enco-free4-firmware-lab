@@ -1,0 +1,30 @@
+{
+  "apk": {
+    "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/recovery-audit/current-app/phone-base.apk",
+    "sha256": "eacb314e092cfb6c2f075eee834498412255cadf184978f3dc16400f6e1dd5d4",
+    "version": "17.6.5"
+  },
+  "observed_response_from_parent": {
+    "command": "0x8105",
+    "payload_prefix": "0006",
+    "csv": "1,2,138,1,3,123,2,2,138,2,3,123,3,1,01,3,2,105"
+  },
+  "confirmed_mapping": {
+    "version_type1": "hardware",
+    "version_type2": "running",
+    "version_type3": "backup",
+    "version_type4": "vendorCode",
+    "source": "current-DeviceVersionDTO.java fromVersionList lines96-107, constructor fields/metadata/getters."
+  },
+  "version_selection_current_app": "current-EarphoneUtils.java Q.i/j lines192-222 chooses mainDeviceVersion using getRunning; z lines373 onward renders getRunning. It does not identify backup123 as current firmware.",
+  "native_123_stage_reader": "0x2c0c749c first reads stage magic via0x2c0c73d8 and requiresBE57EC1C.0x2c0c74da..7510 reads record at0x28001000 length and scans512-byte tail at0x28253e00+length forSW_VER=; validates three digits<=9. This proves a staged-package software reader exists in123. Direct mapping from0105 type3 to this reader was not completed.",
+  "activation_evidence": "Reviewed standard protocol0 UpdateState/CompleteState/UI has no additional activation/reboot command after8306. Native123 already includes postcommit TWS3000tick timer→metadata decision→OTA shutdown path. Current138 decision, why123 remainsbackup, and whether bootloader rejected/deferred/retained old running image are unknown.",
+  "claims_not_supported": [
+    "123 is running",
+    "backup123 is a bootable rollback slot",
+    "a second unknown command is needed",
+    "current138 antirollback is confirmed",
+    "repeat flash will activate it"
+  ],
+  "normal_observation": "User requested normal case close/open already performed per parent; continued read-only running-version observations can distinguish change. No new write,reset command,or OTA repeat performed by this child."
+}

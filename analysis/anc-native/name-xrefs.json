@@ -1,0 +1,103 @@
+[
+  {
+    "name": "anc_switch_byspp",
+    "string": "0x2c1bd7dc",
+    "literals": [
+      "0x2c14685c"
+    ],
+    "literal_loads": [
+      "0x2c14667e",
+      "0x2c1466fe"
+    ]
+  },
+  {
+    "name": "app_anc_switch",
+    "string": "0x2c1bd0a8",
+    "literals": [
+      "0x2c1068f0"
+    ],
+    "literal_loads": [
+      "0x2c1068a8"
+    ]
+  },
+  {
+    "name": "app_anc_switch_locally",
+    "string": "0x2c1bd090",
+    "literals": [
+      "0x2c10695c"
+    ],
+    "literal_loads": [
+      "0x2c106912"
+    ]
+  },
+  {
+    "name": "app_manage_enter_anc_mode",
+    "string": "0x2c1bc190",
+    "literals": [
+      "0x2c0ec0f8"
+    ],
+    "literal_loads": [
+      "0x2c0ebeda",
+      "0x2c0ebf46",
+      "0x2c0ebf7e",
+      "0x2c0ebfe8",
+      "0x2c0ec05e"
+    ]
+  },
+  {
+    "name": "app_manage_set_user_anc_mode",
+    "string": "0x2c1bc0d8",
+    "literals": [
+      "0x2c0ebb60",
+      "0x2c0ebc24"
+    ],
+    "literal_loads": [
+      "0x2c0eba40",
+      "0x2c0ebba4"
+    ]
+  },
+  {
+    "name": "enco_ui_set_anc_change_mode",
+    "string": "0x2c1ba664",
+    "literals": [
+      "0x2c0ba2ac",
+      "0x2c0ba3ac"
+    ],
+    "literal_loads": [
+      "0x2c0ba298",
+      "0x2c0ba30e",
+      "0x2c0ba35c"
+    ]
+  },
+  {
+    "name": "enco_ui_get_anc_change_is_main_mode",
+    "string": "0x2c1ba680",
+    "literals": [
+      "0x2c0ba28c"
+    ],
+    "literal_loads": [
+      "0x2c0ba278"
+    ]
+  },
+  {
+    "name": "enco_ui_anc_single_ear_set",
+    "string": "0x2c017fff",
+    "literals": [],
+    "literal_loads": []
+  },
+  {
+    "name": "enco_smart_anc_set_anc_mode",
+    "string": "0x2c1bb8a4",
+    "literals": [
+      "0x2c0cbdf4"
+    ],
+    "literal_loads": [
+      "0x2c0cbd0a",
+      "0x2c0cbd4c",
+      "0x2c0cbd66",
+      "0x2c0cbd98",
+      "0x2c0cbdc8",
+      "0x2c0cbde8"
+    ]
+  }
+]

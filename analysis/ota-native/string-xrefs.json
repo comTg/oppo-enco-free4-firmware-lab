@@ -1,0 +1,277 @@
+[
+  {
+    "name": "ota_control_init: norflash_api register failed,ret = %d.",
+    "string_raw": "0x1ae2f8",
+    "literal_addresses": [
+      "0x2c0cd470"
+    ],
+    "literal_loads": [
+      "0x2c0cd45e"
+    ]
+  },
+  {
+    "name": "InteractionOtaErase: norflash_api_erase failed. ret = %d",
+    "string_raw": "0x1ae334",
+    "literal_addresses": [
+      "0x2c0cd524"
+    ],
+    "literal_loads": [
+      "0x2c0cd518"
+    ]
+  },
+  {
+    "name": "InteractionOtaProgram: norflash_api_write failed. ret = %d",
+    "string_raw": "0x1ae378",
+    "literal_addresses": [
+      "0x2c0cd5ec"
+    ],
+    "literal_loads": [
+      "0x2c0cd5dc"
+    ]
+  },
+  {
+    "name": "CRC32_OF_IMAGE=0x",
+    "string_raw": "0x1ae2e4",
+    "literal_addresses": [
+      "0x2c0c7920",
+      "0x2c0df994"
+    ],
+    "literal_loads": [
+      "0x2c0c78d8",
+      "0x2c0df8fa"
+    ]
+  },
+  {
+    "name": "SW_VER=",
+    "string_raw": "0x1ae2bc",
+    "literal_addresses": [
+      "0x2c0c7490",
+      "0x2c0c7538"
+    ],
+    "literal_loads": [
+      "0x2c0c7450",
+      "0x2c0c74e2"
+    ]
+  },
+  {
+    "name": "HW_VER=",
+    "string_raw": "0x1ae2c4",
+    "literal_addresses": [
+      "0x2c0c7580",
+      "0x2c0c7624"
+    ],
+    "literal_loads": [
+      "0x2c0c7544",
+      "0x2c0c75d6"
+    ]
+  },
+  {
+    "name": "MFR_ID=",
+    "string_raw": "0x1ae2cc",
+    "literal_addresses": [
+      "0x2c0c7658",
+      "0x2c0c76d8"
+    ],
+    "literal_loads": [
+      "0x2c0c7638",
+      "0x2c0c76aa"
+    ]
+  },
+  {
+    "name": "bp section_init: module register failed! result = %d.",
+    "string_raw": "0x1ae458",
+    "literal_addresses": [
+      "0x2c0cd874"
+    ],
+    "literal_loads": [
+      "0x2c0cd858"
+    ]
+  },
+  {
+    "name": "sync breakpoint",
+    "string_raw": "0x20d351",
+    "literal_addresses": [],
+    "literal_loads": []
+  },
+  {
+    "name": "validation done",
+    "string_raw": "0x20d385",
+    "literal_addresses": [],
+    "literal_loads": []
+  },
+  {
+    "name": "OTA exit",
+    "string_raw": "0x20d3b9",
+    "literal_addresses": [
+      "0x2c0e1704"
+    ],
+    "literal_loads": [
+      "0x2c0e16ea"
+    ]
+  },
+  {
+    "name": "check update_info faster",
+    "string_raw": "0x20d3ed",
+    "literal_addresses": [],
+    "literal_loads": []
+  },
+  {
+    "name": "check update_info2 faster",
+    "string_raw": "0x20d421",
+    "literal_addresses": [],
+    "literal_loads": []
+  },
+  {
+    "name": "bolck verify",
+    "string_raw": "0x20d455",
+    "literal_addresses": [],
+    "literal_loads": []
+  },
+  {
+    "name": "OTA upgrade sync",
+    "string_raw": "0x20d489",
+    "literal_addresses": [],
+    "literal_loads": []
+  },
+  {
+    "name": "reset last block",
+    "string_raw": "0x20d4bd",
+    "literal_addresses": [
+      "0x2c0e0f6c",
+      "0x2c0e172c"
+    ],
+    "literal_loads": [
+      "0x2c0e0f52",
+      "0x2c0e1712"
+    ]
+  },
+  {
+    "name": "reset block req",
+    "string_raw": "0x20d4f1",
+    "literal_addresses": [],
+    "literal_loads": []
+  },
+  {
+    "name": "enco_get_ota_version",
+    "string_raw": "0x1a2d58",
+    "literal_addresses": [
+      "0x2c0c4a58"
+    ],
+    "literal_loads": [
+      "0x2c0c49aa"
+    ]
+  },
+  {
+    "name": "enco_earbuds_upgrade_finish_normal",
+    "string_raw": "0x1a3dec",
+    "literal_addresses": [
+      "0x2c0e26f4"
+    ],
+    "literal_loads": [
+      "0x2c0e26a2"
+    ]
+  },
+  {
+    "name": "enco_earbuds_upgrade_finish_with_sync",
+    "string_raw": "0x1a3e10",
+    "literal_addresses": [
+      "0x2c0e268c"
+    ],
+    "literal_loads": [
+      "0x2c0e263a"
+    ]
+  },
+  {
+    "name": "app_wdt_irq_handle",
+    "string_raw": "0x1a52c0",
+    "literal_addresses": [
+      "0x2c10ea3c"
+    ],
+    "literal_loads": [
+      "0x2c10ea1a"
+    ]
+  },
+  {
+    "name": "pmu_wdt_irq_handle",
+    "string_raw": "0x1a52d4",
+    "literal_addresses": [
+      "0x2c10e9d8"
+    ],
+    "literal_loads": [
+      "0x2c10e9be"
+    ]
+  },
+  {
+    "name": "nv_record_extension_init",
+    "string_raw": "0x1a5a10",
+    "literal_addresses": [
+      "0x2c148d60",
+      "0x2c148e14"
+    ],
+    "literal_loads": [
+      "0x2c148b02",
+      "0x2c148b5a",
+      "0x2c148b8a",
+      "0x2c148ba4",
+      "0x2c148bb4",
+      "0x2c148cd6",
+      "0x2c148cfe",
+      "0x2c148d18",
+      "0x2c148de2"
+    ]
+  },
+  {
+    "name": "nv_record_extension_flush_bak",
+    "string_raw": "0x1a59d0",
+    "literal_addresses": [
+      "0x2c148784",
+      "0x2c148994"
+    ],
+    "literal_loads": [
+      "0x2c1485ea",
+      "0x2c14891c",
+      "0x2c148934",
+      "0x2c14896c",
+      "0x2c148974"
+    ]
+  },
+  {
+    "name": "nv_record_extension_flush_main",
+    "string_raw": "0x1a59f0",
+    "literal_addresses": [
+      "0x2c14878c",
+      "0x2c14897c"
+    ],
+    "literal_loads": [
+      "0x2c1485fc",
+      "0x2c148758",
+      "0x2c1487a8",
+      "0x2c1488e4",
+      "0x2c148926",
+      "0x2c148944",
+      "0x2c14894c"
+    ]
+  },
+  {
+    "name": "nv_record_rebuild",
+    "string_raw": "0x1a59a4",
+    "literal_addresses": [
+      "0x2c1490f8"
+    ],
+    "literal_loads": [
+      "0x2c148fec",
+      "0x2c1490a0",
+      "0x2c1490cc"
+    ]
+  },
+  {
+    "name": "enco_ver_reboot_timerout_handler",
+    "string_raw": "0x1a2b70",
+    "literal_addresses": [
+      "0x2c0c02b8"
+    ],
+    "literal_loads": [
+      "0x2c0c029a"
+    ]
+  }
+]

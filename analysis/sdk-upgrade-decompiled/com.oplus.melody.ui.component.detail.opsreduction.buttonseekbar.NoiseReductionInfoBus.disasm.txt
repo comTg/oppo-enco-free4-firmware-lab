@@ -1,0 +1,60 @@
+
+METHOD <clinit>()V
+000000 new-instance v0, Lcom/oplus/melody/ui/component/detail/opsreduction/buttonseekbar/NoiseReductionInfoBus$a;
+000004 invoke-direct v0, Ljava/lang/Object;-><init>()V
+00000a sput-object v0, Lcom/oplus/melody/ui/component/detail/opsreduction/buttonseekbar/NoiseReductionInfoBus;->CREATOR Landroid/os/Parcelable$Creator;
+00000e return-void 
+
+METHOD <init>()V
+000000 invoke-direct v0, Lcom/oplus/melody/common/data/a;-><init>()V
+000006 return-void 
+
+METHOD <init>(I)V
+000000 invoke-direct v0, Lcom/oplus/melody/ui/component/detail/opsreduction/buttonseekbar/NoiseReductionInfoBus;-><init>()V
+000006 return-void 
+
+METHOD <init>(Landroid/os/Parcel;)V
+000000 invoke-direct v1, Lcom/oplus/melody/common/data/a;-><init>()V
+000006 invoke-virtual v2, Landroid/os/Parcel;->readInt()I
+00000c move-result v0
+00000e iput v0, v1, Lcom/oplus/melody/ui/component/detail/opsreduction/buttonseekbar/NoiseReductionInfoBus;->title I
+000012 invoke-virtual v2, Landroid/os/Parcel;->readString()Ljava/lang/String;
+000018 move-result-object v2
+00001a iput-object v2, v1, Lcom/oplus/melody/ui/component/detail/opsreduction/buttonseekbar/NoiseReductionInfoBus;->address Ljava/lang/String;
+00001e return-void 
+
+METHOD c(Lcom/oplus/melody/ui/component/detail/opsreduction/buttonseekbar/NoiseReductionInfoBus; Ljava/lang/String;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/ui/component/detail/opsreduction/buttonseekbar/NoiseReductionInfoBus;->address Ljava/lang/String;
+000004 return-void 
+
+METHOD d(Lcom/oplus/melody/ui/component/detail/opsreduction/buttonseekbar/NoiseReductionInfoBus;)V
+000000 const/4 v0, 0
+000002 iput v0, v1, Lcom/oplus/melody/ui/component/detail/opsreduction/buttonseekbar/NoiseReductionInfoBus;->title I
+000006 return-void 
+
+METHOD describeContents()I
+000000 const/4 v0, 0
+000002 return v0
+
+METHOD getAddress()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/ui/component/detail/opsreduction/buttonseekbar/NoiseReductionInfoBus;->address Ljava/lang/String;
+000004 return-object v0
+
+METHOD getTitle()I
+000000 iget v0, v1, Lcom/oplus/melody/ui/component/detail/opsreduction/buttonseekbar/NoiseReductionInfoBus;->title I
+000004 return v0
+
+METHOD setAddress(Ljava/lang/String;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/ui/component/detail/opsreduction/buttonseekbar/NoiseReductionInfoBus;->address Ljava/lang/String;
+000004 return-void 
+
+METHOD setTitle(I)V
+000000 iput v1, v0, Lcom/oplus/melody/ui/component/detail/opsreduction/buttonseekbar/NoiseReductionInfoBus;->title I
+000004 return-void 
+
+METHOD writeToParcel(Landroid/os/Parcel; I)V
+000000 iget v2, v0, Lcom/oplus/melody/ui/component/detail/opsreduction/buttonseekbar/NoiseReductionInfoBus;->title I
+000004 invoke-virtual v1, v2, Landroid/os/Parcel;->writeInt(I)V
+00000a iget-object v2, v0, Lcom/oplus/melody/ui/component/detail/opsreduction/buttonseekbar/NoiseReductionInfoBus;->address Ljava/lang/String;
+00000e invoke-virtual v1, v2, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
+000014 return-void 

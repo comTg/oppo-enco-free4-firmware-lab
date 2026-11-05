@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-11-05T07:30:28.632711+00:00",
+  "requested_action": "renumber modified B123 to139 and attempt normal OTA",
+  "user_instruction": "要不手动把现在修改了的123版本 版本号改成 139吧,看能不能强制更新",
+  "physical_readiness": "双耳已入盒开盖，手机无线调试已开启",
+  "candidate_sha256": "ac099061b9342f7a23dc755f7ef959072910a4c8f05f22910998aa169d9e2fe9",
+  "candidate_size": 1312155,
+  "candidate_code_base": 123,
+  "candidate_advertised_version": 139,
+  "original_B123_preserved": true,
+  "original_app_preserved": true,
+  "recovery_verified": false,
+  "installed_helper_sha256": "f099eee1463e773cc72cf76821fd47a709a8c54edd56a1f20e40ac06a8ed1823",
+  "preflight_running": {
+    "left": "138",
+    "right": "138"
+  },
+  "preflight_backup": {
+    "left": "123",
+    "right": "123"
+  },
+  "both_in_box": true,
+  "lid_open": true,
+  "ear_batteries": 100,
+  "case_battery": 90,
+  "only_normal_legacy_OTA": true
+}

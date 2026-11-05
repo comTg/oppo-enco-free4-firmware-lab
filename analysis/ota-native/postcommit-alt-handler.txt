@@ -1,0 +1,20 @@
+2c0e1c80 342f         cmp      r7, #0x34
+2c0e1c82 c1ff         .byte    0xc1, 0xff
+2c0e1c84 602f         cmp      r7, #0x60
+2c0e1c86 c1ff0122     vsubl.u8 q9, d1, d1
+2c0e1c8a 024b         ldr      r3, [pc, #8] ; [2c0e1c94]=200bf710 
+2c0e1c8c 1a70         strb     r2, [r3]
+2c0e1c8e fef7afbc     b.w      #0x2c0e05f0
+2c0e1c92 00bf         nop      
+2c0e1c94 10f7         .byte    0x10, 0xf7
+2c0e1c96 0b20         movs     r0, #0xb
+2c0e1c98 0122         movs     r2, #1
+2c0e1c9a 024b         ldr      r3, [pc, #8] ; [2c0e1ca4]=200bf710 
+2c0e1c9c 1a70         strb     r2, [r3]
+2c0e1c9e fff713bd     b.w      #0x2c0e16c8
+2c0e1ca2 00bf         nop      
+2c0e1ca4 10f7         .byte    0x10, 0xf7
+2c0e1ca6 0b20         movs     r0, #0xb
+2c0e1ca8 0021         movs     r1, #0
+2c0e1caa 0846         mov      r0, r1
+2c0e1cac e5f7aaba     b.w      #0x2c0c7204

@@ -1,0 +1,51 @@
+
+METHOD <init>(Landroid/view/View; Lkotlin/jvm/internal/Ref$IntRef;)V
+000000 iput-object v1, v0, Lba/f;->a Landroid/view/View;
+000004 iput-object v2, v0, Lba/f;->b Lkotlin/jvm/internal/Ref$IntRef;
+000008 invoke-direct v0, Landroid/animation/AnimatorListenerAdapter;-><init>()V
+00000e return-void 
+
+METHOD onAnimationCancel(Landroid/animation/Animator;)V
+000000 const-string v0, "animation"
+000004 invoke-static v2, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a invoke-super v1, v2, Landroid/animation/AnimatorListenerAdapter;->onAnimationCancel(Landroid/animation/Animator;)V
+000010 const/16 v2, 8
+000014 iget-object v0, v1, Lba/f;->a Landroid/view/View;
+000018 invoke-virtual v0, v2, Landroid/view/View;->setVisibility(I)V
+00001e invoke-virtual v0, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+000024 move-result-object v2
+000026 const/4 v0, -2
+000028 iput v0, v2, Landroid/view/ViewGroup$LayoutParams;->height I
+00002c return-void 
+
+METHOD onAnimationEnd(Landroid/animation/Animator;)V
+000000 const-string v0, "animation"
+000004 invoke-static v3, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a invoke-super v2, v3, Landroid/animation/AnimatorListenerAdapter;->onAnimationEnd(Landroid/animation/Animator;)V
+000010 const/16 v3, 8
+000014 iget-object v0, v2, Lba/f;->a Landroid/view/View;
+000018 invoke-virtual v0, v3, Landroid/view/View;->setVisibility(I)V
+00001e invoke-virtual v0, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+000024 move-result-object v3
+000026 const-string v1, "null cannot be cast to non-null type android.widget.LinearLayout.LayoutParams"
+00002a invoke-static v3, v1, Lkotlin/jvm/internal/i;->c(Ljava/lang/Object; Ljava/lang/String;)V
+000030 check-cast v3, Landroid/widget/LinearLayout$LayoutParams;
+000034 iget-object v1, v2, Lba/f;->b Lkotlin/jvm/internal/Ref$IntRef;
+000038 iget v1, v1, Lkotlin/jvm/internal/Ref$IntRef;->element I
+00003c iput v1, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin I
+000040 invoke-virtual v0, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+000046 move-result-object v3
+000048 const/4 v0, -2
+00004a iput v0, v3, Landroid/view/ViewGroup$LayoutParams;->height I
+00004e return-void 
+
+METHOD onAnimationStart(Landroid/animation/Animator;)V
+000000 const-string v0, "animation"
+000004 invoke-static v2, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a invoke-super v1, v2, Landroid/animation/AnimatorListenerAdapter;->onAnimationStart(Landroid/animation/Animator;)V
+000010 const/high16 v2, 1065353216
+000014 iget-object v0, v1, Lba/f;->a Landroid/view/View;
+000018 invoke-virtual v0, v2, Landroid/view/View;->setAlpha(F)V
+00001e const/4 v2, 0
+000020 invoke-virtual v0, v2, Landroid/view/View;->setVisibility(I)V
+000026 return-void 

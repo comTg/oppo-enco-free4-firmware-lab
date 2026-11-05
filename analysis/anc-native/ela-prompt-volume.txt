@@ -1,0 +1,217 @@
+2c0bb380 b8f1000f     cmp.w    r8, #0
+2c0bb384 14bf         ite      ne
+2c0bb386 3846         movne    r0, r7
+2c0bb388 0120         moveq    r0, #1
+2c0bb38a 074b         ldr      r3, [pc, #0x1c] ; [2c0bb3a8]=20074610 
+2c0bb38c 1a68         ldr      r2, [r3]
+2c0bb38e 1f9b         ldr      r3, [sp, #0x7c]
+2c0bb390 5a40         eors     r2, r3
+2c0bb392 4ff00003     mov.w    r3, #0
+2c0bb396 04d1         bne      #0x2c0bb3a2
+2c0bb398 20b0         add      sp, #0x80
+2c0bb39a bde8f081     pop.w    {r4, r5, r6, r7, r8, pc}
+2c0bb39e 0020         movs     r0, #0
+2c0bb3a0 f3e7         b        #0x2c0bb38a
+2c0bb3a2 d9f7f1f9     bl       #0x2c094788
+2c0bb3a6 00bf         nop      
+2c0bb3a8 1046         mov      r0, r2
+2c0bb3aa 0720         movs     r0, #7
+2c0bb3ac 30b5         push     {r4, r5, lr}
+2c0bb3ae 83b0         sub      sp, #0xc
+2c0bb3b0 fff788fd     bl       #0x2c0baec4
+2c0bb3b4 0446         mov      r4, r0
+2c0bb3b6 fff789fd     bl       #0x2c0baecc
+2c0bb3ba 94b1         cbz      r4, #0x2c0bb3e2
+2c0bb3bc 88b1         cbz      r0, #0x2c0bb3e2
+2c0bb3be e57a         ldrb     r5, [r4, #0xb]
+2c0bb3c0 4420         movs     r0, #0x44
+2c0bb3c2 05f00f04     and      r4, r5, #0xf
+2c0bb3c6 05f08003     and      r3, r5, #0x80
+2c0bb3ca 084a         ldr      r2, [pc, #0x20] ; [2c0bb3ec]=2c1ba9d4 'ela_get_earbuds_tone_vol'
+2c0bb3cc 0849         ldr      r1, [pc, #0x20] ; [2c0bb3f0]=ffc0a728 
+2c0bb3ce 0094         str      r4, [sp]
+2c0bb3d0 fcf09efc     bl       #0x2c1b7d10
+2c0bb3d4 2b06         lsls     r3, r5, #0x18
+2c0bb3d6 04d5         bpl      #0x2c0bb3e2
+2c0bb3d8 0a2c         cmp      r4, #0xa
+2c0bb3da 02d8         bhi      #0x2c0bb3e2
+2c0bb3dc 2046         mov      r0, r4
+2c0bb3de 03b0         add      sp, #0xc
+2c0bb3e0 30bd         pop      {r4, r5, pc}
+2c0bb3e2 0624         movs     r4, #6
+2c0bb3e4 2046         mov      r0, r4
+2c0bb3e6 03b0         add      sp, #0xc
+2c0bb3e8 30bd         pop      {r4, r5, pc}
+2c0bb3ea 00bf         nop      
+2c0bb3ec d4a9         add      r1, sp, #0x350
+2c0bb3ee 1b2c         cmp      r4, #0x1b
+2c0bb3f0 28a7         adr      r7, #0xa0
+2c0bb3f2 c0ff30b5     vbic.i32 d27, #0x800000
+2c0bb3f6 85b0         sub      sp, #0x14
+2c0bb3f8 fff764fd     bl       #0x2c0baec4
+2c0bb3fc 0446         mov      r4, r0
+2c0bb3fe fff765fd     bl       #0x2c0baecc
+2c0bb402 44b3         cbz      r4, #0x2c0bb456
+2c0bb404 0546         mov      r5, r0
+2c0bb406 30b3         cbz      r0, #0x2c0bb456
+2c0bb408 3ef08af8     bl       #0x2c0f9520
+2c0bb40c 144a         ldr      r2, [pc, #0x50] ; [2c0bb460]=2c1baa0c 'ela_set_earbuds_tone_info_timer_cb'
+2c0bb40e 0346         mov      r3, r0
+2c0bb410 1449         ldr      r1, [pc, #0x50] ; [2c0bb464]=ffc0a640 
+2c0bb412 4320         movs     r0, #0x43
+2c0bb414 fcf07cfc     bl       #0x2c1b7d10
+2c0bb418 3ef082f8     bl       #0x2c0f9520
+2c0bb41c a8b1         cbz      r0, #0x2c0bb44a
+2c0bb41e ea68         ldr      r2, [r5, #0xc]
+2c0bb420 237a         ldrb     r3, [r4, #8]
+2c0bb422 0292         str      r2, [sp, #8]
+2c0bb424 e268         ldr      r2, [r4, #0xc]
+2c0bb426 4620         movs     r0, #0x46
+2c0bb428 0192         str      r2, [sp, #4]
+2c0bb42a 297a         ldrb     r1, [r5, #8]
+2c0bb42c 0c4a         ldr      r2, [pc, #0x30] ; [2c0bb460]=2c1baa0c 'ela_set_earbuds_tone_info_timer_cb'
+2c0bb42e 0091         str      r1, [sp]
+2c0bb430 0d49         ldr      r1, [pc, #0x34] ; [2c0bb468]=ffc0a64c 
+2c0bb432 fcf06dfc     bl       #0x2c1b7d10
+2c0bb436 237a         ldrb     r3, [r4, #8]
+2c0bb438 ab2b         cmp      r3, #0xab
+2c0bb43a 06d1         bne      #0x2c0bb44a
+2c0bb43c 2b7a         ldrb     r3, [r5, #8]
+2c0bb43e ab2b         cmp      r3, #0xab
+2c0bb440 03d1         bne      #0x2c0bb44a
+2c0bb442 e268         ldr      r2, [r4, #0xc]
+2c0bb444 eb68         ldr      r3, [r5, #0xc]
+2c0bb446 9a42         cmp      r2, r3
+2c0bb448 07d0         beq      #0x2c0bb45a
+2c0bb44a 0120         movs     r0, #1
+2c0bb44c 05b0         add      sp, #0x14
+2c0bb44e bde83040     pop.w    {r4, r5, lr}
+2c0bb452 35f0b1b8     b.w      #0x2c0f05b8
+2c0bb456 05b0         add      sp, #0x14
+2c0bb458 30bd         pop      {r4, r5, pc}
+2c0bb45a 0020         movs     r0, #0
+2c0bb45c f6e7         b        #0x2c0bb44c
+2c0bb45e 00bf         nop      
+2c0bb460 0caa         add      r2, sp, #0x30
+2c0bb462 1b2c         cmp      r4, #0x1b
+2c0bb464 40a6         adr      r6, #0x100
+2c0bb466 c0ff         .byte    0xc0, 0xff
+2c0bb468 4ca6         adr      r6, #0x130
+2c0bb46a c0ff         .byte    0xc0, 0xff
+2c0bb46c 2de9f843     push.w   {r3, r4, r5, r6, r7, r8, sb, lr}
+2c0bb470 0668         ldr      r6, [r0]
+2c0bb472 d0f80480     ldr.w    r8, [r0, #4]
+2c0bb476 d0f80890     ldr.w    sb, [r0, #8]
+2c0bb47a ebf7b1f8     bl       #0x2c0a65e0
+2c0bb47e 3ef04ff8     bl       #0x2c0f9520
+2c0bb482 10b9         cbnz     r0, #0x2c0bb48a
+2c0bb484 0020         movs     r0, #0
+2c0bb486 bde8f883     pop.w    {r3, r4, r5, r6, r7, r8, sb, pc}
+2c0bb48a fff71bfd     bl       #0x2c0baec4
+2c0bb48e 0446         mov      r4, r0
+2c0bb490 fff71cfd     bl       #0x2c0baecc
+2c0bb494 0546         mov      r5, r0
+2c0bb496 002c         cmp      r4, #0
+2c0bb498 f4d0         beq      #0x2c0bb484
+2c0bb49a 0028         cmp      r0, #0
+2c0bb49c f2d0         beq      #0x2c0bb484
+2c0bb49e 0121         movs     r1, #1
+2c0bb4a0 0a22         movs     r2, #0xa
+2c0bb4a2 0846         mov      r0, r1
+2c0bb4a4 0bf0c2fd     bl       #0x2c0c702c
+2c0bb4a8 0bf0befd     bl       #0x2c0c7028
+2c0bb4ac 0620         movs     r0, #6
+2c0bb4ae 0021         movs     r1, #0
+2c0bb4b0 0bf040fd     bl       #0x2c0c6f34
+2c0bb4b4 3146         mov      r1, r6
+2c0bb4b6 0020         movs     r0, #0
+2c0bb4b8 1ff07cff     bl       #0x2c0db3b4
+2c0bb4bc 0746         mov      r7, r0
+2c0bb4be 0121         movs     r1, #1
+2c0bb4c0 0620         movs     r0, #6
+2c0bb4c2 0bf037fd     bl       #0x2c0c6f34
+2c0bb4c6 cfb9         cbnz     r7, #0x2c0bb4fc
+2c0bb4c8 e660         str      r6, [r4, #0xc]
+2c0bb4ca b8f1000f     cmp.w    r8, #0
+2c0bb4ce 0ad0         beq      #0x2c0bb4e6
+2c0bb4d0 b9f1000f     cmp.w    sb, #0
+2c0bb4d4 07d0         beq      #0x2c0bb4e6
+2c0bb4d6 c4f81080     str.w    r8, [r4, #0x10]
+2c0bb4da c4f81490     str.w    sb, [r4, #0x14]
+2c0bb4de c5f81080     str.w    r8, [r5, #0x10]
+2c0bb4e2 c5f81490     str.w    sb, [r5, #0x14]
+2c0bb4e6 fff7e5fc     bl       #0x2c0baeb4
+2c0bb4ea 234a         ldr      r2, [pc, #0x8c] ; [2c0bb578]=2c1ba9f0 'ela_set_earbuds_tone_info'
+2c0bb4ec 2349         ldr      r1, [pc, #0x8c] ; [2c0bb57c]=ffc0a6ec 
+2c0bb4ee 4220         movs     r0, #0x42
+2c0bb4f0 fcf00efc     bl       #0x2c1b7d10
+2c0bb4f4 6420         movs     r0, #0x64
+2c0bb4f6 ebf74ff8     bl       #0x2c0a6598
+2c0bb4fa 0de0         b        #0x2c0bb518
+2c0bb4fc 3b46         mov      r3, r7
+2c0bb4fe 4320         movs     r0, #0x43
+2c0bb500 1d4a         ldr      r2, [pc, #0x74] ; [2c0bb578]=2c1ba9f0 'ela_set_earbuds_tone_info'
+2c0bb502 1f49         ldr      r1, [pc, #0x7c] ; [2c0bb580]=ffc0a67c 
+2c0bb504 fcf004fc     bl       #0x2c1b7d10
+2c0bb508 072f         cmp      r7, #7
+2c0bb50a 28d0         beq      #0x2c0bb55e
+2c0bb50c e660         str      r6, [r4, #0xc]
+2c0bb50e b8f1000f     cmp.w    r8, #0
+2c0bb512 12d1         bne      #0x2c0bb53a
+2c0bb514 fff7cefc     bl       #0x2c0baeb4
+2c0bb518 ba23         movs     r3, #0xba
+2c0bb51a 1a4c         ldr      r4, [pc, #0x68] ; [2c0bb584]=200b2e70 
+2c0bb51c 2b72         strb     r3, [r5, #8]
+2c0bb51e 06f0f3fb     bl       #0x2c0c1d08
+2c0bb522 2068         ldr      r0, [r4]
+2c0bb524 a8b1         cbz      r0, #0x2c0bb552
+2c0bb526 40f2dc51     movw     r1, #0x5dc
+2c0bb52a eaf7fbff     bl       #0x2c0a6524
+2c0bb52e 0020         movs     r0, #0
+2c0bb530 26f076ff     bl       #0x2c0e2420
+2c0bb534 0120         movs     r0, #1
+2c0bb536 bde8f883     pop.w    {r3, r4, r5, r6, r7, r8, sb, pc}
+2c0bb53a b9f1000f     cmp.w    sb, #0
+2c0bb53e e9d0         beq      #0x2c0bb514
+2c0bb540 c4f81080     str.w    r8, [r4, #0x10]
+2c0bb544 c4f81490     str.w    sb, [r4, #0x14]
+2c0bb548 c5f81080     str.w    r8, [r5, #0x10]
+2c0bb54c c5f81490     str.w    sb, [r5, #0x14]
+2c0bb550 e0e7         b        #0x2c0bb514
+2c0bb552 0146         mov      r1, r0
+2c0bb554 0c48         ldr      r0, [pc, #0x30] ; [2c0bb588]=0c0bb3f5 
+2c0bb556 eaf787ff     bl       #0x2c0a6468
+2c0bb55a 2060         str      r0, [r4]
+2c0bb55c e3e7         b        #0x2c0bb526
+2c0bb55e 0025         movs     r5, #0
+2c0bb560 054a         ldr      r2, [pc, #0x14] ; [2c0bb578]=2c1ba9f0 'ela_set_earbuds_tone_info'
+2c0bb562 0a49         ldr      r1, [pc, #0x28] ; [2c0bb58c]=ffc0a69c 
+2c0bb564 4220         movs     r0, #0x42
+2c0bb566 fcf0d3fb     bl       #0x2c1b7d10
+2c0bb56a 2846         mov      r0, r5
+2c0bb56c 2572         strb     r5, [r4, #8]
+2c0bb56e 26f057ff     bl       #0x2c0e2420
+2c0bb572 2846         mov      r0, r5
+2c0bb574 87e7         b        #0x2c0bb486
+2c0bb576 00bf         nop      
+2c0bb578 f0a9         add      r1, sp, #0x3c0
+2c0bb57a 1b2c         cmp      r4, #0x1b
+2c0bb57c eca6         adr      r6, #0x3b0
+2c0bb57e c0ff7ca6     vmvn.i32 q13, #0x8c000000
+2c0bb582 c0ff702e     vmov.i64 q9, #0xff00000000000000
+2c0bb586 0b20         movs     r0, #0xb
+2c0bb588 f5b3         cbz      r5, #0x2c0bb608
+2c0bb58a 0b0c         lsrs     r3, r1, #0x10
+2c0bb58c 9ca6         adr      r6, #0x270
+2c0bb58e c0ff38b5     vbic.i32 d27, #0x880000
+2c0bb592 0546         mov      r5, r0
+2c0bb594 fff796fc     bl       #0x2c0baec4
+2c0bb598 0446         mov      r4, r0
+2c0bb59a fff797fc     bl       #0x2c0baecc
+2c0bb59e e4b1         cbz      r4, #0x2c0bb5da
+2c0bb5a0 a0b1         cbz      r0, #0x2c0bb5cc
+2c0bb5a2 45f08002     orr      r2, r5, #0x80
+2c0bb5a6 e272         strb     r2, [r4, #0xb]
+2c0bb5a8 c272         strb     r2, [r0, #0xb]
+2c0bb5aa 0d4c         ldr      r4, [pc, #0x34] ; [2c0bb5e0]=200b2e74 
+2c0bb5ac fff782fc     bl       #0x2c0baeb4

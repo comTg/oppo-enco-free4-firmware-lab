@@ -1,0 +1,41 @@
+2c0b0260 7503         lsls     r5, r6, #0xd
+2c0b0262 0b0c         lsrs     r3, r1, #0x10
+2c0b0264 7503         lsls     r5, r6, #0xd
+2c0b0266 0b0c         lsrs     r3, r1, #0x10
+2c0b0268 5f03         lsls     r7, r3, #0xd
+2c0b026a 0b0c         lsrs     r3, r1, #0x10
+2c0b026c 3703         lsls     r7, r6, #0xc
+2c0b026e 0b0c         lsrs     r3, r1, #0x10
+2c0b0270 0f03         lsls     r7, r1, #0xc
+2c0b0272 0b0c         lsrs     r3, r1, #0x10
+2c0b0274 3302         lsls     r3, r6, #8
+2c0b0276 0b0c         lsrs     r3, r1, #0x10
+2c0b0278 0f03         lsls     r7, r1, #0xc
+2c0b027a 0b0c         lsrs     r3, r1, #0x10
+2c0b027c 3302         lsls     r3, r6, #8
+2c0b027e 0b0c         lsrs     r3, r1, #0x10
+2c0b0280 0024         movs     r4, #0
+2c0b0282 2046         mov      r0, r4
+2c0b0284 10bd         pop      {r4, pc}
+2c0b0286 0a29         cmp      r1, #0xa
+2c0b0288 71d8         bhi      #0x2c0b036e
+2c0b028a dfe801f0     tbb      [pc, r1]
+2c0b028e 6460         str      r4, [r4, #4]
+2c0b0290 5070         strb     r0, [r2, #1]
+2c0b0292 704c         ldr      r4, [pc, #0x1c0] ; [2c0b0454]=2002d008 
+2c0b0294 483c         subs     r4, #0x48
+2c0b0296 443c         subs     r4, #0x44
+2c0b0298 4400         lsls     r4, r0, #1
+2c0b029a 93f84940     ldrb.w   r4, [r3, #0x49]
+2c0b029e cfe7         b        #0x2c0b0240
+2c0b02a0 93f83f40     ldrb.w   r4, [r3, #0x3f]
+2c0b02a4 cce7         b        #0x2c0b0240
+2c0b02a6 93f84040     ldrb.w   r4, [r3, #0x40]
+2c0b02aa c9e7         b        #0x2c0b0240
+2c0b02ac 93f84840     ldrb.w   r4, [r3, #0x48]
+2c0b02b0 c6e7         b        #0x2c0b0240
+2c0b02b2 93f84240     ldrb.w   r4, [r3, #0x42]
+2c0b02b6 c3e7         b        #0x2c0b0240
+2c0b02b8 93f83d40     ldrb.w   r4, [r3, #0x3d]
+2c0b02bc c0e7         b        #0x2c0b0240
+2c0b02be 93f8         .byte    0x93, 0xf8

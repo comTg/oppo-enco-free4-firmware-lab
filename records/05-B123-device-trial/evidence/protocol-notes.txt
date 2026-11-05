@@ -1,0 +1,115 @@
+欢律标准 OTA 最小协议静态记录（不发送任何设备命令）
+
+证据范围
+- 16.7.1 JADX: p222q8/c.java (UpgradeStateMachine), p195o8/{a,b}.java (Packet/PacketFactory), E8/b.java (TLVDataProcessor), F8/b.java (OPOv1Wrapper), p131j8/d.java (UpgradeFileInfo), common/util/C0742p.java (FirmwareUtils)。
+- 当前 17.6.5: recovery-audit/current-app/UpgradeStateMachine.java 与 FirmwareUtils.java。请求/确认字段、MD5 sync、数据/块CRC、5秒超时、validation/commit流程与16.7.1一致。外层OPOv1封装本记录直接来自16.7.1，不把缺少当前wrapper样本说成已验证17.6.5全链。
+- 所有偏移均指 payload 内偏移；除varint外，多字节整数为 little-endian。
+
+1. B 文件身份和协议分支
+B OTA size=1312155 (0x14059B)
+SHA256=b600c26e991816448ccc97b02a72e0ce70d11a198c6b6954b214a9ab85c8497e
+MD5=b3cbf364e3057211cc2e01825ca2cd16
+sync MD5尾4字节=5C A2 CD 16，按原digest字节顺序复制，不逆序、不用ASCII hex。
+文件头不是 little-endian 1196118095 (0x474B504F / ASCII OPKG)，因此 FirmwareUtils 按 protocolVersion=0 的 legacy 文件处理：单section，offset=0，sizeCompress=sizeRaw=整个文件长度。
+传输的是完整压缩 OTA 文件（包括 FFFFFFFF、18个压缩块长度、各块、尾部元数据），不是解压后的program.bin，也不是逐LZMA块作为新容器section。
+
+2. type /连接选择，不能猜测
+- UpgradeFileInfo.type 来源设备的 UpgradeInfo 和归一化的 VersionInfo。ConvertUtil C0627c.u: VersionInfo deviceType1或2 -> OTA type1；deviceType3 -> type2；其他 ->255。
+- UpgradeInfo 记录为每项2字节：deviceType，flags。flags bit0=support OTA，bit1=ota type/background能力（代码映射0/1）。type仍应从这次连接读取/确认，不将离线示例中的1当已协商值。
+- App对一个耳机连接运行一套状态机，未发现要求客户端独立给左右耳各刷一次的流程；耳机内部TWS同步不可由客户端自造额外命令替代。客户端只见设备整体确认，不能由一个CFM证明双耳启动成功。
+- Free4当前白名单UUID=0000079A-D102-11E1-9B23-00025B00A5A5；通用fallback是00001107-D102-11E1-9B23-00025B00A5A5，不能替换产品UUID。
+- 需以当前DeviceInfo获取MTU；标准App取 negotiatedTransfer=min(sync中requestedTransfer, blockSize, MTU-15)。不能只硬编码6000/660；6000是状态机初值，wrapper普通最大逻辑帧有660等分支。
+
+3. 内层 TLV Packet 和匹配
+TLV = command U16 | sequence U8 | payloadLength U16 | payload bytes。
+PacketFactory对每个地址保存sequence，初始0，每个新请求+1，255后回0。
+CFM command = request|0x8000，sequence必须与待处理请求相同；匹配key=(seq<<16)|(cmd&0x7FFF)。同连接不要并发另一发送者抢用序号/状态。
+重发块是新请求、新sequence；对设备IND的响应保留IND原sequence，不消耗新请求sequence。
+
+4. OPOv1 外层
+单帧 = AA | length ULEB128 | control=00 | reserved=00 | TLV。
+length 仅数其后的body字节，包括control/reserved，不含AA和length本身。没有附加CRC16/CRC32或消息摘要字段，reserved由代码写0；不得虚构CRC尾。
+分片 = AA | length ULEB128 | control | reserved=00 | FSN U8 | TLV片段。
+control low2bits: 1首片、2中片、3末片；FSN从0递增。一个TLV整体的sequence不变；TLV头只出现在重组后的开头，不在每片重复。
+例 maxFrame=660：大TLV每片最多654字节，外层开销6字节；末片varint可能只有1字节。实际wrapper会依据产品类型、协商帧长和命令调整上限，必须遵守当前值。
+接收是字节流：允许read拆半帧或一次多帧；先累积AA+ULEB长度取完整帧，再按control重组，最后解析TLV。不能假设一次socket read就是一个Packet。应验证分片顺序/FSN、长度和上限；有缺失则停止而不是拼错包。
+
+5. Legacy 正常流程
+(0) 可选新协议专属：0x030A SWITCH payload{upgradeType U8}，0x830A匹配；0x030B GET_MTU payload{type U8}，0x830B至少4字节{status U8,type U8,MTU U16}。标准App对protocol0跳过SWITCH；GET_MTU是否发取决于白名单upgradeMtu能力。B无需伪装成protocol1来启用这些。
+
+(1) SYNC req0x0300
+legacy payload恰5字节：offset0..3=文件整体MD5末4字节；offset4=type。
+0x8300：至少14字节，0=status(必须0)，1=type(必须匹配)，2=resumePoint，3=needBlockVerify(1为真)，4..7=blockSize U32，8..9=requestedTransfer U16；10..13标准客户端忽略，语义未知。
+若resumePoint=0，解析block和transfer并要求transfer>0；若非0，App直接把resumePoint送给START，不重新解析参数。独立实现若冷启动收到非0且没有原协商参数，不应填猜测值，应停止或按照真实状态进行已证实的恢复分支。
+
+(2) START req0x0301
+legacy payload恰6字节：0=type，1=SYNC给出的resumePoint，2..5=完整文件长度U32。
+0x8301：>=7字节，0=status(0成功)，1=type(标准代码读取但未强制比较)，2=resumePoint，3..6=fileOffset U32。
+resumePoint 0 START -> offset必须在[0,sectionLen]内，从文件offset=sectionOffset+fileOffset开始。
+1 PRE_VALIDATE -> 进入validation。
+2 PRE_UPGRADE -> 进入commit。
+3 POST_UPGRADE -> 多section时进入下一section；protocol1最后section仍commit；protocol0报告已完成（这个分支不能证明刚写入过B，应结合身份和后续读回）。
+其他值/非0status -> 停止。
+
+(3) DATA req0x0302
+payload=offset U32 + 下一段原始文件字节。
+readSize=min(negotiatedTransfer,sectionLen-offset,blockSize-blockBytes)，needBlockVerify=false时不截block剩余。
+只保留一个待确认data请求；在ACK成功前不推进已确认offset。
+0x8302必须恰3字节：status U8 + waitMs U16。status0后offset+=本次dataBytes，下一data至少等待waitMs；不把waitMs当吞吐窗口或丢弃。
+needBlockVerify=true时对每个block累计CRC32，覆盖实际传出的文件数据字节，不含offset、不含TLV、不含OPO；累计块字节数达到blockSize或文件结束时先BLOCK_VERIFY。
+needBlockVerify=false且文件结束 -> validation。
+代码有“文件结束发空data”日志分支，但先把lastSize清零后才比较lastSize==transferSize，两版均如此。不要仅凭日志新增空请求；真实执行/字节码未证实额外空包要求。
+
+(4) BLOCK_VERIFY req0x0303
+payload恰8字节：blockStartOffset U32 + CRC32 U32。
+CRC=java.util.zip.CRC32 标准CRC32/ISO-HDLC（与 zlib.crc32(data)一致，Java getValue的低32bits），little-endian写入。
+0x8303：>=1字节status。0成功：verifiedBlockStart += blockBytes；清blockBytes、CRC、resend计数，继续data或validation。
+0x11：代码最多3次块重传，seek到currentOffset-blockBytes，清块计数/CRC后重传。
+0x13：至少5字节才读取设备指定offset U32并尝试重传，要求0<=offset<sectionLen。代码保留原blockStart字段；不能擅自“修正”为其他值。
+其余非0或重传次数用尽 -> 停止。自制最小helper可在任何非0直接停止并留日志，不必猜测补救；不可忽略失败继续validation。
+
+(5) IS_VALIDATION_DONE req0x0304 空payload
+0x8304：>=3字节，status U8 + waitMs U16。
+status0 -> 此section校验完成，下一section或commit。
+status2 -> 验证处理中，等待waitMs后重新发送新的0x0304。
+其他status -> 停止。不得把status2当成功，不得跳过CRC/validation。
+另可收到设备0x0305 TRANSFER_COMPLETE_IND，payload至少1字节且首字节0；先响应0x8305、同sequence、payload00，再推进下一section/commit。
+同步处理0305和8304时必须保证只推进一次；标准状态机换state会消费不再相关的重复消息，不应双commit。
+
+(6) COMMIT req0x0306 空payload
+仅完整section全部validation成功后进入。0x8306必须恰1字节status；0才是协议成功。
+background模式upgradeType1的标准App会跳过commit并报告后台传输完成；测试需要明确前台/提交模式，不能把仅传输完成当固件已激活。
+commit确认后可能断连/重启；仍需后续双耳版本和实际功能读回，协议成功不是运行验证。
+
+(7) ABORT req0x0307 空payload，0x8307匹配后取消结束。
+任何阶段设备0x0308 ERROR_IND：先回0x8308、同sequence、payload00；payload至少1字节error code，立即终止，不继续数据/commit。
+客户端每个应答请求超时5秒；标准状态机超时进入Complete，错误码5。没有证据支持无界重试或timeout后直接发下一阶段。若连接断开，不把尚未确认的命令算成功。
+
+6. protocol1/header hashID 对照（B不用）
+新容器 magic OPKG，随后protocolVersion=1、headerLen U32，再header。
+header字段：hashId U8,pkgHash32,pkgLen U32,pkgType U8,productId U32,manufacturer U8,hardVersion2,sectionCount U8。
+section最小104字节，字段id U8,name32,softVersion3,buildTime24,sizeCompress U32,sizeRaw U32,hash32,offset U32；额外hashCompress32可选（parser不足32返回空）。
+sync payload6字节：00 00 00 00 type sectionCount。
+start payload142字节：0type,1resume,2sizeCompress U32,6pkgType,7sizeRaw U32,11sectionId U32,15hashId U32,19hash32,51softVersion3,54buildTime24,78name32,110hashCompress32。缺hash用32个0，超长截32；字符串由App定长编码工具生成。
+hashId是从容器header读取再扩为U32发送的字段；源码没有定义可证实的算法编号表，不能把它自动视为MD5/SHA256 enum，更不能用B的MD5末4字节代替。protocol0不发送这个字段。
+
+7. 本次离线可用资产和尚需运行时确认
+- frame-fixtures.json 绑定实际B，包含sync/start/data前16字节/首4096块CRC/validation/commit/abort/IND回应的完整payload、TLV、AA帧；示例type1和seq0..6仅用于核对编码。
+- offline_frames.py 无socket/Bluetooth/ADB，只离线编解码和fixture生成；28种边界大小自检，含varint和660分片往返。该脚本不实现状态机、不代表设备兼容性。
+- 运行前仍需真实type/OTA能力、MTU和UUID连接成立；完整解析SYNC/START响应，不忽略非0错误、未知resume状态或长度错误。
+- 内部TWS转发、flash commit和重启由耳机固件执行，本静态记录不能证明可靠失败恢复，也没有绕过签名、版本、CRC或耳机拒绝策略的方法。
+
+8. 静态已证实的标准查询与响应（16.7.1 DEX switch交叉核对）
+0100 空 -> 8100 {status,capability bitset...}。capability bitset是客户端允许查询哪些命令的映射表，不能把bit序号当opcode。
+0103 空 -> 8103 恰4字节 {status,PID little-endian24}。Free4 PID0x068C10应对应响应数据 00 10 8C 06。
+0105 空 -> 8105 {status,count U8,UTF8字符串}。字符串按逗号拆成count*3项，每组=deviceType,versionType,version；VersionInfo deviceType1/2为耳机，3为其他设备/盒项；versionType2或3用于软件版本。保留所有三元组原文，不能只读第一个数字当固件版本。
+0106 空 -> 8106 {status,count U8,(deviceType U8,battery U8)*count}；battery低7bits为电量，高bit为充电标记。
+0107 空 -> 8107 {status,count U8,(OTA deviceType U8,flags U8)*count}。count>0且length>=2+2count，flags bit0=supportOTA；bit1=otaType1/后台能力。使用支持OTA的type，不把flags整个byte当type。
+0101 请求标准App不是空，而是 00 02 (LE16=512)，response8101恰3字节{status,MTU LE16}。请求声明本端MTU，属于协商语义，不能称为完全无状态读取。
+bytecode来源：PollCommandManager.D switch8107→0x1486、8106→15A2、8105→161C、8103→16D8、8101→17C6，完整输出为 poll-command-D-bytecode.txt。
+
+9. 实现时500字节数据的边界
+如协商transfer>=500，可额外选择dataBytes<=500避免OPO分片，但仍须取min(500,negotiatedTransfer,fileRemaining,blockRemaining)。
+例如block4096，块内依次500*8+96，之后BLOCK_VERIFY，不得把500字节跨越块边界。500文件字节对应TLV509字节，OPO单帧514字节。
+如DATA出现非0错误，停止并保留设备返回；不自动降级校验或换未知debug入口。
+多片例：DATA offset0，B前1200字节 -> payload1204，TLV1209；maxFrame660 -> 首片660字节，AA 91 05 01 00 00，含TLV前654字节；末片561字节，AA AE 04 03 00 01，含TLV剩余555字节。sequence示例0x20，只在重组后的TLV中出现一次。完整帧在 query-and-fragment-fixtures.json。

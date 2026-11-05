@@ -1,0 +1,135 @@
+{
+  "status": "OFFLINE_EXPERIMENT_NOT_TESTED_OR_VALIDATED_FOR_DEVICE",
+  "source_ota_sha256": "d734479e28d6a7cb040dd3e464c778debd5833fc28ea313f28b228ca1db14197",
+  "source_program_sha256": "6b4b4a616f2b39ec2ce24640bd969009a54b8d61a2bd69d08e7fa715fb92bb69",
+  "source_ota_crc": {
+    "marker_offset": 1311904,
+    "value_offset": 1311921,
+    "stored": 3230314910,
+    "calculated": 3230314910,
+    "matches": true
+  },
+  "source_program_crc": {
+    "marker_offset": 2327373,
+    "value_offset": 2327390,
+    "stored": 1642469081,
+    "calculated": 1642469081,
+    "matches": true
+  },
+  "unmodified_repack_byte_identical": true,
+  "software_version_spoofed": false,
+  "device_commands_sent": false,
+  "python_version": "3.9.6 (default, Dec  2 2025, 07:27:58) \n[Clang 17.0.0 (clang-1700.6.3.2)]",
+  "variants": [
+    {
+      "id": "candidate_A_both_timers_500_prompt_gate_preserved",
+      "files": [
+        "OFFLINE_ONLY_A.ota.bin",
+        "OFFLINE_ONLY_A.program.bin"
+      ],
+      "purpose": "Shorten both identified ordinary specified-mode and cycle/status-change initial timers to500ms; keep every existing prompt predicate/retry. Prompt retries can absorb some or all of the shortened interval.",
+      "edits": [
+        {
+          "id": "specified_mode_initial_timer_500",
+          "raw_offset_hex": "0xd3ecc",
+          "before_hex": "40f2dc50",
+          "after_hex": "4ff4fa70"
+        },
+        {
+          "id": "cycle_status_initial_timer_500",
+          "raw_offset_hex": "0xd3724",
+          "before_hex": "40f2dc50",
+          "after_hex": "4ff4fa70"
+        }
+      ],
+      "instruction_changed_bytes": 8,
+      "total_program_changed_bytes_including_crc": 15,
+      "program_bytes": 2327508,
+      "program_sha256": "8d93d3bf208a0c1ac874b68e3f007dcbe328cb711a78676416cb3f35204fc1e8",
+      "ota_bytes": 1312159,
+      "ota_sha256": "02bd0a61bf3ea3573e39d67525cfa2e197386b68f9d60eab17d3717f301fa330",
+      "program_crc": {
+        "marker_offset": 2327373,
+        "value_offset": 2327390,
+        "stored": 2389092493,
+        "calculated": 2389092493,
+        "matches": true
+      },
+      "ota_crc": {
+        "marker_offset": 1311912,
+        "value_offset": 1311929,
+        "stored": 3323976493,
+        "calculated": 3323976493,
+        "matches": true
+      },
+      "recompressed_chunks_zero_based": [
+        6,
+        17
+      ],
+      "all_protected_regions_unchanged": true,
+      "package_decompression_equals_modified_program": true,
+      "version": "123",
+      "product_id": "068C10",
+      "runtime_verified": false,
+      "installability_verified": false
+    },
+    {
+      "id": "candidate_B_both_timers_500_prompt_7_12_decoupled",
+      "files": [
+        "OFFLINE_ONLY_B.ota.bin",
+        "OFFLINE_ONLY_B.program.bin"
+      ],
+      "purpose": "CandidateA plus only the prompt7/12 CBZ-to-NOP edit. Retain promptID0x33 retry branch, original apply/state cleanup/TWS call paths and ANC coefficient/gain transitions. Acoustic overlap and runtime behavior remain unverified.",
+      "edits": [
+        {
+          "id": "specified_mode_initial_timer_500",
+          "raw_offset_hex": "0xd3ecc",
+          "before_hex": "40f2dc50",
+          "after_hex": "4ff4fa70"
+        },
+        {
+          "id": "cycle_status_initial_timer_500",
+          "raw_offset_hex": "0xd3724",
+          "before_hex": "40f2dc50",
+          "after_hex": "4ff4fa70"
+        },
+        {
+          "id": "anc_prompt_gate_no_retry_7_12",
+          "raw_offset_hex": "0xd351c",
+          "before_hex": "80b1",
+          "after_hex": "00bf"
+        }
+      ],
+      "instruction_changed_bytes": 10,
+      "total_program_changed_bytes_including_crc": 18,
+      "program_bytes": 2327508,
+      "program_sha256": "2e378eb7e0577d64df9e97bd034d105d1dd3a06446b8ef24dace14a8cb2a9751",
+      "ota_bytes": 1312155,
+      "ota_sha256": "b600c26e991816448ccc97b02a72e0ce70d11a198c6b6954b214a9ab85c8497e",
+      "program_crc": {
+        "marker_offset": 2327373,
+        "value_offset": 2327390,
+        "stored": 3570288902,
+        "calculated": 3570288902,
+        "matches": true
+      },
+      "ota_crc": {
+        "marker_offset": 1311908,
+        "value_offset": 1311925,
+        "stored": 3716903176,
+        "calculated": 3716903176,
+        "matches": true
+      },
+      "recompressed_chunks_zero_based": [
+        6,
+        17
+      ],
+      "all_protected_regions_unchanged": true,
+      "package_decompression_equals_modified_program": true,
+      "version": "123",
+      "product_id": "068C10",
+      "runtime_verified": false,
+      "installability_verified": false
+    }
+  ]
+}

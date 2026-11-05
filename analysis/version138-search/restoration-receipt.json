@@ -1,0 +1,9 @@
+{
+  "debug_log_property_after": "",
+  "property_cleared": true,
+  "app_restarted_after_property_restore": true,
+  "current_app_pid": "10228",
+  "final_mode_ui": "降噪 selected=true; 深度降噪",
+  "ui_evidence": "restored-ui.xml",
+  "firmware_written": false
+}

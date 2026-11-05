@@ -1,0 +1,26 @@
+{
+  "label": "channel2-zh-CN-sw123",
+  "status": 200,
+  "code": 0,
+  "body": {
+    "platform": "android",
+    "channel": "2",
+    "versionCode": "116007001",
+    "productId": "068C10",
+    "language": "zh-CN",
+    "softwareVersion": "123"
+  },
+  "version": "123",
+  "name": "OPPO Enco Free4",
+  "data": null,
+  "content": [
+    {
+      "firmwareSHA256": "d734479e28d6a7cb040dd3e464c778debd5833fc28ea313f28b228ca1db14197",
+      "name": "1_all_123_0.bin",
+      "size": "1312151",
+      "updateInfo": "修复市场已知问题，优化使用体验。",
+      "url": "https://ocs-cn-south2.heytapcs.com/smarthome-iot-heytapmobi-com/sAlX-16128-1_all_123_0"
+    }
+  ],
+  "response_sha256": "8bf64b22e9fa5738f3d9368de405776d7c4e204e5bd6add7ad3b75e3b490be97"
+}

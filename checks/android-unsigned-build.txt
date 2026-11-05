@@ -1,0 +1,6 @@
+{
+  "scope": "unsigned offline build only; no signing key/device operations",
+  "sdk": "/Users/admin/Library/Android/sdk",
+  "apk": "/Volumes/HK 1/vetoer/code/mygit/oppo-enco-free4-firmware-lab/tools/android-helper/build/aligned.apk",
+  "asset_sha256": "ac099061b9342f7a23dc755f7ef959072910a4c8f05f22910998aa169d9e2fe9"
+}

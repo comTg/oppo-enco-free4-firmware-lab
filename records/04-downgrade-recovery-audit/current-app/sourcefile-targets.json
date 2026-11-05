@@ -1,0 +1,117 @@
+[
+  {
+    "dex": 1,
+    "name": "LH4/e;",
+    "source_file": "UpgradeManager.java"
+  },
+  {
+    "dex": 3,
+    "name": "Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$Listener;",
+    "source_file": "UpgradeManager.java"
+  },
+  {
+    "dex": 3,
+    "name": "Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$a;",
+    "source_file": "UpgradeManager.java"
+  },
+  {
+    "dex": 3,
+    "name": "Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$b;",
+    "source_file": "UpgradeManager.java"
+  },
+  {
+    "dex": 3,
+    "name": "Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager;",
+    "source_file": "UpgradeManager.java"
+  },
+  {
+    "dex": 3,
+    "name": "Lcom/oplus/melody/btsdk/protocol/upgrade/a;",
+    "source_file": "UpgradeManager.java"
+  },
+  {
+    "dex": 3,
+    "name": "Lcom/oplus/melody/btsdk/protocol/upgrade/b;",
+    "source_file": "UpgradeManager.java"
+  },
+  {
+    "dex": 3,
+    "name": "Lcom/oplus/melody/btsdk/protocol/upgrade/c;",
+    "source_file": "UpgradeManager.java"
+  },
+  {
+    "dex": 3,
+    "name": "Lcom/oplus/melody/common/util/q;",
+    "source_file": "FirmwareUtils.kt"
+  },
+  {
+    "dex": 3,
+    "name": "Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment$UpgradePhase;",
+    "source_file": "FirmwareUpgradeFragment.kt"
+  },
+  {
+    "dex": 3,
+    "name": "Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment$a;",
+    "source_file": "FirmwareUpgradeFragment.kt"
+  },
+  {
+    "dex": 3,
+    "name": "Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment$b;",
+    "source_file": "FirmwareUpgradeFragment.kt"
+  },
+  {
+    "dex": 3,
+    "name": "Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment$c;",
+    "source_file": "FirmwareUpgradeFragment.kt"
+  },
+  {
+    "dex": 3,
+    "name": "Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;",
+    "source_file": "FirmwareUpgradeFragment.kt"
+  },
+  {
+    "dex": 3,
+    "name": "Lva/m;",
+    "source_file": "FirmwareRepositoryServerImpl.java"
+  },
+  {
+    "dex": 3,
+    "name": "Ly8/d$a;",
+    "source_file": "UpgradeStateMachine.java"
+  },
+  {
+    "dex": 3,
+    "name": "Ly8/d$b;",
+    "source_file": "UpgradeStateMachine.java"
+  },
+  {
+    "dex": 3,
+    "name": "Ly8/d$c;",
+    "source_file": "UpgradeStateMachine.java"
+  },
+  {
+    "dex": 3,
+    "name": "Ly8/d$d;",
+    "source_file": "UpgradeStateMachine.java"
+  },
+  {
+    "dex": 3,
+    "name": "Ly8/d$e;",
+    "source_file": "UpgradeStateMachine.java"
+  },
+  {
+    "dex": 3,
+    "name": "Ly8/d$f;",
+    "source_file": "UpgradeStateMachine.java"
+  },
+  {
+    "dex": 3,
+    "name": "Ly8/d$g;",
+    "source_file": "UpgradeStateMachine.java"
+  },
+  {
+    "dex": 3,
+    "name": "Ly8/d;",
+    "source_file": "UpgradeStateMachine.java"
+  }
+]

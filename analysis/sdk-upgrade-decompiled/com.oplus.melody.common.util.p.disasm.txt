@@ -1,0 +1,469 @@
+
+METHOD a([B I I Ljava/lang/StringBuilder;)V
+000000 if-ltz v3, +01ch
+000004 add-int/lit8 v0, v3, 10
+000008 if-lt v4, v0, +018h
+00000c invoke-virtual v5, Ljava/lang/StringBuilder;->length()I
+000012 move-result v0
+000014 if-lez v0, +007h
+000018 const/16 v0, 10
+00001c invoke-virtual v5, v0, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+000022 new-instance v0, Ljava/lang/String;
+000026 sub-int/2addr v4, v3
+000028 sget-object v1, LNd/a;->b Ljava/nio/charset/Charset;
+00002c invoke-direct v0, v2, v3, v4, v1, Ljava/lang/String;-><init>([B I I Ljava/nio/charset/Charset;)V
+000032 invoke-virtual v5, v0, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000038 return-void 
+
+METHOD b(Ljava/lang/String; Ljava/lang/String;)I
+000000 const-string v0, ""
+000004 if-nez v4, +003h
+000008 move-object v4, v0
+00000a if-nez v5, +003h
+00000e move-object v5, v0
+000010 invoke-virtual v4, Ljava/lang/String;->length()I
+000016 move-result v0
+000018 int-to-double v0, v0
+00001a invoke-virtual v5, Ljava/lang/String;->length()I
+000020 move-result v2
+000022 int-to-double v2, v2
+000024 invoke-static v0, v1, v2, v3, Ljava/lang/Math;->max(D D)D
+00002a move-result-wide v0
+00002c double-to-int v0, v0
+00002e invoke-static v0, v4, Lcom/oplus/melody/common/util/p;->c(I Ljava/lang/String;)Ljava/lang/String;
+000034 move-result-object v4
+000036 invoke-static v0, v5, Lcom/oplus/melody/common/util/p;->c(I Ljava/lang/String;)Ljava/lang/String;
+00003c move-result-object v5
+00003e invoke-virtual v4, v5, Ljava/lang/String;->compareTo(Ljava/lang/String;)I
+000044 move-result v4
+000046 return v4
+
+METHOD c(I Ljava/lang/String;)Ljava/lang/String;
+000000 invoke-virtual v4, Ljava/lang/String;->length()I
+000006 move-result v0
+000008 sub-int v0, v3, v0
+00000c if-lez v0, +01fh
+000010 new-instance v1, Ljava/lang/StringBuilder;
+000014 invoke-direct v1, v3, Ljava/lang/StringBuilder;-><init>(I)V
+00001a const/4 v3, 0
+00001c if-ge v3, v0, +00ah
+000020 const/16 v2, 48
+000024 invoke-virtual v1, v2, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+00002a add-int/lit8 v3, v3, 1
+00002e goto -9h
+000030 invoke-virtual v1, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000036 invoke-virtual v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+00003c move-result-object v3
+00003e const-string v4, "toString(...)"
+000042 invoke-static v3, v4, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+000048 return-object v3
+00004a return-object v4
+
+METHOD d(Lcom/oplus/melody/common/util/o; Ljava/io/File;)V
+000000 move-object/from16 v1, v18
+000004 const/4 v0, 4
+000006 const/4 v2, 1
+000008 new-instance v3, Ljava/io/FileInputStream;
+00000c move-object/from16 v4, v19
+000010 invoke-direct v3, v4, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+000016 invoke-virtual v4, Ljava/io/File;->length()J
+00001c move-result-wide v4
+00001e long-to-int v9, v4
+000020 invoke-static v3, v0, Lcom/oplus/melody/common/util/p;->l(Ljava/io/FileInputStream; I)I
+000026 move-result v4
+000028 const v5, 1196118095
+00002e const/4 v6, 0
+000030 if-ne v4, v5, +03bh
+000034 invoke-static v3, v2, Lcom/oplus/melody/common/util/p;->l(Ljava/io/FileInputStream; I)I
+00003a move-result v0
+00003c invoke-virtual v1, v0, Lcom/oplus/melody/common/util/o;->setProtocolVersion(I)V
+000042 invoke-virtual v1, Lcom/oplus/melody/common/util/o;->getProtocolVersion()I
+000048 move-result v0
+00004a if-ne v0, v2, +124h
+00004e invoke-static v3, Lcom/oplus/melody/common/util/p;->k(Ljava/io/FileInputStream;)Lcom/oplus/melody/common/util/o$a;
+000054 move-result-object v0
+000056 invoke-virtual v1, v0, Lcom/oplus/melody/common/util/o;->setHeaderInfo(Lcom/oplus/melody/common/util/o$a;)V
+00005c invoke-virtual v1, Lcom/oplus/melody/common/util/o;->getHeaderInfo()Lcom/oplus/melody/common/util/o$a;
+000062 move-result-object v0
+000064 if-eqz v0, +00bh
+000068 invoke-virtual v0, Lcom/oplus/melody/common/util/o$a;->getSectionCount()I
+00006e move-result v0
+000070 goto +6h
+000072 move-exception v0
+000074 move-object v1, v0
+000076 goto/16 +114h
+00007a move v0, v6
+00007c new-instance v4, Ljava/util/ArrayList;
+000080 invoke-direct v4, v0, Ljava/util/ArrayList;-><init>(I)V
+000086 if-ge v6, v0, +00bh
+00008a invoke-static v3, Lcom/oplus/melody/common/util/p;->m(Ljava/io/FileInputStream;)Lcom/oplus/melody/common/util/o$b;
+000090 move-result-object v5
+000092 invoke-virtual v4, v5, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+000098 add-int/2addr v6, v2
+00009a goto -ah
+00009c invoke-virtual v1, v4, Lcom/oplus/melody/common/util/o;->setSectionList(Ljava/util/List;)V
+0000a2 goto/16 +0f8h
+0000a6 add-int/lit16 v4, v9, -1024
+0000aa const/4 v5, 0
+0000ac invoke-static v4, v0, Ljava/lang/Math;->max(I I)I
+0000b2 move-result v4
+0000b4 add-int/lit8 v0, v4, -4
+0000b8 if-lez v0, +00ch
+0000bc int-to-long v7, v0
+0000be invoke-virtual v3, v7, v8, Ljava/io/FileInputStream;->skip(J)J
+0000c4 goto +6h
+0000c6 move-exception v0
+0000c8 move-object v7, v5
+0000ca move-object v8, v7
+0000cc goto/16 +098h
+0000d0 sub-int v0, v9, v4
+0000d4 invoke-static v3, v0, Lcom/oplus/melody/common/util/p;->j(Ljava/io/FileInputStream; I)[B
+0000da move-result-object v0
+0000dc new-instance v4, Ljava/lang/StringBuilder;
+0000e0 array-length v7, v0
+0000e2 invoke-direct v4, v7, Ljava/lang/StringBuilder;-><init>(I)V
+0000e8 array-length v7, v0
+0000ea const/4 v8, -1
+0000ec move v10, v6
+0000ee move v11, v8
+0000f0 move v12, v11
+0000f2 if-ge v10, v7, +032h
+0000f6 aget-byte v13, v0, v10
+0000fa and-int/lit16 v13, v13, 255
+0000fe const/16 v14, 9
+000102 if-eq v13, v14, +019h
+000106 const/16 v14, 10
+00010a if-eq v13, v14, +015h
+00010e const/16 v14, 13
+000112 if-eq v13, v14, +011h
+000116 const/16 v14, 32
+00011a if-gt v14, v13, +007h
+00011e const/16 v14, 127
+000122 if-ge v13, v14, +003h
+000126 goto +7h
+000128 invoke-static v0, v11, v12, v4, Lcom/oplus/melody/common/util/p;->a([B I I Ljava/lang/StringBuilder;)V
+00012e move v11, v8
+000130 move v12, v11
+000132 goto +10h
+000134 if-gez v11, +00dh
+000138 const/16 v12, 95
+00013c if-eq v13, v12, +008h
+000140 invoke-static v13, Ljava/lang/Character;->isLetter(I)Z
+000146 move-result v12
+000148 if-eqz v12, +003h
+00014c move v11, v10
+00014e add-int/lit8 v12, v10, 1
+000152 add-int/2addr v10, v2
+000154 goto -31h
+000156 invoke-static v0, v11, v12, v4, Lcom/oplus/melody/common/util/p;->a([B I I Ljava/lang/StringBuilder;)V
+00015c invoke-virtual v4, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+000162 move-result-object v0
+000164 const-string v4, "toString(...)"
+000168 invoke-static v0, v4, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+00016e new-instance v4, Ljava/util/Properties;
+000172 invoke-direct v4, Ljava/util/Properties;-><init>()V
+000178 new-instance v7, Ljava/io/StringReader;
+00017c invoke-direct v7, v0, Ljava/io/StringReader;-><init>(Ljava/lang/String;)V
+000182 invoke-virtual v4, v7, Ljava/util/Properties;->load(Ljava/io/Reader;)V
+000188 const-string v0, "HW_VER"
+00018c invoke-virtual v4, v0, Ljava/util/Properties;->getProperty(Ljava/lang/String;)Ljava/lang/String;
+000192 move-result-object v7
+000194 const-string v0, "SW_VER"
+000198 invoke-virtual v4, v0, Ljava/util/Properties;->getProperty(Ljava/lang/String;)Ljava/lang/String;
+00019e move-result-object v8
+0001a0 const-string v0, "PID"
+0001a4 invoke-virtual v4, v0, Ljava/util/Properties;->getProperty(Ljava/lang/String;)Ljava/lang/String;
+0001aa move-result-object v0
+0001ac if-nez v0, +008h
+0001b0 const-string v0, "PRODUCT_ID"
+0001b4 invoke-virtual v4, v0, Ljava/util/Properties;->getProperty(Ljava/lang/String;)Ljava/lang/String;
+0001ba move-result-object v0
+0001bc move-object v5, v0
+0001be goto +3h
+0001c0 move-exception v0
+0001c2 goto +1dh
+0001c4 if-eqz v5, +015h
+0001c8 const-string v0, "0x"
+0001cc invoke-static v5, v0, v2, LNd/i;->W(Ljava/lang/String; Ljava/lang/String; Z)Z
+0001d2 move-result v0
+0001d4 if-ne v0, v2, +00dh
+0001d8 const/4 v0, 2
+0001da invoke-virtual v5, v0, Ljava/lang/String;->substring(I)Ljava/lang/String;
+0001e0 move-result-object v0
+0001e2 const-string v2, "substring(...)"
+0001e6 invoke-static v0, v2, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+0001ec move-object v5, v0
+0001ee sget-object v0, Lsd/l;->a Lsd/l;
+0001f2 move-object v13, v7
+0001f4 move-object v2, v8
+0001f6 goto +8h
+0001f8 move-exception v0
+0001fa move-object v8, v5
+0001fc invoke-static v0, Lkotlin/b;->a(Ljava/lang/Throwable;)Lkotlin/Result$Failure;
+000202 move-result-object v0
+000204 goto -9h
+000206 invoke-static v0, Lkotlin/Result;->a(Ljava/lang/Object;)Ljava/lang/Throwable;
+00020c move-result-object v0
+00020e if-eqz v0, +009h
+000212 const-string v4, "FirmwareUtils"
+000216 const-string v7, "load trailing text failed"
+00021a invoke-static v4, v7, v0, Lcom/oplus/melody/common/util/u;->i(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)V
+000220 invoke-virtual v1, v6, Lcom/oplus/melody/common/util/o;->setProtocolVersion(I)V
+000226 if-eqz v5, +00bh
+00022a const/16 v0, 16
+00022e invoke-static v0, Lb0/c;->d(I)V
+000234 invoke-static v5, v0, Ljava/lang/Integer;->parseInt(Ljava/lang/String; I)I
+00023a move-result v6
+00023c move v11, v6
+00023e new-instance v6, Lcom/oplus/melody/common/util/o$a;
+000242 const/4 v12, 0
+000244 const/4 v14, 1
+000246 const/16 v15, 43
+00024a const/16 v16, 0
+00024e const/4 v7, 0
+000250 const/4 v8, 0
+000252 const/4 v10, 0
+000254 invoke-direct/range v6 ... v16, Lcom/oplus/melody/common/util/o$a;-><init>(I [B I I I I Ljava/lang/String; I I Lkotlin/jvm/internal/e;)V
+00025a invoke-virtual v1, v6, Lcom/oplus/melody/common/util/o;->setHeaderInfo(Lcom/oplus/melody/common/util/o$a;)V
+000260 new-instance v6, Lcom/oplus/melody/common/util/o$b;
+000264 const/4 v14, 0
+000266 const/4 v15, 0
+000268 const/16 v16, 459
+00026c const/16 v17, 0
+000270 const/4 v7, 0
+000272 const/4 v8, 0
+000274 const/4 v10, 0
+000276 const/4 v13, 0
+000278 move v12, v9
+00027a move v11, v9
+00027c move-object v9, v2
+00027e invoke-direct/range v6 ... v17, Lcom/oplus/melody/common/util/o$b;-><init>(I Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; I I [B I [B I Lkotlin/jvm/internal/e;)V
+000284 invoke-static v6, Ltd/j;->a(Ljava/lang/Object;)Ljava/util/List;
+00028a move-result-object v0
+00028c invoke-virtual v1, v0, Lcom/oplus/melody/common/util/o;->setSectionList(Ljava/util/List;)V
+000292 sget-object v0, Lsd/l;->a Lsd/l;
+000296 invoke-virtual v3, Ljava/io/FileInputStream;->close()V
+00029c return-void 
+00029e throw v1
+0002a0 move-exception v0
+0002a2 invoke-static v3, v1, LO9/a;->g(Ljava/io/Closeable; Ljava/lang/Throwable;)V
+0002a8 throw v0
+
+METHOD e(Ljava/io/File;)Lcom/oplus/melody/common/util/o;
+000000 const-string v0, "file"
+000004 invoke-static v7, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a new-instance v1, Lcom/oplus/melody/common/util/o;
+00000e const/4 v3, 0
+000010 const/4 v4, 0
+000012 const/4 v2, 0
+000014 const/4 v5, 7
+000016 const/4 v6, 0
+000018 invoke-direct/range v1 ... v6, Lcom/oplus/melody/common/util/o;-><init>(I Lcom/oplus/melody/common/util/o$a; Ljava/util/List; I Lkotlin/jvm/internal/e;)V
+00001e invoke-static v1, v7, Lcom/oplus/melody/common/util/p;->d(Lcom/oplus/melody/common/util/o; Ljava/io/File;)V
+000024 sget-object v0, Lsd/l;->a Lsd/l;
+000028 goto +6h
+00002a move-exception v0
+00002c invoke-static v0, Lkotlin/b;->a(Ljava/lang/Throwable;)Lkotlin/Result$Failure;
+000032 move-result-object v0
+000034 instance-of v2, v0, Lkotlin/Result$Failure;
+000038 const-string v3, "FirmwareUtils"
+00003c if-nez v2, +016h
+000040 move-object v2, v0
+000042 check-cast v2, Lsd/l;
+000046 new-instance v2, Ljava/lang/StringBuilder;
+00004a const-string v4, "loadFileInfo: success "
+00004e invoke-direct v2, v4, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+000054 invoke-virtual v2, v7, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+00005a invoke-virtual v2, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+000060 move-result-object v2
+000062 invoke-static v3, v2, Lcom/oplus/melody/common/util/u;->f(Ljava/lang/String; Ljava/lang/String;)V
+000068 invoke-static v0, Lkotlin/Result;->a(Ljava/lang/Object;)Ljava/lang/Throwable;
+00006e move-result-object v0
+000070 if-eqz v0, +013h
+000074 new-instance v2, Ljava/lang/StringBuilder;
+000078 const-string v4, "loadFileInfo: failure "
+00007c invoke-direct v2, v4, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+000082 invoke-virtual v2, v7, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+000088 invoke-virtual v2, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+00008e move-result-object v7
+000090 invoke-static v3, v7, v0, Lcom/oplus/melody/common/util/u;->g(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)V
+000096 return-object v1
+
+METHOD f(Ljava/nio/ByteBuffer; I)[B
+000000 invoke-virtual v1, Ljava/nio/Buffer;->remaining()I
+000006 move-result v0
+000008 if-le v2, v0, +006h
+00000c const/4 v1, 0
+00000e new-array v1, v1, [B
+000012 return-object v1
+000014 new-array v2, v2, [B
+000018 invoke-virtual v1, v2, Ljava/nio/ByteBuffer;->get([B)Ljava/nio/ByteBuffer;
+00001e return-object v2
+
+METHOD g(Ljava/nio/ByteBuffer;)I
+000000 invoke-virtual v0, Ljava/nio/ByteBuffer;->get()B
+000006 move-result v0
+000008 and-int/lit16 v0, v0, 255
+00000c return v0
+
+METHOD h(Ljava/nio/ByteBuffer; I)Ljava/lang/String;
+000000 new-instance v0, Ljava/lang/StringBuilder;
+000004 invoke-direct v0, Ljava/lang/StringBuilder;-><init>()V
+00000a invoke-static v4, v5, Lcom/oplus/melody/common/util/p;->f(Ljava/nio/ByteBuffer; I)[B
+000010 move-result-object v4
+000012 array-length v5, v4
+000014 const/4 v1, 0
+000016 if-ge v1, v5, +012h
+00001a aget-byte v2, v4, v1
+00001e and-int/lit16 v2, v2, 255
+000022 const/16 v3, 10
+000026 if-ge v2, v3, +004h
+00002a add-int/lit8 v2, v2, 48
+00002e invoke-virtual v0, v2, Ljava/lang/StringBuilder;->appendCodePoint(I)Ljava/lang/StringBuilder;
+000034 add-int/lit8 v1, v1, 1
+000038 goto -11h
+00003a invoke-virtual v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+000040 move-result-object v4
+000042 return-object v4
+
+METHOD i(Ljava/nio/ByteBuffer; I)Ljava/lang/String;
+000000 invoke-static v3, v4, Lcom/oplus/melody/common/util/p;->f(Ljava/nio/ByteBuffer; I)[B
+000006 move-result-object v3
+000008 sget-object v4, Ljava/nio/charset/StandardCharsets;->UTF_8 Ljava/nio/charset/Charset;
+00000c array-length v0, v3
+00000e if-nez v0, +005h
+000012 const-string v3, ""
+000016 return-object v3
+000018 const/4 v0, 0
+00001a move v1, v0
+00001c array-length v2, v3
+00001e if-ge v1, v2, +009h
+000022 aget-byte v2, v3, v1
+000026 if-eqz v2, +005h
+00002a add-int/lit8 v1, v1, 1
+00002e goto -9h
+000030 new-instance v2, Ljava/lang/String;
+000034 invoke-direct v2, v3, v0, v1, v4, Ljava/lang/String;-><init>([B I I Ljava/nio/charset/Charset;)V
+00003a return-object v2
+
+METHOD j(Ljava/io/FileInputStream; I)[B
+000000 new-array v0, v4, [B
+000004 invoke-virtual v3, v0, Ljava/io/InputStream;->read([B)I
+00000a move-result v3
+00000c if-ne v4, v3, +003h
+000010 return-object v0
+000012 new-instance v0, Ljava/io/EOFException;
+000016 const-string v1, "readByteArray expect "
+00001a const-string v2, " but "
+00001e invoke-static v1, v4, v3, v2, Lg0/c;->d(Ljava/lang/String; I I Ljava/lang/String;)Ljava/lang/String;
+000024 move-result-object v3
+000026 invoke-direct v0, v3, Ljava/io/EOFException;-><init>(Ljava/lang/String;)V
+00002c throw v0
+
+METHOD k(Ljava/io/FileInputStream;)Lcom/oplus/melody/common/util/o$a;
+000000 const/4 v0, 4
+000002 invoke-static v10, v0, Lcom/oplus/melody/common/util/p;->l(Ljava/io/FileInputStream; I)I
+000008 move-result v0
+00000a const/16 v1, 46
+00000e if-lt v0, v1, +03eh
+000012 invoke-static v10, v0, Lcom/oplus/melody/common/util/p;->j(Ljava/io/FileInputStream; I)[B
+000018 move-result-object v10
+00001a invoke-static v10, Ljava/nio/ByteBuffer;->wrap([B)Ljava/nio/ByteBuffer;
+000020 move-result-object v10
+000022 sget-object v0, Ljava/nio/ByteOrder;->LITTLE_ENDIAN Ljava/nio/ByteOrder;
+000026 invoke-virtual v10, v0, Ljava/nio/ByteBuffer;->order(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+00002c move-result-object v10
+00002e const-string v0, "order(...)"
+000032 invoke-static v10, v0, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+000038 new-instance v1, Lcom/oplus/melody/common/util/o$a;
+00003c invoke-static v10, Lcom/oplus/melody/common/util/p;->g(Ljava/nio/ByteBuffer;)I
+000042 move-result v2
+000044 const/16 v0, 32
+000048 invoke-static v10, v0, Lcom/oplus/melody/common/util/p;->f(Ljava/nio/ByteBuffer; I)[B
+00004e move-result-object v3
+000050 invoke-virtual v10, Ljava/nio/ByteBuffer;->getInt()I
+000056 move-result v4
+000058 invoke-static v10, Lcom/oplus/melody/common/util/p;->g(Ljava/nio/ByteBuffer;)I
+00005e move-result v5
+000060 invoke-virtual v10, Ljava/nio/ByteBuffer;->getInt()I
+000066 move-result v6
+000068 invoke-static v10, Lcom/oplus/melody/common/util/p;->g(Ljava/nio/ByteBuffer;)I
+00006e move-result v7
+000070 const/4 v0, 2
+000072 invoke-static v10, v0, Lcom/oplus/melody/common/util/p;->h(Ljava/nio/ByteBuffer; I)Ljava/lang/String;
+000078 move-result-object v8
+00007a invoke-static v10, Lcom/oplus/melody/common/util/p;->g(Ljava/nio/ByteBuffer;)I
+000080 move-result v9
+000082 invoke-direct/range v1 ... v9, Lcom/oplus/melody/common/util/o$a;-><init>(I [B I I I I Ljava/lang/String; I)V
+000088 return-object v1
+00008a new-instance v10, Ljava/io/EOFException;
+00008e const-string v1, "readHeaderInfo expect 46 but "
+000092 invoke-static v0, v1, LV9/S;->d(I Ljava/lang/String;)Ljava/lang/String;
+000098 move-result-object v0
+00009a invoke-direct v10, v0, Ljava/io/EOFException;-><init>(Ljava/lang/String;)V
+0000a0 throw v10
+
+METHOD l(Ljava/io/FileInputStream; I)I
+000000 invoke-static v5, v6, Lcom/oplus/melody/common/util/p;->j(Ljava/io/FileInputStream; I)[B
+000006 move-result-object v5
+000008 array-length v6, v5
+00000a const/4 v0, 0
+00000c move v1, v0
+00000e move v2, v1
+000010 if-ge v0, v6, +011h
+000014 aget-byte v3, v5, v0
+000018 add-int/lit8 v4, v2, 1
+00001c and-int/lit16 v3, v3, 255
+000020 mul-int/lit8 v2, v2, 8
+000024 shl-int v2, v3, v2
+000028 add-int/2addr v1, v2
+00002a add-int/lit8 v0, v0, 1
+00002e move v2, v4
+000030 goto -10h
+000032 return v1
+
+METHOD m(Ljava/io/FileInputStream;)Lcom/oplus/melody/common/util/o$b;
+000000 const/4 v0, 4
+000002 invoke-static v11, v0, Lcom/oplus/melody/common/util/p;->l(Ljava/io/FileInputStream; I)I
+000008 move-result v0
+00000a const/16 v1, 104
+00000e if-lt v0, v1, +044h
+000012 invoke-static v11, v0, Lcom/oplus/melody/common/util/p;->j(Ljava/io/FileInputStream; I)[B
+000018 move-result-object v11
+00001a invoke-static v11, Ljava/nio/ByteBuffer;->wrap([B)Ljava/nio/ByteBuffer;
+000020 move-result-object v11
+000022 sget-object v0, Ljava/nio/ByteOrder;->LITTLE_ENDIAN Ljava/nio/ByteOrder;
+000026 invoke-virtual v11, v0, Ljava/nio/ByteBuffer;->order(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+00002c move-result-object v11
+00002e const-string v0, "order(...)"
+000032 invoke-static v11, v0, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+000038 new-instance v1, Lcom/oplus/melody/common/util/o$b;
+00003c invoke-static v11, Lcom/oplus/melody/common/util/p;->g(Ljava/nio/ByteBuffer;)I
+000042 move-result v2
+000044 const/16 v0, 32
+000048 invoke-static v11, v0, Lcom/oplus/melody/common/util/p;->i(Ljava/nio/ByteBuffer; I)Ljava/lang/String;
+00004e move-result-object v3
+000050 const/4 v4, 3
+000052 invoke-static v11, v4, Lcom/oplus/melody/common/util/p;->h(Ljava/nio/ByteBuffer; I)Ljava/lang/String;
+000058 move-result-object v4
+00005a const/16 v5, 24
+00005e invoke-static v11, v5, Lcom/oplus/melody/common/util/p;->i(Ljava/nio/ByteBuffer; I)Ljava/lang/String;
+000064 move-result-object v5
+000066 invoke-virtual v11, Ljava/nio/ByteBuffer;->getInt()I
+00006c move-result v6
+00006e invoke-virtual v11, Ljava/nio/ByteBuffer;->getInt()I
+000074 move-result v7
+000076 invoke-static v11, v0, Lcom/oplus/melody/common/util/p;->f(Ljava/nio/ByteBuffer; I)[B
+00007c move-result-object v8
+00007e invoke-virtual v11, Ljava/nio/ByteBuffer;->getInt()I
+000084 move-result v9
+000086 invoke-static v11, v0, Lcom/oplus/melody/common/util/p;->f(Ljava/nio/ByteBuffer; I)[B
+00008c move-result-object v10
+00008e invoke-direct/range v1 ... v10, Lcom/oplus/melody/common/util/o$b;-><init>(I Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; I I [B I [B)V
+000094 return-object v1
+000096 new-instance v11, Ljava/io/EOFException;
+00009a const-string v1, "readSectionInfo expect 104 but "
+00009e invoke-static v0, v1, LV9/S;->d(I Ljava/lang/String;)Ljava/lang/String;
+0000a4 move-result-object v0
+0000a6 invoke-direct v11, v0, Ljava/io/EOFException;-><init>(Ljava/lang/String;)V
+0000ac throw v11

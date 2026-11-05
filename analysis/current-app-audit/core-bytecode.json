@@ -1,0 +1,2386 @@
+[
+  {
+    "dex": 3,
+    "class": "LWa/a;",
+    "method": "S",
+    "descriptor": "(Lcom/heytap/headset/HeyMelodyApplication; I I Ljava/lang/String; Ljava/lang/String;)V",
+    "instructions": [
+      {
+        "offset": "0x0",
+        "op": "const/16",
+        "args": "v0, 1008"
+      },
+      {
+        "offset": "0x4",
+        "op": "invoke-static",
+        "args": "v2, v0, LWa/a;->j(Landroid/content/Context; I)Landroid/content/Intent;"
+      },
+      {
+        "offset": "0xa",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0xc",
+        "op": "const-string",
+        "args": "v1, \"param_upgrade_type\""
+      },
+      {
+        "offset": "0x10",
+        "op": "invoke-virtual",
+        "args": "v0, v1, v3, Landroid/content/Intent;->putExtra(Ljava/lang/String; I)Landroid/content/Intent;"
+      },
+      {
+        "offset": "0x16",
+        "op": "const-string",
+        "args": "v3, \"param_address\""
+      },
+      {
+        "offset": "0x1a",
+        "op": "invoke-virtual",
+        "args": "v0, v3, v5, Landroid/content/Intent;->putExtra(Ljava/lang/String; Ljava/lang/String;)Landroid/content/Intent;"
+      },
+      {
+        "offset": "0x20",
+        "op": "const-string",
+        "args": "v3, \"param_file_path\""
+      },
+      {
+        "offset": "0x24",
+        "op": "invoke-virtual",
+        "args": "v0, v3, v6, Landroid/content/Intent;->putExtra(Ljava/lang/String; Ljava/lang/String;)Landroid/content/Intent;"
+      },
+      {
+        "offset": "0x2a",
+        "op": "const-string",
+        "args": "v3, \"param_upgrade_device_type\""
+      },
+      {
+        "offset": "0x2e",
+        "op": "invoke-virtual",
+        "args": "v0, v3, v4, Landroid/content/Intent;->putExtra(Ljava/lang/String; I)Landroid/content/Intent;"
+      },
+      {
+        "offset": "0x34",
+        "op": "invoke-static",
+        "args": "v2, v0, LWa/a;->N(Landroid/content/Context; Landroid/content/Intent;)V"
+      },
+      {
+        "offset": "0x3a",
+        "op": "return-void",
+        "args": ""
+      }
+    ]
+  },
+  {
+    "dex": 3,
+    "class": "Lcom/oplus/melody/common/util/q;",
+    "method": "b",
+    "descriptor": "(Ljava/lang/String; Ljava/lang/String;)I",
+    "instructions": [
+      {
+        "offset": "0x0",
+        "op": "const-string",
+        "args": "v0, \"\""
+      },
+      {
+        "offset": "0x4",
+        "op": "if-nez",
+        "args": "v4, +003h"
+      },
+      {
+        "offset": "0x8",
+        "op": "move-object",
+        "args": "v4, v0"
+      },
+      {
+        "offset": "0xa",
+        "op": "if-nez",
+        "args": "v5, +003h"
+      },
+      {
+        "offset": "0xe",
+        "op": "move-object",
+        "args": "v5, v0"
+      },
+      {
+        "offset": "0x10",
+        "op": "invoke-virtual",
+        "args": "v4, Ljava/lang/String;->length()I"
+      },
+      {
+        "offset": "0x16",
+        "op": "move-result",
+        "args": "v0"
+      },
+      {
+        "offset": "0x18",
+        "op": "int-to-double",
+        "args": "v0, v0"
+      },
+      {
+        "offset": "0x1a",
+        "op": "invoke-virtual",
+        "args": "v5, Ljava/lang/String;->length()I"
+      },
+      {
+        "offset": "0x20",
+        "op": "move-result",
+        "args": "v2"
+      },
+      {
+        "offset": "0x22",
+        "op": "int-to-double",
+        "args": "v2, v2"
+      },
+      {
+        "offset": "0x24",
+        "op": "invoke-static",
+        "args": "v0, v1, v2, v3, Ljava/lang/Math;->max(D D)D"
+      },
+      {
+        "offset": "0x2a",
+        "op": "move-result-wide",
+        "args": "v0"
+      },
+      {
+        "offset": "0x2c",
+        "op": "double-to-int",
+        "args": "v0, v0"
+      },
+      {
+        "offset": "0x2e",
+        "op": "invoke-static",
+        "args": "v0, v4, Lcom/oplus/melody/common/util/q;->c(I Ljava/lang/String;)Ljava/lang/String;"
+      },
+      {
+        "offset": "0x34",
+        "op": "move-result-object",
+        "args": "v4"
+      },
+      {
+        "offset": "0x36",
+        "op": "invoke-static",
+        "args": "v0, v5, Lcom/oplus/melody/common/util/q;->c(I Ljava/lang/String;)Ljava/lang/String;"
+      },
+      {
+        "offset": "0x3c",
+        "op": "move-result-object",
+        "args": "v5"
+      },
+      {
+        "offset": "0x3e",
+        "op": "invoke-virtual",
+        "args": "v4, v5, Ljava/lang/String;->compareTo(Ljava/lang/String;)I"
+      },
+      {
+        "offset": "0x44",
+        "op": "move-result",
+        "args": "v4"
+      },
+      {
+        "offset": "0x46",
+        "op": "return",
+        "args": "v4"
+      }
+    ]
+  },
+  {
+    "dex": 3,
+    "class": "Lcom/oplus/melody/common/util/q;",
+    "method": "c",
+    "descriptor": "(I Ljava/lang/String;)Ljava/lang/String;",
+    "instructions": [
+      {
+        "offset": "0x0",
+        "op": "invoke-virtual",
+        "args": "v4, Ljava/lang/String;->length()I"
+      },
+      {
+        "offset": "0x6",
+        "op": "move-result",
+        "args": "v0"
+      },
+      {
+        "offset": "0x8",
+        "op": "sub-int",
+        "args": "v0, v3, v0"
+      },
+      {
+        "offset": "0xc",
+        "op": "if-lez",
+        "args": "v0, +01fh"
+      },
+      {
+        "offset": "0x10",
+        "op": "new-instance",
+        "args": "v1, Ljava/lang/StringBuilder;"
+      },
+      {
+        "offset": "0x14",
+        "op": "invoke-direct",
+        "args": "v1, v3, Ljava/lang/StringBuilder;-><init>(I)V"
+      },
+      {
+        "offset": "0x1a",
+        "op": "const/4",
+        "args": "v3, 0"
+      },
+      {
+        "offset": "0x1c",
+        "op": "if-ge",
+        "args": "v3, v0, +00ah"
+      },
+      {
+        "offset": "0x20",
+        "op": "const/16",
+        "args": "v2, 48"
+      },
+      {
+        "offset": "0x24",
+        "op": "invoke-virtual",
+        "args": "v1, v2, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;"
+      },
+      {
+        "offset": "0x2a",
+        "op": "add-int/lit8",
+        "args": "v3, v3, 1"
+      },
+      {
+        "offset": "0x2e",
+        "op": "goto",
+        "args": "-9h"
+      },
+      {
+        "offset": "0x30",
+        "op": "invoke-virtual",
+        "args": "v1, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+      },
+      {
+        "offset": "0x36",
+        "op": "invoke-virtual",
+        "args": "v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;"
+      },
+      {
+        "offset": "0x3c",
+        "op": "move-result-object",
+        "args": "v3"
+      },
+      {
+        "offset": "0x3e",
+        "op": "const-string",
+        "args": "v4, \"toString(...)\""
+      },
+      {
+        "offset": "0x42",
+        "op": "invoke-static",
+        "args": "v3, v4, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0x48",
+        "op": "return-object",
+        "args": "v3"
+      },
+      {
+        "offset": "0x4a",
+        "op": "return-object",
+        "args": "v4"
+      }
+    ]
+  },
+  {
+    "dex": 3,
+    "class": "Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;",
+    "method": "F",
+    "descriptor": "()Z",
+    "instructions": [
+      {
+        "offset": "0x0",
+        "op": "iget-object",
+        "args": "v0, v2, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->W Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment$UpgradePhase;"
+      },
+      {
+        "offset": "0x4",
+        "op": "sget-object",
+        "args": "v1, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment$UpgradePhase;->b Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment$UpgradePhase;"
+      },
+      {
+        "offset": "0x8",
+        "op": "if-eq",
+        "args": "v0, v1, +009h"
+      },
+      {
+        "offset": "0xc",
+        "op": "sget-object",
+        "args": "v1, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment$UpgradePhase;->c Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment$UpgradePhase;"
+      },
+      {
+        "offset": "0x10",
+        "op": "if-ne",
+        "args": "v0, v1, +003h"
+      },
+      {
+        "offset": "0x14",
+        "op": "goto",
+        "args": "+3h"
+      },
+      {
+        "offset": "0x16",
+        "op": "const/4",
+        "args": "v0, 0"
+      },
+      {
+        "offset": "0x18",
+        "op": "return",
+        "args": "v0"
+      },
+      {
+        "offset": "0x1a",
+        "op": "const/4",
+        "args": "v0, 1"
+      },
+      {
+        "offset": "0x1c",
+        "op": "return",
+        "args": "v0"
+      }
+    ]
+  },
+  {
+    "dex": 3,
+    "class": "Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;",
+    "method": "L",
+    "descriptor": "(Lcom/oplus/melody/model/repository/firmware/FirmwareDTO; Z)V",
+    "instructions": [
+      {
+        "offset": "0x0",
+        "op": "const-string",
+        "args": "v0, \"FirmwareUpgradeFragment\""
+      },
+      {
+        "offset": "0x4",
+        "op": "if-eqz",
+        "args": "v13, +165h"
+      },
+      {
+        "offset": "0x8",
+        "op": "invoke-virtual",
+        "args": "v12, Landroidx/fragment/app/Fragment;->isAdded()Z"
+      },
+      {
+        "offset": "0xe",
+        "op": "move-result",
+        "args": "v1"
+      },
+      {
+        "offset": "0x10",
+        "op": "if-nez",
+        "args": "v1, +004h"
+      },
+      {
+        "offset": "0x14",
+        "op": "goto/16",
+        "args": "+15dh"
+      },
+      {
+        "offset": "0x18",
+        "op": "new-instance",
+        "args": "v1, Ldd/h;"
+      },
+      {
+        "offset": "0x1c",
+        "op": "const/16",
+        "args": "v2, 19"
+      },
+      {
+        "offset": "0x20",
+        "op": "invoke-direct",
+        "args": "v1, v13, v2, Ldd/h;-><init>(Ljava/lang/Object; I)V"
+      },
+      {
+        "offset": "0x26",
+        "op": "invoke-static",
+        "args": "v0, v1, Lcom/oplus/melody/common/util/y;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V"
+      },
+      {
+        "offset": "0x2c",
+        "op": "invoke-virtual",
+        "args": "v12, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->F()Z"
+      },
+      {
+        "offset": "0x32",
+        "op": "move-result",
+        "args": "v1"
+      },
+      {
+        "offset": "0x34",
+        "op": "if-eqz",
+        "args": "v1, +00fh"
+      },
+      {
+        "offset": "0x38",
+        "op": "iput-object",
+        "args": "v13, v12, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->N Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;"
+      },
+      {
+        "offset": "0x3c",
+        "op": "new-instance",
+        "args": "v14, Ldd/j;"
+      },
+      {
+        "offset": "0x40",
+        "op": "const/16",
+        "args": "v1, 16"
+      },
+      {
+        "offset": "0x44",
+        "op": "invoke-direct",
+        "args": "v14, v13, v1, Ldd/j;-><init>(Ljava/lang/Object; I)V"
+      },
+      {
+        "offset": "0x4a",
+        "op": "invoke-static",
+        "args": "v0, v14, Lcom/oplus/melody/common/util/y;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V"
+      },
+      {
+        "offset": "0x50",
+        "op": "return-void",
+        "args": ""
+      },
+      {
+        "offset": "0x52",
+        "op": "iput-object",
+        "args": "v13, v12, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->N Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;"
+      },
+      {
+        "offset": "0x56",
+        "op": "iget",
+        "args": "v1, v12, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->Q I"
+      },
+      {
+        "offset": "0x5a",
+        "op": "const/4",
+        "args": "v2, 3"
+      },
+      {
+        "offset": "0x5c",
+        "op": "if-eq",
+        "args": "v1, v2, +124h"
+      },
+      {
+        "offset": "0x60",
+        "op": "const/4",
+        "args": "v3, 2"
+      },
+      {
+        "offset": "0x62",
+        "op": "if-ne",
+        "args": "v1, v3, +004h"
+      },
+      {
+        "offset": "0x66",
+        "op": "goto/16",
+        "args": "+11fh"
+      },
+      {
+        "offset": "0x6a",
+        "op": "const/4",
+        "args": "v3, 4"
+      },
+      {
+        "offset": "0x6c",
+        "op": "if-ne",
+        "args": "v1, v3, +00ah"
+      },
+      {
+        "offset": "0x70",
+        "op": "iput-object",
+        "args": "v13, v12, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->M Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;"
+      },
+      {
+        "offset": "0x74",
+        "op": "const-string",
+        "args": "v13, \"onFirmwareVersionFound, IGNORE UI mState=\""
+      },
+      {
+        "offset": "0x78",
+        "op": "invoke-static",
+        "args": "v1, v13, v0, Leb/S;->b(I Ljava/lang/String; Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0x7e",
+        "op": "return-void",
+        "args": ""
+      },
+      {
+        "offset": "0x80",
+        "op": "iget-object",
+        "args": "v1, v12, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->L LFb/a;"
+      },
+      {
+        "offset": "0x84",
+        "op": "if-nez",
+        "args": "v1, +004h"
+      },
+      {
+        "offset": "0x88",
+        "op": "goto/16",
+        "args": "+0f5h"
+      },
+      {
+        "offset": "0x8c",
+        "op": "invoke-virtual",
+        "args": "v1, LFb/a;->isConnected()Z"
+      },
+      {
+        "offset": "0x92",
+        "op": "move-result",
+        "args": "v3"
+      },
+      {
+        "offset": "0x94",
+        "op": "if-nez",
+        "args": "v3, +008h"
+      },
+      {
+        "offset": "0x98",
+        "op": "const-string",
+        "args": "v13, \"onFirmwareVersionFound, IGNORE disconnected\""
+      },
+      {
+        "offset": "0x9c",
+        "op": "invoke-static",
+        "args": "v0, v13, Lcom/oplus/melody/common/util/y;->y(Ljava/lang/String; Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0xa2",
+        "op": "return-void",
+        "args": ""
+      },
+      {
+        "offset": "0xa4",
+        "op": "invoke-virtual",
+        "args": "v1, LFb/a;->isVersionReceived()Z"
+      },
+      {
+        "offset": "0xaa",
+        "op": "move-result",
+        "args": "v3"
+      },
+      {
+        "offset": "0xac",
+        "op": "if-nez",
+        "args": "v3, +008h"
+      },
+      {
+        "offset": "0xb0",
+        "op": "const-string",
+        "args": "v13, \"onFirmwareVersionFound, IGNORE noVersionReceived\""
+      },
+      {
+        "offset": "0xb4",
+        "op": "invoke-static",
+        "args": "v0, v13, Lcom/oplus/melody/common/util/y;->y(Ljava/lang/String; Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0xba",
+        "op": "return-void",
+        "args": ""
+      },
+      {
+        "offset": "0xbc",
+        "op": "iget",
+        "args": "v3, v12, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->Q I"
+      },
+      {
+        "offset": "0xc0",
+        "op": "const/4",
+        "args": "v4, 5"
+      },
+      {
+        "offset": "0xc2",
+        "op": "if-ne",
+        "args": "v3, v4, +00fh"
+      },
+      {
+        "offset": "0xc6",
+        "op": "iget-object",
+        "args": "v3, v12, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->R Ljava/lang/String;"
+      },
+      {
+        "offset": "0xca",
+        "op": "invoke-static",
+        "args": "v3, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z"
+      },
+      {
+        "offset": "0xd0",
+        "op": "move-result",
+        "args": "v3"
+      },
+      {
+        "offset": "0xd2",
+        "op": "if-eqz",
+        "args": "v3, +003h"
+      },
+      {
+        "offset": "0xd6",
+        "op": "goto",
+        "args": "+5h"
+      },
+      {
+        "offset": "0xd8",
+        "op": "iget-object",
+        "args": "v3, v12, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->R Ljava/lang/String;"
+      },
+      {
+        "offset": "0xdc",
+        "op": "move-object",
+        "args": "v6, v3"
+      },
+      {
+        "offset": "0xde",
+        "op": "goto",
+        "args": "+6h"
+      },
+      {
+        "offset": "0xe0",
+        "op": "invoke-static",
+        "args": "v1, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->D(LFb/a;)Ljava/lang/String;"
+      },
+      {
+        "offset": "0xe6",
+        "op": "move-result-object",
+        "args": "v3"
+      },
+      {
+        "offset": "0xe8",
+        "op": "goto",
+        "args": "-6h"
+      },
+      {
+        "offset": "0xea",
+        "op": "invoke-virtual",
+        "args": "v1, LFb/a;->getMacAddress()Ljava/lang/String;"
+      },
+      {
+        "offset": "0xf0",
+        "op": "move-result-object",
+        "args": "v3"
+      },
+      {
+        "offset": "0xf2",
+        "op": "invoke-virtual",
+        "args": "v1, LFb/a;->getDeviceVersionList()Ljava/util/List;"
+      },
+      {
+        "offset": "0xf8",
+        "op": "move-result-object",
+        "args": "v5"
+      },
+      {
+        "offset": "0xfa",
+        "op": "invoke-static",
+        "args": "v3, v5, Lcom/oplus/melody/model/repository/earphone/Q;->i(Ljava/lang/String; Ljava/util/List;)Ljava/lang/String;"
+      },
+      {
+        "offset": "0x100",
+        "op": "move-result-object",
+        "args": "v8"
+      },
+      {
+        "offset": "0x102",
+        "op": "invoke-virtual",
+        "args": "v13, Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;->getSoftwareVersion()Ljava/lang/String;"
+      },
+      {
+        "offset": "0x108",
+        "op": "move-result-object",
+        "args": "v3"
+      },
+      {
+        "offset": "0x10a",
+        "op": "if-nez",
+        "args": "v3, +004h"
+      },
+      {
+        "offset": "0x10e",
+        "op": "const-string",
+        "args": "v3, \"\""
+      },
+      {
+        "offset": "0x112",
+        "op": "invoke-static",
+        "args": "v2, v3, Lbf/n;->j0(I Ljava/lang/String;)Ljava/lang/String;"
+      },
+      {
+        "offset": "0x118",
+        "op": "move-result-object",
+        "args": "v7"
+      },
+      {
+        "offset": "0x11a",
+        "op": "new-instance",
+        "args": "v5, LIc/e0;"
+      },
+      {
+        "offset": "0x11e",
+        "op": "const/4",
+        "args": "v10, 1"
+      },
+      {
+        "offset": "0x120",
+        "op": "move",
+        "args": "v9, v14"
+      },
+      {
+        "offset": "0x122",
+        "op": "invoke-direct/range",
+        "args": "v5 ... v10, LIc/e0;-><init>(Ljava/lang/Object; Ljava/lang/Object; Ljava/lang/Object; Z I)V"
+      },
+      {
+        "offset": "0x128",
+        "op": "invoke-static",
+        "args": "v0, v5, Lcom/oplus/melody/common/util/y;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V"
+      },
+      {
+        "offset": "0x12e",
+        "op": "invoke-static",
+        "args": "v6, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z"
+      },
+      {
+        "offset": "0x134",
+        "op": "move-result",
+        "args": "v2"
+      },
+      {
+        "offset": "0x136",
+        "op": "const/4",
+        "args": "v3, 0"
+      },
+      {
+        "offset": "0x138",
+        "op": "const/4",
+        "args": "v5, 0"
+      },
+      {
+        "offset": "0x13a",
+        "op": "if-nez",
+        "args": "v2, +09dh"
+      },
+      {
+        "offset": "0x13e",
+        "op": "invoke-static",
+        "args": "v7, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z"
+      },
+      {
+        "offset": "0x144",
+        "op": "move-result",
+        "args": "v2"
+      },
+      {
+        "offset": "0x146",
+        "op": "if-nez",
+        "args": "v2, +097h"
+      },
+      {
+        "offset": "0x14a",
+        "op": "invoke-static",
+        "args": "v8, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z"
+      },
+      {
+        "offset": "0x150",
+        "op": "move-result",
+        "args": "v2"
+      },
+      {
+        "offset": "0x152",
+        "op": "if-eqz",
+        "args": "v2, +004h"
+      },
+      {
+        "offset": "0x156",
+        "op": "goto/16",
+        "args": "+08fh"
+      },
+      {
+        "offset": "0x15a",
+        "op": "invoke-static",
+        "args": "v7, v8, Lcom/oplus/melody/common/util/q;->b(Ljava/lang/String; Ljava/lang/String;)I"
+      },
+      {
+        "offset": "0x160",
+        "op": "move-result",
+        "args": "v2"
+      },
+      {
+        "offset": "0x162",
+        "op": "iget",
+        "args": "v8, v12, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->Q I"
+      },
+      {
+        "offset": "0x166",
+        "op": "if-ne",
+        "args": "v8, v4, +00ah"
+      },
+      {
+        "offset": "0x16a",
+        "op": "iget-object",
+        "args": "v4, v12, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->R Ljava/lang/String;"
+      },
+      {
+        "offset": "0x16e",
+        "op": "invoke-static",
+        "args": "v4, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z"
+      },
+      {
+        "offset": "0x174",
+        "op": "move-result",
+        "args": "v4"
+      },
+      {
+        "offset": "0x176",
+        "op": "if-eqz",
+        "args": "v4, +004h"
+      },
+      {
+        "offset": "0x17a",
+        "op": "if-nez",
+        "args": "v2, +01ah"
+      },
+      {
+        "offset": "0x17e",
+        "op": "const-string",
+        "args": "v1, \"onFirmwareNewVersionFound version is equals current version.\""
+      },
+      {
+        "offset": "0x182",
+        "op": "invoke-static",
+        "args": "v0, v1, Lcom/oplus/melody/common/util/y;->b(Ljava/lang/String; Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0x188",
+        "op": "iput-object",
+        "args": "v3, v12, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->R Ljava/lang/String;"
+      },
+      {
+        "offset": "0x18c",
+        "op": "invoke-virtual",
+        "args": "v12, v5, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->Q(I)V"
+      },
+      {
+        "offset": "0x192",
+        "op": "iget-wide",
+        "args": "v7, v12, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->S J"
+      },
+      {
+        "offset": "0x196",
+        "op": "new-instance",
+        "args": "v11, LJa/l;"
+      },
+      {
+        "offset": "0x19a",
+        "op": "invoke-direct",
+        "args": "v11, v12, v13, v14, LJa/l;-><init>(Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment; Lcom/oplus/melody/model/repository/firmware/FirmwareDTO; Z)V"
+      },
+      {
+        "offset": "0x1a0",
+        "op": "const-wide/16",
+        "args": "v9, 1500"
+      },
+      {
+        "offset": "0x1a4",
+        "op": "move-object",
+        "args": "v6, v12"
+      },
+      {
+        "offset": "0x1a6",
+        "op": "invoke-virtual/range",
+        "args": "v6 ... v11, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->E(J J LTe/a;)V"
+      },
+      {
+        "offset": "0x1ac",
+        "op": "return-void",
+        "args": ""
+      },
+      {
+        "offset": "0x1ae",
+        "op": "if-gez",
+        "args": "v2, +01ah"
+      },
+      {
+        "offset": "0x1b2",
+        "op": "const-string",
+        "args": "v13, \"onFirmwareNewVersionFound new version is less than current version.\""
+      },
+      {
+        "offset": "0x1b6",
+        "op": "invoke-static",
+        "args": "v0, v13, Lcom/oplus/melody/common/util/y;->b(Ljava/lang/String; Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0x1bc",
+        "op": "iput-object",
+        "args": "v3, v12, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->R Ljava/lang/String;"
+      },
+      {
+        "offset": "0x1c0",
+        "op": "invoke-virtual",
+        "args": "v12, v5, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->Q(I)V"
+      },
+      {
+        "offset": "0x1c6",
+        "op": "iget-wide",
+        "args": "v1, v12, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->S J"
+      },
+      {
+        "offset": "0x1ca",
+        "op": "new-instance",
+        "args": "v5, Llb/m;"
+      },
+      {
+        "offset": "0x1ce",
+        "op": "invoke-direct",
+        "args": "v5, v12, v14, Llb/m;-><init>(Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment; Z)V"
+      },
+      {
+        "offset": "0x1d4",
+        "op": "const-wide/16",
+        "args": "v3, 1500"
+      },
+      {
+        "offset": "0x1d8",
+        "op": "move-object",
+        "args": "v0, v12"
+      },
+      {
+        "offset": "0x1da",
+        "op": "invoke-virtual/range",
+        "args": "v0 ... v5, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->E(J J LTe/a;)V"
+      },
+      {
+        "offset": "0x1e0",
+        "op": "return-void",
+        "args": ""
+      },
+      {
+        "offset": "0x1e2",
+        "op": "invoke-virtual",
+        "args": "v1, LFb/a;->getEarphoneType()Ljava/lang/String;"
+      },
+      {
+        "offset": "0x1e8",
+        "op": "move-result-object",
+        "args": "v14"
+      },
+      {
+        "offset": "0x1ea",
+        "op": "const-string",
+        "args": "v0, \"getEarphoneType(...)\""
+      },
+      {
+        "offset": "0x1ee",
+        "op": "invoke-static",
+        "args": "v14, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0x1f4",
+        "op": "invoke-static",
+        "args": "v7, v6, v14, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->w(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;"
+      },
+      {
+        "offset": "0x1fa",
+        "op": "move-result-object",
+        "args": "v14"
+      },
+      {
+        "offset": "0x1fc",
+        "op": "invoke-virtual",
+        "args": "v12, v14, v13, v6, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->C(Ljava/lang/String; Lcom/oplus/melody/model/repository/firmware/FirmwareDTO; Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0x202",
+        "op": "iget-boolean",
+        "args": "v13, v12, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->V Z"
+      },
+      {
+        "offset": "0x206",
+        "op": "if-eqz",
+        "args": "v13, +036h"
+      },
+      {
+        "offset": "0x20a",
+        "op": "invoke-virtual",
+        "args": "v12, Landroidx/fragment/app/Fragment;->getArguments()Landroid/os/Bundle;"
+      },
+      {
+        "offset": "0x210",
+        "op": "move-result-object",
+        "args": "v13"
+      },
+      {
+        "offset": "0x212",
+        "op": "if-eqz",
+        "args": "v13, +030h"
+      },
+      {
+        "offset": "0x216",
+        "op": "const-string",
+        "args": "v14, \"auto_firmware_update\""
+      },
+      {
+        "offset": "0x21a",
+        "op": "invoke-virtual",
+        "args": "v13, v14, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;"
+      },
+      {
+        "offset": "0x220",
+        "op": "move-result-object",
+        "args": "v13"
+      },
+      {
+        "offset": "0x222",
+        "op": "if-eqz",
+        "args": "v13, +028h"
+      },
+      {
+        "offset": "0x226",
+        "op": "invoke-static",
+        "args": "v13, Ljava/lang/Boolean;->parseBoolean(Ljava/lang/String;)Z"
+      },
+      {
+        "offset": "0x22c",
+        "op": "move-result",
+        "args": "v13"
+      },
+      {
+        "offset": "0x22e",
+        "op": "const/4",
+        "args": "v0, 1"
+      },
+      {
+        "offset": "0x230",
+        "op": "if-ne",
+        "args": "v13, v0, +021h"
+      },
+      {
+        "offset": "0x234",
+        "op": "invoke-virtual",
+        "args": "v12, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/f;"
+      },
+      {
+        "offset": "0x23a",
+        "op": "move-result-object",
+        "args": "v13"
+      },
+      {
+        "offset": "0x23c",
+        "op": "if-eqz",
+        "args": "v13, +00bh"
+      },
+      {
+        "offset": "0x240",
+        "op": "invoke-virtual",
+        "args": "v13, Landroid/app/Activity;->getIntent()Landroid/content/Intent;"
+      },
+      {
+        "offset": "0x246",
+        "op": "move-result-object",
+        "args": "v13"
+      },
+      {
+        "offset": "0x248",
+        "op": "if-eqz",
+        "args": "v13, +005h"
+      },
+      {
+        "offset": "0x24c",
+        "op": "invoke-virtual",
+        "args": "v13, v14, Landroid/content/Intent;->removeExtra(Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0x252",
+        "op": "iput-boolean",
+        "args": "v5, v12, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->V Z"
+      },
+      {
+        "offset": "0x256",
+        "op": "iget-object",
+        "args": "v13, v12, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->A Landroid/widget/Button;"
+      },
+      {
+        "offset": "0x25a",
+        "op": "if-eqz",
+        "args": "v13, +006h"
+      },
+      {
+        "offset": "0x25e",
+        "op": "invoke-virtual",
+        "args": "v12, v13, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->onClick(Landroid/view/View;)V"
+      },
+      {
+        "offset": "0x264",
+        "op": "return-void",
+        "args": ""
+      },
+      {
+        "offset": "0x266",
+        "op": "const-string",
+        "args": "v13, \"mButtonAction\""
+      },
+      {
+        "offset": "0x26a",
+        "op": "invoke-static",
+        "args": "v13, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0x270",
+        "op": "throw",
+        "args": "v3"
+      },
+      {
+        "offset": "0x272",
+        "op": "return-void",
+        "args": ""
+      },
+      {
+        "offset": "0x274",
+        "op": "const-string",
+        "args": "v13, \"onFirmwareNewVersionFound versionStr is null , showCheckNoNewVersion.\""
+      },
+      {
+        "offset": "0x278",
+        "op": "invoke-static",
+        "args": "v0, v13, Lcom/oplus/melody/common/util/y;->b(Ljava/lang/String; Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0x27e",
+        "op": "iput-object",
+        "args": "v3, v12, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->R Ljava/lang/String;"
+      },
+      {
+        "offset": "0x282",
+        "op": "invoke-virtual",
+        "args": "v12, v5, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->Q(I)V"
+      },
+      {
+        "offset": "0x288",
+        "op": "iget-wide",
+        "args": "v1, v12, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->S J"
+      },
+      {
+        "offset": "0x28c",
+        "op": "new-instance",
+        "args": "v5, Llb/l;"
+      },
+      {
+        "offset": "0x290",
+        "op": "invoke-direct",
+        "args": "v5, v12, v14, Llb/l;-><init>(Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment; Z)V"
+      },
+      {
+        "offset": "0x296",
+        "op": "const-wide/16",
+        "args": "v3, 1500"
+      },
+      {
+        "offset": "0x29a",
+        "op": "move-object",
+        "args": "v0, v12"
+      },
+      {
+        "offset": "0x29c",
+        "op": "invoke-virtual/range",
+        "args": "v0 ... v5, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->E(J J LTe/a;)V"
+      },
+      {
+        "offset": "0x2a2",
+        "op": "return-void",
+        "args": ""
+      },
+      {
+        "offset": "0x2a4",
+        "op": "new-instance",
+        "args": "v14, Ljava/lang/StringBuilder;"
+      },
+      {
+        "offset": "0x2a8",
+        "op": "const-string",
+        "args": "v2, \"onFirmwareVersionFound, restore upgrading info mState=\""
+      },
+      {
+        "offset": "0x2ac",
+        "op": "invoke-direct",
+        "args": "v14, v2, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0x2b2",
+        "op": "invoke-virtual",
+        "args": "v14, v1, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;"
+      },
+      {
+        "offset": "0x2b8",
+        "op": "invoke-virtual",
+        "args": "v14, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;"
+      },
+      {
+        "offset": "0x2be",
+        "op": "move-result-object",
+        "args": "v14"
+      },
+      {
+        "offset": "0x2c0",
+        "op": "invoke-static",
+        "args": "v0, v14, Lcom/oplus/melody/common/util/y;->y(Ljava/lang/String; Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0x2c6",
+        "op": "invoke-virtual/range",
+        "args": "v12 ... v13, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->P(Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;)V"
+      },
+      {
+        "offset": "0x2cc",
+        "op": "return-void",
+        "args": ""
+      },
+      {
+        "offset": "0x2ce",
+        "op": "new-instance",
+        "args": "v14, Ljava/lang/StringBuilder;"
+      },
+      {
+        "offset": "0x2d2",
+        "op": "const-string",
+        "args": "v1, \"onFirmwareVersionFound: ignore \""
+      },
+      {
+        "offset": "0x2d6",
+        "op": "invoke-direct",
+        "args": "v14, v1, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0x2dc",
+        "op": "invoke-virtual",
+        "args": "v14, v13, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;"
+      },
+      {
+        "offset": "0x2e2",
+        "op": "invoke-virtual",
+        "args": "v14, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;"
+      },
+      {
+        "offset": "0x2e8",
+        "op": "move-result-object",
+        "args": "v13"
+      },
+      {
+        "offset": "0x2ea",
+        "op": "invoke-static",
+        "args": "v0, v13, Lcom/oplus/melody/common/util/y;->y(Ljava/lang/String; Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0x2f0",
+        "op": "return-void",
+        "args": ""
+      }
+    ]
+  },
+  {
+    "dex": 3,
+    "class": "Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;",
+    "method": "P",
+    "descriptor": "(Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;)V",
+    "instructions": [
+      {
+        "offset": "0x0",
+        "op": "if-eqz",
+        "args": "v7, +09fh"
+      },
+      {
+        "offset": "0x4",
+        "op": "invoke-virtual",
+        "args": "v6, Landroidx/fragment/app/Fragment;->isAdded()Z"
+      },
+      {
+        "offset": "0xa",
+        "op": "move-result",
+        "args": "v0"
+      },
+      {
+        "offset": "0xc",
+        "op": "if-nez",
+        "args": "v0, +004h"
+      },
+      {
+        "offset": "0x10",
+        "op": "goto/16",
+        "args": "+097h"
+      },
+      {
+        "offset": "0x14",
+        "op": "iget",
+        "args": "v0, v6, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->Q I"
+      },
+      {
+        "offset": "0x18",
+        "op": "const/4",
+        "args": "v1, 2"
+      },
+      {
+        "offset": "0x1a",
+        "op": "const/4",
+        "args": "v2, 3"
+      },
+      {
+        "offset": "0x1c",
+        "op": "if-eq",
+        "args": "v0, v1, +006h"
+      },
+      {
+        "offset": "0x20",
+        "op": "if-eq",
+        "args": "v0, v2, +004h"
+      },
+      {
+        "offset": "0x24",
+        "op": "goto/16",
+        "args": "+08dh"
+      },
+      {
+        "offset": "0x28",
+        "op": "iput-object",
+        "args": "v7, v6, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->N Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;"
+      },
+      {
+        "offset": "0x2c",
+        "op": "iput-object",
+        "args": "v7, v6, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->M Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;"
+      },
+      {
+        "offset": "0x30",
+        "op": "iget-object",
+        "args": "v0, v6, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->T Ljava/lang/Boolean;"
+      },
+      {
+        "offset": "0x34",
+        "op": "sget-object",
+        "args": "v1, Ljava/lang/Boolean;->TRUE Ljava/lang/Boolean;"
+      },
+      {
+        "offset": "0x38",
+        "op": "invoke-static",
+        "args": "v0, v1, Lkotlin/jvm/internal/i;->b(Ljava/lang/Object; Ljava/lang/Object;)Z"
+      },
+      {
+        "offset": "0x3e",
+        "op": "move-result",
+        "args": "v0"
+      },
+      {
+        "offset": "0x40",
+        "op": "if-eqz",
+        "args": "v0, +004h"
+      },
+      {
+        "offset": "0x44",
+        "op": "goto/16",
+        "args": "+07dh"
+      },
+      {
+        "offset": "0x48",
+        "op": "iget-object",
+        "args": "v0, v6, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->L LFb/a;"
+      },
+      {
+        "offset": "0x4c",
+        "op": "const-string",
+        "args": "v1, \"FirmwareUpgradeFragment\""
+      },
+      {
+        "offset": "0x50",
+        "op": "if-eqz",
+        "args": "v0, +06dh"
+      },
+      {
+        "offset": "0x54",
+        "op": "invoke-virtual",
+        "args": "v0, LFb/a;->isVersionReceived()Z"
+      },
+      {
+        "offset": "0x5a",
+        "op": "move-result",
+        "args": "v3"
+      },
+      {
+        "offset": "0x5c",
+        "op": "if-nez",
+        "args": "v3, +003h"
+      },
+      {
+        "offset": "0x60",
+        "op": "goto",
+        "args": "+65h"
+      },
+      {
+        "offset": "0x62",
+        "op": "invoke-static",
+        "args": "v0, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->D(LFb/a;)Ljava/lang/String;"
+      },
+      {
+        "offset": "0x68",
+        "op": "move-result-object",
+        "args": "v3"
+      },
+      {
+        "offset": "0x6a",
+        "op": "invoke-virtual",
+        "args": "v0, LFb/a;->getMacAddress()Ljava/lang/String;"
+      },
+      {
+        "offset": "0x70",
+        "op": "move-result-object",
+        "args": "v4"
+      },
+      {
+        "offset": "0x72",
+        "op": "invoke-virtual",
+        "args": "v0, LFb/a;->getDeviceVersionList()Ljava/util/List;"
+      },
+      {
+        "offset": "0x78",
+        "op": "move-result-object",
+        "args": "v5"
+      },
+      {
+        "offset": "0x7a",
+        "op": "invoke-static",
+        "args": "v4, v5, Lcom/oplus/melody/model/repository/earphone/Q;->i(Ljava/lang/String; Ljava/util/List;)Ljava/lang/String;"
+      },
+      {
+        "offset": "0x80",
+        "op": "move-result-object",
+        "args": "v4"
+      },
+      {
+        "offset": "0x82",
+        "op": "invoke-virtual",
+        "args": "v7, Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;->getSoftwareVersion()Ljava/lang/String;"
+      },
+      {
+        "offset": "0x88",
+        "op": "move-result-object",
+        "args": "v5"
+      },
+      {
+        "offset": "0x8a",
+        "op": "if-nez",
+        "args": "v5, +004h"
+      },
+      {
+        "offset": "0x8e",
+        "op": "const-string",
+        "args": "v5, \"\""
+      },
+      {
+        "offset": "0x92",
+        "op": "invoke-static",
+        "args": "v2, v5, Lbf/n;->j0(I Ljava/lang/String;)Ljava/lang/String;"
+      },
+      {
+        "offset": "0x98",
+        "op": "move-result-object",
+        "args": "v2"
+      },
+      {
+        "offset": "0x9a",
+        "op": "invoke-static",
+        "args": "v3, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z"
+      },
+      {
+        "offset": "0xa0",
+        "op": "move-result",
+        "args": "v5"
+      },
+      {
+        "offset": "0xa2",
+        "op": "if-nez",
+        "args": "v5, +03ah"
+      },
+      {
+        "offset": "0xa6",
+        "op": "invoke-static",
+        "args": "v2, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z"
+      },
+      {
+        "offset": "0xac",
+        "op": "move-result",
+        "args": "v5"
+      },
+      {
+        "offset": "0xae",
+        "op": "if-nez",
+        "args": "v5, +034h"
+      },
+      {
+        "offset": "0xb2",
+        "op": "invoke-static",
+        "args": "v4, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z"
+      },
+      {
+        "offset": "0xb8",
+        "op": "move-result",
+        "args": "v5"
+      },
+      {
+        "offset": "0xba",
+        "op": "if-eqz",
+        "args": "v5, +003h"
+      },
+      {
+        "offset": "0xbe",
+        "op": "goto",
+        "args": "+2ch"
+      },
+      {
+        "offset": "0xc0",
+        "op": "invoke-static",
+        "args": "v2, v4, Lcom/oplus/melody/common/util/q;->b(Ljava/lang/String; Ljava/lang/String;)I"
+      },
+      {
+        "offset": "0xc6",
+        "op": "move-result",
+        "args": "v4"
+      },
+      {
+        "offset": "0xc8",
+        "op": "if-gtz",
+        "args": "v4, +00dh"
+      },
+      {
+        "offset": "0xcc",
+        "op": "new-instance",
+        "args": "v7, Lcom/oplus/melody/btsdk/protocol/commands/t;"
+      },
+      {
+        "offset": "0xd0",
+        "op": "const/16",
+        "args": "v0, 18"
+      },
+      {
+        "offset": "0xd4",
+        "op": "invoke-direct",
+        "args": "v7, v0, Lcom/oplus/melody/btsdk/protocol/commands/t;-><init>(I)V"
+      },
+      {
+        "offset": "0xda",
+        "op": "invoke-static",
+        "args": "v1, v7, Lcom/oplus/melody/common/util/y;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V"
+      },
+      {
+        "offset": "0xe0",
+        "op": "return-void",
+        "args": ""
+      },
+      {
+        "offset": "0xe2",
+        "op": "invoke-virtual",
+        "args": "v0, LFb/a;->getEarphoneType()Ljava/lang/String;"
+      },
+      {
+        "offset": "0xe8",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0xea",
+        "op": "const-string",
+        "args": "v4, \"getEarphoneType(...)\""
+      },
+      {
+        "offset": "0xee",
+        "op": "invoke-static",
+        "args": "v0, v4, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0xf4",
+        "op": "invoke-static",
+        "args": "v2, v3, v0, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->w(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;"
+      },
+      {
+        "offset": "0xfa",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0xfc",
+        "op": "new-instance",
+        "args": "v2, Lja/d;"
+      },
+      {
+        "offset": "0x100",
+        "op": "const/4",
+        "args": "v4, 1"
+      },
+      {
+        "offset": "0x102",
+        "op": "invoke-direct",
+        "args": "v2, v0, v4, Lja/d;-><init>(Ljava/lang/String; I)V"
+      },
+      {
+        "offset": "0x108",
+        "op": "invoke-static",
+        "args": "v1, v2, Lcom/oplus/melody/common/util/y;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V"
+      },
+      {
+        "offset": "0x10e",
+        "op": "invoke-virtual",
+        "args": "v6, v0, v7, v3, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeFragment;->C(Ljava/lang/String; Lcom/oplus/melody/model/repository/firmware/FirmwareDTO; Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0x114",
+        "op": "return-void",
+        "args": ""
+      },
+      {
+        "offset": "0x116",
+        "op": "new-instance",
+        "args": "v7, Lic/a;"
+      },
+      {
+        "offset": "0x11a",
+        "op": "const/4",
+        "args": "v0, 5"
+      },
+      {
+        "offset": "0x11c",
+        "op": "invoke-direct",
+        "args": "v7, v0, Lic/a;-><init>(I)V"
+      },
+      {
+        "offset": "0x122",
+        "op": "invoke-static",
+        "args": "v1, v7, Lcom/oplus/melody/common/util/y;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V"
+      },
+      {
+        "offset": "0x128",
+        "op": "return-void",
+        "args": ""
+      },
+      {
+        "offset": "0x12a",
+        "op": "new-instance",
+        "args": "v7, Lcom/oplus/melody/btsdk/protocol/commands/u;"
+      },
+      {
+        "offset": "0x12e",
+        "op": "const/16",
+        "args": "v0, 12"
+      },
+      {
+        "offset": "0x132",
+        "op": "invoke-direct",
+        "args": "v7, v0, Lcom/oplus/melody/btsdk/protocol/commands/u;-><init>(I)V"
+      },
+      {
+        "offset": "0x138",
+        "op": "invoke-static",
+        "args": "v1, v7, Lcom/oplus/melody/common/util/y;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V"
+      },
+      {
+        "offset": "0x13e",
+        "op": "return-void",
+        "args": ""
+      }
+    ]
+  },
+  {
+    "dex": 3,
+    "class": "Lva/g;",
+    "method": "apply",
+    "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+    "instructions": [
+      {
+        "offset": "0x0",
+        "op": "check-cast",
+        "args": "v11, Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;"
+      },
+      {
+        "offset": "0x4",
+        "op": "iget-object",
+        "args": "v0, v10, Lva/g;->a Lva/m;"
+      },
+      {
+        "offset": "0x8",
+        "op": "invoke-virtual",
+        "args": "v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;"
+      },
+      {
+        "offset": "0xe",
+        "op": "invoke-virtual",
+        "args": "v11, Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;->getSoftwareVersion()Ljava/lang/String;"
+      },
+      {
+        "offset": "0x14",
+        "op": "move-result-object",
+        "args": "v1"
+      },
+      {
+        "offset": "0x16",
+        "op": "iget-object",
+        "args": "v2, v10, Lva/g;->c Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;"
+      },
+      {
+        "offset": "0x1a",
+        "op": "invoke-virtual",
+        "args": "v2, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getDeviceVersionList()Ljava/util/List;"
+      },
+      {
+        "offset": "0x20",
+        "op": "move-result-object",
+        "args": "v2"
+      },
+      {
+        "offset": "0x22",
+        "op": "iget-object",
+        "args": "v3, v10, Lva/g;->b Ljava/lang/String;"
+      },
+      {
+        "offset": "0x26",
+        "op": "invoke-static",
+        "args": "v3, v2, Lcom/oplus/melody/model/repository/earphone/Q;->i(Ljava/lang/String; Ljava/util/List;)Ljava/lang/String;"
+      },
+      {
+        "offset": "0x2c",
+        "op": "move-result-object",
+        "args": "v2"
+      },
+      {
+        "offset": "0x2e",
+        "op": "invoke-static",
+        "args": "v1, v2, Lcom/oplus/melody/common/util/q;->b(Ljava/lang/String; Ljava/lang/String;)I"
+      },
+      {
+        "offset": "0x34",
+        "op": "move-result",
+        "args": "v4"
+      },
+      {
+        "offset": "0x36",
+        "op": "if-lez",
+        "args": "v4, +065h"
+      },
+      {
+        "offset": "0x3a",
+        "op": "iget-object",
+        "args": "v2, v10, Lva/g;->d Lva/o;"
+      },
+      {
+        "offset": "0x3e",
+        "op": "iget",
+        "args": "v4, v10, Lva/g;->e I"
+      },
+      {
+        "offset": "0x42",
+        "op": "const/4",
+        "args": "v5, 1"
+      },
+      {
+        "offset": "0x44",
+        "op": "invoke-virtual",
+        "args": "v2, v4, v5, Lva/o;->a(I I)Z"
+      },
+      {
+        "offset": "0x4a",
+        "op": "move-result",
+        "args": "v5"
+      },
+      {
+        "offset": "0x4c",
+        "op": "if-eqz",
+        "args": "v5, +03fh"
+      },
+      {
+        "offset": "0x50",
+        "op": "invoke-static",
+        "args": "Lcom/oplus/melody/model/repository/earphone/b;->G()Lcom/oplus/melody/model/repository/earphone/b;"
+      },
+      {
+        "offset": "0x56",
+        "op": "move-result-object",
+        "args": "v2"
+      },
+      {
+        "offset": "0x58",
+        "op": "invoke-virtual",
+        "args": "v2, v3, Lcom/oplus/melody/model/repository/earphone/b;->w(Ljava/lang/String;)Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;"
+      },
+      {
+        "offset": "0x5e",
+        "op": "move-result-object",
+        "args": "v2"
+      },
+      {
+        "offset": "0x60",
+        "op": "if-eqz",
+        "args": "v2, +01ah"
+      },
+      {
+        "offset": "0x64",
+        "op": "invoke-virtual",
+        "args": "v2, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getProductId()Ljava/lang/String;"
+      },
+      {
+        "offset": "0x6a",
+        "op": "move-result-object",
+        "args": "v4"
+      },
+      {
+        "offset": "0x6c",
+        "op": "invoke-virtual",
+        "args": "v2, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getMacAddress()Ljava/lang/String;"
+      },
+      {
+        "offset": "0x72",
+        "op": "move-result-object",
+        "args": "v5"
+      },
+      {
+        "offset": "0x74",
+        "op": "invoke-static",
+        "args": "v2, Lcom/oplus/melody/model/repository/earphone/Q;->x(Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;)Ljava/lang/String;"
+      },
+      {
+        "offset": "0x7a",
+        "op": "move-result-object",
+        "args": "v8"
+      },
+      {
+        "offset": "0x7c",
+        "op": "sget-object",
+        "args": "v2, Lcom/oplus/melody/track/constant/AppConstant$OtaState;->b Lcom/oplus/melody/track/constant/AppConstant$OtaState;"
+      },
+      {
+        "offset": "0x80",
+        "op": "invoke-virtual",
+        "args": "v2, Lcom/oplus/melody/track/constant/AppConstant$OtaState;->a()I"
+      },
+      {
+        "offset": "0x86",
+        "op": "move-result",
+        "args": "v7"
+      },
+      {
+        "offset": "0x88",
+        "op": "const-string",
+        "args": "v9, \"\""
+      },
+      {
+        "offset": "0x8c",
+        "op": "const/4",
+        "args": "v6, 1"
+      },
+      {
+        "offset": "0x8e",
+        "op": "invoke-static/range",
+        "args": "v4 ... v9, LRa/B;->h(Ljava/lang/String; Ljava/lang/String; I I Ljava/lang/String; Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0x94",
+        "op": "new-instance",
+        "args": "v2, LFa/n;"
+      },
+      {
+        "offset": "0x98",
+        "op": "const/4",
+        "args": "v4, 2"
+      },
+      {
+        "offset": "0x9a",
+        "op": "invoke-direct",
+        "args": "v2, v1, v3, v4, LFa/n;-><init>(Ljava/lang/String; Ljava/lang/String; I)V"
+      },
+      {
+        "offset": "0xa0",
+        "op": "const-string",
+        "args": "v1, \"FirmwareRepository\""
+      },
+      {
+        "offset": "0xa4",
+        "op": "invoke-static",
+        "args": "v1, v2, Lcom/oplus/melody/common/util/y;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V"
+      },
+      {
+        "offset": "0xaa",
+        "op": "const/4",
+        "args": "v1, 0"
+      },
+      {
+        "offset": "0xac",
+        "op": "invoke-virtual",
+        "args": "v0, v3, v11, v1, Lva/m;->q(Ljava/lang/String; Lcom/oplus/melody/model/repository/firmware/FirmwareDTO; Lcom/oplus/melody/model/repository/zenmode/d;)Ljava/util/concurrent/CompletableFuture;"
+      },
+      {
+        "offset": "0xb2",
+        "op": "move-result-object",
+        "args": "v11"
+      },
+      {
+        "offset": "0xb4",
+        "op": "new-instance",
+        "args": "v0, Ln8/a;"
+      },
+      {
+        "offset": "0xb8",
+        "op": "const/4",
+        "args": "v1, 7"
+      },
+      {
+        "offset": "0xba",
+        "op": "invoke-direct",
+        "args": "v0, v1, Ln8/a;-><init>(I)V"
+      },
+      {
+        "offset": "0xc0",
+        "op": "invoke-virtual",
+        "args": "v11, v0, Ljava/util/concurrent/CompletableFuture;->thenCompose(Ljava/util/function/Function;)Ljava/util/concurrent/CompletableFuture;"
+      },
+      {
+        "offset": "0xc6",
+        "op": "move-result-object",
+        "args": "v11"
+      },
+      {
+        "offset": "0xc8",
+        "op": "return-object",
+        "args": "v11"
+      },
+      {
+        "offset": "0xca",
+        "op": "const-string",
+        "args": "v11, \"Firmware autoOTA expect status \""
+      },
+      {
+        "offset": "0xce",
+        "op": "const-string",
+        "args": "v0, \" but \""
+      },
+      {
+        "offset": "0xd2",
+        "op": "invoke-static",
+        "args": "v4, v11, v0, LAb/A0;->k(I Ljava/lang/String; Ljava/lang/String;)Ljava/lang/StringBuilder;"
+      },
+      {
+        "offset": "0xd8",
+        "op": "move-result-object",
+        "args": "v11"
+      },
+      {
+        "offset": "0xda",
+        "op": "iget-object",
+        "args": "v0, v2, Lva/o;->c Ljava/util/concurrent/atomic/AtomicInteger;"
+      },
+      {
+        "offset": "0xde",
+        "op": "invoke-virtual",
+        "args": "v0, Ljava/util/concurrent/atomic/AtomicInteger;->get()I"
+      },
+      {
+        "offset": "0xe4",
+        "op": "move-result",
+        "args": "v0"
+      },
+      {
+        "offset": "0xe6",
+        "op": "invoke-virtual",
+        "args": "v11, v0, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;"
+      },
+      {
+        "offset": "0xec",
+        "op": "invoke-virtual",
+        "args": "v11, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;"
+      },
+      {
+        "offset": "0xf2",
+        "op": "move-result-object",
+        "args": "v11"
+      },
+      {
+        "offset": "0xf4",
+        "op": "const/4",
+        "args": "v0, 0"
+      },
+      {
+        "offset": "0xf6",
+        "op": "invoke-static",
+        "args": "v0, v11, Lcom/oplus/melody/common/helper/MelodyException;->f(I Ljava/lang/String;)Lcom/oplus/melody/common/helper/MelodyException;"
+      },
+      {
+        "offset": "0xfc",
+        "op": "move-result-object",
+        "args": "v11"
+      },
+      {
+        "offset": "0xfe",
+        "op": "throw",
+        "args": "v11"
+      },
+      {
+        "offset": "0x100",
+        "op": "new-instance",
+        "args": "v11, Ljava/lang/StringBuilder;"
+      },
+      {
+        "offset": "0x104",
+        "op": "const-string",
+        "args": "v0, \"Firmware not modified new=\""
+      },
+      {
+        "offset": "0x108",
+        "op": "invoke-direct",
+        "args": "v11, v0, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0x10e",
+        "op": "invoke-virtual",
+        "args": "v11, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+      },
+      {
+        "offset": "0x114",
+        "op": "const-string",
+        "args": "v0, \" old=\""
+      },
+      {
+        "offset": "0x118",
+        "op": "invoke-virtual",
+        "args": "v11, v0, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+      },
+      {
+        "offset": "0x11e",
+        "op": "invoke-virtual",
+        "args": "v11, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+      },
+      {
+        "offset": "0x124",
+        "op": "invoke-virtual",
+        "args": "v11, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;"
+      },
+      {
+        "offset": "0x12a",
+        "op": "move-result-object",
+        "args": "v11"
+      },
+      {
+        "offset": "0x12c",
+        "op": "const/16",
+        "args": "v0, 304"
+      },
+      {
+        "offset": "0x130",
+        "op": "invoke-static",
+        "args": "v0, v11, Lcom/oplus/melody/common/helper/MelodyException;->f(I Ljava/lang/String;)Lcom/oplus/melody/common/helper/MelodyException;"
+      },
+      {
+        "offset": "0x136",
+        "op": "move-result-object",
+        "args": "v11"
+      },
+      {
+        "offset": "0x138",
+        "op": "throw",
+        "args": "v11"
+      }
+    ]
+  },
+  {
+    "dex": 3,
+    "class": "Ly8/d$f;",
+    "method": "c",
+    "descriptor": "(Landroid/os/Message;)Z",
+    "instructions": [
+      {
+        "offset": "0x0",
+        "op": "iget-object",
+        "args": "v0, v9, Ly8/d$f;->b Ly8/d;"
+      },
+      {
+        "offset": "0x4",
+        "op": "invoke-static",
+        "args": "v0, v10, v9, Ly8/d;->h(Ly8/d; Landroid/os/Message; Ly8/d$a;)V"
+      },
+      {
+        "offset": "0xa",
+        "op": "iget",
+        "args": "v1, v10, Landroid/os/Message;->what I"
+      },
+      {
+        "offset": "0xe",
+        "op": "iget-object",
+        "args": "v2, v0, Ly8/d;->h Ly8/d$b;"
+      },
+      {
+        "offset": "0x12",
+        "op": "const",
+        "args": "v3, 33542"
+      },
+      {
+        "offset": "0x18",
+        "op": "const",
+        "args": "v4, 33554440"
+      },
+      {
+        "offset": "0x1e",
+        "op": "const/4",
+        "args": "v5, 1"
+      },
+      {
+        "offset": "0x20",
+        "op": "const/4",
+        "args": "v6, 0"
+      },
+      {
+        "offset": "0x22",
+        "op": "const-string",
+        "args": "v7, \"UpgradeStateMachine\""
+      },
+      {
+        "offset": "0x26",
+        "op": "const",
+        "args": "v8, 16777225"
+      },
+      {
+        "offset": "0x2c",
+        "op": "if-eq",
+        "args": "v1, v3, +02bh"
+      },
+      {
+        "offset": "0x30",
+        "op": "const",
+        "args": "v10, 16777224"
+      },
+      {
+        "offset": "0x36",
+        "op": "if-eq",
+        "args": "v1, v10, +00eh"
+      },
+      {
+        "offset": "0x3a",
+        "op": "packed-switch",
+        "args": "v1, +0000059h"
+      },
+      {
+        "offset": "0x40",
+        "op": "return",
+        "args": "v6"
+      },
+      {
+        "offset": "0x42",
+        "op": "const/4",
+        "args": "v10, 5"
+      },
+      {
+        "offset": "0x44",
+        "op": "invoke-virtual",
+        "args": "v0, v8, v10, LP8/c;->e(I I)V"
+      },
+      {
+        "offset": "0x4a",
+        "op": "invoke-virtual",
+        "args": "v0, v2, LP8/c;->g(LP8/a;)V"
+      },
+      {
+        "offset": "0x50",
+        "op": "return",
+        "args": "v5"
+      },
+      {
+        "offset": "0x52",
+        "op": "iget",
+        "args": "v10, v0, Ly8/d;->n I"
+      },
+      {
+        "offset": "0x56",
+        "op": "if-ne",
+        "args": "v10, v5, +00eh"
+      },
+      {
+        "offset": "0x5a",
+        "op": "const-string",
+        "args": "v10, \"Background upgrade, just finish upgrading.\""
+      },
+      {
+        "offset": "0x5e",
+        "op": "invoke-static",
+        "args": "v7, v10, LQ8/a;->a(Ljava/lang/String; Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0x64",
+        "op": "invoke-virtual",
+        "args": "v0, v8, v6, LP8/c;->e(I I)V"
+      },
+      {
+        "offset": "0x6a",
+        "op": "invoke-virtual",
+        "args": "v0, v2, LP8/c;->g(LP8/a;)V"
+      },
+      {
+        "offset": "0x70",
+        "op": "return",
+        "args": "v5"
+      },
+      {
+        "offset": "0x72",
+        "op": "sget-object",
+        "args": "v10, Ly8/d;->y [B"
+      },
+      {
+        "offset": "0x76",
+        "op": "const/16",
+        "args": "v1, 774"
+      },
+      {
+        "offset": "0x7a",
+        "op": "invoke-static",
+        "args": "v0, v1, v10, v4, Ly8/d;->l(Ly8/d; I [B I)Z"
+      },
+      {
+        "offset": "0x80",
+        "op": "return",
+        "args": "v5"
+      },
+      {
+        "offset": "0x82",
+        "op": "iget-object",
+        "args": "v10, v10, Landroid/os/Message;->obj Ljava/lang/Object;"
+      },
+      {
+        "offset": "0x86",
+        "op": "check-cast",
+        "args": "v10, Lw8/a;"
+      },
+      {
+        "offset": "0x8a",
+        "op": "invoke-static",
+        "args": "v0, v10, v4, Ly8/d;->j(Ly8/d; Lw8/a; I)Z"
+      },
+      {
+        "offset": "0x90",
+        "op": "move-result",
+        "args": "v1"
+      },
+      {
+        "offset": "0x92",
+        "op": "if-nez",
+        "args": "v1, +008h"
+      },
+      {
+        "offset": "0x96",
+        "op": "const-string",
+        "args": "v10, \"Receive CMD_UPGRADE_COMMIT_CFM twice!!\""
+      },
+      {
+        "offset": "0x9a",
+        "op": "invoke-static",
+        "args": "v7, v10, LQ8/a;->m(Ljava/lang/String; Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0xa0",
+        "op": "return",
+        "args": "v5"
+      },
+      {
+        "offset": "0xa2",
+        "op": "iget-object",
+        "args": "v10, v10, Lw8/a;->d [B"
+      },
+      {
+        "offset": "0xa6",
+        "op": "array-length",
+        "args": "v1, v10"
+      },
+      {
+        "offset": "0xa8",
+        "op": "if-eq",
+        "args": "v1, v5, +00fh"
+      },
+      {
+        "offset": "0xac",
+        "op": "const-string",
+        "args": "v10, \"The length of commit cfm data is not valid\""
+      },
+      {
+        "offset": "0xb0",
+        "op": "invoke-static",
+        "args": "v7, v10, LQ8/a;->f(Ljava/lang/String; Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0xb6",
+        "op": "const/4",
+        "args": "v10, 2"
+      },
+      {
+        "offset": "0xb8",
+        "op": "invoke-virtual",
+        "args": "v0, v8, v10, LP8/c;->e(I I)V"
+      },
+      {
+        "offset": "0xbe",
+        "op": "invoke-virtual",
+        "args": "v0, v2, LP8/c;->g(LP8/a;)V"
+      },
+      {
+        "offset": "0xc4",
+        "op": "return",
+        "args": "v5"
+      },
+      {
+        "offset": "0xc6",
+        "op": "aget-byte",
+        "args": "v10, v10, v6"
+      },
+      {
+        "offset": "0xca",
+        "op": "new-instance",
+        "args": "v1, Lt4/b;"
+      },
+      {
+        "offset": "0xce",
+        "op": "const/4",
+        "args": "v3, 6"
+      },
+      {
+        "offset": "0xd0",
+        "op": "invoke-direct",
+        "args": "v1, v10, v3, Lt4/b;-><init>(I I)V"
+      },
+      {
+        "offset": "0xd6",
+        "op": "invoke-static",
+        "args": "v7, v1, LQ8/a;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V"
+      },
+      {
+        "offset": "0xdc",
+        "op": "invoke-virtual",
+        "args": "v0, v8, v10, LP8/c;->e(I I)V"
+      },
+      {
+        "offset": "0xe2",
+        "op": "invoke-virtual",
+        "args": "v0, v2, LP8/c;->g(LP8/a;)V"
+      },
+      {
+        "offset": "0xe8",
+        "op": "return",
+        "args": "v5"
+      },
+      {
+        "offset": "0xea",
+        "op": "nop",
+        "args": ""
+      },
+      {
+        "offset": "0xec",
+        "op": "packed-switch-payload",
+        "args": "2000001 2000002 2000003 2000004 2000005 2000006 2000007 2000008"
+      }
+    ]
+  }
+]

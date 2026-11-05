@@ -1,0 +1,14 @@
+B123→标签139的最小静态审查
+
+原B program SHA256：2e378eb7e0577d64df9e97bd034d105d1dd3a06446b8ef24dace14a8cb2a9751
+原B OTA SHA256：b600c26e991816448ccc97b02a72e0ce70d11a198c6b6954b214a9ab85c8497e
+
+1. program唯一真实版本字段SW_VER=123在raw0x238208，数字raw0x23820F为313233；目标139为313339，仅后两字节变化。另一个SW_VER= raw0x1AE2BC是查找键字面量，不能动。其余4处ASCII123均为十六进制数字查表，不能动。
+2. outer原B真实SW_VER数字raw0x1404E0同改；重压后marker偏移须重新定位，不能沿用旧offset。独立解包18个LZMA-Alone流，拼接逐字节等于所给B program。
+3. inner CRC覆盖从0到CRC32_OF_IMAGE=0x前缀结束，value raw0x23835E；包括SW字段。outer CRC同样覆盖从0到其前缀结束（原B value0x1404B5），outerSW在其后，不直接被CRC覆盖；但重压体变化仍要求重算outerCRC。两层CRC原B均独立匹配。
+4. 未定位第二份真实SW_VER123元数据；另一CHIP头0x1F9849明确CHIP_SUBSYS=sensor_hub/KERNEL=NUTTX，未含SW_VER。保持该嵌入子系统、所有entrypoint/header/code、PID068C10、HW002、MFR0、NV版本2及B原3处指令补丁不变。不编辑猜测的secondary boot copy或binary123/010203。
+5. native123 C744C从program尾SW_VER读运行版本；C749C从stage包尾SW_VER读暂存软件版本，3位数字逐位转换。E2774的SW比较（E2892首两位、E291C第三位）仅判断相同/不同，没有新>旧数值比较。139≠138且是合法三位数字，仅能支持“走差异分支”的假设；无法证明当前138或包外bootloader会因139>138接受/启动。其他PID/CHIP/MFR/HW和后续boot条件仍存在。
+
+该文件是把123派生B候选重新标为139，不是原厂139。即使未来running报告139，也应注明代码基于123+B补丁；版本字符串不能证明算法更新、可靠恢复或切换已加速。当前仍running138/backup123；本子代理没有构建/传输新包或发送设备命令。
+
+详细偏移、原始字节、18块映射见version-field-review.json；反汇编见native-current-and-staged-version-readers.txt和native-metadata-SW-decision.txt。

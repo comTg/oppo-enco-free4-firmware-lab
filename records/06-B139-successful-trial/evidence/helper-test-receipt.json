@@ -1,0 +1,50 @@
+{
+  "created_utc": "2026-11-05T07:28:34.836843+00:00",
+  "compiler_exit": 0,
+  "tests": [
+    {
+      "test": "TrialEngineTest",
+      "exit": 0,
+      "results_file": "b139-trial-engine-results.txt"
+    },
+    {
+      "test": "ProtocolHarness",
+      "exit": 0,
+      "results_file": "b139-protocol-harness-results.txt"
+    }
+  ],
+  "sources_before": {
+    "src/cn/local/free4trial/OpoCodec.java": "357c0d68a4a8115cb8c46f1dc646de36df474b11f70d73e754b35ef5125cc612",
+    "src/cn/local/free4trial/TrialEngine.java": "f8bbbff4e3d6f743b967d5b93c93f5ce45665858da22fd3e95e2a1535c418f02",
+    "test/TrialEngineTest.java": "a4cf5d960d9b8c3f3dc499dd2d0b1918d5746a21ff5c6a8ad93f53d2360c53e9",
+    "test/ProtocolHarness.java": "c2ccf0c6b11f6a5c68f12d58047c9d06e4caa90ac9f1293131ca65d82c495454"
+  },
+  "sources_after": {
+    "src/cn/local/free4trial/OpoCodec.java": "357c0d68a4a8115cb8c46f1dc646de36df474b11f70d73e754b35ef5125cc612",
+    "src/cn/local/free4trial/TrialEngine.java": "f8bbbff4e3d6f743b967d5b93c93f5ce45665858da22fd3e95e2a1535c418f02",
+    "test/TrialEngineTest.java": "a4cf5d960d9b8c3f3dc499dd2d0b1918d5746a21ff5c6a8ad93f53d2360c53e9",
+    "test/ProtocolHarness.java": "c2ccf0c6b11f6a5c68f12d58047c9d06e4caa90ac9f1293131ca65d82c495454"
+  },
+  "sources_unchanged_during_run": true,
+  "original_helper_files_before": {
+    "src/cn/local/free4trial/MainActivity.java": "e22f6c7af6cc79337a246104cbee7eae13c76069f7dd523cedd21004e4482fdb",
+    "src/cn/local/free4trial/TrialEngine.java": "0b9b8728817b0e2cba64fce7ca130c57b01534e169e6b27e6946dac12307717b",
+    "src/cn/local/free4trial/OpoCodec.java": "357c0d68a4a8115cb8c46f1dc646de36df474b11f70d73e754b35ef5125cc612",
+    "test/TrialEngineTest.java": "4175eca0cc427e5e94768899d67541ab9af377d0f90b1bcaf790df59aef95c2f",
+    "test/ProtocolHarness.java": "0e5a1d411d61b23dd709d227064af594f954546881cad7b111287e5722845e0c",
+    "test/CodecTest.java": "f46ae5f491162b12672156e4eeff69b15cae0043fda97ec1cd42fd561acbaccd"
+  },
+  "original_helper_files_after": {
+    "src/cn/local/free4trial/MainActivity.java": "e22f6c7af6cc79337a246104cbee7eae13c76069f7dd523cedd21004e4482fdb",
+    "src/cn/local/free4trial/TrialEngine.java": "0b9b8728817b0e2cba64fce7ca130c57b01534e169e6b27e6946dac12307717b",
+    "src/cn/local/free4trial/OpoCodec.java": "357c0d68a4a8115cb8c46f1dc646de36df474b11f70d73e754b35ef5125cc612",
+    "test/TrialEngineTest.java": "4175eca0cc427e5e94768899d67541ab9af377d0f90b1bcaf790df59aef95c2f",
+    "test/ProtocolHarness.java": "0e5a1d411d61b23dd709d227064af594f954546881cad7b111287e5722845e0c",
+    "test/CodecTest.java": "f46ae5f491162b12672156e4eeff69b15cae0043fda97ec1cd42fd561acbaccd"
+  },
+  "original_helper_unchanged": true,
+  "asset_sha256": "ac099061b9342f7a23dc755f7ef959072910a4c8f05f22910998aa169d9e2fe9",
+  "mode": "Pure Java paired/queued byte streams; no Android or network APIs",
+  "main_activity_sha256": "c2d56c69c83c343e53b1db8221172737251f8cd5592c7e80040a0f39593e9d4f",
+  "manifest_sha256": "2b5d0e8ee48f9651a8a6c384dccda290cb2c0592b715519841121eeb39ff71cf"
+}

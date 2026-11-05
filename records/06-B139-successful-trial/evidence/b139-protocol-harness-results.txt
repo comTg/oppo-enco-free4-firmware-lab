@@ -1,0 +1,9 @@
+ProtocolHarness PASS NORMAL status_queries=2 data=2883 commit=1
+ProtocolHarness PASS COMPLETE_IND status_queries=2 data=2883 commit=1
+ProtocolHarness PASS VERSION_TEXT status_queries=2 data=2883 commit=1
+ProtocolHarness PASS EARLY_COMPLETE_IND status_queries=2 data=2883 commit=1
+ProtocolHarness PASS BLOCK_REJECT status_queries=2 data=9 commit=0
+ProtocolHarness PASS VALIDATION_REJECT status_queries=2 data=2883 commit=0
+ProtocolHarness PASS ERROR_IND status_queries=2 data=1 commit=0
+ProtocolHarness PASS BAD_START status_queries=2 data=0 commit=0
+ProtocolHarness PASS 8 offline cases; no device interaction.

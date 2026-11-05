@@ -1,0 +1,37 @@
+[
+  {
+    "utc": "2026-11-05T06:57:38.800Z",
+    "elapsed_ms": 56593,
+    "event": "trial_button_pressed",
+    "candidate": "B",
+    "recovery_verified": false
+  },
+  {
+    "utc": "2026-11-05T06:57:39.127Z",
+    "elapsed_ms": 56918,
+    "event": "stopped",
+    "reason": "java.io.IOException: SYNC rejected status=8",
+    "running_firmware_verified": false
+  },
+  {
+    "utc": "2026-11-05T07:02:40.694Z",
+    "elapsed_ms": 13317,
+    "event": "trial_button_pressed",
+    "candidate": "B",
+    "recovery_verified": false
+  },
+  {
+    "utc": "2026-11-05T07:04:04.274Z",
+    "elapsed_ms": 96897,
+    "event": "protocol_commit_accepted",
+    "running_firmware_verified": false,
+    "image_sha256": "b600c26e991816448ccc97b02a72e0ce70d11a198c6b6954b214a9ab85c8497e"
+  },
+  {
+    "utc": "2026-11-05T07:09:39.774Z",
+    "elapsed_ms": 1208,
+    "event": "stopped",
+    "reason": "java.io.IOException: This B trial requires both earbud software versions 138; observed 1,2,138,1,3,123,2,2,138,2,3,123,3,1,01,3,2,105",
+    "running_firmware_verified": false
+  }
+]

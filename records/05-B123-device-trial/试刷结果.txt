@@ -1,0 +1,63 @@
+OPPO Enco Free4 B 版实际试刷记录
+日期：2026-11-04（America/Los_Angeles；原始日志使用 UTC）
+
+本次结果
+B 已完整传输，设备的分块校验、整包校验和提交请求均返回成功。
+普通入盒合盖后重新取出的实际读回：左右耳均 running=138、backup=123。
+因此，尚未确认耳机在运行 B；138→123 的实际启用未获验证，B 的切换速度没有测试。
+不能把“传输100%”“提交status0”或“backup123”称为刷入并运行成功。
+
+文件与设备
+设备：OPPO Enco Free4，PID 068C10；蓝牙目标 88:92:CC:E5:A3:C9。
+传输前：左右耳 running138，电量均100%；盒项 software105、hardware01。
+候选：原123基础修改的 B，保留 SW_VER123、PID和硬件元数据；没有改写成138/更高版本。
+文件长度：1,312,155 字节。
+SHA256：b600c26e991816448ccc97b02a72e0ce70d11a198c6b6954b214a9ab85c8497e
+MD5：b3cbf364e3057211cc2e01825ca2cd16
+没有直接从耳机导出完整138；没有获得138 bootloader/完整flash备份。
+
+实际操作
+1. 原欢律17.6.5及其数据保留；另外安装独立测试工具 cn.local.free4trial。
+2. 先正常读取 capability、PID、版本、电量、OTA能力，再协商MTU。真实PID、双耳版本和电量均匹配。
+3. 第一次SYNC请求收到status8，立即停止；未发START、DATA或COMMIT。
+   欢律原代码将8显示为“请求失败，请暂停音乐或挂断通话后重试”。
+   Mac现场读到Windows App进程正在使用Free4输出设备。
+4. 临时断开Free4的Mac连接，保留手机连接。重新查询后第二次SYNC和START均返回0，开始传输。
+5. 第二次实际传输2626个DATA，合计1,312,155字节；全部DATA确认status0。
+   协商块长36480，实际36个块；36个BLOCK_VERIFY均status0。
+   0304整包校验确认000000；0306提交确认00。提交确认UTC：2026-11-05T07:04:04.273Z附近。
+   0305完成通知已按其原序号应答；没有发送重复COMMIT。
+6. 通过捕获的实际发送字节独立重组整个OTA文件，SHA256与B完全一致。
+   这证明本次真正发送的是已审查B，不是原版123或仅测试用小数据。
+7. 提交后第一次重连仍为running138；用户随后将双耳入盒、合盖约30秒，再取出保持离耳并连接手机。
+8. 最后一次0105真实响应：
+   1,2,138,1,3,123,2,2,138,2,3,123,3,1,01,3,2,105
+   当前17.6.5原代码DeviceVersionDTO.fromVersionList明确映射：type2=running，type3=backup。
+   对应左右耳各自running138/backup123；盒running105/hardware01。
+9. 没有第三次刷写，没有追加未知重启、选槽或激活命令。测试工具已force-stop，原欢律已重新打开。
+   Mac已自动重新连接；最终连接和音频状态另存证据。
+
+这次能确认什么
+- 当前正常蓝牙升级通道能接收这份B的完整文件，校验和提交命令返回成功。
+- 备用版本项由未报告变为双耳各123；运行版本项仍为138。
+- 最初status8与音频占用相符，不能解释为禁止降级。
+- 没有证据可把“备用版本123”升级为B已执行、可靠双槽回滚或138已备份。
+
+仍未解决的部分
+- 为什么138未转为running123：仍未知。可能涉及138中的安装条件、兼容性/版本判断或包外启动流程；现有证据不能区分。
+- 123代码的正常TWS提交路径在成功ACK之后还有定时器和安装条件判定；这不能证明138执行同一路径。
+- 当前欢律的正常protocol0流程在COMMIT成功后没有额外reboot/switch/activate命令；没有依据添加强制选槽操作。
+- Free4原App在升级前/中还有双耳入盒检查。本次独立传输时按此前准备要求将耳机离耳放桌面；后来才做入盒合盖读回，因此不能把本次流程视为与原App盒内流程完全等同，也不能由这次结果证明永久不支持降级。
+- 当前没有已验证的失败恢复方案。backup123不等于可恢复的完整138镜像。
+- B的降噪/通透实际声学切换时间与首次瞬态声音都尚未验证，不能宣称优化成功。
+
+证据索引
+result.json：最终读回、字段解释与完成边界。
+evidence/independent-wire-audit.json：实际发送文件重组、CRC、逐请求确认统计。
+evidence/after-case-cycle-events.jsonl：完整事件记录及最终读回。
+evidence/after-case-cycle-wire-tx.bin、after-case-cycle-wire-rx.bin：原始协议字节。
+evidence/version-type3-notes.txt、current-DeviceVersionDTO.java：running/backup语义。
+evidence/commit-followup.txt：正常提交后的静态流程与限制。
+evidence/offline-checks/：Codec300项及两个独立状态机模拟的离线核对。
+evidence/attempt-1-build-receipt.json：实际安装工具与源文件身份。
+trial-receipt.json：最新用户试刷指示、离耳准备与当时恢复未确认的记录。

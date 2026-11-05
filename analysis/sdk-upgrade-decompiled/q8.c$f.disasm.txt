@@ -1,0 +1,71 @@
+
+METHOD <init>(Lq8/c;)V
+000000 iput-object v1, v0, Lq8/c$f;->b Lq8/c;
+000004 const-string v1, "UpdateState"
+000008 invoke-direct v0, v1, Lq8/c$a;-><init>(Ljava/lang/String;)V
+00000e return-void 
+
+METHOD a()V
+000000 return-void 
+
+METHOD b()V
+000000 return-void 
+
+METHOD c(Landroid/os/Message;)Z
+000000 iget-object v0, v9, Lq8/c$f;->b Lq8/c;
+000004 invoke-static v0, v10, v9, Lq8/c;->h(Lq8/c; Landroid/os/Message; Lq8/c$a;)V
+00000a iget v1, v10, Landroid/os/Message;->what I
+00000e iget-object v2, v0, Lq8/c;->h Lq8/c$b;
+000012 const v3, 33542
+000018 const v4, 33554440
+00001e const/4 v5, 1
+000020 const/4 v6, 0
+000022 const-string v7, "UpgradeStateMachine"
+000026 const v8, 16777225
+00002c if-eq v1, v3, +02bh
+000030 const v10, 16777224
+000036 if-eq v1, v10, +00eh
+00003a packed-switch v1, +0000059h
+000040 return v6
+000042 const/4 v10, 5
+000044 invoke-virtual v0, v8, v10, LH8/c;->e(I I)V
+00004a invoke-virtual v0, v2, LH8/c;->g(LH8/a;)V
+000050 return v5
+000052 iget v10, v0, Lq8/c;->n I
+000056 if-ne v10, v5, +00eh
+00005a const-string v10, "Background upgrade, just finish upgrading."
+00005e invoke-static v7, v10, LI8/a;->a(Ljava/lang/String; Ljava/lang/String;)V
+000064 invoke-virtual v0, v8, v6, LH8/c;->e(I I)V
+00006a invoke-virtual v0, v2, LH8/c;->g(LH8/a;)V
+000070 return v5
+000072 sget-object v10, Lq8/c;->y [B
+000076 const/16 v1, 774
+00007a invoke-static v0, v1, v10, v4, Lq8/c;->l(Lq8/c; I [B I)Z
+000080 return v5
+000082 iget-object v10, v10, Landroid/os/Message;->obj Ljava/lang/Object;
+000086 check-cast v10, Lo8/a;
+00008a invoke-static v0, v10, v4, Lq8/c;->j(Lq8/c; Lo8/a; I)Z
+000090 move-result v1
+000092 if-nez v1, +008h
+000096 const-string v10, "Receive CMD_UPGRADE_COMMIT_CFM twice!!"
+00009a invoke-static v7, v10, LI8/a;->l(Ljava/lang/String; Ljava/lang/String;)V
+0000a0 return v5
+0000a2 iget-object v10, v10, Lo8/a;->d [B
+0000a6 array-length v1, v10
+0000a8 if-eq v1, v5, +00fh
+0000ac const-string v10, "The length of commit cfm data is not valid"
+0000b0 invoke-static v7, v10, LI8/a;->f(Ljava/lang/String; Ljava/lang/String;)V
+0000b6 const/4 v10, 2
+0000b8 invoke-virtual v0, v8, v10, LH8/c;->e(I I)V
+0000be invoke-virtual v0, v2, LH8/c;->g(LH8/a;)V
+0000c4 return v5
+0000c6 aget-byte v10, v10, v6
+0000ca new-instance v1, Lq8/d;
+0000ce const/4 v3, 0
+0000d0 invoke-direct v1, v10, v3, Lq8/d;-><init>(I I)V
+0000d6 invoke-static v7, v1, LI8/a;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+0000dc invoke-virtual v0, v8, v10, LH8/c;->e(I I)V
+0000e2 invoke-virtual v0, v2, LH8/c;->g(LH8/a;)V
+0000e8 return v5
+0000ea nop 
+0000ec packed-switch-payload 2000001 2000002 2000003 2000004 2000005 2000006 2000007 2000008

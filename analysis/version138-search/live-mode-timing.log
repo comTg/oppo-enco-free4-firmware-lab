@@ -1,0 +1,10 @@
+         1793852402.420 29697 29697 D Melody_NoiseReductionItem: onButtonClick isSupportEarStatus() true, earStatus = EarStatusDTO{"boxStatus":4,"leftStatus":2,"rightStatus":2}
+         1793852402.420 29697 29697 D Melody_btsdk_BtOperateWithService: sendServiceMessage paramId=1014 to address=88:92:*****:A3:C9
+         1793852402.420 29697 29697 D Melody_NoiseReductionChildModeManager: command switch item to empty mCurrentAnimType:0
+         1793852402.434 29697 29697 D Melody_NoiseReductionChildModeManager: switch item to empty 2
+         1793852402.434 29697 29697 D Melody_NoiseReductionContentUtils: doItemCollapse onAnimationStart
+         1793852402.435 29697 11643 D Melody_btsdk_SetManager: setCurrentNoiseReduction: reductionInfo:CurrentNoiseModeInfo{"level":0,"mode":null,"openNoiseReductionMode":[false,false,true,false,false,false,false,false],"type":1}
+         1793852402.436 29697 11643 D Melody_btsdk_HeadsetCoreService: m_bt_le.sendMessage, productType = 101, cmd = 0x240404, length = 3 data = 010104, mac=88:92:*****:A3:C9
+         1793852402.436 29697 11702 D Melody_btsdk_TLVDataProcessor: sendWrapData, cmd=0x240404 index=0/1 dataLength=12
+         1793852402.436 29697 11702 D Melody_btsdk_TLVDataProcessor: sendLinkPackageCommand: 0x240404 index=0/1 dataLength=12, productType=101
+         1793852402.438 29697 11702 I Melody_btsdk_DeviceInteractionImpl: m_bt_le.sendMessage, connected: true, productType 101, cmd = 0x240404, device BRClientDevice 88:92:*****:A3:C9 (*******co Free4), state = 2, isSppOverGatt = false

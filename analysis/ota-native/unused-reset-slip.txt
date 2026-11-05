@@ -1,0 +1,22 @@
+2c0b02c0 3e40         ands     r6, r7
+2c0b02c2 bde7         b        #0x2c0b0240
+2c0b02c4 93f84140     ldrb.w   r4, [r3, #0x41]
+2c0b02c8 bae7         b        #0x2c0b0240
+2c0b02ca 93f84440     ldrb.w   r4, [r3, #0x44]
+2c0b02ce b7e7         b        #0x2c0b0240
+2c0b02d0 93f84740     ldrb.w   r4, [r3, #0x47]
+2c0b02d4 b4e7         b        #0x2c0b0240
+2c0b02d6 93f84a40     ldrb.w   r4, [r3, #0x4a]
+2c0b02da b1e7         b        #0x2c0b0240
+2c0b02dc 93f84d40     ldrb.w   r4, [r3, #0x4d]
+2c0b02e0 aee7         b        #0x2c0b0240
+2c0b02e2 93f84b40     ldrb.w   r4, [r3, #0x4b]
+2c0b02e6 abe7         b        #0x2c0b0240
+2c0b02e8 93f84c40     ldrb.w   r4, [r3, #0x4c]
+2c0b02ec a8e7         b        #0x2c0b0240
+2c0b02ee 93f84340     ldrb.w   r4, [r3, #0x43]
+2c0b02f2 a5e7         b        #0x2c0b0240
+2c0b02f4 93f84540     ldrb.w   r4, [r3, #0x45]
+2c0b02f8 a2e7         b        #0x2c0b0240
+2c0b02fa 93f83c40     ldrb.w   r4, [r3, #0x3c]
+2c0b02fe 9fe7         b        #0x2c0b0240

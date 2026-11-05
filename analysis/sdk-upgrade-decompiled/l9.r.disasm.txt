@@ -1,0 +1,57 @@
+
+METHOD <init>(Ljava/lang/String;)V
+000000 invoke-direct v2, Ljava/lang/Object;-><init>()V
+000006 new-instance v0, Landroidx/lifecycle/u;
+00000a invoke-direct v0, Landroidx/lifecycle/u;-><init>()V
+000010 iput-object v0, v2, Ll9/r;->a Landroidx/lifecycle/u;
+000014 new-instance v0, Landroidx/lifecycle/u;
+000018 invoke-direct v0, Landroidx/lifecycle/u;-><init>()V
+00001e iput-object v0, v2, Ll9/r;->b Landroidx/lifecycle/u;
+000022 new-instance v0, Ljava/util/concurrent/atomic/AtomicInteger;
+000026 const/4 v1, 0
+000028 invoke-direct v0, v1, Ljava/util/concurrent/atomic/AtomicInteger;-><init>(I)V
+00002e iput-object v0, v2, Ll9/r;->c Ljava/util/concurrent/atomic/AtomicInteger;
+000032 iput-object v3, v2, Ll9/r;->d Ljava/lang/String;
+000036 return-void 
+
+METHOD a(I I)Z
+000000 iget-object v0, v5, Ll9/r;->c Ljava/util/concurrent/atomic/AtomicInteger;
+000004 invoke-virtual v0, v6, v7, Ljava/util/concurrent/atomic/AtomicInteger;->compareAndSet(I I)Z
+00000a move-result v1
+00000c const-string v2, "FirmwareRepositoryValueHolder"
+000010 if-eqz v1, +00eh
+000014 new-instance v6, LA9/E;
+000018 const/16 v0, 9
+00001c invoke-direct v6, v5, v7, v0, LA9/E;-><init>(Ljava/lang/Object; I I)V
+000022 invoke-static v2, v6, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000028 const/4 v6, 1
+00002a return v6
+00002c const-string v1, "compareAndSetStatus failed "
+000030 const-string v3, ", expect old status "
+000034 const-string v4, " but "
+000038 invoke-static v7, v6, v1, v3, v4, LVa/b;->k(I I Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Ljava/lang/StringBuilder;
+00003e move-result-object v6
+000040 invoke-virtual v6, v0, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+000046 const-string v7, " address="
+00004a invoke-virtual v6, v7, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000050 iget-object v7, v5, Ll9/r;->d Ljava/lang/String;
+000054 invoke-static v6, v7, v2, Lcom/heytap/mspsdk/a;->g(Ljava/lang/StringBuilder; Ljava/lang/String; Ljava/lang/String;)V
+00005a const/4 v6, 0
+00005c return v6
+
+METHOD b(Ljava/lang/Runnable; J)V
+000000 new-instance v0, LA9/t;
+000004 const/4 v1, 2
+000006 invoke-direct v0, v2, v4, v5, v1, LA9/t;-><init>(Ljava/lang/Object; J I)V
+00000c const-string v1, "FirmwareRepositoryValueHolder"
+000010 invoke-static v1, v0, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000016 sget-object v0, LM8/L$c;->c LM8/o;
+00001a invoke-virtual v0, LM8/o;->a()Landroid/os/Handler;
+000020 move-result-object v0
+000022 iget-object v1, v2, Ll9/r;->h Ljava/lang/Runnable;
+000026 if-eqz v1, +005h
+00002a invoke-virtual v0, v1, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+000030 iput-object v3, v2, Ll9/r;->h Ljava/lang/Runnable;
+000034 if-eqz v3, +005h
+000038 invoke-virtual v0, v3, v4, v5, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable; J)Z
+00003e return-void 

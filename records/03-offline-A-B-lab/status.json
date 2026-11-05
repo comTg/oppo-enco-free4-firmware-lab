@@ -1,0 +1,12 @@
+{
+  "actual_running_version": "138",
+  "readback_status": "No verified application/flash-read interface found in inspected normal HeyMelody OTA; hardware/factory readback not established.",
+  "offline_candidates_built": [
+    "A",
+    "B"
+  ],
+  "candidate_software_version": "123",
+  "hardware_tested": false,
+  "device_flashing_performed": false,
+  "current_138_backup_exists": false
+}

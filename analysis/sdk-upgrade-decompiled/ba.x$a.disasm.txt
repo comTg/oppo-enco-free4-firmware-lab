@@ -1,0 +1,11 @@
+
+METHOD <init>(Landroidx/appcompat/app/g;)V
+000000 iput-object v1, v0, Lba/x$a;->d Landroidx/appcompat/app/g;
+000004 const/4 v1, 1
+000006 invoke-direct v0, v1, Landroidx/activity/r;-><init>(Z)V
+00000c return-void 
+
+METHOD b()V
+000000 iget-object v0, v1, Lba/x$a;->d Landroidx/appcompat/app/g;
+000004 invoke-virtual v0, Landroid/app/Dialog;->cancel()V
+00000a return-void 

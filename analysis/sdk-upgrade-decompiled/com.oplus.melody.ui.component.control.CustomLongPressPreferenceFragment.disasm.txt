@@ -1,0 +1,167 @@
+
+METHOD <init>()V
+000000 invoke-direct v2, LP9/b;-><init>()V
+000006 new-instance v0, LB2/d;
+00000a const/16 v1, 13
+00000e invoke-direct v0, v2, v1, LB2/d;-><init>(Ljava/lang/Object; I)V
+000014 iput-object v0, v2, Lcom/oplus/melody/ui/component/control/CustomLongPressPreferenceFragment;->w LB2/d;
+000018 return-void 
+
+METHOD onViewCreated(Landroid/view/View; Landroid/os/Bundle;)V
+000000 const-string v0, "view"
+000004 invoke-static v3, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a invoke-super v2, v3, v4, LP9/b;->onViewCreated(Landroid/view/View; Landroid/os/Bundle;)V
+000010 iget-object v3, v2, Landroidx/preference/g;->c Landroidx/recyclerview/widget/RecyclerView;
+000014 const/4 v4, 0
+000016 if-eqz v3, +005h
+00001a invoke-virtual v3, v4, Landroidx/recyclerview/widget/RecyclerView;->setNestedScrollingEnabled(Z)V
+000020 if-eqz v3, +00eh
+000024 invoke-virtual v2, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/h;
+00002a new-instance v0, Lcom/oplus/melody/ui/component/control/CustomLongPressPreferenceFragment$onViewCreated$1;
+00002e const/4 v1, 1
+000030 invoke-direct v0, v1, Landroidx/recyclerview/widget/LinearLayoutManager;-><init>(I)V
+000036 invoke-virtual v3, v0, Landroidx/recyclerview/widget/RecyclerView;->setLayoutManager(Landroidx/recyclerview/widget/RecyclerView$n;)V
+00003c invoke-virtual v2, Landroidx/fragment/app/Fragment;->getParentFragment()Landroidx/fragment/app/Fragment;
+000042 move-result-object v0
+000044 if-eqz v0, +00bh
+000048 instance-of v0, v3, Lcom/coui/appcompat/grid/COUIPercentWidthRecyclerView;
+00004c if-eqz v0, +007h
+000050 check-cast v3, Lcom/coui/appcompat/grid/COUIPercentWidthRecyclerView;
+000054 invoke-virtual v3, v4, Lcom/coui/appcompat/grid/COUIPercentWidthRecyclerView;->setPercentIndentEnabled(Z)V
+00005a return-void 
+
+METHOD p()V
+000000 const v0, 2132082703
+000006 invoke-virtual v9, v0, Landroidx/preference/g;->o(I)V
+00000c invoke-virtual v9, Landroidx/fragment/app/Fragment;->getArguments()Landroid/os/Bundle;
+000012 move-result-object v0
+000014 const/4 v1, 0
+000016 if-eqz v0, +00bh
+00001a const-string v2, "route_value"
+00001e invoke-virtual v0, v2, Landroid/os/Bundle;->getParcelable(Ljava/lang/String;)Landroid/os/Parcelable;
+000024 move-result-object v0
+000026 check-cast v0, Lcom/oplus/melody/ui/component/control/dialog/MultiSelectVO;
+00002a goto +2h
+00002c move-object v0, v1
+00002e if-eqz v0, +003h
+000032 goto +2h
+000034 move-object v0, v1
+000036 iput-object v0, v9, Lcom/oplus/melody/ui/component/control/CustomLongPressPreferenceFragment;->u Lcom/oplus/melody/ui/component/control/dialog/MultiSelectVO;
+00003a const-string v0, "key_category_long_press"
+00003e invoke-virtual v9, v0, Landroidx/preference/g;->a(Ljava/lang/String;)Landroidx/preference/Preference;
+000044 move-result-object v0
+000046 check-cast v0, Lcom/coui/appcompat/preference/COUIPreferenceCategory;
+00004a iput-object v0, v9, Lcom/oplus/melody/ui/component/control/CustomLongPressPreferenceFragment;->t Lcom/coui/appcompat/preference/COUIPreferenceCategory;
+00004e invoke-virtual v9, Landroidx/fragment/app/Fragment;->requireActivity()Landroidx/fragment/app/h;
+000054 move-result-object v0
+000056 const-string v2, "requireActivity(...)"
+00005a invoke-static v0, v2, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+000060 invoke-interface v0, Landroidx/lifecycle/S;->getViewModelStore()Landroidx/lifecycle/Q;
+000066 move-result-object v2
+000068 invoke-interface v0, Landroidx/lifecycle/f;->getDefaultViewModelProviderFactory()Landroidx/lifecycle/N;
+00006e move-result-object v3
+000070 const-string v4, "store"
+000074 const-string v5, "factory"
+000078 invoke-static v0, v2, v4, v3, v5, LAa/A;->b(Landroidx/fragment/app/h; Landroidx/lifecycle/Q; Ljava/lang/String; Landroidx/lifecycle/N; Ljava/lang/String;)LV/a;
+00007e move-result-object v0
+000080 const-string v4, "defaultCreationExtras"
+000084 invoke-static v0, v4, v2, v3, v0, LA/b;->b(LV/a; Ljava/lang/String; Landroidx/lifecycle/Q; Landroidx/lifecycle/N; LV/a;)LD5/h;
+00008a move-result-object v0
+00008c const-class v2, Lcom/oplus/melody/ui/component/control/EarControlViewModel;
+000090 invoke-static v2, Lkotlin/jvm/internal/k;->a(Ljava/lang/Class;)Lkotlin/jvm/internal/c;
+000096 move-result-object v2
+000098 invoke-virtual v2, Lkotlin/jvm/internal/c;->a()Ljava/lang/String;
+00009e move-result-object v3
+0000a0 if-eqz v3, +0b5h
+0000a4 const-string v4, "androidx.lifecycle.ViewModelProvider.DefaultKey:"
+0000a8 invoke-virtual v4, v3, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+0000ae move-result-object v3
+0000b0 invoke-virtual v0, v2, v3, LD5/h;->i(Lkotlin/jvm/internal/c; Ljava/lang/String;)Landroidx/lifecycle/K;
+0000b6 move-result-object v0
+0000b8 check-cast v0, Lcom/oplus/melody/ui/component/control/EarControlViewModel;
+0000bc iput-object v0, v9, Lcom/oplus/melody/ui/component/control/CustomLongPressPreferenceFragment;->v Lcom/oplus/melody/ui/component/control/EarControlViewModel;
+0000c0 iget-object v0, v0, Lcom/oplus/melody/ui/component/control/EarControlViewModel;->d Ljava/lang/String;
+0000c4 if-eqz v0, +018h
+0000c8 invoke-virtual v0, Ljava/lang/String;->length()I
+0000ce move-result v0
+0000d0 if-nez v0, +012h
+0000d4 iget-object v0, v9, Lcom/oplus/melody/ui/component/control/CustomLongPressPreferenceFragment;->v Lcom/oplus/melody/ui/component/control/EarControlViewModel;
+0000d8 if-eqz v0, +00eh
+0000dc iget-object v2, v9, Lcom/oplus/melody/ui/component/control/CustomLongPressPreferenceFragment;->u Lcom/oplus/melody/ui/component/control/dialog/MultiSelectVO;
+0000e0 if-eqz v2, +007h
+0000e4 invoke-virtual v2, Lcom/oplus/melody/ui/component/control/dialog/MultiSelectVO;->getChooseValue()Ljava/lang/String;
+0000ea move-result-object v2
+0000ec goto +2h
+0000ee move-object v2, v1
+0000f0 iput-object v2, v0, Lcom/oplus/melody/ui/component/control/EarControlViewModel;->d Ljava/lang/String;
+0000f4 iget-object v0, v9, Lcom/oplus/melody/ui/component/control/CustomLongPressPreferenceFragment;->u Lcom/oplus/melody/ui/component/control/dialog/MultiSelectVO;
+0000f8 if-eqz v0, +06ch
+0000fc invoke-virtual v0, Lcom/oplus/melody/ui/component/control/dialog/MultiSelectVO;->getEntryLongPressTypes()Ljava/util/List;
+000102 move-result-object v0
+000104 if-eqz v0, +066h
+000108 check-cast v0, Ljava/lang/Iterable;
+00010c invoke-interface v0, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+000112 move-result-object v0
+000114 const/4 v2, 0
+000116 move v3, v2
+000118 invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+00011e move-result v4
+000120 if-eqz v4, +058h
+000124 invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+00012a move-result-object v4
+00012c add-int/lit8 v5, v3, 1
+000130 if-ltz v3, +04ch
+000134 check-cast v4, Ljava/lang/String;
+000138 new-instance v6, Lcom/oplus/melody/ui/widget/MelodyRadioPreference;
+00013c invoke-virtual v9, Landroidx/fragment/app/Fragment;->requireContext()Landroid/content/Context;
+000142 move-result-object v7
+000144 const-string v8, "requireContext(...)"
+000148 invoke-static v7, v8, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+00014e invoke-direct v6, v7, v1, Lcom/oplus/melody/ui/widget/MelodyRadioPreference;-><init>(Landroid/content/Context; Landroid/util/AttributeSet;)V
+000154 invoke-virtual v6, v4, Lcom/oplus/melody/ui/widget/MelodyRadioPreference;->setTitle(Ljava/lang/CharSequence;)V
+00015a iget-object v7, v9, Lcom/oplus/melody/ui/component/control/CustomLongPressPreferenceFragment;->v Lcom/oplus/melody/ui/component/control/EarControlViewModel;
+00015e if-eqz v7, +005h
+000162 iget-object v7, v7, Lcom/oplus/melody/ui/component/control/EarControlViewModel;->d Ljava/lang/String;
+000166 goto +2h
+000168 move-object v7, v1
+00016a invoke-static v7, v4, Lkotlin/jvm/internal/i;->a(Ljava/lang/Object; Ljava/lang/Object;)Z
+000170 move-result v7
+000172 invoke-virtual v6, v7, Landroidx/preference/TwoStatePreference;->setChecked(Z)V
+000178 invoke-virtual v6, v4, Landroidx/preference/Preference;->setKey(Ljava/lang/String;)V
+00017e invoke-virtual v6, v3, Landroidx/preference/Preference;->setOrder(I)V
+000184 invoke-virtual v6, v2, Landroidx/preference/Preference;->setPersistent(Z)V
+00018a iget-object v3, v9, Lcom/oplus/melody/ui/component/control/CustomLongPressPreferenceFragment;->w LB2/d;
+00018e invoke-virtual v6, v3, Landroidx/preference/Preference;->setOnPreferenceChangeListener(Landroidx/preference/Preference$c;)V
+000194 invoke-virtual v6, Landroidx/preference/Preference;->getContext()Landroid/content/Context;
+00019a move-result-object v3
+00019c invoke-virtual v6, Landroidx/preference/Preference;->getTitle()Ljava/lang/CharSequence;
+0001a2 move-result-object v4
+0001a4 invoke-static v3, v4, v1, v1, v2, LU9/a;->g(Landroid/content/Context; Ljava/lang/CharSequence; Lcom/oplus/melody/ui/component/control/b$a; Ljava/util/List; Z)Ljava/lang/String;
+0001aa move-result-object v3
+0001ac if-eqz v3, +005h
+0001b0 invoke-virtual v6, v3, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
+0001b6 iget-object v3, v9, Lcom/oplus/melody/ui/component/control/CustomLongPressPreferenceFragment;->t Lcom/coui/appcompat/preference/COUIPreferenceCategory;
+0001ba if-eqz v3, +005h
+0001be invoke-virtual v3, v6, Landroidx/preference/PreferenceGroup;->e(Landroidx/preference/Preference;)V
+0001c4 move v3, v5
+0001c6 goto -57h
+0001c8 invoke-static Ltd/k;->g()V
+0001ce throw v1
+0001d0 iget-object v0, v9, Lcom/oplus/melody/ui/component/control/CustomLongPressPreferenceFragment;->v Lcom/oplus/melody/ui/component/control/EarControlViewModel;
+0001d4 if-eqz v0, +01ah
+0001d8 iget-object v1, v0, Lcom/oplus/melody/ui/component/control/EarControlViewModel;->f LX8/l;
+0001dc if-eqz v1, +016h
+0001e0 iget-object v0, v0, Lcom/oplus/melody/ui/component/control/EarControlViewModel;->d Ljava/lang/String;
+0001e4 const v2, 2131886749
+0001ea invoke-virtual v9, v2, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;
+0001f0 move-result-object v2
+0001f2 invoke-static v0, v2, Lkotlin/jvm/internal/i;->a(Ljava/lang/Object; Ljava/lang/Object;)Z
+0001f8 move-result v0
+0001fa invoke-static v0, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+000200 move-result-object v0
+000202 invoke-virtual v1, v0, LX8/l;->m(Ljava/lang/Object;)Z
+000208 return-void 
+00020a new-instance v0, Ljava/lang/IllegalArgumentException;
+00020e const-string v1, "Local and anonymous classes can not be ViewModels"
+000212 invoke-direct v0, v1, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+000218 throw v0

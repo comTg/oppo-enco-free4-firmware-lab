@@ -1,0 +1,7 @@
+{
+  "OFFLINE_ONLY_A.program.bin": true,
+  "OFFLINE_ONLY_B.program.bin": true,
+  "OFFLINE_ONLY_B.ota.bin": true,
+  "OFFLINE_ONLY_A.ota.bin": true,
+  "modified_input_rejected_before_writing": "Input is not the documented original version-123 OTA"
+}

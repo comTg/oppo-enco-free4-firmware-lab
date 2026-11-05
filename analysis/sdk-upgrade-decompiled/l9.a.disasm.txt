@@ -1,0 +1,62 @@
+
+METHOD <init>()V
+000000 const/16 v0, 16000
+000004 invoke-direct v1, v0, LT8/b;-><init>(I)V
+00000a return-void 
+
+METHOD e()Ll9/a;
+000000 sget-object v0, Ll9/a;->c Ll9/a;
+000004 if-nez v0, +026h
+000008 const-class v0, Ll9/a;
+00000c monitor-enter v0
+00000e sget-object v1, Ll9/a;->c Ll9/a;
+000012 if-nez v1, +01bh
+000016 sget-object v1, Lcom/oplus/melody/common/util/j;->a Lcom/heytap/headset/HeyMelodyApplication;
+00001a invoke-static v1, LN8/a;->d(Landroid/content/Context;)Z
+000020 move-result v1
+000022 if-eqz v1, +00ch
+000026 new-instance v1, Ll9/q;
+00002a invoke-direct v1, Ll9/q;-><init>()V
+000030 sput-object v1, Ll9/a;->c Ll9/a;
+000034 goto +ah
+000036 move-exception v1
+000038 goto +ah
+00003a new-instance v1, Ll9/b;
+00003e invoke-direct v1, Ll9/a;-><init>()V
+000044 sput-object v1, Ll9/a;->c Ll9/a;
+000048 monitor-exit v0
+00004a goto +3h
+00004c monitor-exit v0
+00004e throw v1
+000050 sget-object v0, Ll9/a;->c Ll9/a;
+000054 return-object v0
+
+METHOD a(Ljava/lang/String;)V
+
+METHOD b(Lcom/oplus/melody/btsdk/api/data/UpgradeStateInfo;)V
+
+METHOD c(Ljava/lang/String;)Landroidx/lifecycle/s;
+
+METHOD d(Ljava/lang/String;)Landroidx/lifecycle/s;
+
+METHOD f(Ljava/lang/String;)I
+
+METHOD g(Ljava/lang/String;)I
+
+METHOD h(Ljava/lang/String;)Z
+
+METHOD i(Ljava/lang/String;)Z
+
+METHOD j(Lcom/oplus/melody/btsdk/api/data/UpgradeStateInfo;)V
+
+METHOD k(Lcom/oplus/melody/btsdk/api/data/UpgradeStateInfo;)V
+
+METHOD l(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+
+METHOD m(Ljava/lang/String;)V
+
+METHOD n(Ljava/lang/String; Z)V
+
+METHOD o(Lcom/oplus/melody/model/repository/earphone/EarphoneDTO; Ljava/lang/String;)V
+
+METHOD p(Ljava/lang/String; Lcom/oplus/melody/model/repository/firmware/FirmwareDTO; Ljava/lang/String; Lcom/oplus/melody/model/repository/zenmode/c;)Ljava/util/concurrent/CompletableFuture;

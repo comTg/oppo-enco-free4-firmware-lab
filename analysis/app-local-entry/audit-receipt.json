@@ -1,0 +1,87 @@
+{
+  "created_utc": "2026-11-05T06:45:09.710907+00:00",
+  "apk_identity": {
+    "versionName": "17.6.5",
+    "versionCode": "117006005",
+    "package": "com.heytap.headset",
+    "bytes": 26297357,
+    "sha256": "eacb314e092cfb6c2f075eee834498412255cadf184978f3dc16400f6e1dd5d4"
+  },
+  "no_device_actions": true,
+  "single_class_exit_codes": {
+    "StartupActivity": 0,
+    "FirmwareUpgradeActivity": 0,
+    "FirmwareRepositoryClientImpl": 0,
+    "AboutFragment": 3,
+    "MelodyAboutFragment": 3,
+    "DebugHelperReceiver": 0,
+    "FilePickerDialogCallbacks": 0
+  },
+  "files": [
+    {
+      "name": "AboutFragment.java",
+      "bytes": 34161,
+      "sha256": "f4cbf6972148a3c457980c2358cbf7fb6469bd0bd8465968c501b13c6d10011e"
+    },
+    {
+      "name": "AndroidManifest.xml",
+      "bytes": 52397,
+      "sha256": "6f160322982fb322af6c0da9f8f2635c436ade273812713cfea4545402a4d7ef"
+    },
+    {
+      "name": "DebugHelperReceiver.java",
+      "bytes": 6553,
+      "sha256": "34f4eaab853185ba324d167c8832ae422b650cb3c149b305a260fcd0078f7883"
+    },
+    {
+      "name": "FilePickerDialogCallbacks.java",
+      "bytes": 12935,
+      "sha256": "36879d122bb36f046f6d5329efa5b1d4f6f6032b3e2645bf3056a1d16b7f0ffa"
+    },
+    {
+      "name": "FirmwareRepositoryClientImpl.java",
+      "bytes": 4942,
+      "sha256": "e798d536a3b3e7551d3f7d1acadc6dd8196070ca5710be5262c0ee178a5de62c"
+    },
+    {
+      "name": "FirmwareUpgradeActivity.java",
+      "bytes": 5212,
+      "sha256": "e62f16ea356478a8c6a717aeb01dda5bd697c998105e082d76f5079549a20e45"
+    },
+    {
+      "name": "MelodyAboutFragment.java",
+      "bytes": 9909,
+      "sha256": "422d24e6ca44b21cedbda8624af40feb08db92b8c43c4ba1c89650b51635774c"
+    },
+    {
+      "name": "README.md",
+      "bytes": 5530,
+      "sha256": "085629d079e7e8ff9c2dc8e4f142977c6ccaaf5e163f8f8eda7567abb2fad619"
+    },
+    {
+      "name": "StartupActivity.java",
+      "bytes": 12627,
+      "sha256": "3e9b7251fc5c6d5e75bac4c590f56cd2943949d964254b97ad93178220c87251"
+    },
+    {
+      "name": "dex-entry-scan.json",
+      "bytes": 6088,
+      "sha256": "15a521de1f5e147ae2d85aa50cb440332ff411b8660d0617f16da0050d6a11ad"
+    },
+    {
+      "name": "entry-class-targets.json",
+      "bytes": 5409,
+      "sha256": "8d62772418226b5d0225659b622ca629af7958db4494c5299902490d24ddc8e9"
+    },
+    {
+      "name": "manifest-components.json",
+      "bytes": 50010,
+      "sha256": "b5e0ac5e90a82c762ba69b282adbe00284988ae8c3a2f03c5262a6950ae566af"
+    },
+    {
+      "name": "menu-removal-bytecode.json",
+      "bytes": 34503,
+      "sha256": "312cac0eacd19e95341e949bdc4073015bd984c6ebb7703123d8bc06a481a20c"
+    }
+  ]
+}

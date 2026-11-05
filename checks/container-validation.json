@@ -1,0 +1,46 @@
+{
+  "scope": "offline only; no device operations",
+  "manifest_files_checked": 0,
+  "firmware": [
+    {
+      "ota": "/Volumes/HK 1/vetoer/code/mygit/oppo-enco-free4-firmware-lab/firmware/official-123/1_all_123_0.bin",
+      "bytes": 1312151,
+      "sha256": "d734479e28d6a7cb040dd3e464c778debd5833fc28ea313f28b228ca1db14197",
+      "program_sha256": "6b4b4a616f2b39ec2ce24640bd969009a54b8d61a2bd69d08e7fa715fb92bb69",
+      "software_version": "123",
+      "streams": 18,
+      "inner_crc": "61E616D9",
+      "outer_crc": "C08AB19E"
+    },
+    {
+      "ota": "/Volumes/HK 1/vetoer/code/mygit/oppo-enco-free4-firmware-lab/firmware/B123/OFFLINE_ONLY_A.ota.bin",
+      "bytes": 1312159,
+      "sha256": "02bd0a61bf3ea3573e39d67525cfa2e197386b68f9d60eab17d3717f301fa330",
+      "program_sha256": "8d93d3bf208a0c1ac874b68e3f007dcbe328cb711a78676416cb3f35204fc1e8",
+      "software_version": "123",
+      "streams": 18,
+      "inner_crc": "8E66A88D",
+      "outer_crc": "C61FDB2D"
+    },
+    {
+      "ota": "/Volumes/HK 1/vetoer/code/mygit/oppo-enco-free4-firmware-lab/firmware/B123/OFFLINE_ONLY_B.ota.bin",
+      "bytes": 1312155,
+      "sha256": "b600c26e991816448ccc97b02a72e0ce70d11a198c6b6954b214a9ab85c8497e",
+      "program_sha256": "2e378eb7e0577d64df9e97bd034d105d1dd3a06446b8ef24dace14a8cb2a9751",
+      "software_version": "123",
+      "streams": 18,
+      "inner_crc": "D4CE4906",
+      "outer_crc": "DD8B7108"
+    },
+    {
+      "ota": "/Volumes/HK 1/vetoer/code/mygit/oppo-enco-free4-firmware-lab/firmware/B139/EXPERIMENTAL_B139.ota.bin",
+      "bytes": 1312155,
+      "sha256": "ac099061b9342f7a23dc755f7ef959072910a4c8f05f22910998aa169d9e2fe9",
+      "program_sha256": "64c622c10a174120219abdacf787e03511b344de46ffa2a036cf2605852e0b18",
+      "software_version": "139",
+      "streams": 18,
+      "inner_crc": "6EB1232F",
+      "outer_crc": "E3892E56"
+    }
+  ]
+}

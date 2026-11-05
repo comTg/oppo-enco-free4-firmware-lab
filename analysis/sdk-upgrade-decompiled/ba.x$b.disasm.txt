@@ -1,0 +1,37 @@
+
+METHOD <init>(LAa/y;)V
+000000 invoke-direct v0, Ljava/lang/Object;-><init>()V
+000006 iput-object v1, v0, Lba/x$b;->a LAa/y;
+00000a return-void 
+
+METHOD equals(Ljava/lang/Object;)Z
+000000 instance-of v0, v3, Landroidx/lifecycle/v;
+000004 const/4 v1, 0
+000006 if-eqz v0, +015h
+00000a instance-of v0, v3, Lkotlin/jvm/internal/g;
+00000e if-eqz v0, +011h
+000012 invoke-interface v2, Lkotlin/jvm/internal/g;->getFunctionDelegate()Lsd/a;
+000018 move-result-object v0
+00001a check-cast v3, Lkotlin/jvm/internal/g;
+00001e invoke-interface v3, Lkotlin/jvm/internal/g;->getFunctionDelegate()Lsd/a;
+000024 move-result-object v3
+000026 invoke-static v0, v3, Lkotlin/jvm/internal/i;->a(Ljava/lang/Object; Ljava/lang/Object;)Z
+00002c move-result v3
+00002e return v3
+000030 return v1
+
+METHOD getFunctionDelegate()Lsd/a;
+000000 iget-object v0, v1, Lba/x$b;->a LAa/y;
+000004 return-object v0
+
+METHOD hashCode()I
+000000 invoke-interface v1, Lkotlin/jvm/internal/g;->getFunctionDelegate()Lsd/a;
+000006 move-result-object v0
+000008 invoke-virtual v0, Ljava/lang/Object;->hashCode()I
+00000e move-result v0
+000010 return v0
+
+METHOD onChanged(Ljava/lang/Object;)V
+000000 iget-object v0, v1, Lba/x$b;->a LAa/y;
+000004 invoke-virtual v0, v2, LAa/y;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+00000a return-void 

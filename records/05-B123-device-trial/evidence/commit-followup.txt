@@ -1,0 +1,13 @@
+标准 App 与123 commit后处理（静态）
+
+17.6.5标准 protocol0 在8306单字节status0后，UpdateState→CompleteState→Idle，没有后续reboot命令。UI显示“正在重启...”/“升级成功，耳机将断连重启”，观察断连后双耳重连。只有传输阶段可见bothInBox检查；未查到postcommit必须开合盒激活的标准操作。
+
+123的SYNC type1映射内部mode0/default表，不能与内部mode1混淆。0306→E0822→表+0x30 E1C98→E16C8→TWS opcode6“OTA upgrade sync”。opcode6确认后E0A38启动3000tick timer，再保存回调(0)发8306。timer到期E0AE0→表+0x34 E2774才检查元数据/决定OTA关机。direct内部mode1/2则E17A0先callback(0)再立即调用E2774。
+
+E2774检查stage magic/PID/CHIP/MFR/HW/SW。新旧SW相同或stage SW含FF等路径可返回0但不安排OTA关机。不同且合法SW路径E28AE..28E8设置OTA原因、记录5A5A5A5A，并安排1000延时callback B1504进入共同关机处理。因此8306=0发生在这些检查/安装决定之前。
+
+当前运行138代码和bootloader缺失；不能把123路径声称为当前138已执行，也不能把commit成功ACK称为已安装。只读版本回读/真实断连重连是后续有效观察。不要自造未知reboot命令或强制掉电。详细地址、证据文件及限制见postcommit-findings.json。
+
+Free4专门复核：官方当前PID068C10白名单type=T1。17.6.5实际DEX Y.n仅匹配S/N，Y.o匹配T1/T2或Y.k。因此Free4进入启动阶段bothEarConnected/bothInBox检查，且不豁免传输阶段I()盒内观察。条件仅限App升级前/中；不能说合盖是官方commit激活步骤。
+
+新增真实回读（由主代理提供，未由本子代理抓取）：0105 status0 count6，双耳versionType2=138，versionType3=123，盒硬件01/软件105。当前17.6.5 DeviceVersionDTO.fromVersionList（protocol/current-DeviceVersionDTO.java:96–107）将2映射running、3映射backup；EarphoneUtils(Q).i/j只比较getRunning，z展示也读running。因此应报告“双耳仍运行138，backup报告123”。这不是已运行B的证据，也不证明backup可激活或有完整A/B回滚。123的reader C749C从stage包尾SW_VER取值且要求magicBE57EC1C，支持backup与暂存区相关的解释；但138实现缺失，不可据旧版进一步断言当前失败原因。

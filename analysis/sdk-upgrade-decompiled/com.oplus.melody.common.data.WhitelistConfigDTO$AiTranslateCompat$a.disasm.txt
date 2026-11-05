@@ -1,0 +1,17 @@
+
+METHOD createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
+000000 const-string v0, "parcel"
+000004 invoke-static v2, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a new-instance v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;
+00000e invoke-virtual v2, Landroid/os/Parcel;->readInt()I
+000014 move-result v2
+000016 if-eqz v2, +004h
+00001a const/4 v2, 1
+00001c goto +2h
+00001e const/4 v2, 0
+000020 invoke-direct v0, v2, Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;-><init>(Z)V
+000026 return-object v0
+
+METHOD newArray(I)[Ljava/lang/Object;
+000000 new-array v1, v1, [Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;
+000004 return-object v1

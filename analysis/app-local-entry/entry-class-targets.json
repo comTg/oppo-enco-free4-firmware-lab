@@ -1,0 +1,220 @@
+{
+  "candidate_classes": [
+    {
+      "dex": 1,
+      "class": "LN6/h;",
+      "source_file": "DebugHelperReceiver.java"
+    },
+    {
+      "dex": 1,
+      "class": "LQ4/e;",
+      "source_file": "DebugStyleFragment.kt"
+    },
+    {
+      "dex": 1,
+      "class": "LT1/l;",
+      "source_file": "TouchMotionDebugFlags.kt"
+    },
+    {
+      "dex": 1,
+      "class": "LZ3/d;",
+      "source_file": "AboutFragmentWithToolbar.kt"
+    },
+    {
+      "dex": 1,
+      "class": "La/a;",
+      "source_file": "CoroutineDebugging.kt"
+    },
+    {
+      "dex": 1,
+      "class": "Lcom/heytap/headset/component/about/AboutActivity;",
+      "source_file": "AboutActivity.kt"
+    },
+    {
+      "dex": 1,
+      "class": "Lcom/heytap/headset/component/about/AboutFragment$a;",
+      "source_file": "AboutFragment.kt"
+    },
+    {
+      "dex": 1,
+      "class": "Lcom/heytap/headset/component/about/AboutFragment$b;",
+      "source_file": "AboutFragment.kt"
+    },
+    {
+      "dex": 1,
+      "class": "Lcom/heytap/headset/component/about/AboutFragment$onViewCreated$2;",
+      "source_file": "AboutFragment.kt"
+    },
+    {
+      "dex": 1,
+      "class": "Lcom/heytap/headset/component/about/AboutFragment;",
+      "source_file": "AboutFragment.kt"
+    },
+    {
+      "dex": 1,
+      "class": "Lcom/heytap/headset/component/about/AboutViewModel;",
+      "source_file": "AboutViewModel.kt"
+    },
+    {
+      "dex": 1,
+      "class": "Lcom/heytap/headset/component/startup/StartupActivity$a;",
+      "source_file": "StartupActivity.kt"
+    },
+    {
+      "dex": 1,
+      "class": "Lcom/heytap/headset/component/startup/StartupActivity$onCreate$1;",
+      "source_file": "StartupActivity.kt"
+    },
+    {
+      "dex": 1,
+      "class": "Lcom/heytap/headset/component/startup/StartupActivity$onCreate$2;",
+      "source_file": "StartupActivity.kt"
+    },
+    {
+      "dex": 1,
+      "class": "Lcom/heytap/headset/component/startup/StartupActivity;",
+      "source_file": "StartupActivity.kt"
+    },
+    {
+      "dex": 1,
+      "class": "Lcom/oplus/drs/core/config/impl/b;",
+      "source_file": "ConfigDebugLogger.java"
+    },
+    {
+      "dex": 1,
+      "class": "Lcom/oplus/drs/statistics/agent/DebugAgent;",
+      "source_file": "DebugAgent.java"
+    },
+    {
+      "dex": 1,
+      "class": "Lcom/oplus/drs/statistics/data/DebugBean;",
+      "source_file": "DebugBean.java"
+    },
+    {
+      "dex": 1,
+      "class": "Li4/f;",
+      "source_file": "StartupActivity.kt"
+    },
+    {
+      "dex": 1,
+      "class": "Li4/h;",
+      "source_file": "StartupActivity.kt"
+    },
+    {
+      "dex": 1,
+      "class": "Lk6/b;",
+      "source_file": "DebugModeEntity.java"
+    },
+    {
+      "dex": 1,
+      "class": "Ly/a;",
+      "source_file": "Debug.java"
+    },
+    {
+      "dex": 3,
+      "class": "LLe/c;",
+      "source_file": "DebugMetadata.kt"
+    },
+    {
+      "dex": 3,
+      "class": "LLe/d$a;",
+      "source_file": "DebugMetadata.kt"
+    },
+    {
+      "dex": 3,
+      "class": "LLe/d;",
+      "source_file": "DebugMetadata.kt"
+    },
+    {
+      "dex": 3,
+      "class": "Lcom/oplus/melody/btsdk/api/data/DebugDataInfo$a;",
+      "source_file": "DebugDataInfo.java"
+    },
+    {
+      "dex": 3,
+      "class": "Lcom/oplus/melody/btsdk/api/data/DebugDataInfo;",
+      "source_file": "DebugDataInfo.java"
+    },
+    {
+      "dex": 3,
+      "class": "Lcom/oplus/melody/btsdk/api/data/DebugFeatureInfo$a;",
+      "source_file": "DebugFeatureInfo.java"
+    },
+    {
+      "dex": 3,
+      "class": "Lcom/oplus/melody/btsdk/api/data/DebugFeatureInfo;",
+      "source_file": "DebugFeatureInfo.java"
+    },
+    {
+      "dex": 3,
+      "class": "Lcom/oplus/melody/btsdk/api/data/DebugModuleInfo$a;",
+      "source_file": "DebugModuleInfo.java"
+    },
+    {
+      "dex": 3,
+      "class": "Lcom/oplus/melody/btsdk/api/data/DebugModuleInfo;",
+      "source_file": "DebugModuleInfo.java"
+    },
+    {
+      "dex": 3,
+      "class": "Lcom/oplus/melody/ui/component/detail/about/MelodyAboutActivity;",
+      "source_file": "MelodyAboutActivity.java"
+    },
+    {
+      "dex": 3,
+      "class": "Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeActivity;",
+      "source_file": "FirmwareUpgradeActivity.kt"
+    },
+    {
+      "dex": 3,
+      "class": "Lfb/a;",
+      "source_file": "MelodyAboutFragment.kt"
+    },
+    {
+      "dex": 3,
+      "class": "Lkotlinx/coroutines/z;",
+      "source_file": "DebugStrings.kt"
+    },
+    {
+      "dex": 3,
+      "class": "Lnet/zetetic/database/sqlcipher/SQLiteDebug$DbStats;",
+      "source_file": "SQLiteDebug.java"
+    },
+    {
+      "dex": 3,
+      "class": "Lnet/zetetic/database/sqlcipher/SQLiteDebug$PagerStats;",
+      "source_file": "SQLiteDebug.java"
+    },
+    {
+      "dex": 3,
+      "class": "Lnet/zetetic/database/sqlcipher/SQLiteDebug;",
+      "source_file": "SQLiteDebug.java"
+    },
+    {
+      "dex": 3,
+      "class": "Lt8/a;",
+      "source_file": "DebugCommandManager.java"
+    },
+    {
+      "dex": 3,
+      "class": "Lva/a;",
+      "source_file": "FirmwareRepository.java"
+    },
+    {
+      "dex": 3,
+      "class": "Lva/b;",
+      "source_file": "FirmwareRepositoryClientImpl.java"
+    },
+    {
+      "dex": 3,
+      "class": "Lva/m;",
+      "source_file": "FirmwareRepositoryServerImpl.java"
+    },
+    {
+      "dex": 3,
+      "class": "Lva/o;",
+      "source_file": "FirmwareRepositoryValueHolder.java"
+    }
+  ],
+  "literal16013": []
+}

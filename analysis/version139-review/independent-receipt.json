@@ -1,0 +1,31 @@
+{
+  "created_utc": "2026-11-05T07:30:15.902843+00:00",
+  "candidate_files_unchanged": true,
+  "files": [
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/version139-review/independent-findings.md",
+      "bytes": 5893,
+      "sha256": "45da05f181f5093531dbb5d19cc96cf6a614c047be7414bd6c923b7c7ca46cda"
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/version139-review/independent-guard-tests.json",
+      "bytes": 1227,
+      "sha256": "d26ba6f833ac11924471d4bed52f7931f2214f4f2c309709c93fe5dbb4438f40"
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/version139-review/independent-review.json",
+      "bytes": 16500,
+      "sha256": "8691c3861bd4235be0353317cac219209758c37c2e93a6b162bb273f08f3ab02"
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/outputs/enco-free4-B139-trial/candidates/EXPERIMENTAL_B139.ota.bin",
+      "bytes": 1312155,
+      "sha256": "ac099061b9342f7a23dc755f7ef959072910a4c8f05f22910998aa169d9e2fe9"
+    },
+    {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/outputs/enco-free4-B139-trial/candidates/EXPERIMENTAL_B139.program.bin",
+      "bytes": 2327508,
+      "sha256": "64c622c10a174120219abdacf787e03511b344de46ffa2a036cf2605852e0b18"
+    }
+  ]
+}

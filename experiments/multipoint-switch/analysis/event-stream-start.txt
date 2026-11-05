@@ -1,0 +1,45 @@
+# events 0xA/0xB stream start and PLAYING: request focus; both-streaming exit at 0x2C15BE8E (hook site)
+# source program sha256 64c622c10a174120219abdacf787e03511b344de46ffa2a036cf2605852e0b18
+
+2c15be1a 0022       movs r2, #0
+2c15be1c 0123       movs r3, #1
+2c15be1e d7f84401   ldr.w r0, [r7, #0x144]
+2c15be22 87f84021   strb.w r2, [r7, #0x140]
+2c15be26 87f81331   strb.w r3, [r7, #0x113]
+2c15be2a 57f069fb   bl #0x2c1b3500
+2c15be2e 97f81531   ldrb.w r3, [r7, #0x115]
+2c15be32 002b       cmp r3, #0
+2c15be34 40f03383   bne.w #0x2c15c49e
+2c15be38 404e       ldr r6, [pc, #0x100]
+2c15be3a 96f85133   ldrb.w r3, [r6, #0x351]
+2c15be3e 33b1       cbz r3, #0x2c15be4e
+2c15be40 96f8b332   ldrb.w r3, [r6, #0x2b3]
+2c15be44 ff2b       cmp r3, #0xff
+2c15be46 02d0       beq #0x2c15be4e
+2c15be48 9d42       cmp r5, r3
+2c15be4a 40f0aa83   bne.w #0x2c15c5a2
+2c15be4e 0024       movs r4, #0
+2c15be50 2846       mov r0, r5
+2c15be52 87f81541   strb.w r4, [r7, #0x115]
+2c15be56 87f85540   strb.w r4, [r7, #0x55]
+2c15be5a fff7d5fc   bl #0x2c15b808
+2c15be5e 3846       mov r0, r7
+2c15be60 fef70cff   bl #0x2c15ac7c
+2c15be64 2046       mov r0, r4
+2c15be66 f6f7c1fa   bl #0x2c1523ec
+2c15be6a 90f84430   ldrb.w r3, [r0, #0x44]
+2c15be6e 002b       cmp r3, #0
+2c15be70 00f01083   beq.w #0x2c15c494
+2c15be74 0120       movs r0, #1
+2c15be76 f6f7b9fa   bl #0x2c1523ec
+2c15be7a 90f84430   ldrb.w r3, [r0, #0x44]
+2c15be7e 002b       cmp r3, #0
+2c15be80 3ff44caf   beq.w #0x2c15bd1c
+2c15be84 96f8b332   ldrb.w r3, [r6, #0x2b3]
+2c15be88 ff2b       cmp r3, #0xff
+2c15be8a 3ff447af   beq.w #0x2c15bd1c
+2c15be8e b6f703f8   bl #0x2c111e98
+2c15be92 2b49       ldr r1, [pc, #0xac]
+2c15be94 4120       movs r0, #0x41
+2c15be96 5bf03bff   bl #0x2c1b7d10
+2c15be9a 40e7       b #0x2c15bd1e

@@ -1,0 +1,1324 @@
+[
+  {
+    "dex": 1,
+    "class": "Landroidx/preference/PreferenceGroup;",
+    "method": "j",
+    "descriptor": "(Landroidx/preference/Preference;)Z",
+    "instructions": [
+      {
+        "offset": "0x0",
+        "op": "invoke-virtual",
+        "args": "v0, v1, Landroidx/preference/PreferenceGroup;->k(Landroidx/preference/Preference;)Z"
+      },
+      {
+        "offset": "0x6",
+        "op": "move-result",
+        "args": "v1"
+      },
+      {
+        "offset": "0x8",
+        "op": "invoke-virtual",
+        "args": "v0, Landroidx/preference/Preference;->notifyHierarchyChanged()V"
+      },
+      {
+        "offset": "0xe",
+        "op": "return",
+        "args": "v1"
+      }
+    ]
+  },
+  {
+    "dex": 1,
+    "class": "Landroidx/preference/PreferenceGroup;",
+    "method": "k",
+    "descriptor": "(Landroidx/preference/Preference;)Z",
+    "instructions": [
+      {
+        "offset": "0x0",
+        "op": "monitor-enter",
+        "args": "v5"
+      },
+      {
+        "offset": "0x2",
+        "op": "invoke-virtual",
+        "args": "v6, Landroidx/preference/Preference;->onPrepareForRemoval()V"
+      },
+      {
+        "offset": "0x8",
+        "op": "invoke-virtual",
+        "args": "v6, Landroidx/preference/Preference;->getParent()Landroidx/preference/PreferenceGroup;"
+      },
+      {
+        "offset": "0xe",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0x10",
+        "op": "if-ne",
+        "args": "v0, v5, +009h"
+      },
+      {
+        "offset": "0x14",
+        "op": "const/4",
+        "args": "v0, 0"
+      },
+      {
+        "offset": "0x16",
+        "op": "invoke-virtual",
+        "args": "v6, v0, Landroidx/preference/Preference;->assignParent(Landroidx/preference/PreferenceGroup;)V"
+      },
+      {
+        "offset": "0x1c",
+        "op": "goto",
+        "args": "+3h"
+      },
+      {
+        "offset": "0x1e",
+        "op": "move-exception",
+        "args": "v6"
+      },
+      {
+        "offset": "0x20",
+        "op": "goto",
+        "args": "+33h"
+      },
+      {
+        "offset": "0x22",
+        "op": "iget-object",
+        "args": "v0, v5, Landroidx/preference/PreferenceGroup;->c Ljava/util/ArrayList;"
+      },
+      {
+        "offset": "0x26",
+        "op": "invoke-virtual",
+        "args": "v0, v6, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z"
+      },
+      {
+        "offset": "0x2c",
+        "op": "move-result",
+        "args": "v0"
+      },
+      {
+        "offset": "0x2e",
+        "op": "if-eqz",
+        "args": "v0, +02ah"
+      },
+      {
+        "offset": "0x32",
+        "op": "invoke-virtual",
+        "args": "v6, Landroidx/preference/Preference;->getKey()Ljava/lang/String;"
+      },
+      {
+        "offset": "0x38",
+        "op": "move-result-object",
+        "args": "v1"
+      },
+      {
+        "offset": "0x3a",
+        "op": "if-eqz",
+        "args": "v1, +01dh"
+      },
+      {
+        "offset": "0x3e",
+        "op": "iget-object",
+        "args": "v2, v5, Landroidx/preference/PreferenceGroup;->a Landroidx/collection/g;"
+      },
+      {
+        "offset": "0x42",
+        "op": "invoke-virtual",
+        "args": "v6, Landroidx/preference/Preference;->getId()J"
+      },
+      {
+        "offset": "0x48",
+        "op": "move-result-wide",
+        "args": "v3"
+      },
+      {
+        "offset": "0x4a",
+        "op": "invoke-static",
+        "args": "v3, v4, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;"
+      },
+      {
+        "offset": "0x50",
+        "op": "move-result-object",
+        "args": "v3"
+      },
+      {
+        "offset": "0x52",
+        "op": "invoke-virtual",
+        "args": "v2, v1, v3, Landroidx/collection/g;->put(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;"
+      },
+      {
+        "offset": "0x58",
+        "op": "iget-object",
+        "args": "v1, v5, Landroidx/preference/PreferenceGroup;->b Landroid/os/Handler;"
+      },
+      {
+        "offset": "0x5c",
+        "op": "iget-object",
+        "args": "v2, v5, Landroidx/preference/PreferenceGroup;->t Landroidx/preference/PreferenceGroup$a;"
+      },
+      {
+        "offset": "0x60",
+        "op": "invoke-virtual",
+        "args": "v1, v2, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V"
+      },
+      {
+        "offset": "0x66",
+        "op": "iget-object",
+        "args": "v1, v5, Landroidx/preference/PreferenceGroup;->b Landroid/os/Handler;"
+      },
+      {
+        "offset": "0x6a",
+        "op": "iget-object",
+        "args": "v2, v5, Landroidx/preference/PreferenceGroup;->t Landroidx/preference/PreferenceGroup$a;"
+      },
+      {
+        "offset": "0x6e",
+        "op": "invoke-virtual",
+        "args": "v1, v2, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z"
+      },
+      {
+        "offset": "0x74",
+        "op": "iget-boolean",
+        "args": "v1, v5, Landroidx/preference/PreferenceGroup;->r Z"
+      },
+      {
+        "offset": "0x78",
+        "op": "if-eqz",
+        "args": "v1, +005h"
+      },
+      {
+        "offset": "0x7c",
+        "op": "invoke-virtual",
+        "args": "v6, Landroidx/preference/Preference;->onDetached()V"
+      },
+      {
+        "offset": "0x82",
+        "op": "monitor-exit",
+        "args": "v5"
+      },
+      {
+        "offset": "0x84",
+        "op": "return",
+        "args": "v0"
+      },
+      {
+        "offset": "0x86",
+        "op": "monitor-exit",
+        "args": "v5"
+      },
+      {
+        "offset": "0x88",
+        "op": "throw",
+        "args": "v6"
+      }
+    ]
+  },
+  {
+    "dex": 1,
+    "class": "Lcom/heytap/headset/component/about/AboutFragment;",
+    "method": "r",
+    "descriptor": "()V",
+    "instructions": [
+      {
+        "offset": "0x0",
+        "op": "const",
+        "args": "v0, 2132082689"
+      },
+      {
+        "offset": "0x6",
+        "op": "invoke-virtual",
+        "args": "v6, v0, Landroidx/preference/g;->q(I)V"
+      },
+      {
+        "offset": "0xc",
+        "op": "const-string",
+        "args": "v0, \"AboutFragment\""
+      },
+      {
+        "offset": "0x10",
+        "op": "const-string",
+        "args": "v1, \"onCreatePreferences\""
+      },
+      {
+        "offset": "0x14",
+        "op": "invoke-static",
+        "args": "v0, v1, Lcom/oplus/melody/common/util/y;->b(Ljava/lang/String; Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0x1a",
+        "op": "invoke-virtual",
+        "args": "v6, Landroidx/fragment/app/Fragment;->getArguments()Landroid/os/Bundle;"
+      },
+      {
+        "offset": "0x20",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0x22",
+        "op": "const/4",
+        "args": "v1, 0"
+      },
+      {
+        "offset": "0x24",
+        "op": "if-eqz",
+        "args": "v0, +009h"
+      },
+      {
+        "offset": "0x28",
+        "op": "const-string",
+        "args": "v2, \"device_mac_info\""
+      },
+      {
+        "offset": "0x2c",
+        "op": "invoke-virtual",
+        "args": "v0, v2, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;"
+      },
+      {
+        "offset": "0x32",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0x34",
+        "op": "goto",
+        "args": "+2h"
+      },
+      {
+        "offset": "0x36",
+        "op": "move-object",
+        "args": "v0, v1"
+      },
+      {
+        "offset": "0x38",
+        "op": "iput-object",
+        "args": "v0, v6, Lcom/heytap/headset/component/about/AboutFragment;->w Ljava/lang/String;"
+      },
+      {
+        "offset": "0x3c",
+        "op": "invoke-virtual",
+        "args": "v6, Landroidx/fragment/app/Fragment;->getArguments()Landroid/os/Bundle;"
+      },
+      {
+        "offset": "0x42",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0x44",
+        "op": "if-eqz",
+        "args": "v0, +009h"
+      },
+      {
+        "offset": "0x48",
+        "op": "const-string",
+        "args": "v2, \"device_name\""
+      },
+      {
+        "offset": "0x4c",
+        "op": "invoke-virtual",
+        "args": "v0, v2, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;"
+      },
+      {
+        "offset": "0x52",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0x54",
+        "op": "goto",
+        "args": "+2h"
+      },
+      {
+        "offset": "0x56",
+        "op": "move-object",
+        "args": "v0, v1"
+      },
+      {
+        "offset": "0x58",
+        "op": "iput-object",
+        "args": "v0, v6, Lcom/heytap/headset/component/about/AboutFragment;->x Ljava/lang/String;"
+      },
+      {
+        "offset": "0x5c",
+        "op": "invoke-virtual",
+        "args": "v6, Landroidx/fragment/app/Fragment;->getArguments()Landroid/os/Bundle;"
+      },
+      {
+        "offset": "0x62",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0x64",
+        "op": "if-eqz",
+        "args": "v0, +009h"
+      },
+      {
+        "offset": "0x68",
+        "op": "const-string",
+        "args": "v2, \"product_id\""
+      },
+      {
+        "offset": "0x6c",
+        "op": "invoke-virtual",
+        "args": "v0, v2, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;"
+      },
+      {
+        "offset": "0x72",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0x74",
+        "op": "goto",
+        "args": "+2h"
+      },
+      {
+        "offset": "0x76",
+        "op": "move-object",
+        "args": "v0, v1"
+      },
+      {
+        "offset": "0x78",
+        "op": "iput-object",
+        "args": "v0, v6, Lcom/heytap/headset/component/about/AboutFragment;->y Ljava/lang/String;"
+      },
+      {
+        "offset": "0x7c",
+        "op": "const-string",
+        "args": "v0, \"key_honor_wall\""
+      },
+      {
+        "offset": "0x80",
+        "op": "invoke-virtual",
+        "args": "v6, v0, Landroidx/preference/g;->a(Ljava/lang/String;)Landroidx/preference/Preference;"
+      },
+      {
+        "offset": "0x86",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0x88",
+        "op": "check-cast",
+        "args": "v0, Lcom/coui/appcompat/preference/COUIJumpPreference;"
+      },
+      {
+        "offset": "0x8c",
+        "op": "iput-object",
+        "args": "v0, v6, Lcom/heytap/headset/component/about/AboutFragment;->C Lcom/coui/appcompat/preference/COUIJumpPreference;"
+      },
+      {
+        "offset": "0x90",
+        "op": "if-eqz",
+        "args": "v0, +005h"
+      },
+      {
+        "offset": "0x94",
+        "op": "invoke-virtual",
+        "args": "v0, v6, Landroidx/preference/Preference;->setOnPreferenceClickListener(Landroidx/preference/Preference$d;)V"
+      },
+      {
+        "offset": "0x9a",
+        "op": "iget-object",
+        "args": "v0, v6, Lcom/heytap/headset/component/about/AboutFragment;->C Lcom/coui/appcompat/preference/COUIJumpPreference;"
+      },
+      {
+        "offset": "0x9e",
+        "op": "const/4",
+        "args": "v2, 0"
+      },
+      {
+        "offset": "0xa0",
+        "op": "if-eqz",
+        "args": "v0, +005h"
+      },
+      {
+        "offset": "0xa4",
+        "op": "invoke-virtual",
+        "args": "v0, v2, Landroidx/preference/Preference;->setVisible(Z)V"
+      },
+      {
+        "offset": "0xaa",
+        "op": "const-string",
+        "args": "v0, \"key_privacy_protection_center\""
+      },
+      {
+        "offset": "0xae",
+        "op": "invoke-virtual",
+        "args": "v6, v0, Landroidx/preference/g;->a(Ljava/lang/String;)Landroidx/preference/Preference;"
+      },
+      {
+        "offset": "0xb4",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0xb6",
+        "op": "check-cast",
+        "args": "v0, Lcom/oplus/melody/ui/component/detail/privacyprotectioncenter/PrivacyProtectionCenterItem;"
+      },
+      {
+        "offset": "0xba",
+        "op": "if-eqz",
+        "args": "v0, +007h"
+      },
+      {
+        "offset": "0xbe",
+        "op": "iget-object",
+        "args": "v3, v6, Lcom/heytap/headset/component/about/AboutFragment;->w Ljava/lang/String;"
+      },
+      {
+        "offset": "0xc2",
+        "op": "invoke-virtual",
+        "args": "v0, v3, Lcom/oplus/melody/ui/component/detail/privacyprotectioncenter/PrivacyProtectionCenterItem;->setAddress(Ljava/lang/String;)V"
+      },
+      {
+        "offset": "0xc8",
+        "op": "const-string",
+        "args": "v0, \"key_supported_device_list\""
+      },
+      {
+        "offset": "0xcc",
+        "op": "invoke-virtual",
+        "args": "v6, v0, Landroidx/preference/g;->a(Ljava/lang/String;)Landroidx/preference/Preference;"
+      },
+      {
+        "offset": "0xd2",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0xd4",
+        "op": "check-cast",
+        "args": "v0, Lcom/coui/appcompat/preference/COUIJumpPreference;"
+      },
+      {
+        "offset": "0xd8",
+        "op": "sget-boolean",
+        "args": "v3, LU8/b;->l Z"
+      },
+      {
+        "offset": "0xdc",
+        "op": "if-eqz",
+        "args": "v3, +015h"
+      },
+      {
+        "offset": "0xe0",
+        "op": "if-eqz",
+        "args": "v0, +005h"
+      },
+      {
+        "offset": "0xe4",
+        "op": "invoke-virtual",
+        "args": "v0, v2, Landroidx/preference/Preference;->setVisible(Z)V"
+      },
+      {
+        "offset": "0xea",
+        "op": "const-string",
+        "args": "v0, \"key_account_info\""
+      },
+      {
+        "offset": "0xee",
+        "op": "invoke-virtual",
+        "args": "v6, v0, Landroidx/preference/g;->a(Ljava/lang/String;)Landroidx/preference/Preference;"
+      },
+      {
+        "offset": "0xf4",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0xf6",
+        "op": "check-cast",
+        "args": "v0, Lcom/coui/appcompat/preference/COUIJumpPreference;"
+      },
+      {
+        "offset": "0xfa",
+        "op": "if-eqz",
+        "args": "v0, +012h"
+      },
+      {
+        "offset": "0xfe",
+        "op": "invoke-virtual",
+        "args": "v0, v2, Landroidx/preference/Preference;->setVisible(Z)V"
+      },
+      {
+        "offset": "0x104",
+        "op": "goto",
+        "args": "+dh"
+      },
+      {
+        "offset": "0x106",
+        "op": "if-eqz",
+        "args": "v0, +005h"
+      },
+      {
+        "offset": "0x10a",
+        "op": "invoke-virtual",
+        "args": "v0, v6, Landroidx/preference/Preference;->setOnPreferenceClickListener(Landroidx/preference/Preference$d;)V"
+      },
+      {
+        "offset": "0x110",
+        "op": "invoke-static",
+        "args": "Lca/b;->a()Lca/b;"
+      },
+      {
+        "offset": "0x116",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0x118",
+        "op": "invoke-virtual",
+        "args": "v0, Lca/b;->f()Z"
+      },
+      {
+        "offset": "0x11e",
+        "op": "const-string",
+        "args": "v0, \"key_app_version\""
+      },
+      {
+        "offset": "0x122",
+        "op": "invoke-virtual",
+        "args": "v6, v0, Landroidx/preference/g;->a(Ljava/lang/String;)Landroidx/preference/Preference;"
+      },
+      {
+        "offset": "0x128",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0x12a",
+        "op": "check-cast",
+        "args": "v0, Lcom/oplus/melody/ui/widget/MelodyUiCOUIJumpPreference;"
+      },
+      {
+        "offset": "0x12e",
+        "op": "iput-object",
+        "args": "v0, v6, Lcom/heytap/headset/component/about/AboutFragment;->z Lcom/oplus/melody/ui/widget/MelodyUiCOUIJumpPreference;"
+      },
+      {
+        "offset": "0x132",
+        "op": "if-eqz",
+        "args": "v0, +005h"
+      },
+      {
+        "offset": "0x136",
+        "op": "invoke-virtual",
+        "args": "v0, v6, Landroidx/preference/Preference;->setOnPreferenceClickListener(Landroidx/preference/Preference$d;)V"
+      },
+      {
+        "offset": "0x13c",
+        "op": "iget-object",
+        "args": "v0, v6, Lcom/heytap/headset/component/about/AboutFragment;->z Lcom/oplus/melody/ui/widget/MelodyUiCOUIJumpPreference;"
+      },
+      {
+        "offset": "0x140",
+        "op": "if-eqz",
+        "args": "v0, +009h"
+      },
+      {
+        "offset": "0x144",
+        "op": "invoke-virtual",
+        "args": "v6, Lcom/heytap/headset/component/about/AboutFragment;->v()Ljava/lang/String;"
+      },
+      {
+        "offset": "0x14a",
+        "op": "move-result-object",
+        "args": "v3"
+      },
+      {
+        "offset": "0x14c",
+        "op": "invoke-virtual",
+        "args": "v0, v3, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V"
+      },
+      {
+        "offset": "0x152",
+        "op": "iget-object",
+        "args": "v0, v6, Lcom/heytap/headset/component/about/AboutFragment;->z Lcom/oplus/melody/ui/widget/MelodyUiCOUIJumpPreference;"
+      },
+      {
+        "offset": "0x156",
+        "op": "const/4",
+        "args": "v3, 1"
+      },
+      {
+        "offset": "0x158",
+        "op": "if-eqz",
+        "args": "v0, +005h"
+      },
+      {
+        "offset": "0x15c",
+        "op": "invoke-virtual",
+        "args": "v0, v3, Lcom/oplus/melody/ui/widget/MelodyUiCOUIJumpPreference;->hideJumpView(Z)V"
+      },
+      {
+        "offset": "0x162",
+        "op": "sget-boolean",
+        "args": "v0, LU8/b;->l Z"
+      },
+      {
+        "offset": "0x166",
+        "op": "if-eqz",
+        "args": "v0, +020h"
+      },
+      {
+        "offset": "0x16a",
+        "op": "const-string",
+        "args": "v0, \"key_melody_app_version\""
+      },
+      {
+        "offset": "0x16e",
+        "op": "invoke-virtual",
+        "args": "v6, v0, Landroidx/preference/g;->a(Ljava/lang/String;)Landroidx/preference/Preference;"
+      },
+      {
+        "offset": "0x174",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0x176",
+        "op": "check-cast",
+        "args": "v0, Lcom/oplus/melody/ui/widget/MelodyUiCOUIJumpPreference;"
+      },
+      {
+        "offset": "0x17a",
+        "op": "iput-object",
+        "args": "v0, v6, Lcom/heytap/headset/component/about/AboutFragment;->A Lcom/oplus/melody/ui/widget/MelodyUiCOUIJumpPreference;"
+      },
+      {
+        "offset": "0x17e",
+        "op": "if-eqz",
+        "args": "v0, +005h"
+      },
+      {
+        "offset": "0x182",
+        "op": "invoke-virtual",
+        "args": "v0, v3, Landroidx/preference/Preference;->setVisible(Z)V"
+      },
+      {
+        "offset": "0x188",
+        "op": "iget-object",
+        "args": "v0, v6, Lcom/heytap/headset/component/about/AboutFragment;->A Lcom/oplus/melody/ui/widget/MelodyUiCOUIJumpPreference;"
+      },
+      {
+        "offset": "0x18c",
+        "op": "if-eqz",
+        "args": "v0, +005h"
+      },
+      {
+        "offset": "0x190",
+        "op": "invoke-virtual",
+        "args": "v0, v6, Landroidx/preference/Preference;->setOnPreferenceClickListener(Landroidx/preference/Preference$d;)V"
+      },
+      {
+        "offset": "0x196",
+        "op": "iget-object",
+        "args": "v0, v6, Lcom/heytap/headset/component/about/AboutFragment;->A Lcom/oplus/melody/ui/widget/MelodyUiCOUIJumpPreference;"
+      },
+      {
+        "offset": "0x19a",
+        "op": "if-eqz",
+        "args": "v0, +01ch"
+      },
+      {
+        "offset": "0x19e",
+        "op": "invoke-virtual",
+        "args": "v0, v3, Lcom/oplus/melody/ui/widget/MelodyUiCOUIJumpPreference;->hideJumpView(Z)V"
+      },
+      {
+        "offset": "0x1a4",
+        "op": "goto",
+        "args": "+17h"
+      },
+      {
+        "offset": "0x1a6",
+        "op": "iget-object",
+        "args": "v0, v6, Lcom/heytap/headset/component/about/AboutFragment;->z Lcom/oplus/melody/ui/widget/MelodyUiCOUIJumpPreference;"
+      },
+      {
+        "offset": "0x1aa",
+        "op": "if-eqz",
+        "args": "v0, +014h"
+      },
+      {
+        "offset": "0x1ae",
+        "op": "invoke-virtual",
+        "args": "v6, Landroidx/fragment/app/Fragment;->getResources()Landroid/content/res/Resources;"
+      },
+      {
+        "offset": "0x1b4",
+        "op": "move-result-object",
+        "args": "v4"
+      },
+      {
+        "offset": "0x1b6",
+        "op": "const",
+        "args": "v5, 2131102017"
+      },
+      {
+        "offset": "0x1bc",
+        "op": "invoke-virtual",
+        "args": "v4, v5, v1, Landroid/content/res/Resources;->getColor(I Landroid/content/res/Resources$Theme;)I"
+      },
+      {
+        "offset": "0x1c2",
+        "op": "move-result",
+        "args": "v1"
+      },
+      {
+        "offset": "0x1c4",
+        "op": "invoke-static",
+        "args": "v1, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;"
+      },
+      {
+        "offset": "0x1ca",
+        "op": "move-result-object",
+        "args": "v1"
+      },
+      {
+        "offset": "0x1cc",
+        "op": "invoke-virtual",
+        "args": "v0, v1, Lcom/coui/appcompat/preference/COUIPreference;->setSummaryTextColor(Landroid/content/res/ColorStateList;)V"
+      },
+      {
+        "offset": "0x1d2",
+        "op": "const-string",
+        "args": "v0, \"key_demo_testing\""
+      },
+      {
+        "offset": "0x1d6",
+        "op": "invoke-virtual",
+        "args": "v6, v0, Landroidx/preference/g;->a(Ljava/lang/String;)Landroidx/preference/Preference;"
+      },
+      {
+        "offset": "0x1dc",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0x1de",
+        "op": "check-cast",
+        "args": "v0, Lcom/coui/appcompat/preference/COUIJumpPreference;"
+      },
+      {
+        "offset": "0x1e2",
+        "op": "if-eqz",
+        "args": "v0, +012h"
+      },
+      {
+        "offset": "0x1e6",
+        "op": "invoke-static",
+        "args": "Lca/b;->a()Lca/b;"
+      },
+      {
+        "offset": "0x1ec",
+        "op": "move-result-object",
+        "args": "v1"
+      },
+      {
+        "offset": "0x1ee",
+        "op": "invoke-virtual",
+        "args": "v1, Lca/b;->c()Z"
+      },
+      {
+        "offset": "0x1f4",
+        "op": "invoke-virtual",
+        "args": "v0, Landroidx/preference/Preference;->getParent()Landroidx/preference/PreferenceGroup;"
+      },
+      {
+        "offset": "0x1fa",
+        "op": "move-result-object",
+        "args": "v1"
+      },
+      {
+        "offset": "0x1fc",
+        "op": "if-eqz",
+        "args": "v1, +005h"
+      },
+      {
+        "offset": "0x200",
+        "op": "invoke-virtual",
+        "args": "v1, v0, Landroidx/preference/PreferenceGroup;->j(Landroidx/preference/Preference;)Z"
+      },
+      {
+        "offset": "0x206",
+        "op": "const-string",
+        "args": "v0, \"key_case_num\""
+      },
+      {
+        "offset": "0x20a",
+        "op": "invoke-virtual",
+        "args": "v6, v0, Landroidx/preference/g;->a(Ljava/lang/String;)Landroidx/preference/Preference;"
+      },
+      {
+        "offset": "0x210",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0x212",
+        "op": "check-cast",
+        "args": "v0, Lcom/oplus/melody/ui/widget/MelodyLongSummaryPreference;"
+      },
+      {
+        "offset": "0x216",
+        "op": "iput-object",
+        "args": "v0, v6, Lcom/heytap/headset/component/about/AboutFragment;->B Lcom/oplus/melody/ui/widget/MelodyLongSummaryPreference;"
+      },
+      {
+        "offset": "0x21a",
+        "op": "if-eqz",
+        "args": "v0, +004h"
+      },
+      {
+        "offset": "0x21e",
+        "op": "iput-boolean",
+        "args": "v3, v0, Lcom/oplus/melody/ui/widget/MelodyLongSummaryPreference;->c Z"
+      },
+      {
+        "offset": "0x222",
+        "op": "if-eqz",
+        "args": "v0, +005h"
+      },
+      {
+        "offset": "0x226",
+        "op": "invoke-virtual",
+        "args": "v0, v2, Lcom/coui/appcompat/preference/COUIPreference;->setBackgroundAnimationEnabled(Z)V"
+      },
+      {
+        "offset": "0x22c",
+        "op": "invoke-static",
+        "args": "Lca/b;->a()Lca/b;"
+      },
+      {
+        "offset": "0x232",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0x234",
+        "op": "invoke-virtual",
+        "args": "v0, Lca/b;->d()Z"
+      },
+      {
+        "offset": "0x23a",
+        "op": "new-instance",
+        "args": "v0, LX7/b;"
+      },
+      {
+        "offset": "0x23e",
+        "op": "const/4",
+        "args": "v1, 4"
+      },
+      {
+        "offset": "0x240",
+        "op": "invoke-direct",
+        "args": "v0, v6, v1, LX7/b;-><init>(Ljava/lang/Object; I)V"
+      },
+      {
+        "offset": "0x246",
+        "op": "invoke-static",
+        "args": "v0, Ljava/util/concurrent/CompletableFuture;->supplyAsync(Ljava/util/function/Supplier;)Ljava/util/concurrent/CompletableFuture;"
+      },
+      {
+        "offset": "0x24c",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0x24e",
+        "op": "new-instance",
+        "args": "v1, LZ3/a;"
+      },
+      {
+        "offset": "0x252",
+        "op": "const/4",
+        "args": "v2, 1"
+      },
+      {
+        "offset": "0x254",
+        "op": "invoke-direct",
+        "args": "v1, v6, v2, LZ3/a;-><init>(Lcom/heytap/headset/component/about/AboutFragment; I)V"
+      },
+      {
+        "offset": "0x25a",
+        "op": "new-instance",
+        "args": "v2, LAb/j0;"
+      },
+      {
+        "offset": "0x25e",
+        "op": "const/16",
+        "args": "v3, 15"
+      },
+      {
+        "offset": "0x262",
+        "op": "invoke-direct",
+        "args": "v2, v1, v3, LAb/j0;-><init>(Ljava/lang/Object; I)V"
+      },
+      {
+        "offset": "0x268",
+        "op": "sget-object",
+        "args": "v1, LU8/Q$c;->b Landroidx/media3/session/p;"
+      },
+      {
+        "offset": "0x26c",
+        "op": "invoke-virtual",
+        "args": "v0, v2, v1, Ljava/util/concurrent/CompletableFuture;->thenAcceptAsync(Ljava/util/function/Consumer; Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;"
+      },
+      {
+        "offset": "0x272",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0x274",
+        "op": "new-instance",
+        "args": "v1, LDa/f;"
+      },
+      {
+        "offset": "0x278",
+        "op": "const/16",
+        "args": "v2, 19"
+      },
+      {
+        "offset": "0x27c",
+        "op": "invoke-direct",
+        "args": "v1, v2, LDa/f;-><init>(I)V"
+      },
+      {
+        "offset": "0x282",
+        "op": "invoke-virtual",
+        "args": "v0, v1, Ljava/util/concurrent/CompletableFuture;->exceptionally(Ljava/util/function/Function;)Ljava/util/concurrent/CompletableFuture;"
+      },
+      {
+        "offset": "0x288",
+        "op": "return-void",
+        "args": ""
+      }
+    ]
+  },
+  {
+    "dex": 3,
+    "class": "Lfb/a;",
+    "method": "r",
+    "descriptor": "()V",
+    "instructions": [
+      {
+        "offset": "0x0",
+        "op": "const",
+        "args": "v0, 2132082696"
+      },
+      {
+        "offset": "0x6",
+        "op": "invoke-virtual",
+        "args": "v3, v0, Landroidx/preference/g;->q(I)V"
+      },
+      {
+        "offset": "0xc",
+        "op": "const-string",
+        "args": "v0, \"pref_honor_wall_key\""
+      },
+      {
+        "offset": "0x10",
+        "op": "invoke-virtual",
+        "args": "v3, v0, Landroidx/preference/g;->a(Ljava/lang/String;)Landroidx/preference/Preference;"
+      },
+      {
+        "offset": "0x16",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0x18",
+        "op": "check-cast",
+        "args": "v0, Lcom/coui/appcompat/preference/COUIJumpPreference;"
+      },
+      {
+        "offset": "0x1c",
+        "op": "iput-object",
+        "args": "v0, v3, Lfb/a;->D Lcom/coui/appcompat/preference/COUIJumpPreference;"
+      },
+      {
+        "offset": "0x20",
+        "op": "if-eqz",
+        "args": "v0, +005h"
+      },
+      {
+        "offset": "0x24",
+        "op": "invoke-virtual",
+        "args": "v0, v3, Landroidx/preference/Preference;->setOnPreferenceClickListener(Landroidx/preference/Preference$d;)V"
+      },
+      {
+        "offset": "0x2a",
+        "op": "invoke-virtual",
+        "args": "v3, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/f;"
+      },
+      {
+        "offset": "0x30",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0x32",
+        "op": "const/4",
+        "args": "v1, 0"
+      },
+      {
+        "offset": "0x34",
+        "op": "if-eqz",
+        "args": "v0, +007h"
+      },
+      {
+        "offset": "0x38",
+        "op": "invoke-virtual",
+        "args": "v0, Landroid/app/Activity;->getIntent()Landroid/content/Intent;"
+      },
+      {
+        "offset": "0x3e",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0x40",
+        "op": "goto",
+        "args": "+2h"
+      },
+      {
+        "offset": "0x42",
+        "op": "move-object",
+        "args": "v0, v1"
+      },
+      {
+        "offset": "0x44",
+        "op": "const-string",
+        "args": "v2, \"product_id\""
+      },
+      {
+        "offset": "0x48",
+        "op": "invoke-static",
+        "args": "v0, v2, Lcom/oplus/melody/common/util/s;->h(Landroid/content/Intent; Ljava/lang/String;)Ljava/lang/String;"
+      },
+      {
+        "offset": "0x4e",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0x50",
+        "op": "iput-object",
+        "args": "v0, v3, Lfb/a;->F Ljava/lang/String;"
+      },
+      {
+        "offset": "0x54",
+        "op": "invoke-static",
+        "args": "LLa/a;->f()LLa/a;"
+      },
+      {
+        "offset": "0x5a",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0x5c",
+        "op": "iget-object",
+        "args": "v2, v3, Lfb/a;->F Ljava/lang/String;"
+      },
+      {
+        "offset": "0x60",
+        "op": "invoke-virtual",
+        "args": "v0, v2, v1, LLa/a;->c(Ljava/lang/String; Ljava/lang/String;)Lcom/oplus/melody/common/data/WhitelistConfigDTO;"
+      },
+      {
+        "offset": "0x66",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0x68",
+        "op": "if-eqz",
+        "args": "v0, +016h"
+      },
+      {
+        "offset": "0x6c",
+        "op": "invoke-virtual",
+        "args": "v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->getFunction()Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;"
+      },
+      {
+        "offset": "0x72",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0x74",
+        "op": "if-eqz",
+        "args": "v0, +010h"
+      },
+      {
+        "offset": "0x78",
+        "op": "invoke-virtual",
+        "args": "v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->getHonorWall()I"
+      },
+      {
+        "offset": "0x7e",
+        "op": "move-result",
+        "args": "v0"
+      },
+      {
+        "offset": "0x80",
+        "op": "const/4",
+        "args": "v1, 1"
+      },
+      {
+        "offset": "0x82",
+        "op": "if-ne",
+        "args": "v0, v1, +009h"
+      },
+      {
+        "offset": "0x86",
+        "op": "iget-object",
+        "args": "v0, v3, Lfb/a;->D Lcom/coui/appcompat/preference/COUIJumpPreference;"
+      },
+      {
+        "offset": "0x8a",
+        "op": "if-eqz",
+        "args": "v0, +005h"
+      },
+      {
+        "offset": "0x8e",
+        "op": "invoke-virtual",
+        "args": "v0, v1, Landroidx/preference/Preference;->setVisible(Z)V"
+      },
+      {
+        "offset": "0x94",
+        "op": "const-string",
+        "args": "v0, \"pref_demo_testing_key\""
+      },
+      {
+        "offset": "0x98",
+        "op": "invoke-virtual",
+        "args": "v3, v0, Landroidx/preference/g;->a(Ljava/lang/String;)Landroidx/preference/Preference;"
+      },
+      {
+        "offset": "0x9e",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0xa0",
+        "op": "check-cast",
+        "args": "v0, Lcom/coui/appcompat/preference/COUIJumpPreference;"
+      },
+      {
+        "offset": "0xa4",
+        "op": "if-eqz",
+        "args": "v0, +012h"
+      },
+      {
+        "offset": "0xa8",
+        "op": "invoke-static",
+        "args": "Lca/b;->a()Lca/b;"
+      },
+      {
+        "offset": "0xae",
+        "op": "move-result-object",
+        "args": "v1"
+      },
+      {
+        "offset": "0xb0",
+        "op": "invoke-virtual",
+        "args": "v1, Lca/b;->c()Z"
+      },
+      {
+        "offset": "0xb6",
+        "op": "invoke-virtual",
+        "args": "v0, Landroidx/preference/Preference;->getParent()Landroidx/preference/PreferenceGroup;"
+      },
+      {
+        "offset": "0xbc",
+        "op": "move-result-object",
+        "args": "v1"
+      },
+      {
+        "offset": "0xbe",
+        "op": "if-eqz",
+        "args": "v1, +005h"
+      },
+      {
+        "offset": "0xc2",
+        "op": "invoke-virtual",
+        "args": "v1, v0, Landroidx/preference/PreferenceGroup;->j(Landroidx/preference/Preference;)Z"
+      },
+      {
+        "offset": "0xc8",
+        "op": "const-string",
+        "args": "v0, \"pref_demo_version_key\""
+      },
+      {
+        "offset": "0xcc",
+        "op": "invoke-virtual",
+        "args": "v3, v0, Landroidx/preference/g;->a(Ljava/lang/String;)Landroidx/preference/Preference;"
+      },
+      {
+        "offset": "0xd2",
+        "op": "move-result-object",
+        "args": "v0"
+      },
+      {
+        "offset": "0xd4",
+        "op": "check-cast",
+        "args": "v0, Lcom/coui/appcompat/preference/COUIPreference;"
+      },
+      {
+        "offset": "0xd8",
+        "op": "if-eqz",
+        "args": "v0, +012h"
+      },
+      {
+        "offset": "0xdc",
+        "op": "invoke-static",
+        "args": "Lca/b;->a()Lca/b;"
+      },
+      {
+        "offset": "0xe2",
+        "op": "move-result-object",
+        "args": "v1"
+      },
+      {
+        "offset": "0xe4",
+        "op": "invoke-virtual",
+        "args": "v1, Lca/b;->e()Z"
+      },
+      {
+        "offset": "0xea",
+        "op": "invoke-virtual",
+        "args": "v0, Landroidx/preference/Preference;->getParent()Landroidx/preference/PreferenceGroup;"
+      },
+      {
+        "offset": "0xf0",
+        "op": "move-result-object",
+        "args": "v1"
+      },
+      {
+        "offset": "0xf2",
+        "op": "if-eqz",
+        "args": "v1, +005h"
+      },
+      {
+        "offset": "0xf6",
+        "op": "invoke-virtual",
+        "args": "v1, v0, Landroidx/preference/PreferenceGroup;->j(Landroidx/preference/Preference;)Z"
+      },
+      {
+        "offset": "0xfc",
+        "op": "return-void",
+        "args": ""
+      }
+    ]
+  }
+]

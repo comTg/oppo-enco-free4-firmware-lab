@@ -1,0 +1,10 @@
+         1793852402.420 29697 29697 D Melody_NoiseReductionItem: onButtonClick isSupportEarStatus() true, earStatus = EarStatusDTO{"boxStatus":4,"leftStatus":2,"rightStatus":2}
+         1793852402.436 29697 11643 D Melody_btsdk_HeadsetCoreService: m_bt_le.sendMessage, productType = 101, cmd = 0x240404, length = 3 data = 010104, mac=88:92:*****:A3:C9
+         1793852402.761 29697 11703 D Melody_btsdk_NotificationCommandManager: Receive current Earbuds noise reduction data = CurrentNoiseModeInfo{"level":0,"mode":null,"openNoiseReductionMode":[false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false],"type":1}
+         1793852402.762 29697 11703 D Melody_btsdk_SetCommandManager: onReceivePacket key=0x240404
+         1793852402.810 29697 11486 D Melody_NoiseReductionItem: onButtonClick setCommandStatus = 0
+         1793852408.513 29697 29697 D Melody_NoiseReductionItem: onButtonClick isSupportEarStatus() true, earStatus = EarStatusDTO{"boxStatus":4,"leftStatus":2,"rightStatus":2}
+         1793852408.557 29697 11643 D Melody_btsdk_HeadsetCoreService: m_bt_le.sendMessage, productType = 101, cmd = 0x260404, length = 3 data = 010102, mac=88:92:*****:A3:C9
+         1793852408.696 29697 11703 D Melody_btsdk_NotificationCommandManager: Receive current Earbuds noise reduction data = CurrentNoiseModeInfo{"level":0,"mode":null,"openNoiseReductionMode":[false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false],"type":1}
+         1793852408.696 29697 11703 D Melody_btsdk_SetCommandManager: onReceivePacket key=0x260404
+         1793852408.749 29697 11486 D Melody_NoiseReductionItem: onButtonClick setCommandStatus = 0

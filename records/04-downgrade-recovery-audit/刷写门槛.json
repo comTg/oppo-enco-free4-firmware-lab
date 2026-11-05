@@ -1,0 +1,54 @@
+{
+  "assessment_date_local": "2026-11-04",
+  "timezone": "America/Los_Angeles",
+  "user_authorization": {
+    "conditional_B_flash_authorized": true,
+    "condition": "确认138降级123可行，且有可靠失败恢复方案后，再刷B测试切换速度"
+  },
+  "decision": "NO_GO",
+  "reason": "Reliable recovery after activation/application-boot failure is not established; 138 downgrade acceptance and bootloader policy remain unconfirmed.",
+  "target": {
+    "name": "OPPO Enco Free4",
+    "productId": "068C10",
+    "current_firmware_UI": "138.138.105",
+    "hardware_revision_independently_read": null
+  },
+  "current_app": {
+    "version": "17.6.5",
+    "versionCode": 117006005,
+    "apk_sha256": "eacb314e092cfb6c2f075eee834498412255cadf184978f3dc16400f6e1dd5d4",
+    "normal_UI_lower_version_rejected": true,
+    "auto_OTA_requires_newer_version": true
+  },
+  "evidence_scope": {
+    "native_application_version_examined": "123",
+    "current_138_application_image_available": false,
+    "device_bootloader_available": false,
+    "stock_138_restore_package_available": false,
+    "OTA_resume_and_abort_code_observed": true,
+    "firmware_AB_rollback_confirmed": false,
+    "independent_recovery_transport_confirmed_on_exact_device": false,
+    "factory_reset_is_verified_firmware_reflash": false,
+    "NV_backup_is_full_firmware_backup": false
+  },
+  "candidate_B": {
+    "software_version": "123",
+    "sha256": "b600c26e991816448ccc97b02a72e0ce70d11a198c6b6954b214a9ab85c8497e",
+    "offline_integrity_verified_previously": true,
+    "device_acceptance_verified": false,
+    "boot_and_recovery_verified": false
+  },
+  "execution": {
+    "device_OTA_requests_sent_this_turn": [],
+    "B_copied_to_phone": false,
+    "B_flashed": false,
+    "speed_test_after_B_performed": false,
+    "final_mode": "deep ANC",
+    "phone_ADB_restored": true
+  },
+  "requirements_to_change_decision": [
+    "Exact Free4 hardware/version downgrade-acceptance evidence, not another model or transfer-complete status.",
+    "A proven independent restore path that remains usable when application Bluetooth cannot run, with matching stock image/tools and recovery evidence.",
+    "Compatibility of bootloader policy and persistent data/calibration with the lower application image."
+  ]
+}

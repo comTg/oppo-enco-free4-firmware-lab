@@ -1,0 +1,68 @@
+# event 1/2 AVRCP status: PAUSED waits 500ms (dev+0x8c), then continues at 0x2C15BD7A
+# source program sha256 64c622c10a174120219abdacf787e03511b344de46ffa2a036cf2605852e0b18
+
+2c15bd36 2846       mov r0, r5
+2c15bd38 f6f758fb   bl #0x2c1523ec
+2c15bd3c 012c       cmp r4, #1
+2c15bd3e 8046       mov r8, r0
+2c15bd40 2ed1       bne #0x2c15bda0
+2c15bd42 022e       cmp r6, #2
+2c15bd44 3dd0       beq #0x2c15bdc2
+2c15bd46 0023       movs r3, #0
+2c15bd48 80f88430   strb.w r3, [r0, #0x84]
+2c15bd4c 4ff0010c   mov.w ip, #1
+2c15bd50 0324       movs r4, #3
+2c15bd52 784b       ldr r3, [pc, #0x1e0]
+2c15bd54 2a46       mov r2, r5
+2c15bd56 7849       ldr r1, [pc, #0x1e0]
+2c15bd58 cdf800c0   str.w ip, [sp]
+2c15bd5c 4520       movs r0, #0x45
+2c15bd5e 0196       str r6, [sp, #4]
+2c15bd60 5bf0d6ff   bl #0x2c1b7d10
+2c15bd64 3246       mov r2, r6
+2c15bd66 7149       ldr r1, [pc, #0x1c4]
+2c15bd68 4220       movs r0, #0x42
+2c15bd6a 5bf0d1ff   bl #0x2c1b7d10
+2c15bd6e 2346       mov r3, r4
+2c15bd70 2a46       mov r2, r5
+2c15bd72 4320       movs r0, #0x43
+2c15bd74 6e49       ldr r1, [pc, #0x1b8]
+2c15bd76 5bf0cbff   bl #0x2c1b7d10
+2c15bd7a 022e       cmp r6, #2
+2c15bd7c 00f00983   beq.w #0x2c15c392
+2c15bd80 012e       cmp r6, #1
+2c15bd82 cbd1       bne #0x2c15bd1c
+2c15bd84 0a21       movs r1, #0xa
+2c15bd86 2846       mov r0, r5
+2c15bd88 49f0a8f8   bl #0x2c1a4edc
+2c15bd8c 97f88530   ldrb.w r3, [r7, #0x85]
+2c15bd90 002b       cmp r3, #0
+2c15bd92 40f08984   bne.w #0x2c15c6a8
+2c15bd96 97f84430   ldrb.w r3, [r7, #0x44]
+2c15bd9a 002b       cmp r3, #0
+2c15bd9c bed0       beq #0x2c15bd1c
+2c15bd9e 46e0       b #0x2c15be2e
+2c15bda0 d0f88c00   ldr.w r0, [r0, #0x8c]
+2c15bda4 57f0acfb   bl #0x2c1b3500
+2c15bda8 98f88430   ldrb.w r3, [r8, #0x84]
+2c15bdac 8bb1       cbz r3, #0x2c15bdd2
+2c15bdae 0022       movs r2, #0
+2c15bdb0 98f87c30   ldrb.w r3, [r8, #0x7c]
+2c15bdb4 88f88420   strb.w r2, [r8, #0x84]
+2c15bdb8 9e42       cmp r6, r3
+2c15bdba 0cbf       ite eq
+2c15bdbc 1e46       moveq r6, r3
+2c15bdbe 1646       movne r6, r2
+2c15bdc0 c4e7       b #0x2c15bd4c
+2c15bdc2 d0f88c00   ldr.w r0, [r0, #0x8c]
+2c15bdc6 4ff4fa71   mov.w r1, #0x1f4
+2c15bdca 88f88440   strb.w r4, [r8, #0x84]
+2c15bdce 57f085fb   bl #0x2c1b34dc
+2c15bdd2 0024       movs r4, #0
+2c15bdd4 2a46       mov r2, r5
+2c15bdd6 cde90044   strd r4, r4, [sp]
+2c15bdda 564b       ldr r3, [pc, #0x158]
+2c15bddc 5649       ldr r1, [pc, #0x158]
+2c15bdde 4520       movs r0, #0x45
+2c15bde0 5bf096ff   bl #0x2c1b7d10
+2c15bde4 9be7       b #0x2c15bd1e

@@ -1,0 +1,4 @@
+
+METHOD q()Z
+000000 const/4 v0, 0
+000002 return v0

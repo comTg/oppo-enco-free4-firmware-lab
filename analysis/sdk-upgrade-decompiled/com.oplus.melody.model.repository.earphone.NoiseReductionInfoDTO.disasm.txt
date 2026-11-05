@@ -1,0 +1,137 @@
+
+METHOD <clinit>()V
+000000 new-instance v0, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO$a;
+000004 invoke-direct v0, Ljava/lang/Object;-><init>()V
+00000a sput-object v0, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->Companion Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO$a;
+00000e new-instance v0, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO$b;
+000012 invoke-direct v0, Ljava/lang/Object;-><init>()V
+000018 sput-object v0, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->CREATOR Landroid/os/Parcelable$Creator;
+00001c return-void 
+
+METHOD <init>(I I I)V
+000000 invoke-direct v0, Lcom/oplus/melody/common/data/a;-><init>()V
+000006 iput v1, v0, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->action I
+00000a iput v2, v0, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->type I
+00000e iput v3, v0, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->value I
+000012 return-void 
+
+METHOD <init>(Lcom/oplus/melody/btsdk/api/data/NoiseReductionInfo;)V
+000000 const-string v0, "info"
+000004 invoke-static v3, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a invoke-virtual v3, Lcom/oplus/melody/btsdk/api/data/NoiseReductionInfo;->getAction()I
+000010 move-result v0
+000012 invoke-virtual v3, Lcom/oplus/melody/btsdk/api/data/NoiseReductionInfo;->getType()I
+000018 move-result v1
+00001a invoke-virtual v3, Lcom/oplus/melody/btsdk/api/data/NoiseReductionInfo;->getValue()I
+000020 move-result v3
+000022 invoke-direct v2, v0, v1, v3, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;-><init>(I I I)V
+000028 return-void 
+
+METHOD copy$default(Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO; I I I I Ljava/lang/Object;)Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;
+000000 and-int/lit8 v5, v4, 1
+000004 if-eqz v5, +004h
+000008 iget v1, v0, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->action I
+00000c and-int/lit8 v5, v4, 2
+000010 if-eqz v5, +004h
+000014 iget v2, v0, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->type I
+000018 and-int/lit8 v4, v4, 4
+00001c if-eqz v4, +004h
+000020 iget v3, v0, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->value I
+000024 invoke-virtual v0, v1, v2, v3, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->copy(I I I)Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;
+00002a move-result-object v0
+00002c return-object v0
+
+METHOD component1()I
+000000 iget v0, v1, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->action I
+000004 return v0
+
+METHOD component2()I
+000000 iget v0, v1, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->type I
+000004 return v0
+
+METHOD component3()I
+000000 iget v0, v1, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->value I
+000004 return v0
+
+METHOD copy(I I I)Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;
+000000 new-instance v0, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;
+000004 invoke-direct v0, v2, v3, v4, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;-><init>(I I I)V
+00000a return-object v0
+
+METHOD describeContents()I
+000000 const/4 v0, 0
+000002 return v0
+
+METHOD getAction()I
+000000 iget v0, v1, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->action I
+000004 return v0
+
+METHOD getType()I
+000000 iget v0, v1, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->type I
+000004 return v0
+
+METHOD getValue()I
+000000 iget v0, v1, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->value I
+000004 return v0
+
+METHOD isNoiseReductionModeInfo()Z
+000000 iget v0, v3, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->type I
+000004 const/4 v1, 1
+000006 if-eq v0, v1, +00bh
+00000a const/4 v2, 3
+00000c if-eq v0, v2, +008h
+000010 const/4 v2, 4
+000012 if-ne v0, v2, +003h
+000016 goto +3h
+000018 const/4 v0, 0
+00001a return v0
+00001c return v1
+
+METHOD isSupportNoiseReductionModeValue(I)Z
+000000 iget v0, v2, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->value I
+000004 const/4 v1, 1
+000006 shl-int v3, v1, v3
+00000a and-int/2addr v3, v0
+00000c if-eqz v3, +003h
+000010 return v1
+000012 const/4 v3, 0
+000014 return v3
+
+METHOD setSupportNoiseReductionModeValue(I Z)V
+000000 const/4 v0, 1
+000002 shl-int v2, v0, v2
+000006 if-eqz v3, +006h
+00000a iget v3, v1, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->value I
+00000e or-int/2addr v2, v3
+000010 goto +5h
+000012 iget v3, v1, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->value I
+000016 not-int v2, v2
+000018 and-int/2addr v2, v3
+00001a iput v2, v1, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->value I
+00001e return-void 
+
+METHOD setValue(I)V
+000000 iput v1, v0, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->value I
+000004 return-void 
+
+METHOD toNoiseReductionInfo()Lcom/oplus/melody/btsdk/api/data/NoiseReductionInfo;
+000000 new-instance v0, Lcom/oplus/melody/btsdk/api/data/NoiseReductionInfo;
+000004 invoke-direct v0, Lcom/oplus/melody/btsdk/api/data/NoiseReductionInfo;-><init>()V
+00000a iget v1, v2, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->action I
+00000e invoke-virtual v0, v1, Lcom/oplus/melody/btsdk/api/data/NoiseReductionInfo;->setAction(I)V
+000014 iget v1, v2, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->type I
+000018 invoke-virtual v0, v1, Lcom/oplus/melody/btsdk/api/data/NoiseReductionInfo;->setType(I)V
+00001e iget v1, v2, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->value I
+000022 invoke-virtual v0, v1, Lcom/oplus/melody/btsdk/api/data/NoiseReductionInfo;->setValue(I)V
+000028 return-object v0
+
+METHOD writeToParcel(Landroid/os/Parcel; I)V
+000000 const-string v2, "dest"
+000004 invoke-static v1, v2, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a iget v2, v0, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->action I
+00000e invoke-virtual v1, v2, Landroid/os/Parcel;->writeInt(I)V
+000014 iget v2, v0, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->type I
+000018 invoke-virtual v1, v2, Landroid/os/Parcel;->writeInt(I)V
+00001e iget v2, v0, Lcom/oplus/melody/model/repository/earphone/NoiseReductionInfoDTO;->value I
+000022 invoke-virtual v1, v2, Landroid/os/Parcel;->writeInt(I)V
+000028 return-void 

@@ -1,0 +1,19 @@
+{
+  "status": "B123_AS139_RUNNING_BOTH_EARBUDS",
+  "code_base_version": 123,
+  "advertised_version": 139,
+  "official_firmware_139": false,
+  "candidate_sha256": "ac099061b9342f7a23dc755f7ef959072910a4c8f05f22910998aa169d9e2fe9",
+  "device_activation_verified": true,
+  "sound_or_speed_verified": "subjective_improvement_only",
+  "reliable_recovery_verified": false,
+  "reported_running_version": {
+    "left": "139",
+    "right": "139"
+  },
+  "reported_backup_version": {},
+  "verification_method": "fresh SPP 0105 responses after OTA, type2 running; PID068C10 matches",
+  "brief_subjective_listening_verified": true,
+  "user_feedback": "无异常，明显变快",
+  "objective_latency_verified": false
+}

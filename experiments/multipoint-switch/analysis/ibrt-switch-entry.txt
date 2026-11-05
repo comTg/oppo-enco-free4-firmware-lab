@@ -1,0 +1,31 @@
+# app_ibrt_if_switch_streaming_a2dp: no SCO, >=2 streaming, run in BT thread
+# source program sha256 64c622c10a174120219abdacf787e03511b344de46ffa2a036cf2605852e0b18
+
+2c11e01c 70b5       push {r4, r5, r6, lr}
+2c11e01e 82b0       sub sp, #8
+2c11e020 3bf018fc   bl #0x2c159854
+2c11e024 0446       mov r4, r0
+2c11e026 3bf0fffb   bl #0x2c159828
+2c11e02a 0546       mov r5, r0
+2c11e02c 3bf0befb   bl #0x2c1597ac
+2c11e030 0646       mov r6, r0
+2c11e032 2346       mov r3, r4
+2c11e034 4520       movs r0, #0x45
+2c11e036 cde90056   strd r5, r6, [sp]
+2c11e03a 0a4a       ldr r2, [pc, #0x28]
+2c11e03c 0a49       ldr r1, [pc, #0x28]
+2c11e03e 99f067fe   bl #0x2c1b7d10
+2c11e042 ff2c       cmp r4, #0xff
+2c11e044 01d0       beq #0x2c11e04a
+2c11e046 02b0       add sp, #8
+2c11e048 70bd       pop {r4, r5, r6, pc}
+2c11e04a 002d       cmp r5, #0
+2c11e04c fbd1       bne #0x2c11e046
+2c11e04e 012e       cmp r6, #1
+2c11e050 f9d9       bls #0x2c11e046
+2c11e052 2946       mov r1, r5
+2c11e054 2846       mov r0, r5
+2c11e056 054a       ldr r2, [pc, #0x14]
+2c11e058 02b0       add sp, #8
+2c11e05a bde87040   pop.w {r4, r5, r6, lr}
+2c11e05e 3ff05bb8   b.w #0x2c15d118

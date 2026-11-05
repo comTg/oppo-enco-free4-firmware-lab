@@ -1,0 +1,68 @@
+已完成：欢律 APK 升级链路分析、Free4 官方升级包下载与哈希核验、程序镜像解压，以及长按/直接切模式两条代码路径检查。
+尚未完成：当前耳机 138 版固件获取、2～3 秒延迟的动态定位、固件修改、刷写与提速验证。
+
+分析对象是用户提供的 com.heytap.headset_16.7.1.apk，包名 com.heytap.headset，版本 16.7.1，versionCode=116007001。
+原 APK SHA-256：3c221d9dad0dcd98921da9a8be631d69eb1abba2a4ccce6f46845df5a14581f8。
+Mac 的系统蓝牙清单确认 OPPO Enco Free4 已连接。另有一台已授权 ADB 的安卓手机，安装了同版欢律；本次只读取该 App 的包信息及与固件查询有关的日志，没有下发耳机设置或升级命令。
+
+APK 本身的 2778 个 ZIP 成员中没有找到耳机升级镜像。唯一的 .bin 是 DebugProbesKt.bin，其 CAFEBABE 文件头和内容表明它是 Kotlin 协程调试类。不能把它当作耳机固件。真正的耳机升级镜像来自服务器。
+
+升级链路如下：
+读取耳机产品 ID / 当前软件版本 / 硬件和供应商信息 → 查询官方 firmwareInfo → 匹配包名 → 下载 URL → 校验 SHA-256、大小及按型号配置启用的产品/版本检查 → 缓存到 App 私有目录 → 交给蓝牙 UpgradeManager 和升级状态机 → 分块传输、响应/校验处理、完成和重启。
+
+官方查询入口：
+POST https://iot-earbuds-cn.heytapmobi.com/v1/earphone/firmwareInfo
+App 构造 productId、softwareVersion、language、platform、channel、versionCode 和经过 SHA-256 处理的 macAddress。请求头包括 appid、ts、nonce、sv 和对请求正文计算的 HMAC-SHA1 sign。本交付不包含 App 的请求签名密钥。
+响应 content 包含 name、url、size、firmwareSHA256、updateInfo；它并不直接包含可编辑的源码。
+源码依据：evidence/com/oplus/melody/model/net/E.java:37；C.java:216、398、438；evidence/p155l9/q.java:265、325、436。
+
+App 的正式缓存路径由 getFilesDir() 构造：
+/data/user/0/com.heytap.headset/files/melody-model-firmware/<productId>/<name>
+该目录是私有数据目录。本机连接手机上的欢律不是 debuggable，run-as 被系统拒绝，因此没有声称从手机私有目录导出文件；本次是按照 APK 中的正常查询流程从官方 CDN 下载。
+
+与你的耳机对应的 App 日志记录：
+requestFirmwareInfo(...,068C10,,138,,zh-CN) version=123
+convertFirmwareInfo MATCH name=1_all_123_0.bin
+这里的 138 是 App 当时上报的当前版本参数，尚未通过另一个独立通道从耳机读回。查询返回的型号确实是 OPPO Enco Free4、productId=068C10，但返回版本是 123。因此这份包不能当作当前耳机的较新升级包，也不能假设它适合降级。
+日志证据见 evidence/device-firmware-log.txt；实际 HTTP 200 / code 0 响应见 firmwareInfo-response.json。
+
+下载得到的原始文件：1_all_123_0.bin
+大小：1,312,151 字节。
+SHA-256：d734479e28d6a7cb040dd3e464c778debd5833fc28ea313f28b228ca1db14197。
+下载大小与服务器记录一致，SHA-256 与服务器给出的 firmwareSHA256 一致。
+原始 CDN：https://ocs-cn-south2.heytapcs.com/smarthome-iot-heytapmobi-com/sAlX-16128-1_all_123_0
+服务器更新说明仅为“修复市场已知问题，优化使用体验。”，没有证据说这个版本专门修复模式切换慢。
+
+这份实际包的结构已经用数据验证：
+4 字节 FFFFFFFF 前缀；之后为 18 个“大端长度 + 完整 LZMA-Alone 流”；末尾是 247 字节 ASCII 元数据。每个流均完整解压，未把随机字节直接当程序分析。
+合并解压结果为 firmware123-program.bin，2,327,508 字节。
+程序镜像 SHA-256：6b4b4a616f2b39ec2ce24640bd969009a54b8d61a2bd69d08e7fa715fb92bb69。
+尾部元数据给出 CHIP=best1502p、KERNEL=RTX5、SW_VER=123、HW_VER=002、PID=0x068C10、BUILD_DATE=May 16 2025 18:58:34。
+这些字段证明这份样本自身的标记，不等于已独立识别当前耳机的硬件修订。
+详细的分块偏移、大小、哈希和元数据见 unpack-receipt.json。
+
+附带的 unpack_free4.py 只使用 Python 标准库；它绑定上述原始包 SHA-256，并检查每段长度、解压上限、流结束位置和型号/版本标记。它要求新输出目录，避免覆盖已有结果。它不联网、不连接蓝牙、不修改固件、不重打包、不刷写。
+使用示例（在本文件目录内运行，替换为尚不存在的输出目录）：
+python3 unpack_free4.py 1_all_123_0.bin unpacked-new
+实际运行交付的工具后，18 段解压结果与另一条分析脚本独立提取的镜像逐字节一致。
+firmware123-program.bin 是分析用镜像，不是可以交给欢律直接安装的 OTA 包。
+
+关于你反馈的延迟：你确认长按切换要 2～3 秒，在 App 直接点降噪/通透也要 2～3 秒。因此长按识别不是全部原因，单纯缩短长按阈值不能解决整个问题。
+官方 Free4 快速指南把左右耳切换降噪/通透都标为长按 1 秒；手册没有说明识别之后声音变化的正常耗时。
+官方手册：https://sow-cms.oppo.com/oppo-api/officialWebsiteEquipmentUserManual/v1/getFile?id=1912319621374636034
+
+App 的手势映射和直接切换是两条不同路径。
+KeyFunctionInfo 每个映射只有 deviceType/button/buttonAction/function 四个字节，没有长按毫秒阈值；longPressType 是长按功能类型，不是长按时间。本次所查代码没有找到可调耳机长按时长的设置接口。
+App 直接切模式：NoiseReductionCommand 将型号模式映射为 protocolIndex → 仓储 k0 → CurrentNoiseModeInfo → 蓝牙服务 → CoreService 的命令 0x0404。
+M7/a.java 中的 N(5000L) 是响应超时 Future；M8/N.java 表明响应完成会取消超时。不能把它当作“切换前固定等 5 秒”，改小会改变失败判定而非必然加快耳机。
+源码依据：evidence/com/oplus/melody/btsdk/api/data/KeyFunctionInfo.java:11；evidence/com/oplus/melody/mydevices/devicecard/noisereduction/NoiseReductionCommand.java:64、112；evidence/M7/a.java:70；evidence/M8/N.java:9。
+通用 App 有按键功能和长按循环模式设置，但 Free4 是否允许把降噪改成双击/三击，仍取决于它当前的型号配置和固件能力，未验证。
+
+123 版程序中确实保留这些函数名字符串：
+anc_set_switching_delay、app_anc_switch_mode_impl、app_anc_switch_locally、app_anc_switch、anc_fadeout_impl、app_anc_fadeout、anc_fadein_impl、app_anc_fadein、enco_key_delay_timeout_proc、enco_key_delay_timer_start、enco_ui_gesture_set_longpress。
+具体文件偏移见 evidence/anc-string-offsets.txt。以 FLASH_BASE+OTA_CODE_OFFSET=0x2C018000 映射时，能找到对部分名称的字面量指针引用，并解码出相关区域的 Thumb 指令。这些是后续定位 ANC 切换、增益渐变和手势调度的有效线索，不是已证明导致你当前 138 版延迟的函数，也没有确认某个可以安全改成更小值的“2～3 秒常量”。
+
+优化前仍缺少三项关键证据：当前 138 版匹配镜像；一次切换中控制命令发送/应答与实际音效变化的时间对应关系；对 ANC 过渡和提示音调度的完整调用链确认。修改过渡时间后还需要实机对比验证；不能只改一个看起来像延时的数字便称为提速成功。
+SHA-256 和传输 CRC 不是固件可修改、可安装的证明。本次没有验证 bootloader 的签名/认证机制，也没有确定尾部 CRC32_OF_IMAGE 的计算范围；不能声称重新计算普通哈希就能绕过固件验证。
+
+工具与范围：APK/资源用 ZIP、Androguard 4.1.4 和 JADX 1.5.6 静态读取；JADX 整包反编译报告了错误，交付片段需按静态重建代码理解，不是原厂源码。REA MCP 在本会话未连接，未把这些本地工具结果标成 REA Evidence。未运行 APK、未改 App、未 Root、未刷耳机。所有原始输入保留，交付目录中提供的是副本、派生分析文件和验证记录。

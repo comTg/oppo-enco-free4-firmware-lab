@@ -1,0 +1,9 @@
+{
+  "feedback_utc_recorded": "2026-11-05T07:46:52.143876+00:00",
+  "user_question": "离耳切换后，短时间佩戴、不播放音乐，在欢律点通透和降噪观察环境声变化",
+  "user_answer": "无异常，明显变快",
+  "objective_acoustic_recording": false,
+  "millisecond_latency_measured": false,
+  "long_press_tested": false,
+  "long_term_tested": false
+}

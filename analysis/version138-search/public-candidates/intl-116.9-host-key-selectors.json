@@ -1,0 +1,30 @@
+[
+  {
+    "region": "in",
+    "host": "https://iot-earbuds-in.allawnos.com/",
+    "selector_sha256": "9a5a8431f01ed6e12aef05f34dc6bead1ef6b0a45592725dffe15311b8605f1a",
+    "signing_key": "&*%earphone-OP9U3544**%$",
+    "selector_matches_class": true
+  },
+  {
+    "region": "eu",
+    "host": "https://iot-earbuds-eu.allawnos.com/",
+    "selector_sha256": "5d2979b132ee412c9f4454b8606c869311d8df1693db0938cbdfaa11ca7b9aa3",
+    "signing_key": "&*%earphone-OP6r888s**%$",
+    "selector_matches_class": true
+  },
+  {
+    "region": "us",
+    "host": "https://iot-earbuds-us.allawnos.com/",
+    "selector_sha256": "daa3ce442a9626d1c78652a13cd13140bf0021d09efd0e911e94ac70413c53c4",
+    "signing_key": "&*%earbuds-OP6rus-easts*%$",
+    "selector_matches_class": true
+  },
+  {
+    "region": "sg",
+    "host": "https://iot-earbuds-sg.allawnos.com/",
+    "selector_sha256": "fae5b3fe7788745986169cc624d8a356212f8778b3a6a3922692df60bb2bfced",
+    "signing_key": "&*%earphone-OP9U3544**%$",
+    "selector_matches_class": true
+  }
+]

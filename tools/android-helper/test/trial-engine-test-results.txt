@@ -1,0 +1,7 @@
+PASS SYNC_REJECT commits=0 validation=0 received=0 elapsed_ms=8 error=SYNC rejected status=7
+PASS START_REJECT commits=0 validation=0 received=0 elapsed_ms=4 error=START rejected status=18
+PASS DATA_REJECT commits=0 validation=0 received=0 elapsed_ms=4 error=DATA rejected status=3
+PASS DATA_TIMEOUT commits=0 validation=0 received=0 elapsed_ms=5027 error=Timeout waiting for 8302 sequence 8
+PASS FINAL_DATA_EARLY_IND commits=1 validation=1 received=1312155 elapsed_ms=285 error=none
+PASS CLOSED_BEFORE_FLASH commits=0 validation=0 received=0 elapsed_ms=0 error=Connection closed
+TrialEngineTest PASS: 6 offline cases; no Android, Bluetooth, TCP or UDP.

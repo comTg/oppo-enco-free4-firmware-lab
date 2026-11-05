@@ -1,0 +1,784 @@
+
+METHOD createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
+000000 move-object/from16 v0, v129
+000004 const-string v1, "parcel"
+000008 invoke-static v0, v1, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000e invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000014 move-result v3
+000016 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00001c move-result v4
+00001e invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000024 move-result v5
+000026 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00002c move-result v6
+00002e invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000034 move-result v7
+000036 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00003c move-result v8
+00003e invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000044 move-result v9
+000046 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00004c move-result v10
+00004e invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000054 move-result v11
+000056 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00005c move-result v12
+00005e invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000064 move-result v13
+000066 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00006c move-result v14
+00006e invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000074 move-result v15
+000076 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00007c move-result v16
+00007e invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000084 move-result v17
+000086 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00008c move-result v18
+00008e invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000094 move-result v19
+000096 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00009c move-result v20
+00009e invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0000a4 move-result v21
+0000a6 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0000ac move-result v22
+0000ae invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0000b4 move-result v23
+0000b6 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0000bc move-result v24
+0000be invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0000c4 move-result v25
+0000c6 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0000cc move-result v26
+0000ce invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0000d4 move-result v27
+0000d6 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0000dc move-result v28
+0000de invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0000e4 move-result v29
+0000e6 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0000ec move-result v30
+0000ee invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0000f4 move-result v31
+0000f6 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0000fc move-result v1
+0000fe const/16 v32, 0
+000102 if-nez v1, +009h
+000106 move/from16 v34, v3
+00010a move-object/from16 v2, v32
+00010e move/from16 v36, v4
+000112 goto +1fh
+000114 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00011a move-result v1
+00011c new-instance v2, Ljava/util/ArrayList;
+000120 invoke-direct v2, v1, Ljava/util/ArrayList;-><init>(I)V
+000126 move/from16 v34, v3
+00012a const/4 v3, 0
+00012c if-eq v3, v1, -00fh
+000130 move/from16 v35, v1
+000134 sget-object v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->CREATOR Landroid/os/Parcelable$Creator;
+000138 move/from16 v36, v4
+00013c const/4 v4, 1
+00013e invoke-static v1, v0, v2, v3, v4, LA/b;->a(Landroid/os/Parcelable$Creator; Landroid/os/Parcel; Ljava/util/ArrayList; I I)I
+000144 move-result v3
+000146 move/from16 v1, v35
+00014a move/from16 v4, v36
+00014e goto -11h
+000150 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000156 move-result v1
+000158 if-nez v1, +007h
+00015c move-object/from16 v3, v32
+000160 move-object/from16 v37, v2
+000164 goto +1dh
+000166 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00016c move-result v1
+00016e new-instance v3, Ljava/util/ArrayList;
+000172 invoke-direct v3, v1, Ljava/util/ArrayList;-><init>(I)V
+000178 const/4 v4, 0
+00017a if-eq v4, v1, -00dh
+00017e move/from16 v35, v1
+000182 sget-object v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->CREATOR Landroid/os/Parcelable$Creator;
+000186 move-object/from16 v37, v2
+00018a const/4 v2, 1
+00018c invoke-static v1, v0, v3, v4, v2, LA/b;->a(Landroid/os/Parcelable$Creator; Landroid/os/Parcel; Ljava/util/ArrayList; I I)I
+000192 move-result v4
+000194 move/from16 v1, v35
+000198 move-object/from16 v2, v37
+00019c goto -11h
+00019e invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0001a4 move-result v1
+0001a6 if-nez v1, +007h
+0001aa move-object/from16 v2, v32
+0001ae move-object/from16 v38, v3
+0001b2 goto +1dh
+0001b4 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0001ba move-result v1
+0001bc new-instance v2, Ljava/util/ArrayList;
+0001c0 invoke-direct v2, v1, Ljava/util/ArrayList;-><init>(I)V
+0001c6 const/4 v4, 0
+0001c8 if-eq v4, v1, -00dh
+0001cc move/from16 v35, v1
+0001d0 sget-object v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->CREATOR Landroid/os/Parcelable$Creator;
+0001d4 move-object/from16 v38, v3
+0001d8 const/4 v3, 1
+0001da invoke-static v1, v0, v2, v4, v3, LA/b;->a(Landroid/os/Parcelable$Creator; Landroid/os/Parcel; Ljava/util/ArrayList; I I)I
+0001e0 move-result v4
+0001e2 move/from16 v1, v35
+0001e6 move-object/from16 v3, v38
+0001ea goto -11h
+0001ec invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0001f2 move-result v1
+0001f4 if-nez v1, +009h
+0001f8 move-object/from16 v35, v32
+0001fc move-object/from16 v39, v2
+000200 move/from16 v4, v36
+000204 goto +20h
+000206 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00020c move-result v1
+00020e new-instance v3, Ljava/util/ArrayList;
+000212 invoke-direct v3, v1, Ljava/util/ArrayList;-><init>(I)V
+000218 const/4 v4, 0
+00021a if-eq v4, v1, +012h
+00021e move/from16 v35, v1
+000222 sget-object v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;->CREATOR Landroid/os/Parcelable$Creator;
+000226 move-object/from16 v39, v2
+00022a const/4 v2, 1
+00022c invoke-static v1, v0, v3, v4, v2, LA/b;->a(Landroid/os/Parcelable$Creator; Landroid/os/Parcel; Ljava/util/ArrayList; I I)I
+000232 move-result v4
+000234 move/from16 v1, v35
+000238 move-object/from16 v2, v39
+00023c goto -11h
+00023e move-object/from16 v35, v3
+000242 goto -23h
+000244 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00024a move-result v36
+00024c move-object/from16 v1, v32
+000250 move-object/from16 v32, v37
+000254 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00025a move-result v37
+00025c move-object/from16 v33, v38
+000260 const/4 v2, 0
+000262 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000268 move-result v38
+00026a invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000270 move-result v3
+000272 if-nez v3, +004h
+000276 move-object v3, v1
+000278 goto +7h
+00027a sget-object v3, Lcom/oplus/melody/common/data/WhitelistConfigDTO$PromptVolumeRange;->CREATOR Landroid/os/Parcelable$Creator;
+00027e invoke-interface v3, v0, Landroid/os/Parcelable$Creator;->createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
+000284 move-result-object v3
+000286 check-cast v3, Lcom/oplus/melody/common/data/WhitelistConfigDTO$PromptVolumeRange;
+00028a invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000290 move-result v40
+000292 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000298 move-result v41
+00029a if-nez v41, +008h
+00029e move-object v2, v1
+0002a0 move-object/from16 v43, v3
+0002a4 move/from16 v45, v4
+0002a8 goto +1fh
+0002aa invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0002b0 move-result v1
+0002b2 new-instance v2, Ljava/util/ArrayList;
+0002b6 invoke-direct v2, v1, Ljava/util/ArrayList;-><init>(I)V
+0002bc move-object/from16 v43, v3
+0002c0 const/4 v3, 0
+0002c2 if-eq v3, v1, -00fh
+0002c6 move/from16 v44, v1
+0002ca sget-object v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$NoiseReductionMode;->CREATOR Landroid/os/Parcelable$Creator;
+0002ce move/from16 v45, v4
+0002d2 const/4 v4, 1
+0002d4 invoke-static v1, v0, v2, v3, v4, LA/b;->a(Landroid/os/Parcelable$Creator; Landroid/os/Parcel; Ljava/util/ArrayList; I I)I
+0002da move-result v3
+0002dc move/from16 v1, v44
+0002e0 move/from16 v4, v45
+0002e4 goto -11h
+0002e6 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0002ec move-result v1
+0002ee if-nez v1, +006h
+0002f2 const/4 v3, 0
+0002f4 move-object/from16 v46, v2
+0002f8 goto +1dh
+0002fa invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000300 move-result v1
+000302 new-instance v3, Ljava/util/ArrayList;
+000306 invoke-direct v3, v1, Ljava/util/ArrayList;-><init>(I)V
+00030c const/4 v4, 0
+00030e if-eq v4, v1, -00dh
+000312 move/from16 v44, v1
+000316 sget-object v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->CREATOR Landroid/os/Parcelable$Creator;
+00031a move-object/from16 v46, v2
+00031e const/4 v2, 1
+000320 invoke-static v1, v0, v3, v4, v2, LA/b;->a(Landroid/os/Parcelable$Creator; Landroid/os/Parcel; Ljava/util/ArrayList; I I)I
+000326 move-result v4
+000328 move/from16 v1, v44
+00032c move-object/from16 v2, v46
+000330 goto -11h
+000332 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000338 move-result v1
+00033a if-nez v1, +006h
+00033e const/4 v2, 0
+000340 move-object/from16 v47, v3
+000344 goto +1dh
+000346 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00034c move-result v1
+00034e new-instance v2, Ljava/util/ArrayList;
+000352 invoke-direct v2, v1, Ljava/util/ArrayList;-><init>(I)V
+000358 const/4 v4, 0
+00035a if-eq v4, v1, -00dh
+00035e move/from16 v44, v1
+000362 sget-object v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->CREATOR Landroid/os/Parcelable$Creator;
+000366 move-object/from16 v47, v3
+00036a const/4 v3, 1
+00036c invoke-static v1, v0, v2, v4, v3, LA/b;->a(Landroid/os/Parcelable$Creator; Landroid/os/Parcel; Ljava/util/ArrayList; I I)I
+000372 move-result v4
+000374 move/from16 v1, v44
+000378 move-object/from16 v3, v47
+00037c goto -11h
+00037e invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000384 move-result v1
+000386 if-nez v1, +009h
+00038a const/16 v44, 0
+00038e move-object/from16 v48, v2
+000392 move/from16 v4, v45
+000396 goto +20h
+000398 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00039e move-result v1
+0003a0 new-instance v3, Ljava/util/ArrayList;
+0003a4 invoke-direct v3, v1, Ljava/util/ArrayList;-><init>(I)V
+0003aa const/4 v4, 0
+0003ac if-eq v4, v1, +012h
+0003b0 move/from16 v44, v1
+0003b4 sget-object v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->CREATOR Landroid/os/Parcelable$Creator;
+0003b8 move-object/from16 v48, v2
+0003bc const/4 v2, 1
+0003be invoke-static v1, v0, v3, v4, v2, LA/b;->a(Landroid/os/Parcelable$Creator; Landroid/os/Parcel; Ljava/util/ArrayList; I I)I
+0003c4 move-result v4
+0003c6 move/from16 v1, v44
+0003ca move-object/from16 v2, v48
+0003ce goto -11h
+0003d0 move-object/from16 v44, v3
+0003d4 goto -23h
+0003d6 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0003dc move-result v45
+0003de invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0003e4 move-result v1
+0003e6 if-nez v1, +006h
+0003ea const/4 v2, 0
+0003ec move/from16 v50, v4
+0003f0 goto +1dh
+0003f2 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0003f8 move-result v1
+0003fa new-instance v2, Ljava/util/ArrayList;
+0003fe invoke-direct v2, v1, Ljava/util/ArrayList;-><init>(I)V
+000404 const/4 v3, 0
+000406 if-eq v3, v1, -00dh
+00040a move/from16 v49, v1
+00040e sget-object v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->CREATOR Landroid/os/Parcelable$Creator;
+000412 move/from16 v50, v4
+000416 const/4 v4, 1
+000418 invoke-static v1, v0, v2, v3, v4, LA/b;->a(Landroid/os/Parcelable$Creator; Landroid/os/Parcel; Ljava/util/ArrayList; I I)I
+00041e move-result v3
+000420 move/from16 v1, v49
+000424 move/from16 v4, v50
+000428 goto -11h
+00042a invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000430 move-result v1
+000432 if-nez v1, +004h
+000436 const/4 v1, 0
+000438 goto +7h
+00043a sget-object v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$PersonalNoiseCompat;->CREATOR Landroid/os/Parcelable$Creator;
+00043e invoke-interface v1, v0, Landroid/os/Parcelable$Creator;->createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
+000444 move-result-object v1
+000446 check-cast v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$PersonalNoiseCompat;
+00044a invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000450 move-result v3
+000452 if-nez v3, +004h
+000456 const/4 v3, 0
+000458 goto +7h
+00045a sget-object v3, Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;->CREATOR Landroid/os/Parcelable$Creator;
+00045e invoke-interface v3, v0, Landroid/os/Parcelable$Creator;->createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
+000464 move-result-object v3
+000466 check-cast v3, Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat;
+00046a invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000470 move-result v4
+000472 if-nez v4, +00ah
+000476 move-object/from16 v49, v1
+00047a move-object/from16 v51, v2
+00047e const/4 v1, 0
+000480 move/from16 v4, v50
+000484 goto +21h
+000486 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00048c move-result v4
+00048e move-object/from16 v49, v1
+000492 new-instance v1, Ljava/util/ArrayList;
+000496 invoke-direct v1, v4, Ljava/util/ArrayList;-><init>(I)V
+00049c move-object/from16 v51, v2
+0004a0 const/4 v2, 0
+0004a2 if-eq v2, v4, -011h
+0004a6 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0004ac move-result v52
+0004ae move/from16 v53, v2
+0004b2 invoke-static/range v52, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+0004b8 move-result-object v2
+0004ba invoke-virtual v1, v2, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+0004c0 add-int/lit8 v2, v53, 1
+0004c4 goto -11h
+0004c6 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0004cc move-result v50
+0004ce move-object/from16 v41, v46
+0004d2 move-object/from16 v46, v51
+0004d6 const/4 v2, 0
+0004d8 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0004de move-result v51
+0004e0 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0004e6 move-result v52
+0004e8 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0004ee move-result v53
+0004f0 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0004f6 move-result v54
+0004f8 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0004fe move-result v55
+000500 if-nez v55, +00fh
+000504 move-object/from16 v57, v3
+000508 move-object/from16 v42, v47
+00050c move-object/from16 v47, v49
+000510 move-object/from16 v49, v1
+000514 move-object v1, v2
+000516 move/from16 v59, v4
+00051a const/4 v2, 0
+00051c goto +28h
+00051e invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000524 move-result v2
+000526 move-object/from16 v56, v1
+00052a new-instance v1, Ljava/util/ArrayList;
+00052e invoke-direct v1, v2, Ljava/util/ArrayList;-><init>(I)V
+000534 move-object/from16 v57, v3
+000538 const/4 v3, 0
+00053a if-eq v3, v2, +012h
+00053e move/from16 v58, v2
+000542 sget-object v2, Lcom/oplus/melody/common/data/WhitelistConfigDTO$MultiConnectFunction;->CREATOR Landroid/os/Parcelable$Creator;
+000546 move/from16 v59, v4
+00054a const/4 v4, 1
+00054c invoke-static v2, v0, v1, v3, v4, LA/b;->a(Landroid/os/Parcelable$Creator; Landroid/os/Parcel; Ljava/util/ArrayList; I I)I
+000552 move-result v3
+000554 move/from16 v2, v58
+000558 move/from16 v4, v59
+00055c goto -11h
+00055e move-object/from16 v42, v47
+000562 move-object/from16 v47, v49
+000566 move-object/from16 v49, v56
+00056a goto -2ah
+00056c invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000572 move-result v56
+000574 move-object/from16 v3, v57
+000578 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00057e move-result v57
+000580 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000586 move-result v58
+000588 move/from16 v4, v59
+00058c invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000592 move-result v59
+000594 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00059a move-result v60
+00059c invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0005a2 move-result v61
+0005a4 if-nez v61, +009h
+0005a8 move-object/from16 v55, v1
+0005ac move-object/from16 v63, v3
+0005b0 const/4 v1, 0
+0005b2 const/4 v2, 0
+0005b4 goto +26h
+0005b6 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0005bc move-result v2
+0005be move-object/from16 v62, v1
+0005c2 new-instance v1, Ljava/util/ArrayList;
+0005c6 invoke-direct v1, v2, Ljava/util/ArrayList;-><init>(I)V
+0005cc move-object/from16 v63, v3
+0005d0 const/4 v3, 0
+0005d2 if-eq v3, v2, +014h
+0005d6 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0005dc move-result v64
+0005de move/from16 v65, v2
+0005e2 invoke-static/range v64, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+0005e8 move-result-object v2
+0005ea invoke-virtual v1, v2, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+0005f0 add-int/lit8 v3, v3, 1
+0005f4 move/from16 v2, v65
+0005f8 goto -13h
+0005fa move-object/from16 v55, v62
+0005fe goto -26h
+000600 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000606 move-result v62
+000608 move-object/from16 v3, v63
+00060c invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000612 move-result v63
+000614 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00061a move-result v64
+00061c invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000622 move-result v65
+000624 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00062a move-result v66
+00062c invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000632 move-result v67
+000634 if-nez v67, +00bh
+000638 move-object/from16 v61, v1
+00063c move-object v1, v2
+00063e move-object/from16 v69, v3
+000642 move/from16 v71, v4
+000646 const/4 v2, 0
+000648 goto +24h
+00064a invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000650 move-result v2
+000652 move-object/from16 v68, v1
+000656 new-instance v1, Ljava/util/ArrayList;
+00065a invoke-direct v1, v2, Ljava/util/ArrayList;-><init>(I)V
+000660 move-object/from16 v69, v3
+000664 const/4 v3, 0
+000666 if-eq v3, v2, +012h
+00066a move/from16 v70, v2
+00066e sget-object v2, Lcom/oplus/melody/common/data/WhitelistConfigDTO$GameMode;->CREATOR Landroid/os/Parcelable$Creator;
+000672 move/from16 v71, v4
+000676 const/4 v4, 1
+000678 invoke-static v2, v0, v1, v3, v4, LA/b;->a(Landroid/os/Parcelable$Creator; Landroid/os/Parcel; Ljava/util/ArrayList; I I)I
+00067e move-result v3
+000680 move/from16 v2, v70
+000684 move/from16 v4, v71
+000688 goto -11h
+00068a move-object/from16 v61, v68
+00068e goto -26h
+000690 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000696 move-result v68
+000698 move-object/from16 v3, v69
+00069c invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0006a2 move-result v69
+0006a4 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0006aa move-result v70
+0006ac move/from16 v4, v71
+0006b0 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0006b6 move-result v71
+0006b8 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0006be move-result v72
+0006c0 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0006c6 move-result v73
+0006c8 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0006ce move-result v74
+0006d0 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0006d6 move-result v75
+0006d8 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0006de move-result v76
+0006e0 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0006e6 move-result v77
+0006e8 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0006ee move-result v78
+0006f0 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0006f6 move-result v79
+0006f8 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0006fe move-result v80
+000700 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000706 move-result v81
+000708 if-nez v81, +009h
+00070c move-object/from16 v67, v1
+000710 move-object/from16 v83, v3
+000714 const/4 v1, 0
+000716 const/4 v2, 0
+000718 goto +26h
+00071a invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000720 move-result v2
+000722 move-object/from16 v82, v1
+000726 new-instance v1, Ljava/util/ArrayList;
+00072a invoke-direct v1, v2, Ljava/util/ArrayList;-><init>(I)V
+000730 move-object/from16 v83, v3
+000734 const/4 v3, 0
+000736 if-eq v3, v2, +014h
+00073a invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000740 move-result v84
+000742 move/from16 v85, v2
+000746 invoke-static/range v84, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+00074c move-result-object v2
+00074e invoke-virtual v1, v2, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+000754 add-int/lit8 v3, v3, 1
+000758 move/from16 v2, v85
+00075c goto -13h
+00075e move-object/from16 v67, v82
+000762 goto -26h
+000764 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00076a move-result v82
+00076c move-object/from16 v3, v83
+000770 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000776 move-result v83
+000778 invoke-virtual v0, Landroid/os/Parcel;->createStringArrayList()Ljava/util/ArrayList;
+00077e move-result-object v84
+000780 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000786 move-result v85
+000788 if-nez v85, +005h
+00078c move-object/from16 v85, v2
+000790 goto +9h
+000792 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000798 move-result v85
+00079a invoke-static/range v85, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+0007a0 move-result-object v85
+0007a2 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0007a8 move-result v86
+0007aa if-nez v86, +00bh
+0007ae move-object/from16 v81, v1
+0007b2 move-object v1, v2
+0007b4 move-object/from16 v88, v3
+0007b8 move/from16 v90, v4
+0007bc const/4 v2, 0
+0007be goto +24h
+0007c0 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0007c6 move-result v2
+0007c8 move-object/from16 v87, v1
+0007cc new-instance v1, Ljava/util/ArrayList;
+0007d0 invoke-direct v1, v2, Ljava/util/ArrayList;-><init>(I)V
+0007d6 move-object/from16 v88, v3
+0007da const/4 v3, 0
+0007dc if-eq v3, v2, +012h
+0007e0 move/from16 v89, v2
+0007e4 sget-object v2, Lcom/oplus/melody/common/data/WhitelistConfigDTO$GameSound;->CREATOR Landroid/os/Parcelable$Creator;
+0007e8 move/from16 v90, v4
+0007ec const/4 v4, 1
+0007ee invoke-static v2, v0, v1, v3, v4, LA/b;->a(Landroid/os/Parcelable$Creator; Landroid/os/Parcel; Ljava/util/ArrayList; I I)I
+0007f4 move-result v3
+0007f6 move/from16 v2, v89
+0007fa move/from16 v4, v90
+0007fe goto -11h
+000800 move-object/from16 v81, v87
+000804 goto -26h
+000806 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00080c move-result v87
+00080e move-object/from16 v3, v88
+000812 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000818 move-result v88
+00081a invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000820 move-result v89
+000822 move/from16 v4, v90
+000826 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00082c move-result v90
+00082e invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000834 move-result v91
+000836 if-eqz v91, +005h
+00083a const/16 v91, 1
+00083e goto +3h
+000840 move/from16 v91, v2
+000844 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00084a move-result v92
+00084c if-nez v92, +00bh
+000850 move-object/from16 v86, v1
+000854 move-object/from16 v94, v3
+000858 const/4 v1, 0
+00085a move/from16 v96, v4
+00085e const/4 v2, 0
+000860 goto +24h
+000862 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000868 move-result v2
+00086a move-object/from16 v93, v1
+00086e new-instance v1, Ljava/util/ArrayList;
+000872 invoke-direct v1, v2, Ljava/util/ArrayList;-><init>(I)V
+000878 move-object/from16 v94, v3
+00087c const/4 v3, 0
+00087e if-eq v3, v2, +012h
+000882 move/from16 v95, v2
+000886 sget-object v2, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->CREATOR Landroid/os/Parcelable$Creator;
+00088a move/from16 v96, v4
+00088e const/4 v4, 1
+000890 invoke-static v2, v0, v1, v3, v4, LA/b;->a(Landroid/os/Parcelable$Creator; Landroid/os/Parcel; Ljava/util/ArrayList; I I)I
+000896 move-result v3
+000898 move/from16 v2, v95
+00089c move/from16 v4, v96
+0008a0 goto -11h
+0008a2 move-object/from16 v86, v93
+0008a6 goto -26h
+0008a8 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0008ae move-result v93
+0008b0 move-object/from16 v3, v94
+0008b4 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0008ba move-result v94
+0008bc invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0008c2 move-result v95
+0008c4 move/from16 v4, v96
+0008c8 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0008ce move-result v96
+0008d0 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0008d6 move-result v97
+0008d8 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0008de move-result v98
+0008e0 if-nez v98, +009h
+0008e4 move-object/from16 v92, v1
+0008e8 move-object v1, v2
+0008ea move-object/from16 v100, v3
+0008ee const/4 v2, 0
+0008f0 goto +26h
+0008f2 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0008f8 move-result v2
+0008fa move-object/from16 v99, v1
+0008fe new-instance v1, Ljava/util/ArrayList;
+000902 invoke-direct v1, v2, Ljava/util/ArrayList;-><init>(I)V
+000908 move-object/from16 v100, v3
+00090c const/4 v3, 0
+00090e if-eq v3, v2, +014h
+000912 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000918 move-result v101
+00091a move/from16 v102, v2
+00091e invoke-static/range v101, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+000924 move-result-object v2
+000926 invoke-virtual v1, v2, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+00092c add-int/lit8 v3, v3, 1
+000930 move/from16 v2, v102
+000934 goto -13h
+000936 move-object/from16 v92, v99
+00093a goto -26h
+00093c invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000942 move-result v99
+000944 move-object/from16 v3, v100
+000948 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00094e move-result v100
+000950 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000956 move-result v101
+000958 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+00095e move-result v102
+000960 if-nez v102, +009h
+000964 move-object/from16 v98, v1
+000968 move-object/from16 v104, v3
+00096c const/4 v1, 0
+00096e const/4 v2, 0
+000970 goto +26h
+000972 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000978 move-result v2
+00097a move-object/from16 v103, v1
+00097e new-instance v1, Ljava/util/ArrayList;
+000982 invoke-direct v1, v2, Ljava/util/ArrayList;-><init>(I)V
+000988 move-object/from16 v104, v3
+00098c const/4 v3, 0
+00098e if-eq v3, v2, +014h
+000992 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000998 move-result v105
+00099a move/from16 v106, v2
+00099e invoke-static/range v105, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+0009a4 move-result-object v2
+0009a6 invoke-virtual v1, v2, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+0009ac add-int/lit8 v3, v3, 1
+0009b0 move/from16 v2, v106
+0009b4 goto -13h
+0009b6 move-object/from16 v98, v103
+0009ba goto -26h
+0009bc invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0009c2 move-result v103
+0009c4 move-object/from16 v3, v104
+0009c8 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0009ce move-result v104
+0009d0 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0009d6 move-result v105
+0009d8 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0009de move-result v106
+0009e0 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0009e6 move-result v107
+0009e8 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0009ee move-result v108
+0009f0 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0009f6 move-result v109
+0009f8 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+0009fe move-result v110
+000a00 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000a06 move-result v111
+000a08 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000a0e move-result v112
+000a10 if-nez v112, +009h
+000a14 move-object/from16 v102, v1
+000a18 move-object v1, v2
+000a1a move-object/from16 v114, v3
+000a1e const/4 v2, 0
+000a20 goto +26h
+000a22 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000a28 move-result v2
+000a2a move-object/from16 v113, v1
+000a2e new-instance v1, Ljava/util/ArrayList;
+000a32 invoke-direct v1, v2, Ljava/util/ArrayList;-><init>(I)V
+000a38 move-object/from16 v114, v3
+000a3c const/4 v3, 0
+000a3e if-eq v3, v2, +014h
+000a42 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000a48 move-result v115
+000a4a move/from16 v116, v2
+000a4e invoke-static/range v115, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+000a54 move-result-object v2
+000a56 invoke-virtual v1, v2, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+000a5c add-int/lit8 v3, v3, 1
+000a60 move/from16 v2, v116
+000a64 goto -13h
+000a66 move-object/from16 v102, v113
+000a6a goto -26h
+000a6c invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000a72 move-result v113
+000a74 move-object/from16 v3, v114
+000a78 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000a7e move-result v114
+000a80 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000a86 move-result v115
+000a88 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000a8e move-result v116
+000a90 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000a96 move-result v117
+000a98 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000a9e move-result v118
+000aa0 if-nez v118, +009h
+000aa4 move-object/from16 v118, v1
+000aa8 const/16 v112, 0
+000aac move/from16 v120, v4
+000ab0 goto +26h
+000ab2 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000ab8 move-result v2
+000aba move-object/from16 v118, v1
+000abe new-instance v1, Ljava/util/ArrayList;
+000ac2 invoke-direct v1, v2, Ljava/util/ArrayList;-><init>(I)V
+000ac8 move-object/from16 v119, v3
+000acc const/4 v3, 0
+000ace if-eq v3, v2, +012h
+000ad2 move/from16 v112, v2
+000ad6 sget-object v2, Lcom/oplus/melody/common/data/WhitelistConfigDTO$DressFilter;->CREATOR Landroid/os/Parcelable$Creator;
+000ada move/from16 v120, v4
+000ade const/4 v4, 1
+000ae0 invoke-static v2, v0, v1, v3, v4, LA/b;->a(Landroid/os/Parcelable$Creator; Landroid/os/Parcel; Ljava/util/ArrayList; I I)I
+000ae6 move-result v3
+000ae8 move/from16 v2, v112
+000aec move/from16 v4, v120
+000af0 goto -11h
+000af2 move-object/from16 v112, v1
+000af6 move-object/from16 v3, v119
+000afa goto -27h
+000afc invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000b02 move-result v119
+000b04 move/from16 v4, v120
+000b08 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000b0e move-result v120
+000b10 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000b16 move-result v121
+000b18 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000b1e move-result v122
+000b20 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000b26 move-result v123
+000b28 invoke-virtual v0, Landroid/os/Parcel;->createStringArrayList()Ljava/util/ArrayList;
+000b2e move-result-object v124
+000b30 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000b36 move-result v125
+000b38 invoke-virtual v0, Landroid/os/Parcel;->readInt()I
+000b3e move-result v126
+000b40 new-instance v2, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+000b44 move-object/from16 v127, v48
+000b48 move-object/from16 v48, v3
+000b4c move/from16 v3, v34
+000b50 move-object/from16 v34, v39
+000b54 move-object/from16 v39, v43
+000b58 move-object/from16 v43, v127
+000b5c move-object/from16 v127, v118
+000b60 move-object/from16 v118, v112
+000b64 move-object/from16 v112, v127
+000b68 invoke-direct/range v2 ... v126, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;-><init>(I I I I I I I I I I I I I I I I I I I I I I I I I I I I I Ljava/util/List; Ljava/util/List; Ljava/util/List; Ljava/util/List; I I I Lcom/oplus/melody/common/data/WhitelistConfigDTO$PromptVolumeRange; I Ljava/util/List; Ljava/util/List; Ljava/util/List; Ljava/util/List; I Ljava/util/List; Lcom/oplus/melody/common/data/WhitelistConfigDTO$PersonalNoiseCompat; Lcom/oplus/melody/common/data/WhitelistConfigDTO$AiTranslateCompat; Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I I I I I I I I I Ljava/util/List; I I Ljava/util/List; Ljava/lang/Integer; Ljava/util/List; I I I I Z Ljava/util/List; I I I I I Ljava/util/List; I I I Ljava/util/List; I I I I I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I I I I Ljava/util/List; I I)V
+000b6e return-object v2
+
+METHOD newArray(I)[Ljava/lang/Object;
+000000 new-array v1, v1, [Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+000004 return-object v1

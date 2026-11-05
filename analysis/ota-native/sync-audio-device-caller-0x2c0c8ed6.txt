@@ -1,0 +1,77 @@
+2c0c8e5e 0c46         mov      r4, r1
+2c0c8e60 82b0         sub      sp, #8
+2c0c8e62 2346         mov      r3, r4
+2c0c8e64 4e4a         ldr      r2, [pc, #0x138] ; [2c0c8fa0]=2c1bb3f0 'enco_hearing_detect_start'
+2c0c8e66 4f49         ldr      r1, [pc, #0x13c] ; [2c0c8fa4]=ffc0d8cc 
+2c0c8e68 4420         movs     r0, #0x44
+2c0c8e6a 0096         str      r6, [sp]
+2c0c8e6c eef050ff     bl       #0x2c1b7d10
+2c0c8e70 fff71cfc     bl       #0x2c0c86ac
+2c0c8e74 0028         cmp      r0, #0
+2c0c8e76 68d1         bne      #0x2c0c8f4a
+2c0c8e78 32f09ef8     bl       #0x2c0fafb8
+2c0c8e7c 0028         cmp      r0, #0
+2c0c8e7e 5ad1         bne      #0x2c0c8f36
+2c0c8e80 32f094f8     bl       #0x2c0fafac
+2c0c8e84 0028         cmp      r0, #0
+2c0c8e86 56d1         bne      #0x2c0c8f36
+2c0c8e88 30f04afb     bl       #0x2c0f9520
+2c0c8e8c 0028         cmp      r0, #0
+2c0c8e8e 71d0         beq      #0x2c0c8f74
+2c0c8e90 0221         movs     r1, #2
+2c0c8e92 0846         mov      r0, r1
+2c0c8e94 f0f706f9     bl       #0x2c0b90a4
+2c0c8e98 0928         cmp      r0, #9
+2c0c8e9a 61d9         bls      #0x2c0c8f60
+2c0c8e9c 0221         movs     r1, #2
+2c0c8e9e 0320         movs     r0, #3
+2c0c8ea0 f0f700f9     bl       #0x2c0b90a4
+2c0c8ea4 0928         cmp      r0, #9
+2c0c8ea6 5bd9         bls      #0x2c0c8f60
+2c0c8ea8 0521         movs     r1, #5
+2c0c8eaa 0220         movs     r0, #2
+2c0c8eac f0f73ef8     bl       #0x2c0b8f2c
+2c0c8eb0 0028         cmp      r0, #0
+2c0c8eb2 66d1         bne      #0x2c0c8f82
+2c0c8eb4 0521         movs     r1, #5
+2c0c8eb6 0220         movs     r0, #2
+2c0c8eb8 f0f738f8     bl       #0x2c0b8f2c
+2c0c8ebc 0546         mov      r5, r0
+2c0c8ebe 0028         cmp      r0, #0
+2c0c8ec0 5fd1         bne      #0x2c0c8f82
+2c0c8ec2 394f         ldr      r7, [pc, #0xe4] ; [2c0c8fa8]=200b3758 
+2c0c8ec4 0146         mov      r1, r0
+2c0c8ec6 0220         movs     r0, #2
+2c0c8ec8 dff80481     ldr.w    r8, [pc, #0x104] ; [2c0c8fd0]=200b3754 
+2c0c8ecc 3e70         strb     r6, [r7]
+2c0c8ece fcf775fd     bl       #0x2c0c59bc
+2c0c8ed2 0121         movs     r1, #1
+2c0c8ed4 0220         movs     r0, #2
+2c0c8ed6 fff7effb     bl       #0x2c0c86b8
+2c0c8eda 4220         movs     r0, #0x42
+2c0c8edc 334a         ldr      r2, [pc, #0xcc] ; [2c0c8fac]=2c1bb3cc 'app_hearing_detect_checker_start'
+2c0c8ede 3449         ldr      r1, [pc, #0xd0] ; [2c0c8fb0]=ffc0d4c8 
+2c0c8ee0 eef016ff     bl       #0x2c1b7d10
+2c0c8ee4 d8f80000     ldr.w    r0, [r8]
+2c0c8ee8 0028         cmp      r0, #0
+2c0c8eea 51d0         beq      #0x2c0c8f90
+2c0c8eec eaf008fb     bl       #0x2c1b3500
+2c0c8ef0 3049         ldr      r1, [pc, #0xc0] ; [2c0c8fb4]=0001d4c0 
+2c0c8ef2 d8f80000     ldr.w    r0, [r8]
+2c0c8ef6 eaf0f1fa     bl       #0x2c1b34dc
+2c0c8efa fdf79bff     bl       #0x2c0c6e34
+2c0c8efe 0121         movs     r1, #1
+2c0c8f00 0a22         movs     r2, #0xa
+2c0c8f02 0846         mov      r0, r1
+2c0c8f04 fef792f8     bl       #0x2c0c702c
+2c0c8f08 0021         movs     r1, #0
+2c0c8f0a 0220         movs     r0, #2
+2c0c8f0c fef712f8     bl       #0x2c0c6f34
+2c0c8f10 fff73efc     bl       #0x2c0c8790
+2c0c8f14 0120         movs     r0, #1
+2c0c8f16 23f013f9     bl       #0x2c0ec140
+2c0c8f1a 0022         movs     r2, #0
+2c0c8f1c 2046         mov      r0, r4
+2c0c8f1e 1146         mov      r1, r2
+2c0c8f20 fff728ff     bl       #0x2c0c8d74
+2c0c8f24 0223         movs     r3, #2

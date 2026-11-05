@@ -1,0 +1,13 @@
+{
+  "source_url": "https://ocs-cn-south2.heytapcs.com/smarthome-iot-heytapmobi-com/sAlX-16128-1_all_123_0",
+  "name": "1_all_123_0.bin",
+  "bytes": 1312151,
+  "sha256": "d734479e28d6a7cb040dd3e464c778debd5833fc28ea313f28b228ca1db14197",
+  "server_sha256": "d734479e28d6a7cb040dd3e464c778debd5833fc28ea313f28b228ca1db14197",
+  "hash_verified": true,
+  "size_verified": true,
+  "reported_current_version": "138",
+  "server_version": "123",
+  "productId": "068C10",
+  "not_flashing": true
+}

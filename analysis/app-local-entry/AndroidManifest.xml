@@ -1,0 +1,466 @@
+<?xml version='1.0' encoding='utf-8'?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionCode="117006005" android:versionName="17.6.5" android:compileSdkVersion="36" android:compileSdkVersionCodename="16" package="com.heytap.headset" platformBuildVersionCode="36" platformBuildVersionName="16">
+  <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="36"/>
+  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+  <permission android:name="com.heytap.headset.permission.COMPONENT_SAFE" android:protectionLevel="0x00000002"/>
+  <uses-permission android:name="com.heytap.headset.permission.COMPONENT_SAFE"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+  <uses-permission android:name="oplus.permission.OPLUS_COMPONENT_SAFE"/>
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" android:minSdkVersion="34"/>
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+  <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+  <queries>
+    <package android:name="com.coloros.oppopods"/>
+    <package android:name="com.oneplus.twspods"/>
+    <package android:name="com.oplus.melody"/>
+    <provider android:authorities="com.heytap.htms.BinderProvider;com.oplus.framework.network.drs.sdk.track;com.oplus.statistics.provider;com.oplus.statistics.support.provider"/>
+    <package android:name="com.google.android.documentsui"/>
+    <package android:name="com.android.documentsui"/>
+    <package android:name="com.coloros.phonemanager"/>
+    <package android:name="com.heytap.mydevices"/>
+    <package android:name="com.coloros.speechassist"/>
+    <package android:name="com.heytap.speechassist"/>
+    <package android:name="com.oplus.ai.assistant"/>
+    <package android:name="com.netease.cloudmusic"/>
+    <package android:name="com.kugou.android"/>
+    <package android:name="com.heytap.market"/>
+    <package android:name="com.oplus.wirelesssettings"/>
+    <package android:name="com.heytap.health"/>
+    <package android:name="com.heytap.health.international"/>
+    <package android:name="com.tencent.wemeet.app"/>
+    <package android:name="com.oneplus.account"/>
+    <package android:name="com.oplus.account"/>
+    <package android:name="com.heytap.usercenter"/>
+    <package android:name="com.heytap.vip"/>
+    <package android:name="com.oppo.usercenter"/>
+    <package android:name="com.oplus.vip"/>
+    <package android:name="com.oppo.service.account"/>
+    <package android:name="com.heytap.accessory"/>
+    <intent>
+      <action android:name="android.intent.action.VIEW"/>
+      <category android:name="android.intent.category.BROWSABLE"/>
+      <data android:scheme="*"/>
+    </intent>
+    <package android:name="com.oplus.framework.network.drs"/>
+  </queries>
+  <uses-permission android:name="android.permission.VIBRATE"/>
+  <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" android:minSdkVersion="34"/>
+  <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+  <uses-permission android:name="heytap.speechassist.permission.ACTIVATE_SPEECH_ASSIST"/>
+  <uses-permission android:name="com.oplus.permission.safe.IOT"/>
+  <uses-permission android:name="com.oplus.permission.safe.SECURITY"/>
+  <uses-permission android:name="android.permission.CAMERA"/>
+  <uses-permission android:name="android.permission.BLUETOOTH"/>
+  <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30"/>
+  <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+  <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="0x00010000"/>
+  <uses-feature android:name="android.hardware.location.gps"/>
+  <uses-permission android:name="android.permission.WAKE_LOCK"/>
+  <permission android:name="com.heytap.headset.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="0x00000002"/>
+  <uses-permission android:name="com.heytap.headset.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+  <application android:theme="@7F13029A" android:label="@7F120152" android:icon="@7F0F0000" android:name="com.heytap.headset.HeyMelodyApplication" android:allowBackup="false" android:supportsRtl="true" android:extractNativeLibs="false" android:networkSecurityConfig="@7F150003" android:appComponentFactory="androidx.core.app.CoreComponentFactory">
+    <meta-data android:name="melody_global_domain_pid" android:value="global-domain_1497"/>
+    <meta-data android:name="melody_global_domain_code" android:value="iot-earbuds_378493165675769856"/>
+    <meta-data android:name="feedback_product_code" android:value="24042601"/>
+    <meta-data android:name="OplusPermissionKey" android:value="@7F120161"/>
+    <activity android:theme="@7F1302C1" android:name="com.heytap.headset.component.scan.StartScanActivity" android:exported="false" android:screenOrientation="1" android:configChanges="0x00000023"/>
+    <activity android:theme="@7F1302C1" android:name="com.heytap.headset.component.scan.ScanActivity" android:exported="false" android:screenOrientation="1" android:configChanges="0x00000023"/>
+    <activity android:theme="@7F13076E" android:name="com.heytap.headset.component.startup.StartupActivity" android:exported="true" android:screenOrientation="1" android:configChanges="0x00000023" android:enableOnBackInvokedCallback="true">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C1" android:name="com.heytap.headset.component.mydevicelist.MyDeviceListActivity" android:exported="false" android:launchMode="1" android:screenOrientation="1" android:configChanges="0x00000023"/>
+    <activity android:theme="@7F13028A" android:name="com.heytap.headset.component.mydevicelist.MyDeviceListActivityForCombine" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.heytap.headset.component.detail.DeviceDetailActivity" android:exported="false" android:launchMode="1" android:screenOrientation="1" android:configChanges="0x00000023" android:windowSoftInputMode="0x00000020" android:resizeableActivity="false"/>
+    <activity android:theme="@7F13076A" android:name="com.heytap.headset.component.about.FindAppUpgradeActivity" android:exported="false" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.heytap.headset.component.about.AboutActivity" android:exported="false" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.heytap.headset.component.supporteddevices.SupportedDevicesActivity" android:exported="false" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.heytap.headset.component.scan.ConnectGuideActivity" android:exported="false" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.heytap.headset.component.lab.LabActivity" android:exported="false" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.heytap.headset.component.keepaliveguide.KeepAliveGuideActivity" android:exported="false" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.heytap.headset.component.keepaliveguide.KeepAliveGuideDetailActivity" android:exported="false" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.heytap.headset.component.keepaliveguide.KeepAliveGuideImagesViewPagerActivity" android:exported="false" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F13076B" android:name="com.heytap.headset.component.discovery.HeyDiscoveryJumpActivity" android:exported="false" android:excludeFromRecents="true" android:launchMode="3" android:screenOrientation="3" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.base.StandardActivity" android:exported="false" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:name="com.oplus.melody.ui.component.detail.zenmode.main.ZenModeMainActivity" android:exported="false" android:excludeFromRecents="true" android:launchMode="1" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:name="com.oplus.melody.ui.component.detail.zenmode.scene.ZenModeSceneActivity" android:exported="false" android:excludeFromRecents="true" android:launchMode="1" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:name="com.oplus.melody.ui.component.detail.zenmode.v2.ZenModeMainActivityV2" android:exported="false" android:excludeFromRecents="true" android:launchMode="1" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.detail.zenmode.v2.ZenModeSceneActivityV2" android:exported="false" android:excludeFromRecents="true" android:launchMode="1" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:name="com.oplus.melody.ui.component.detail.sound.main.SoundMainActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000DA3" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302D0" android:name="com.oplus.melody.ui.component.detail.sound.playing.SoundPlayingActivity" android:exported="false" android:excludeFromRecents="true" android:launchMode="1" android:screenOrientation="1" android:configChanges="0x000005A3" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302CD" android:name="com.oplus.melody.ui.component.fitdetection.FitDetectionActivity" android:exported="false" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:label="@7F120982" android:name="com.oplus.melody.ui.component.multidevicesconnnect.MultipleDevicesConnectionActivity" android:exported="false" android:excludeFromRecents="true" android:launchMode="0" android:screenOrientation="1" android:configChanges="0x000004A3" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C9" android:label="@7F12027F" android:name="com.oplus.melody.ui.component.control.guide.GuideEarDetectActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C9" android:name="com.oplus.melody.ui.component.control.guide.ControlGuideActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x000004A3" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C9" android:label="@7F1209E4" android:name="com.oplus.melody.ui.component.detail.spatialaudio.SpatialAudioActivity" android:exported="false" android:excludeFromRecents="true" android:launchMode="1" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <meta-data android:name="Tile.activity.rotation" android:value="1"/>
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C9" android:label="@7F1204B8" android:name="com.oplus.melody.ui.component.detail.voiceassist.VoiceAssistActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C9" android:label="@7F1204B8" android:name="com.oplus.melody.ui.component.detail.highaudio.HighAudioActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000123" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C9" android:label="@7F1204C8" android:name="com.oplus.melody.ui.component.detail.voiceassist.VoiceCommandActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C3" android:name="com.oplus.melody.ui.component.hearingenhance.HearingEnhancementActivity" android:exported="false" android:launchMode="1" android:screenOrientation="1" android:configChanges="0x00000DA3" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.detail.dress.PersonalDressActivity" android:exported="false" android:launchMode="1" android:screenOrientation="1" android:configChanges="0x000000A3" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.detail.dress.PersonalDressDetailActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x000000A3" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.detail.dress.custom.CustomDressActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x000000A3" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C5" android:name="com.oplus.melody.ui.widget.MelodyCropActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x000000A3" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.detail.automaticfirmwareupdate.FirmwareUpgradeActivity" android:exported="false" android:taskAffinity="" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000023" android:parentActivityName="com.oplus.melody.ui.component.detail.DetailMainActivity" android:resizeableActivity="false">
+      <intent-filter>
+        <action android:name="com.heytap.headset.action.FIRMWARE_UPGRADE"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C9" android:name="com.oplus.melody.ui.component.detail.equalizer.CustomEqActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.detail.autovolume.ControlAutoVolumeActivity" android:exported="false" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:name="com.oplus.melody.ui.component.detail.longpressvolume.LongPressVolumeActivity" android:exported="false" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:name="com.oplus.melody.ui.component.detail.taplevelsetting.TapLevelSettingActivity" android:exported="false" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.detail.dress.PersonalDressSeriesDetailActivity" android:exported="false" android:launchMode="1" android:screenOrientation="1" android:configChanges="0x000000A3" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302CD" android:name="com.oplus.melody.ui.component.control.guide.GuideEntranceActivity" android:exported="false" android:excludeFromRecents="true" android:launchMode="3" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.detail.cleandirty.CleanDirtyActivity" android:exported="false" android:launchMode="1" android:screenOrientation="1" android:configChanges="0x000000A3" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.detail.honorwall.HonorWallActivity" android:exported="false" android:launchMode="1" android:screenOrientation="1" android:configChanges="0x000000A3" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:name="com.oplus.melody.ui.component.tutorialguide.TutorialGuideFunctionsActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000027" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.tutorialguide.equalizer.TutorialGuideEqualizerActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.tutorialguide.noise.TutorialGuideNoiseActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.tutorialguide.spatialaudio.TutorialGuideSpatialAudioActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.tutorialguide.multiconnect.TutorialGuideMultiConnectActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.tutorialguide.adaptivehearing.TutorialGuideAdaptiveHearingActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.tutorialguide.aiclearcall.TutorialGuideAIClearCallActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.tutorialguide.smartbluetooth.TutorialGuideSmartBluetoothActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.tutorialguide.voiceassist.TutorialGuideVoiceAssistActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.tutorialguide.aitranslation.TutorialGuideAITranslationActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.tutorialguide.airealtimetranslation.TutorialGuideAIRealtimeTranslationActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.tutorialguide.aisummary.TutorialGuideAISummaryActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.tutorialguide.gamelowlatency.TutorialGuideGameLowLatencyActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.detail.wearingvideotutorial.WearingVideoTutorialActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000DA3" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C9" android:label="@7F1208A9" android:name="com.oplus.melody.ui.component.detail.sound.settings.SoundSettingsActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.detail.dress.carousel.CarouselDressListActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x000000A3" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.detail.dress.carousel.CarouselDressEditActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x000000A3" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:name="com.oplus.melody.ui.component.detail.sleepdetection.SleepDetectionActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:label="@7F1209E9" android:name="com.oplus.melody.ui.component.detail.privacyprotectioncenter.PrivacyProtectionCenterActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:name="com.oplus.melody.ui.component.detail.privacyprotectioncenter.datacollection.CollectionDetailInfoActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:name="com.oplus.melody.ui.component.detail.privacyprotectioncenter.datacollection.CollectionListActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.control.guide.videoguide.VideoGuideActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="1" android:configChanges="0x00000DA3" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <provider android:name="com.heytap.headset.HeyMelodyFileProvider" android:exported="false" android:authorities="com.heytap.headset.fileprovider" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@7F150002"/>
+      <meta-data android:name="color.support.FILE_PROVIDER_PATHS" android:resource="@7F150002"/>
+    </provider>
+    <service android:name="com.heytap.headset.service.KeepAliveBgService" android:exported="false"/>
+    <service android:name="com.heytap.headset.service.KeepAliveFgService" android:exported="false" android:foregroundServiceType="0x00000010"/>
+    <service android:name="com.heytap.headset.service.KeepAliveJobService" android:permission="android.permission.BIND_JOB_SERVICE"/>
+    <service android:name="com.heytap.headset.service.FirmwareUpgradeDeamonService" android:enabled="true" android:exported="false" android:foregroundServiceType="0x00000010"/>
+    <receiver android:name="com.heytap.headset.receiver.KeepAliveReceiver" android:permission="oplus.permission.OPLUS_COMPONENT_SAFE" android:enabled="false" android:exported="true">
+      <intent-filter>
+        <action android:name="android.bluetooth.a2dp.profile.action.CONNECTION_STATE_CHANGED"/>
+        <action android:name="android.bluetooth.headset.profile.action.CONNECTION_STATE_CHANGED"/>
+        <action android:name="android.bluetooth.device.action.ACL_CONNECTED"/>
+        <action android:name="android.bluetooth.device.action.ACL_DISCONNECTED"/>
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+      </intent-filter>
+    </receiver>
+    <meta-data android:name="upgrade_product_code" android:value="60200"/>
+    <activity android:theme="@7F130297" android:name="com.customer.feedback.sdk.activity.FeedbackActivity" android:exported="false" android:launchMode="0" android:screenOrientation="3" android:configChanges="0x40000FE0">
+      <intent-filter>
+        <action android:name="com.customer.feedback.START"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="fat" android:host="fb" android:path="/main"/>
+      </intent-filter>
+    </activity>
+    <meta-data android:name="versionCommit" android:value="7e277a8"/>
+    <meta-data android:name="versionDate" android:value="260922"/>
+    <meta-data android:name="versionCode" android:value="17006004"/>
+    <meta-data android:name="ColumbusPublishVersion" android:value="17.6.4"/>
+    <meta-data android:name="color_material_enable" android:value="true"/>
+    <activity android:theme="@7F1302CD" android:name="com.oplus.melody.app.discovery.DiscoveryDialogActivity" android:exported="false" android:excludeFromRecents="true" android:launchMode="3" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false" android:enableOnBackInvokedCallback="false"/>
+    <activity android:theme="@7F1302CD" android:name="com.oplus.melody.app.statement.StatementActivity" android:exported="false" android:excludeFromRecents="true" android:launchMode="3" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <action android:name="com.heytap.headset.intent.action.STATEMENT"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302CD" android:name="com.oplus.melody.app.statement.PermissionRqActivity" android:exported="false" android:excludeFromRecents="true" android:launchMode="1" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302CD" android:name="com.oplus.melody.app.statement.MyDeviceStatementRqActivity" android:exported="false" android:excludeFromRecents="true" android:launchMode="1" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <service android:name="com.oplus.melody.btsdk.manager.service.BluetoothService" android:enabled="true" android:exported="false">
+      <intent-filter>
+        <action android:name="com.heytap.headset.btsdk.action.BLUETOOTH_SERVICE"/>
+      </intent-filter>
+    </service>
+    <receiver android:name="com.oplus.melody.app.receiver.PlaceHolderReceiver" android:exported="false"/>
+    <service android:name="com.oplus.melody.heytranslation.service.SimultaneousTranslationForegroundService" android:exported="false" android:stopWithTask="true" android:foregroundServiceType="0x00000080"/>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.heytranslation.component.main.HeyTranslationMainActivity" android:exported="false" android:screenOrientation="1" android:configChanges="0x00000023"/>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.heytranslation.component.dialogue.HeyDialogueTranslationActivity" android:exported="false" android:launchMode="1" android:screenOrientation="1" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.heytranslation.component.simultaneous.HeySimultaneousTranslationActivity" android:exported="false" android:launchMode="1" android:screenOrientation="1" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:name="com.oplus.melody.heytranslation.component.setting.HeyTranslationSettingActivity" android:exported="false" android:launchMode="1" android:screenOrientation="1" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.heytranslation.component.history.HeyTranslationHistoryActivity" android:exported="false" android:screenOrientation="1"/>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.heytranslation.component.history.detail.HeyTranslationDialogueHistoryDetailActivity" android:exported="false" android:screenOrientation="1"/>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.heytranslation.component.history.detail.HeyTranslationSimultaneousHistoryDetailActivity" android:exported="false" android:screenOrientation="1"/>
+    <service android:name="com.oplus.melody.alive.service.MelodyAliveService" android:enabled="true" android:exported="false">
+      <intent-filter>
+        <action android:name="com.heytap.headset.alive.action.SEND_COMMAND"/>
+      </intent-filter>
+    </service>
+    <provider android:name="com.oplus.melody.alive.provider.MelodyAlivePreferencesProvider" android:exported="false" android:authorities="com.heytap.headset.alive.PreferencesProvider"/>
+    <provider android:name="com.oplus.melody.alive.provider.MelodyAliveProvider" android:exported="false" android:authorities="com.heytap.headset.alive.WhitelistProvider"/>
+    <provider android:name="com.oplus.melody.alive.provider.MelodyAliveRepositoryProvider" android:exported="false" android:authorities="com.heytap.headset.alive.RepositoryProvider"/>
+    <meta-data android:name="melody_spring_board_fun" android:value="v3"/>
+    <activity android:theme="@7F1302C9" android:name="com.oplus.melody.ui.component.detail.aitranslation.AITranslationActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:name="com.oplus.melody.ui.component.detail.aisummary.AISummaryActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.control.EarControlActivity" android:exported="false" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:label="@7F1207F6" android:name="com.oplus.melody.ui.component.finddevice.FindDeviceActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C1" android:label="@7F1202F2" android:name="com.oplus.melody.ui.component.finddevice.guide.FindDeviceGuideActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C9" android:label="@7F12038A" android:name="com.oplus.melody.ui.component.detail.camera.HeadsetShootActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C9" android:label="@7F1208E9" android:name="com.oplus.melody.ui.component.detail.headmotion.HeadMotionActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.detail.headmotion.HeadMotionTryActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:label="@7F1208DF" android:name="com.oplus.melody.ui.component.detail.voiceassist.gmn.GmnVoiceAssistActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C9" android:label="@7F1202A5" android:name="com.oplus.melody.ui.component.detail.about.MelodyAboutActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C9" android:label="@7F12094C" android:name="com.oplus.melody.ui.component.detail.lab.MelodyLabActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.ui.component.detail.about.PrivacyActivity" android:exported="false" android:screenOrientation="1" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:label="@7F120894" android:name="com.oplus.melody.ui.component.detail.gamemode.GameSetActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C9" android:label="@7F12096A" android:name="com.oplus.melody.ui.component.detail.moresetting.MoreSettingActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F1302C9" android:name="com.oplus.melody.ui.component.detail.meetingassist.MeetingAssistActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:name="com.oplus.melody.ui.component.detail.deviceinfo.DeviceInfoActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:label="@7F1202C8" android:name="com.oplus.melody.ui.component.detail.dropdetection.DropDetectionActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:label="@7F1208CD" android:name="com.oplus.melody.ui.component.detail.speechperception.SpeechPerceptionActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.health.ui.SpineHealthActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000DA3" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:label="@7F120593" android:name="com.oplus.melody.health.ui.settings.SpineHealthSettingsActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:label="@7F12058B" android:name="com.oplus.melody.health.ui.settings.SpineHealthDescActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:label="@7F120509" android:name="com.oplus.melody.health.ui.settings.HealthCloudManageActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:label="@7F1204FD" android:name="com.oplus.melody.health.ui.calibration.CalibrationPrepareActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:label="@7F1204FD" android:name="com.oplus.melody.health.ui.calibration.CalibrationWearDetectActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:label="@7F1204FD" android:name="com.oplus.melody.health.ui.calibration.CalibrationDetectActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C9" android:label="@7F1204FD" android:name="com.oplus.melody.health.ui.calibration.CalibrationResultActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:label="@7F120571" android:name="com.oplus.melody.health.ui.mobility.MobilityIntroActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:label="@7F120571" android:name="com.oplus.melody.health.ui.mobility.MobilityEvaluateActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000DA3" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:label="@7F120571" android:name="com.oplus.melody.health.ui.mobility.MobilityResultsActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:label="@7F1204D4" android:name="com.oplus.melody.health.ui.mobility.MobilityHistoryActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:label="@7F120541" android:name="com.oplus.melody.health.ui.exercise.SpineExerciseListActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="3" android:configChanges="0x00000023" android:resizeableActivity="false"/>
+    <activity android:theme="@7F1302C1" android:name="com.oplus.melody.health.ui.exercise.SpineExercisePlayActivity" android:exported="false" android:excludeFromRecents="true" android:screenOrientation="10" android:configChanges="0x000005A3" android:resizeableActivity="false"/>
+    <service android:name="com.oplus.melody.health.module.service.HeadsetRpcMsgService" android:permission="com.oplus.permission.safe.IOT" android:enabled="true" android:exported="true">
+      <intent-filter>
+        <action android:name="com.oplus.melody.rpc.action.RPC_SERVICE"/>
+      </intent-filter>
+    </service>
+    <service android:name="com.oplus.melody.model.repository.soundplay.MelodyMediaSessionService" android:permission="com.oppo.permission.safe.IOT" android:exported="false" android:foregroundServiceType="0x00000002">
+      <intent-filter>
+        <action android:name="androidx.media3.session.MediaSessionService"/>
+      </intent-filter>
+    </service>
+    <provider android:name="com.oplus.accountsdk.open.core.AcOpenCoreProvider" android:enabled="true" android:exported="false" android:authorities="com.heytap.headset.account.open.sdk.AcOpenCoreProvider"/>
+    <activity android:theme="@7F130001" android:label="" android:name="com.oplus.accountsdk.open.core.web.AcOpenWebActivity" android:exported="false" android:screenOrientation="3" android:configChanges="0x00000FA0">
+      <intent-filter>
+        <action android:name="com.usercenter.action.activity.SDK_CORE_LOGIN"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F130001" android:label="" android:name="com.oplus.accountsdk.open.core.web.AcOpenWebUrlSyncActivity" android:exported="false" android:screenOrientation="3" android:configChanges="0x00000FA0">
+      <intent-filter>
+        <action android:name="com.usercenter.action.activity.SDK_CORE_SETTING"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="com.usercenter.action.activity.SDK_CORE_VERIFY"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="com.usercenter.action.activity.SDK_CORE_VERIFY_TEENAGE"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="com.usercenter.action.activity.SDK_CORE_EXPLICIT_OAUTH"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <provider android:name="com.oplus.accountsdk.open.core.AcOpenFileProvider" android:exported="false" android:authorities="com.heytap.headset.ac_open_verify_sys_fileprovider" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@7F150000"/>
+    </provider>
+    <provider android:name="com.oplus.drs.rom.sdk.comm.provider.StandaloneTrackProvider" android:exported="false" android:authorities="com.heytap.headset.drs.standalone.track"/>
+    <provider android:name="com.oplus.drs.core.component.DrsChannelProvider" android:exported="false" android:authorities="com.heytap.headset.auth.drs.channel.Provider"/>
+    <service android:name="com.oplus.drs.core.component.DrsChannelService" android:exported="false">
+      <intent-filter>
+        <action android:name="com.oplus.framework.network.drs.action.DRS_CHANNEL"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </service>
+    <service android:name="com.oplus.drs.core.schduler.UploadJobService" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false"/>
+    <meta-data android:name="AppCode" android:value="106100"/>
+    <provider android:name="androidx.core.content.FileProvider" android:exported="false" android:authorities="com.heytap.headset.fileProvider" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@7F150004"/>
+    </provider>
+    <receiver android:name="com.oplus.melody.common.receiver.NotificationReceiver" android:exported="false"/>
+    <provider android:name="com.heytap.webview.extension.utils.FileProvider" android:exported="false" android:authorities="com.heytap.headset.WebExt.fileProvider" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@7F150030"/>
+    </provider>
+    <meta-data android:name="coui.support.appcompat.version" android:value="17.0.22-alpha6311650"/>
+    <meta-data android:name="com.bumptech.glide.integration.webp.WebpGlideModule" android:value="GlideModule"/>
+    <uses-library android:name="androidx.window.extensions" android:required="false"/>
+    <uses-library android:name="androidx.window.sidecar" android:required="false"/>
+    <service android:name="androidx.room.MultiInstanceInvalidationService" android:exported="false" android:directBootAware="true"/>
+    <receiver android:name="androidx.profileinstaller.ProfileInstallReceiver" android:permission="android.permission.DUMP" android:enabled="true" android:exported="true" android:directBootAware="false">
+      <intent-filter>
+        <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="androidx.profileinstaller.action.SKIP_FILE"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="androidx.profileinstaller.action.SAVE_PROFILE"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION"/>
+      </intent-filter>
+    </receiver>
+    <meta-data android:name="com.oplus.support:api-adapter" android:value="13.2.1"/>
+    <meta-data android:name="dependencies:implementation:com.oplus.appfeature:settings" android:value="2.2.0"/>
+    <provider android:name="com.oplus.tingle.ipc.internal.TingleProvider" android:exported="false" android:multiprocess="true" android:authorities="com.heytap.headset.tingle" android:directBootAware="true"/>
+    <meta-data android:name="com.oplus.tingle:tingle" android:value="3.1.0"/>
+    <provider android:name="com.oplus.epona.internal.EponaProvider" android:permission="com.oplus.permission.safe.SECURITY" android:exported="true" android:multiprocess="true" android:authorities="com.heytap.headset.oplus.epona" android:directBootAware="true"/>
+    <meta-data android:name="com.oplus.epona:epona" android:value="2.6.2"/>
+    <meta-data android:name="dependencies:implementation:com.oplus.appprovider:settings" android:value="2.2.2"/>
+    <meta-data android:name="dependencies:implementation:com.oplus.utils:reflect" android:value="2.1.1"/>
+    <meta-data android:name="com.oplus.utils:loggerUtils" android:value="1.0.1"/>
+  </application>
+</manifest>

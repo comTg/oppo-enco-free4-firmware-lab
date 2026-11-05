@@ -1,0 +1,9 @@
+
+METHOD createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
+000000 new-instance v0, Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;
+000004 invoke-direct v0, v2, Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;-><init>(Landroid/os/Parcel;)V
+00000a return-object v0
+
+METHOD newArray(I)[Ljava/lang/Object;
+000000 new-array v1, v1, [Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;
+000004 return-object v1

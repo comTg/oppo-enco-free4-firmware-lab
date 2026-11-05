@@ -1,0 +1,360 @@
+
+### FirmwareUpgradeFragment.java:860-943
+  860     public final void L(FirmwareDTO firmwareDTO, final boolean z10) {
+  861         Bundle arguments;
+  862         String string;
+  863         Intent intent;
+  864         if (firmwareDTO == null || !isAdded()) {
+  865             C0897y.y("FirmwareUpgradeFragment", "onFirmwareVersionFound: ignore " + firmwareDTO);
+  866             return;
+  867         }
+  868         C0897y.c("FirmwareUpgradeFragment", new C0948h(firmwareDTO, 19));
+  869         if (F()) {
+  870             this.f25113N = firmwareDTO;
+  871             C0897y.c("FirmwareUpgradeFragment", new j(firmwareDTO, 16));
+  872             return;
+  873         }
+  874         this.f25113N = firmwareDTO;
+  875         int i10 = this.f25116Q;
+  876         if (i10 == 3 || i10 == 2) {
+  877             C0897y.y("FirmwareUpgradeFragment", "onFirmwareVersionFound, restore upgrading info mState=" + i10);
+  878             P(firmwareDTO);
+  879             return;
+  880         }
+  881         if (i10 == 4) {
+  882             this.f25112M = firmwareDTO;
+  883             p072eb.S.b(i10, "onFirmwareVersionFound, IGNORE UI mState=", "FirmwareUpgradeFragment");
+  884             return;
+  885         }
+  886         Fb.a aVar = this.f25111L;
+  887         if (aVar == null) {
+  888             return;
+  889         }
+  890         if (!aVar.isConnected()) {
+  891             C0897y.y("FirmwareUpgradeFragment", "onFirmwareVersionFound, IGNORE disconnected");
+  892             return;
+  893         }
+  894         if (!aVar.isVersionReceived()) {
+  895             C0897y.y("FirmwareUpgradeFragment", "onFirmwareVersionFound, IGNORE noVersionReceived");
+  896             return;
+  897         }
+  898         String strD = (this.f25116Q != 5 || TextUtils.isEmpty(this.f25117R)) ? D(aVar) : this.f25117R;
+  899         String strI = Q.i(aVar.getMacAddress(), aVar.getDeviceVersionList());
+  900         String softwareVersion = firmwareDTO.getSoftwareVersion();
+  901         if (softwareVersion == null) {
+  902             softwareVersion = "";
+  903         }
+  904         String strJ0 = p031bf.n.j0(3, softwareVersion);
+  905         C0897y.c("FirmwareUpgradeFragment", new C0470e0(strD, strJ0, strI, z10, 1));
+  906         if (TextUtils.isEmpty(strD) || TextUtils.isEmpty(strJ0) || TextUtils.isEmpty(strI)) {
+  907             C0897y.b("FirmwareUpgradeFragment", "onFirmwareNewVersionFound versionStr is null , showCheckNoNewVersion.");
+  908             this.f25117R = null;
+  909             Q(0);
+  910             E(this.f25118S, 1500L, new Te.a() { // from class: lb.l
+  911                 @Override // Te.a
+  912                 public final Object invoke() {
+  913                     this.f30714a.T(null, z10);
+  914                     return Ge.l.f2444a;
+  915                 }
+  916             });
+  917             return;
+  918         }
+  919         int iB = C0890q.b(strJ0, strI);
+  920         if ((this.f25116Q == 5 && !TextUtils.isEmpty(this.f25117R)) || iB == 0) {
+  921             C0897y.b("FirmwareUpgradeFragment", "onFirmwareNewVersionFound version is equals current version.");
+  922             this.f25117R = null;
+  923             Q(0);
+  924             E(this.f25118S, 1500L, new Ja.l(this, firmwareDTO, z10));
+  925             return;
+  926         }
+  927         if (iB < 0) {
+  928             C0897y.b("FirmwareUpgradeFragment", "onFirmwareNewVersionFound new version is less than current version.");
+  929             this.f25117R = null;
+  930             Q(0);
+  931             E(this.f25118S, 1500L, new Te.a() { // from class: lb.m
+  932                 @Override // Te.a
+  933                 public final Object invoke() {
+  934                     this.f30716a.T(null, z10);
+  935                     return l.f2444a;
+  936                 }
+  937             });
+  938             return;
+  939         }
+  940         String earphoneType = aVar.getEarphoneType();
+  941         i.e(earphoneType, "getEarphoneType(...)");
+  942         C(w(strJ0, strD, earphoneType), firmwareDTO, strD);
+  943         if (!this.f25121V || (arguments = getArguments()) == null || (string = arguments.getString("auto_firmware_update")) == null || !Boolean.parseBoolean(string)) {
+
+### FirmwareUpgradeFragment.java:978-1017
+  978 
+  979     public final void P(FirmwareDTO firmwareDTO) {
+  980         if (firmwareDTO == null || !isAdded()) {
+  981             return;
+  982         }
+  983         int i10 = this.f25116Q;
+  984         if (i10 == 2 || i10 == 3) {
+  985             this.f25113N = firmwareDTO;
+  986             this.f25112M = firmwareDTO;
+  987             if (i.b(this.f25119T, Boolean.TRUE)) {
+  988                 return;
+  989             }
+  990             Fb.a aVar = this.f25111L;
+  991             if (aVar == null || !aVar.isVersionReceived()) {
+  992                 C0897y.c("FirmwareUpgradeFragment", new com.oplus.melody.btsdk.protocol.commands.u(12));
+  993                 return;
+  994             }
+  995             String strD = D(aVar);
+  996             String strI = Q.i(aVar.getMacAddress(), aVar.getDeviceVersionList());
+  997             String softwareVersion = firmwareDTO.getSoftwareVersion();
+  998             if (softwareVersion == null) {
+  999                 softwareVersion = "";
+ 1000             }
+ 1001             String strJ0 = p031bf.n.j0(3, softwareVersion);
+ 1002             if (TextUtils.isEmpty(strD) || TextUtils.isEmpty(strJ0) || TextUtils.isEmpty(strI)) {
+ 1003                 C0897y.c("FirmwareUpgradeFragment", new p137ic.a(5));
+ 1004                 return;
+ 1005             }
+ 1006             if (C0890q.b(strJ0, strI) <= 0) {
+ 1007                 C0897y.c("FirmwareUpgradeFragment", new t(18));
+ 1008                 return;
+ 1009             }
+ 1010             String earphoneType = aVar.getEarphoneType();
+ 1011             i.e(earphoneType, "getEarphoneType(...)");
+ 1012             String strW = w(strJ0, strD, earphoneType);
+ 1013             C0897y.c("FirmwareUpgradeFragment", new p149ja.d(strW, 1));
+ 1014             C(strW, firmwareDTO, strD);
+ 1015         }
+ 1016     }
+ 1017 
+
+### FirmwareUpgradeFragment.java:1067-1096
+ 1067     public final void T(FirmwareDTO firmwareDTO, boolean z10) {
+ 1068         int i10 = 1;
+ 1069         if (isAdded()) {
+ 1070             C0897y.c("FirmwareUpgradeFragment", new p182lb.j(z10, this));
+ 1071             if (F()) {
+ 1072                 C0897y.c("FirmwareUpgradeFragment", new p137ic.a(6));
+ 1073                 return;
+ 1074             }
+ 1075             int i11 = this.f25116Q;
+ 1076             if (i11 == 2 || i11 == 3) {
+ 1077                 C0897y.c("FirmwareUpgradeFragment", new p182lb.k(this, i10));
+ 1078                 return;
+ 1079             }
+ 1080             g gVar = this.H;
+ 1081             if (gVar != null) {
+ 1082                 gVar.dismiss();
+ 1083             }
+ 1084             TextView textView = this.f25103C;
+ 1085             if (textView == null) {
+ 1086                 i.j("mVersionTips");
+ 1087                 throw null;
+ 1088             }
+ 1089             textView.setVisibility(z10 ? 0 : 8);
+ 1090             textView.setText(getString(R.string.melody_common_firmware_upgrade_no_new_version_tips));
+ 1091             R(getString(R.string.melody_common_firmware_check_new_version), true);
+ 1092             X(firmwareDTO != null ? firmwareDTO.getUpdateInfo() : null);
+ 1093             String string = getString(R.string.melody_common_firmware_already_new_version_title);
+ 1094             i.e(string, "getString(...)");
+ 1095             Z(string);
+ 1096             TextView textView2 = this.f25138w;
+
+### FirmwareRepositoryServerImpl.java:103-126
+  103     public final void b(UpgradeStateInfo upgradeStateInfo) {
+  104         String str = upgradeStateInfo.mAddress;
+  105         o oVarR = r(str);
+  106         if (C0897y.l()) {
+  107             C0897y.b("FirmwareRepository", "finishUpgrade oldStatus=" + oVarR.f33497c.get() + ", upgradeStatus=" + upgradeStateInfo.mUpgradeFinishStatus + ", address=" + C0897y.r(str) + ", upgradeType=" + oVarR.f33501g);
+  108         }
+  109         if (i(str)) {
+  110             C0543f.k(oVarR.f33495a, upgradeStateInfo);
+  111             boolean z10 = upgradeStateInfo.mUpgradeFinishStatus == 0;
+  112             EarphoneDTO earphoneDTOW = AbstractC0926b.G().w(str);
+  113             if (earphoneDTOW != null) {
+  114                 u<FirmwareDTO> uVar = oVarR.f33496b;
+  115                 B.h(earphoneDTOW.getProductId(), str, oVarR.f33501g == 0 ? 2 : 1, AppConstant$OtaState.UPGRADE_SUCCESS.getState() + upgradeStateInfo.mUpgradeFinishStatus, Q.x(earphoneDTOW), uVar.d() != null ? uVar.d().getSoftwareVersion() : "");
+  116             }
+  117             int i10 = z10 ? 3 : 4;
+  118             C0897y.c("FirmwareRepositoryValueHolder", new D(oVarR, i10, 17));
+  119             oVarR.f33497c.set(i10);
+  120             if (z10 || !Q.t(earphoneDTOW)) {
+  121                 oVarR.b(null, 0L);
+  122             } else {
+  123                 oVarR.b(new r(20, this, str), TimeUnit.MINUTES.toMillis(10L));
+  124             }
+  125         }
+  126     }
+
+### FirmwareRepositoryServerImpl.java:202-216
+  202                 break;
+  203             case 16013:
+  204                 int i14 = data.getInt("arg1");
+  205                 String string4 = data.getString("arg2");
+  206                 File file = new File(data.getString("arg3"));
+  207                 StringBuilder sbL = p.l(i14, "startLocalUpgrade ", string4, " type=", " file=");
+  208                 sbL.append(file);
+  209                 C0897y.f("FirmwareRepository", sbL.toString());
+  210                 o oVarR3 = r(string4);
+  211                 oVarR3.getClass();
+  212                 C0897y.c("FirmwareRepositoryValueHolder", new D(oVarR3, 2, i10));
+  213                 oVarR3.f33497c.set(2);
+  214                 v(file, string4, i14);
+  215                 break;
+  216             case 16015:
+
+### FirmwareRepositoryServerImpl.java:559-616
+  559     public final void u(final String str) {
+  560         final EarphoneDTO earphoneDTOW = AbstractC0926b.G().w(str);
+  561         if (!Q.t(earphoneDTOW)) {
+  562             androidx.appcompat.widget.a.q(new StringBuilder("startAutoUpgradeInner OFF "), str, "FirmwareRepository");
+  563             return;
+  564         }
+  565         final o oVarR = r(str);
+  566         final int i10 = oVarR.f33497c.get();
+  567         if (i10 != 0 && i10 != 4) {
+  568             androidx.appcompat.widget.a.q(A0.k(i10, "startAutoUpgradeInner oldStatus=", " address="), str, "FirmwareRepository");
+  569         } else {
+  570             C0897y.c("FirmwareRepository", new p164ka.c(7, earphoneDTOW, str));
+  571             s(earphoneDTOW).thenComposeAsync(new Function() { // from class: va.g
+  572                 @Override // java.util.function.Function
+  573                 public final Object apply(Object obj) {
+  574                     FirmwareDTO firmwareDTO = (FirmwareDTO) obj;
+  575                     m mVar = this.f33455a;
+  576                     mVar.getClass();
+  577                     String softwareVersion = firmwareDTO.getSoftwareVersion();
+  578                     List<DeviceVersionDTO> deviceVersionList = earphoneDTOW.getDeviceVersionList();
+  579                     String str2 = str;
+  580                     String strI = Q.i(str2, deviceVersionList);
+  581                     if (C0890q.b(softwareVersion, strI) <= 0) {
+  582                         throw MelodyException.f(304, "Firmware not modified new=" + softwareVersion + " old=" + strI);
+  583                     }
+  584                     o oVar = oVarR;
+  585                     int i11 = i10;
+  586                     if (!oVar.a(i11, 1)) {
+  587                         StringBuilder sbK = A0.k(i11, "Firmware autoOTA expect status ", " but ");
+  588                         sbK.append(oVar.f33497c.get());
+  589                         throw MelodyException.f(0, sbK.toString());
+  590                     }
+  591                     EarphoneDTO earphoneDTOW2 = AbstractC0926b.G().w(str2);
+  592                     if (earphoneDTOW2 != null) {
+  593                         B.h(earphoneDTOW2.getProductId(), earphoneDTOW2.getMacAddress(), 1, AppConstant$OtaState.FOUND_NEW_UPDATE.getState(), Q.x(earphoneDTOW2), "");
+  594                     }
+  595                     C0897y.c("FirmwareRepository", new Fa.n(softwareVersion, str2, 2));
+  596                     return mVar.q(str2, firmwareDTO, null).thenCompose((Function<? super File, ? extends CompletionStage<U>>) new p207n8.a(7));
+  597                 }
+  598             }).thenAccept((Consumer<? super U>) new Consumer() { // from class: va.h
+  599                 @Override // java.util.function.Consumer
+  600                 public final void accept(Object obj) {
+  601                     File file = (File) obj;
+  602                     m mVar = this.f33460a;
+  603                     mVar.getClass();
+  604                     boolean zL = C0897y.l();
+  605                     String str2 = str;
+  606                     if (zL) {
+  607                         C0897y.f("FirmwareRepository", "startAutoUpgradeInner startUpgrade. file=" + file + " mac=" + str2);
+  608                     }
+  609                     if (C0539b.g() && p207n8.b.j(str2)) {
+  610                         AbstractC0926b.G().y0(1, 1, str2).whenComplete((BiConsumer) new g(mVar, str2, file, oVarR, earphoneDTOW, 2));
+  611                     } else {
+  612                         mVar.t(file, str2);
+  613                     }
+  614                 }
+  615             }).exceptionally(new F(str, oVarR));
+  616         }
+
+### FirmwareRepositoryServerImpl.java:619-626
+  619     public final void v(File file, String str, int i10) {
+  620         o oVarR = r(str);
+  621         oVarR.getClass();
+  622         C0897y.c("FirmwareRepositoryValueHolder", new n(oVarR, i10, 0));
+  623         oVarR.f33501g = i10;
+  624         oVarR.f33495a.i(null);
+  625         Wa.a.S(C0885k.f22410a, i10, 1, str, file.getAbsolutePath());
+  626     }
+
+### FirmwareUtils.java:30-56
+   30     public static final int b(String str, String str2) {
+   31         if (str == null) {
+   32             str = "";
+   33         }
+   34         if (str2 == null) {
+   35             str2 = "";
+   36         }
+   37         int iMax = (int) Math.max(str.length(), str2.length());
+   38         return c(iMax, str).compareTo(c(iMax, str2));
+   39     }
+   40 
+   41     public static String c(int i10, String str) {
+   42         int length = i10 - str.length();
+   43         if (length <= 0) {
+   44             return str;
+   45         }
+   46         StringBuilder sb2 = new StringBuilder(i10);
+   47         for (int i11 = 0; i11 < length; i11++) {
+   48             sb2.append('0');
+   49         }
+   50         sb2.append(str);
+   51         String string = sb2.toString();
+   52         kotlin.jvm.internal.i.e(string, "toString(...)");
+   53         return string;
+   54     }
+   55 
+   56     public static void d(FirmwareFileDO firmwareFileDO, File file) throws IOException {
+
+### UpgradeStateMachine.java:1150-1205
+ 1150     public class f extends a {
+ 1151         public f() {
+ 1152             super("UpdateState");
+ 1153         }
+ 1154 
+ 1155         @Override // P8.b
+ 1156         public final boolean c(Message message) {
+ 1157             d dVar = d.this;
+ 1158             d.h(dVar, message, this);
+ 1159             int i10 = message.what;
+ 1160             b bVar = dVar.h;
+ 1161             if (i10 != 33542) {
+ 1162                 if (i10 != 16777224) {
+ 1163                     switch (i10) {
+ 1164                         case 33554433:
+ 1165                         case 33554434:
+ 1166                         case 33554435:
+ 1167                         case 33554436:
+ 1168                         case 33554437:
+ 1169                         case 33554438:
+ 1170                         case 33554439:
+ 1171                         case 33554440:
+ 1172                             dVar.e(16777225, 5);
+ 1173                             dVar.g(bVar);
+ 1174                             return true;
+ 1175                         default:
+ 1176                             return false;
+ 1177                     }
+ 1178                 }
+ 1179                 if (dVar.f34697n != 1) {
+ 1180                     d.l(dVar, 774, d.f34686y, 33554440);
+ 1181                     return true;
+ 1182                 }
+ 1183                 Q8.a.a("UpgradeStateMachine", "Background upgrade, just finish upgrading.");
+ 1184                 dVar.e(16777225, 0);
+ 1185                 dVar.g(bVar);
+ 1186                 return true;
+ 1187             }
+ 1188             p337w8.a aVar = (p337w8.a) message.obj;
+ 1189             if (!d.j(dVar, aVar, 33554440)) {
+ 1190                 Q8.a.m("UpgradeStateMachine", "Receive CMD_UPGRADE_COMMIT_CFM twice!!");
+ 1191                 return true;
+ 1192             }
+ 1193             byte[] bArr = aVar.f33774d;
+ 1194             if (bArr.length != 1) {
+ 1195                 Q8.a.f("UpgradeStateMachine", "The length of commit cfm data is not valid");
+ 1196                 dVar.e(16777225, 2);
+ 1197                 dVar.g(bVar);
+ 1198                 return true;
+ 1199             }
+ 1200             byte b10 = bArr[0];
+ 1201             Q8.a.c("UpgradeStateMachine", new p292t4.b(b10, 6));
+ 1202             dVar.e(16777225, b10);
+ 1203             dVar.g(bVar);
+ 1204             return true;
+ 1205         }

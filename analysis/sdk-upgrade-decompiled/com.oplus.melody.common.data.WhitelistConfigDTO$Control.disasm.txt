@@ -1,0 +1,282 @@
+
+METHOD <clinit>()V
+000000 new-instance v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control$a;
+000004 invoke-direct v0, Ljava/lang/Object;-><init>()V
+00000a sput-object v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->CREATOR Landroid/os/Parcelable$Creator;
+00000e return-void 
+
+METHOD <init>()V
+000000 const/16 v10, 511
+000004 const/4 v11, 0
+000006 const/4 v1, 0
+000008 const/4 v2, 0
+00000a const/4 v3, 0
+00000c const/4 v4, 0
+00000e const/4 v5, 0
+000010 const/4 v6, 0
+000012 const/4 v7, 0
+000014 const/4 v8, 0
+000016 const/4 v9, 0
+000018 move-object v0, v12
+00001a invoke-direct/range v0 ... v11, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;-><init>(I I I I I I I I Ljava/util/List; I Lkotlin/jvm/internal/e;)V
+000020 return-void 
+
+METHOD <init>(I I I I I I I I Ljava/util/List;)V
+000000 invoke-direct v0, Lcom/oplus/melody/common/data/a;-><init>()V
+000006 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->action I
+00000a iput v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->support I
+00000e iput v3, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->ear I
+000012 iput v4, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->showEar I
+000016 iput v5, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->minSelectCount I
+00001a iput v6, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->defaultFunction I
+00001e iput v7, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->button I
+000022 iput v8, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->group I
+000026 iput-object v9, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->entryStrModify Ljava/util/List;
+00002a return-void 
+
+METHOD <init>(I I I I I I I I Ljava/util/List; I Lkotlin/jvm/internal/e;)V
+000000 and-int/lit8 v12, v11, 1
+000004 const/4 v0, 0
+000006 if-eqz v12, +003h
+00000a move v2, v0
+00000c and-int/lit8 v12, v11, 2
+000010 if-eqz v12, +003h
+000014 move v3, v0
+000016 and-int/lit8 v12, v11, 4
+00001a if-eqz v12, +003h
+00001e move v4, v0
+000020 and-int/lit8 v12, v11, 8
+000024 if-eqz v12, +003h
+000028 move v5, v0
+00002a and-int/lit8 v12, v11, 16
+00002e if-eqz v12, +003h
+000032 move v6, v0
+000034 and-int/lit8 v12, v11, 32
+000038 if-eqz v12, +003h
+00003c move v7, v0
+00003e and-int/lit8 v12, v11, 64
+000042 if-eqz v12, +003h
+000046 move v8, v0
+000048 and-int/lit16 v12, v11, 128
+00004c if-eqz v12, +003h
+000050 move v9, v0
+000052 and-int/lit16 v11, v11, 256
+000056 if-eqz v11, +003h
+00005a const/4 v10, 0
+00005c move-object v11, v10
+00005e move v10, v9
+000060 move v9, v8
+000062 move v8, v7
+000064 move v7, v6
+000066 move v6, v5
+000068 move v5, v4
+00006a move v4, v3
+00006c move v3, v2
+00006e move-object v2, v1
+000070 invoke-direct/range v2 ... v11, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;-><init>(I I I I I I I I Ljava/util/List;)V
+000076 return-void 
+
+METHOD copy$default(Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control; I I I I I I I I Ljava/util/List; I Ljava/lang/Object;)Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;
+000000 and-int/lit8 v11, v10, 1
+000004 if-eqz v11, +004h
+000008 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->action I
+00000c and-int/lit8 v11, v10, 2
+000010 if-eqz v11, +004h
+000014 iget v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->support I
+000018 and-int/lit8 v11, v10, 4
+00001c if-eqz v11, +004h
+000020 iget v3, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->ear I
+000024 and-int/lit8 v11, v10, 8
+000028 if-eqz v11, +004h
+00002c iget v4, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->showEar I
+000030 and-int/lit8 v11, v10, 16
+000034 if-eqz v11, +004h
+000038 iget v5, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->minSelectCount I
+00003c and-int/lit8 v11, v10, 32
+000040 if-eqz v11, +004h
+000044 iget v6, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->defaultFunction I
+000048 and-int/lit8 v11, v10, 64
+00004c if-eqz v11, +004h
+000050 iget v7, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->button I
+000054 and-int/lit16 v11, v10, 128
+000058 if-eqz v11, +004h
+00005c iget v8, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->group I
+000060 and-int/lit16 v10, v10, 256
+000064 if-eqz v10, +004h
+000068 iget-object v9, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->entryStrModify Ljava/util/List;
+00006c move v10, v8
+00006e move-object v11, v9
+000070 move v8, v6
+000072 move v9, v7
+000074 move v6, v4
+000076 move v7, v5
+000078 move v4, v2
+00007a move v5, v3
+00007c move-object v2, v0
+00007e move v3, v1
+000080 invoke-virtual/range v2 ... v11, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->copy(I I I I I I I I Ljava/util/List;)Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;
+000086 move-result-object v0
+000088 return-object v0
+
+METHOD component1()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->action I
+000004 return v0
+
+METHOD component2()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->support I
+000004 return v0
+
+METHOD component3()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->ear I
+000004 return v0
+
+METHOD component4()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->showEar I
+000004 return v0
+
+METHOD component5()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->minSelectCount I
+000004 return v0
+
+METHOD component6()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->defaultFunction I
+000004 return v0
+
+METHOD component7()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->button I
+000004 return v0
+
+METHOD component8()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->group I
+000004 return v0
+
+METHOD component9()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->entryStrModify Ljava/util/List;
+000004 return-object v0
+
+METHOD copy(I I I I I I I I Ljava/util/List;)Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;
+000000 new-instance v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;
+000004 move v1, v11
+000006 move v2, v12
+000008 move v3, v13
+00000a move v4, v14
+00000c move v5, v15
+00000e move/from16 v6, v16
+000012 move/from16 v7, v17
+000016 move/from16 v8, v18
+00001a move-object/from16 v9, v19
+00001e invoke-direct/range v0 ... v9, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;-><init>(I I I I I I I I Ljava/util/List;)V
+000024 return-object v0
+
+METHOD describeContents()I
+000000 const/4 v0, 0
+000002 return v0
+
+METHOD getAction()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->action I
+000004 return v0
+
+METHOD getButton()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->button I
+000004 return v0
+
+METHOD getDefaultFunction()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->defaultFunction I
+000004 return v0
+
+METHOD getEar()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->ear I
+000004 return v0
+
+METHOD getEntryStrModify()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->entryStrModify Ljava/util/List;
+000004 return-object v0
+
+METHOD getGroup()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->group I
+000004 return v0
+
+METHOD getMinSelectCount()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->minSelectCount I
+000004 return v0
+
+METHOD getShowEar()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->showEar I
+000004 return v0
+
+METHOD getSupport()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->support I
+000004 return v0
+
+METHOD setAction(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->action I
+000004 return-void 
+
+METHOD setButton(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->button I
+000004 return-void 
+
+METHOD setDefaultFunction(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->defaultFunction I
+000004 return-void 
+
+METHOD setEar(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->ear I
+000004 return-void 
+
+METHOD setEntryStrModify(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->entryStrModify Ljava/util/List;
+000004 return-void 
+
+METHOD setGroup(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->group I
+000004 return-void 
+
+METHOD setMinSelectCount(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->minSelectCount I
+000004 return-void 
+
+METHOD setShowEar(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->showEar I
+000004 return-void 
+
+METHOD setSupport(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->support I
+000004 return-void 
+
+METHOD writeToParcel(Landroid/os/Parcel; I)V
+000000 const-string v0, "dest"
+000004 invoke-static v3, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a iget v0, v2, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->action I
+00000e invoke-virtual v3, v0, Landroid/os/Parcel;->writeInt(I)V
+000014 iget v0, v2, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->support I
+000018 invoke-virtual v3, v0, Landroid/os/Parcel;->writeInt(I)V
+00001e iget v0, v2, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->ear I
+000022 invoke-virtual v3, v0, Landroid/os/Parcel;->writeInt(I)V
+000028 iget v0, v2, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->showEar I
+00002c invoke-virtual v3, v0, Landroid/os/Parcel;->writeInt(I)V
+000032 iget v0, v2, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->minSelectCount I
+000036 invoke-virtual v3, v0, Landroid/os/Parcel;->writeInt(I)V
+00003c iget v0, v2, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->defaultFunction I
+000040 invoke-virtual v3, v0, Landroid/os/Parcel;->writeInt(I)V
+000046 iget v0, v2, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->button I
+00004a invoke-virtual v3, v0, Landroid/os/Parcel;->writeInt(I)V
+000050 iget v0, v2, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->group I
+000054 invoke-virtual v3, v0, Landroid/os/Parcel;->writeInt(I)V
+00005a iget-object v0, v2, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->entryStrModify Ljava/util/List;
+00005e if-nez v0, +007h
+000062 const/4 v4, 0
+000064 invoke-virtual v3, v4, Landroid/os/Parcel;->writeInt(I)V
+00006a return-void 
+00006c const/4 v1, 1
+00006e invoke-static v3, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+000074 move-result-object v0
+000076 invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+00007c move-result v1
+00007e if-eqz v1, +00ch
+000082 invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+000088 move-result-object v1
+00008a check-cast v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EntryStrModify;
+00008e invoke-virtual v1, v3, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EntryStrModify;->writeToParcel(Landroid/os/Parcel; I)V
+000094 goto -fh
+000096 return-void 

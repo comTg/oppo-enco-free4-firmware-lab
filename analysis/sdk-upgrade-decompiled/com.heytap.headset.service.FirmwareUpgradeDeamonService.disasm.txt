@@ -1,0 +1,189 @@
+
+METHOD <init>()V
+000000 invoke-direct v0, Landroid/app/Service;-><init>()V
+000006 return-void 
+
+METHOD a()Landroid/app/Notification;
+000000 sget-object v0, Lcom/oplus/melody/common/util/I;->a Lcom/oplus/melody/common/util/I;
+000004 const/4 v0, 0
+000006 const-string v1, "headset_channel"
+00000a invoke-static v4, v1, v0, Lcom/oplus/melody/common/util/I;->b(Landroid/content/Context; Ljava/lang/String; Lz/A;)Z
+000010 new-instance v0, Lz/s;
+000014 invoke-direct v0, v4, v1, Lz/s;-><init>(Landroid/content/Context; Ljava/lang/String;)V
+00001a invoke-virtual v4, Landroid/content/Context;->getApplicationInfo()Landroid/content/pm/ApplicationInfo;
+000020 move-result-object v1
+000022 iget v1, v1, Landroid/content/pm/ApplicationInfo;->icon I
+000026 iget-object v2, v0, Lz/s;->P Landroid/app/Notification;
+00002a iput v1, v2, Landroid/app/Notification;->icon I
+00002e const v1, 2131886839
+000034 invoke-virtual v4, v1, Landroid/content/Context;->getString(I)Ljava/lang/String;
+00003a move-result-object v1
+00003c invoke-static v1, Lz/s;->b(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+000042 move-result-object v1
+000044 iput-object v1, v0, Lz/s;->f Ljava/lang/CharSequence;
+000048 const/4 v1, 2
+00004a const/4 v2, 1
+00004c invoke-virtual v0, v1, v2, Lz/s;->c(I Z)V
+000052 iget-object v1, v4, Lcom/heytap/headset/service/FirmwareUpgradeDeamonService;->a Ljava/lang/String;
+000056 if-eqz v1, +03ch
+00005a new-instance v1, Landroid/content/Intent;
+00005e const-class v2, Lcom/oplus/melody/ui/component/detail/automaticfirmwareupdate/FirmwareUpgradeActivity;
+000062 invoke-direct v1, v4, v2, Landroid/content/Intent;-><init>(Landroid/content/Context; Ljava/lang/Class;)V
+000068 const/high16 v2, 268435456
+00006c invoke-virtual v1, v2, Landroid/content/Intent;->setFlags(I)Landroid/content/Intent;
+000072 const-string v2, "device_mac_info"
+000076 iget-object v3, v4, Lcom/heytap/headset/service/FirmwareUpgradeDeamonService;->a Ljava/lang/String;
+00007a invoke-virtual v1, v2, v3, Landroid/content/Intent;->putExtra(Ljava/lang/String; Ljava/lang/String;)Landroid/content/Intent;
+000080 const-string v2, "product_id"
+000084 iget-object v3, v4, Lcom/heytap/headset/service/FirmwareUpgradeDeamonService;->c Ljava/lang/String;
+000088 invoke-virtual v1, v2, v3, Landroid/content/Intent;->putExtra(Ljava/lang/String; Ljava/lang/String;)Landroid/content/Intent;
+00008e const-string v2, "device_name"
+000092 iget-object v3, v4, Lcom/heytap/headset/service/FirmwareUpgradeDeamonService;->b Ljava/lang/String;
+000096 invoke-virtual v1, v2, v3, Landroid/content/Intent;->putExtra(Ljava/lang/String; Ljava/lang/String;)Landroid/content/Intent;
+00009c const-string v2, "product_color"
+0000a0 iget-object v3, v4, Lcom/heytap/headset/service/FirmwareUpgradeDeamonService;->j Ljava/lang/String;
+0000a4 invoke-virtual v1, v2, v3, Landroid/content/Intent;->putExtra(Ljava/lang/String; Ljava/lang/String;)Landroid/content/Intent;
+0000aa sget v2, Landroid/os/Build$VERSION;->SDK_INT I
+0000ae const/16 v3, 31
+0000b2 if-lt v2, v3, +005h
+0000b6 const/high16 v2, 201326592
+0000ba goto +3h
+0000bc const/high16 v2, 134217728
+0000c0 const/4 v3, 0
+0000c2 invoke-static v4, v3, v1, v2, Landroid/app/PendingIntent;->getActivity(Landroid/content/Context; I Landroid/content/Intent; I)Landroid/app/PendingIntent;
+0000c8 move-result-object v1
+0000ca iput-object v1, v0, Lz/s;->g Landroid/app/PendingIntent;
+0000ce invoke-virtual v0, Lz/s;->a()Landroid/app/Notification;
+0000d4 move-result-object v0
+0000d6 const-string v1, "build(...)"
+0000da invoke-static v0, v1, Lkotlin/jvm/internal/i;->d(Ljava/lang/Object; Ljava/lang/String;)V
+0000e0 return-object v0
+
+METHOD b()V
+000000 const-string v0, "FirmwareUpgradeDeamonService"
+000004 iget-boolean v1, v5, Lcom/heytap/headset/service/FirmwareUpgradeDeamonService;->l Z
+000008 if-eqz v1, +003h
+00000c goto +26h
+00000e const/4 v1, 1
+000010 invoke-virtual v5, Lcom/heytap/headset/service/FirmwareUpgradeDeamonService;->a()Landroid/app/Notification;
+000016 move-result-object v2
+000018 sget v3, Landroid/os/Build$VERSION;->SDK_INT I
+00001c const/16 v4, 34
+000020 if-lt v3, v4, +008h
+000024 invoke-static v5, v2, Landroidx/appcompat/widget/c;->o(Lcom/heytap/headset/service/FirmwareUpgradeDeamonService; Landroid/app/Notification;)V
+00002a goto +8h
+00002c move-exception v2
+00002e goto +eh
+000030 const/16 v3, 10102
+000034 invoke-virtual v5, v3, v2, Landroid/app/Service;->startForeground(I Landroid/app/Notification;)V
+00003a iput-boolean v1, v5, Lcom/heytap/headset/service/FirmwareUpgradeDeamonService;->l Z
+00003e const-string v2, "Foreground service started successfully"
+000042 invoke-static v0, v2, Lcom/oplus/melody/common/util/u;->b(Ljava/lang/String; Ljava/lang/String;)V
+000048 return-void 
+00004a const-string v3, "Failed to start foreground service"
+00004e invoke-static v0, v3, v2, Lcom/oplus/melody/common/util/u;->i(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)V
+000054 iput-boolean v1, v5, Lcom/heytap/headset/service/FirmwareUpgradeDeamonService;->l Z
+000058 return-void 
+
+METHOD onBind(Landroid/content/Intent;)Landroid/os/IBinder;
+000000 const-string v0, "intent"
+000004 invoke-static v2, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a const/4 v2, 0
+00000c return-object v2
+
+METHOD onCreate()V
+000000 invoke-super v2, Landroid/app/Service;->onCreate()V
+000006 const-string v0, "FirmwareUpgradeDeamonService"
+00000a const-string v1, "onCreate"
+00000e invoke-static v0, v1, Lcom/oplus/melody/common/util/u;->b(Ljava/lang/String; Ljava/lang/String;)V
+000014 invoke-virtual v2, Lcom/heytap/headset/service/FirmwareUpgradeDeamonService;->b()V
+00001a return-void 
+
+METHOD onDestroy()V
+000000 invoke-super v2, Landroid/app/Service;->onDestroy()V
+000006 const-string v0, "FirmwareUpgradeDeamonService"
+00000a const-string v1, "onDestroy"
+00000e invoke-static v0, v1, Lcom/oplus/melody/common/util/u;->b(Ljava/lang/String; Ljava/lang/String;)V
+000014 iget-object v0, v2, Lcom/heytap/headset/service/FirmwareUpgradeDeamonService;->k LM8/f;
+000018 if-eqz v0, +005h
+00001c invoke-virtual v0, LM8/f;->a()V
+000022 const/4 v0, 0
+000024 iput-boolean v0, v2, Lcom/heytap/headset/service/FirmwareUpgradeDeamonService;->l Z
+000028 return-void 
+
+METHOD onStartCommand(Landroid/content/Intent; I I)I
+000000 new-instance v0, LB9/Q;
+000004 const/16 v1, 27
+000008 invoke-direct v0, v7, v1, LB9/Q;-><init>(I I)V
+00000e const-string v1, "FirmwareUpgradeDeamonService"
+000012 invoke-static v1, v0, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000018 iget-boolean v0, v4, Lcom/heytap/headset/service/FirmwareUpgradeDeamonService;->l Z
+00001c if-nez v0, +005h
+000020 invoke-virtual v4, Lcom/heytap/headset/service/FirmwareUpgradeDeamonService;->b()V
+000026 if-nez v5, +00fh
+00002a const-string v0, "Intent is null, stopping service"
+00002e invoke-static v1, v0, Lcom/oplus/melody/common/util/u;->x(Ljava/lang/String; Ljava/lang/String;)V
+000034 invoke-virtual v4, Landroid/app/Service;->stopSelf()V
+00003a invoke-super v4, v5, v6, v7, Landroid/app/Service;->onStartCommand(Landroid/content/Intent; I I)I
+000040 move-result v5
+000042 return v5
+000044 const-string v0, "device_info"
+000048 invoke-virtual v5, v0, Landroid/content/Intent;->getBundleExtra(Ljava/lang/String;)Landroid/os/Bundle;
+00004e move-result-object v0
+000050 if-nez v0, +00fh
+000054 const-string v0, "Bundle is null, stopping service"
+000058 invoke-static v1, v0, Lcom/oplus/melody/common/util/u;->x(Ljava/lang/String; Ljava/lang/String;)V
+00005e invoke-virtual v4, Landroid/app/Service;->stopSelf()V
+000064 invoke-super v4, v5, v6, v7, Landroid/app/Service;->onStartCommand(Landroid/content/Intent; I I)I
+00006a move-result v5
+00006c return v5
+00006e const-string v2, "device_mac_info"
+000072 invoke-virtual v0, v2, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+000078 move-result-object v2
+00007a iput-object v2, v4, Lcom/heytap/headset/service/FirmwareUpgradeDeamonService;->a Ljava/lang/String;
+00007e const-string v2, "device_name"
+000082 invoke-virtual v0, v2, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+000088 move-result-object v2
+00008a iput-object v2, v4, Lcom/heytap/headset/service/FirmwareUpgradeDeamonService;->b Ljava/lang/String;
+00008e const-string v2, "product_id"
+000092 invoke-virtual v0, v2, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+000098 move-result-object v2
+00009a iput-object v2, v4, Lcom/heytap/headset/service/FirmwareUpgradeDeamonService;->c Ljava/lang/String;
+00009e const-string v2, "product_color"
+0000a2 invoke-virtual v0, v2, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+0000a8 move-result-object v0
+0000aa iput-object v0, v4, Lcom/heytap/headset/service/FirmwareUpgradeDeamonService;->j Ljava/lang/String;
+0000ae iget-boolean v0, v4, Lcom/heytap/headset/service/FirmwareUpgradeDeamonService;->l Z
+0000b2 if-nez v0, +003h
+0000b6 goto +1bh
+0000b8 invoke-virtual v4, Lcom/heytap/headset/service/FirmwareUpgradeDeamonService;->a()Landroid/app/Notification;
+0000be move-result-object v0
+0000c0 const-class v2, Landroid/app/NotificationManager;
+0000c4 invoke-virtual v4, v2, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+0000ca move-result-object v2
+0000cc check-cast v2, Landroid/app/NotificationManager;
+0000d0 if-eqz v2, +00eh
+0000d4 const/16 v3, 10102
+0000d8 invoke-virtual v2, v3, v0, Landroid/app/NotificationManager;->notify(I Landroid/app/Notification;)V
+0000de goto +7h
+0000e0 move-exception v0
+0000e2 const-string v2, "Failed to update notification"
+0000e6 invoke-static v1, v2, v0, Lcom/oplus/melody/common/util/u;->i(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)V
+0000ec iget-object v0, v4, Lcom/heytap/headset/service/FirmwareUpgradeDeamonService;->k LM8/f;
+0000f0 if-eqz v0, +005h
+0000f4 invoke-virtual v0, LM8/f;->a()V
+0000fa invoke-static Ll9/a;->e()Ll9/a;
+000100 move-result-object v0
+000102 iget-object v1, v4, Lcom/heytap/headset/service/FirmwareUpgradeDeamonService;->a Ljava/lang/String;
+000106 invoke-virtual v0, v1, Ll9/a;->d(Ljava/lang/String;)Landroidx/lifecycle/s;
+00010c move-result-object v0
+00010e new-instance v1, LE9/a;
+000112 const/16 v2, 12
+000116 invoke-direct v1, v4, v2, LE9/a;-><init>(Ljava/lang/Object; I)V
+00011c sget-object v2, LM8/e;->a LM8/d;
+000120 invoke-static v0, v1, v2, LM8/e;->j(Landroidx/lifecycle/s; Landroidx/lifecycle/v; Ljava/util/concurrent/Executor;)LM8/f;
+000126 move-result-object v0
+000128 iput-object v0, v4, Lcom/heytap/headset/service/FirmwareUpgradeDeamonService;->k LM8/f;
+00012c invoke-super v4, v5, v6, v7, Landroid/app/Service;->onStartCommand(Landroid/content/Intent; I I)I
+000132 move-result v5
+000134 return v5

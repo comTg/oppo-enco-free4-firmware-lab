@@ -1,0 +1,40 @@
+
+METHOD <init>(Landroid/view/View;)V
+000000 iput-object v1, v0, Lba/g;->a Landroid/view/View;
+000004 invoke-direct v0, Landroid/animation/AnimatorListenerAdapter;-><init>()V
+00000a return-void 
+
+METHOD onAnimationCancel(Landroid/animation/Animator;)V
+000000 const-string v0, "animation"
+000004 invoke-static v3, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a invoke-super v2, v3, Landroid/animation/AnimatorListenerAdapter;->onAnimationCancel(Landroid/animation/Animator;)V
+000010 iget-object v3, v2, Lba/g;->a Landroid/view/View;
+000014 invoke-virtual v3, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+00001a move-result-object v0
+00001c const/4 v1, -2
+00001e iput v1, v0, Landroid/view/ViewGroup$LayoutParams;->height I
+000022 invoke-virtual v3, Landroid/view/View;->requestLayout()V
+000028 return-void 
+
+METHOD onAnimationEnd(Landroid/animation/Animator;)V
+000000 const-string v0, "animation"
+000004 invoke-static v3, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a invoke-super v2, v3, Landroid/animation/AnimatorListenerAdapter;->onAnimationEnd(Landroid/animation/Animator;)V
+000010 iget-object v3, v2, Lba/g;->a Landroid/view/View;
+000014 invoke-virtual v3, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+00001a move-result-object v0
+00001c const/4 v1, -2
+00001e iput v1, v0, Landroid/view/ViewGroup$LayoutParams;->height I
+000022 invoke-virtual v3, Landroid/view/View;->requestLayout()V
+000028 return-void 
+
+METHOD onAnimationStart(Landroid/animation/Animator;)V
+000000 const-string v0, "animation"
+000004 invoke-static v2, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a invoke-super v1, v2, Landroid/animation/AnimatorListenerAdapter;->onAnimationStart(Landroid/animation/Animator;)V
+000010 const/4 v2, 0
+000012 iget-object v0, v1, Lba/g;->a Landroid/view/View;
+000016 invoke-virtual v0, v2, Landroid/view/View;->setAlpha(F)V
+00001c const/4 v2, 0
+00001e invoke-virtual v0, v2, Landroid/view/View;->setVisibility(I)V
+000024 return-void 

@@ -1,0 +1,7 @@
+{
+  "rebuild_byte_identical": true,
+  "wrong_input_rejected": true,
+  "reason": "Input is not the verified B123 OTA",
+  "builder_sha256": "cabb40cef230a1f093b194d1ba3fc201b2115010feec510f6dc74d32fa5332e2",
+  "device_operations": false
+}

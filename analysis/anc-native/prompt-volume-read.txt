@@ -1,0 +1,40 @@
+2c0baf10 28f076fb     bl       #0x2c0e3600
+2c0baf14 2046         mov      r0, r4
+2c0baf16 bde81040     pop.w    {r4, lr}
+2c0baf1a 0cf057b9     b.w      #0x2c0c71cc
+2c0baf1e 00bf         nop      
+2c0baf20 6c28         cmp      r0, #0x6c
+2c0baf22 0b20         movs     r0, #0xb
+2c0baf24 10b5         push     {r4, lr}
+2c0baf26 0b4b         ldr      r3, [pc, #0x2c] ; [2c0baf54]=200b286c 
+2c0baf28 93f94522     ldrsb.w  r2, [r3, #0x245]
+2c0baf2c 93f84542     ldrb.w   r4, [r3, #0x245]
+2c0baf30 002a         cmp      r2, #0
+2c0baf32 08db         blt      #0x2c0baf46
+2c0baf34 0623         movs     r3, #6
+2c0baf36 1c46         mov      r4, r3
+2c0baf38 074a         ldr      r2, [pc, #0x1c] ; [2c0baf58]=2c1ba8a4 'enco_ui_get_audio_prompt_volume'
+2c0baf3a 0849         ldr      r1, [pc, #0x20] ; [2c0baf5c]=ffc0a0d0 
+2c0baf3c 4320         movs     r0, #0x43
+2c0baf3e fcf0e7fe     bl       #0x2c1b7d10
+2c0baf42 2046         mov      r0, r4
+2c0baf44 10bd         pop      {r4, pc}
+2c0baf46 04f00f04     and      r4, r4, #0xf
+2c0baf4a 631e         subs     r3, r4, #1
+2c0baf4c 092b         cmp      r3, #9
+2c0baf4e f1d8         bhi      #0x2c0baf34
+2c0baf50 2346         mov      r3, r4
+2c0baf52 f1e7         b        #0x2c0baf38
+2c0baf54 6c28         cmp      r0, #0x6c
+2c0baf56 0b20         movs     r0, #0xb
+2c0baf58 a4a8         add      r0, sp, #0x290
+2c0baf5a 1b2c         cmp      r4, #0x1b
+2c0baf5c d0a0         adr      r0, #0x340
+2c0baf5e c0ff0022     vsubl.u8 q9, d0, d0
+2c0baf62 024b         ldr      r3, [pc, #8] ; [2c0baf6c]=2009ce6b 
+2c0baf64 1878         ldrb     r0, [r3]
+2c0baf66 1a70         strb     r2, [r3]
+2c0baf68 7047         bx       lr
+2c0baf6a 00bf         nop      
+2c0baf6c 6bce         ldm      r6, {r0, r1, r3, r5, r6}
+2c0baf6e 0920         movs     r0, #9

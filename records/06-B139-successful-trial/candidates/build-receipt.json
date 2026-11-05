@@ -1,0 +1,49 @@
+{
+  "status": "OFFLINE_VERIFIED_NOT_RUNTIME_VERIFIED",
+  "code_base_version": 123,
+  "advertised_version": 139,
+  "official_139_firmware": false,
+  "source_ota_sha256": "b600c26e991816448ccc97b02a72e0ce70d11a198c6b6954b214a9ab85c8497e",
+  "source_program_sha256": "2e378eb7e0577d64df9e97bd034d105d1dd3a06446b8ef24dace14a8cb2a9751",
+  "program_bytes": 2327508,
+  "program_sha256": "64c622c10a174120219abdacf787e03511b344de46ffa2a036cf2605852e0b18",
+  "ota_bytes": 1312155,
+  "ota_sha256": "ac099061b9342f7a23dc755f7ef959072910a4c8f05f22910998aa169d9e2fe9",
+  "ota_md5": "b28f300cf0081b883728840b7fea9a72",
+  "sync_md5_tail4": "7fea9a72",
+  "inner_version_digit_offset": 2327055,
+  "outer_version_digit_offset": 1311968,
+  "program_changed_offsets_from_B123": [
+    2327056,
+    2327057,
+    2327390,
+    2327391,
+    2327392,
+    2327393,
+    2327394,
+    2327395,
+    2327396,
+    2327397
+  ],
+  "code_instruction_changes_from_B123": 0,
+  "program_crc": {
+    "offset": 2327390,
+    "stored": 1857102639,
+    "calculated": 1857102639
+  },
+  "ota_crc": {
+    "offset": 1311925,
+    "stored": 3817418326,
+    "calculated": 3817418326
+  },
+  "recompressed_streams": [
+    17
+  ],
+  "all_17_unchanged_streams_identical": true,
+  "all_B_instruction_edits_preserved": true,
+  "all_protected_regions_unchanged": true,
+  "pid_unchanged": "068C10",
+  "hw_unchanged": "002",
+  "recovery_verified": false,
+  "device_IO_performed_by_builder": false
+}

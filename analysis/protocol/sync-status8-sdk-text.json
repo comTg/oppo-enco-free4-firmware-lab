@@ -1,0 +1,30 @@
+[
+  {
+    "version": "16.7.1",
+    "resource_id": "0x7f1202f2",
+    "values": [
+      {
+        "qualifier": "",
+        "value": "Request failed. Pause your music playback or end your call and try again."
+      },
+      {
+        "qualifier": "zh-rCN",
+        "value": "请求失败，请暂停音乐或挂断通话后重试"
+      }
+    ]
+  },
+  {
+    "version": "17.6.5",
+    "resource_id": "0x7f12030d",
+    "values": [
+      {
+        "qualifier": "",
+        "value": "Request failed. Pause your music playback or end your call and try again."
+      },
+      {
+        "qualifier": "zh-rCN",
+        "value": "请求失败，请暂停音乐或挂断通话后重试"
+      }
+    ]
+  }
+]

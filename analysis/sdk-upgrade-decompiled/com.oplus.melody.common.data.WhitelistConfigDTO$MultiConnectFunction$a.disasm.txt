@@ -1,0 +1,15 @@
+
+METHOD createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
+000000 const-string v0, "parcel"
+000004 invoke-static v3, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a new-instance v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$MultiConnectFunction;
+00000e invoke-virtual v3, Landroid/os/Parcel;->readString()Ljava/lang/String;
+000014 move-result-object v1
+000016 invoke-virtual v3, Landroid/os/Parcel;->readInt()I
+00001c move-result v3
+00001e invoke-direct v0, v1, v3, Lcom/oplus/melody/common/data/WhitelistConfigDTO$MultiConnectFunction;-><init>(Ljava/lang/String; I)V
+000024 return-object v0
+
+METHOD newArray(I)[Ljava/lang/Object;
+000000 new-array v1, v1, [Lcom/oplus/melody/common/data/WhitelistConfigDTO$MultiConnectFunction;
+000004 return-object v1

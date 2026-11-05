@@ -1,0 +1,38 @@
+{
+  "status": "B140_MULTIPOINT_RUNNING_BOTH_EARBUDS",
+  "running": {
+    "left": "140",
+    "right": "140"
+  },
+  "backup_reported": {},
+  "case_software": "105",
+  "case_hardware": "01",
+  "pid": "068C10",
+  "query": "0105",
+  "raw_version_string": "1,2,140,2,2,140,3,1,01,3,2,105",
+  "consistent_fresh_readbacks": 2,
+  "readback_utc": [
+    "2026-11-05T08:57:13.553Z",
+    "2026-11-05T08:57:34.027Z"
+  ],
+  "code_base": 123,
+  "advertised_version": 140,
+  "official_firmware": false,
+  "previous_running_version": "139",
+  "candidate_sha256": "7c7c43453325b0559935aca7fc12e6fec97bc01633c7bb239aff6357da7190d9",
+  "program_sha256": "f01e7b96ae14ec3da190bee6ad7c7cd36df23a75093f4b9e1dfd57d2da977c9a",
+  "experiment": "experiments/multipoint-switch",
+  "contains": [
+    "B139 ANC timing edits",
+    "multipoint paused-current quick-switch trigger (1000ms)"
+  ],
+  "whole_transmitted_file_hash_verified": true,
+  "all_data_confirmed": 2626,
+  "all_block_checks_confirmed": 36,
+  "validation_status": 0,
+  "commit_status": 0,
+  "commit_utc": "2026-11-05T08:54:54.811Z",
+  "listening_feedback": "切换正常",
+  "feedback_scope": "User subjective report for the paused-A-then-play-B scenario only; switch delay not measured; A-playing-then-B, quick resume, calls, single-device and long-run behaviour not reported",
+  "recovery_verified": false
+}

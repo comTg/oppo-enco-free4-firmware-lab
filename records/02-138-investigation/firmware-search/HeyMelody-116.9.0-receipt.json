@@ -1,0 +1,26 @@
+{
+  "source_page": "https://www.apkmirror.com/apk/heytap/heymelody/heymelody-116-9-0-release/heymelody-116-9-0-android-apk-download/",
+  "filename": "HeyMelody-116.9.0-APKMirror.apk",
+  "bytes": 15047752,
+  "sha256": "7e57eeef17d6882c44d300b36fb718d2e5bb49ba848ea6930453f07af19f7fb9",
+  "source_page_sha256": "7e57eeef17d6882c44d300b36fb718d2e5bb49ba848ea6930453f07af19f7fb9",
+  "source_page_hash_match": true,
+  "static_url_strings": [],
+  "apk_executed": false,
+  "device_commands_sent": false,
+  "certificates": [
+    {
+      "scheme": "v2",
+      "sha1": "57ae30411c71e14b72aad0670dea2c07bb125b2e",
+      "sha256": "49bd5f8f3f687aa3c71e79d570034455d68945c3ec45bb5f186169b8503c8e3e"
+    },
+    {
+      "scheme": "v3",
+      "sha1": "57ae30411c71e14b72aad0670dea2c07bb125b2e",
+      "sha256": "49bd5f8f3f687aa3c71e79d570034455d68945c3ec45bb5f186169b8503c8e3e"
+    }
+  ],
+  "certificate_matches_apkmirror_page": true,
+  "resolved_url_source": "K6.a (GlobalUrlImpl.kt), statically decompiled to intl-116.9-GlobalUrlImpl.java",
+  "region_source": "com.oplus.melody.common.util.m (CountryCodeUtils.java), statically decompiled to intl-116.9-RegionUtils.java"
+}

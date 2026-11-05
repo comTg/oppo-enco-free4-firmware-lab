@@ -1,0 +1,66 @@
+2c0bc540 26f0b0bf     b.w      #0x2c0e34a4
+2c0bc544 7047         bx       lr
+2c0bc546 00bf         nop      
+2c0bc548 10b5         push     {r4, lr}
+2c0bc54a 0446         mov      r4, r0
+2c0bc54c fcf79afa     bl       #0x2c0b8a84
+2c0bc550 00b1         cbz      r0, #0x2c0bc554
+2c0bc552 3cb9         cbnz     r4, #0x2c0bc564
+2c0bc554 0021         movs     r1, #0
+2c0bc556 2046         mov      r0, r4
+2c0bc558 fdf7b4f8     bl       #0x2c0b96c4
+2c0bc55c 0138         subs     r0, #1
+2c0bc55e 18bf         it       ne
+2c0bc560 0120         movne    r0, #1
+2c0bc562 10bd         pop      {r4, pc}
+2c0bc564 034a         ldr      r2, [pc, #0xc] ; [2c0bc574]=2c1ba9b8 'ela_set_explore_key_mode'
+2c0bc566 0449         ldr      r1, [pc, #0x10] ; [2c0bc578]=ffc0a170 
+2c0bc568 4220         movs     r0, #0x42
+2c0bc56a fbf0d1fb     bl       #0x2c1b7d10
+2c0bc56e 0920         movs     r0, #9
+2c0bc570 10bd         pop      {r4, pc}
+2c0bc572 00bf         nop      
+2c0bc574 b8a9         add      r1, sp, #0x2e0
+2c0bc576 1b2c         cmp      r4, #0x1b
+2c0bc578 70a1         adr      r1, #0x1c0
+2c0bc57a c0ff10b5     vorr.i32 d27, #0x800000
+2c0bc57e 0521         movs     r1, #5
+2c0bc580 0446         mov      r4, r0
+2c0bc582 0020         movs     r0, #0
+2c0bc584 fcf7d2fc     bl       #0x2c0b8f2c
+2c0bc588 20b1         cbz      r0, #0x2c0bc594
+2c0bc58a 0521         movs     r1, #5
+2c0bc58c 0120         movs     r0, #1
+2c0bc58e fcf7cdfc     bl       #0x2c0b8f2c
+2c0bc592 30b9         cbnz     r0, #0x2c0bc5a2
+2c0bc594 2046         mov      r0, r4
+2c0bc596 fdf78ffe     bl       #0x2c0ba2b8
+2c0bc59a 0138         subs     r0, #1
+2c0bc59c 18bf         it       ne
+2c0bc59e 0120         movne    r0, #1
+2c0bc5a0 10bd         pop      {r4, pc}
+2c0bc5a2 2346         mov      r3, r4
+2c0bc5a4 034a         ldr      r2, [pc, #0xc] ; [2c0bc5b4]=2c1ba908 'ela_set_noise_mode'
+2c0bc5a6 0449         ldr      r1, [pc, #0x10] ; [2c0bc5b8]=ffc0a2e8 
+2c0bc5a8 4320         movs     r0, #0x43
+2c0bc5aa fbf0b1fb     bl       #0x2c1b7d10
+2c0bc5ae 0e20         movs     r0, #0xe
+2c0bc5b0 10bd         pop      {r4, pc}
+2c0bc5b2 00bf         nop      
+2c0bc5b4 08a9         add      r1, sp, #0x20
+2c0bc5b6 1b2c         cmp      r4, #0x1b
+2c0bc5b8 e8a2         adr      r2, #0x3a0
+2c0bc5ba c0ff0120     vaddl.u8 q9, d0, d1
+2c0bc5be 7047         bx       lr
+2c0bc5c0 0020         movs     r0, #0
+2c0bc5c2 7047         bx       lr
+2c0bc5c4 0120         movs     r0, #1
+2c0bc5c6 7047         bx       lr
+2c0bc5c8 38b5         push     {r3, r4, r5, lr}
+2c0bc5ca 314b         ldr      r3, [pc, #0xc4] ; [2c0bc690]=200b2e78 
+2c0bc5cc 1868         ldr      r0, [r3]
+2c0bc5ce 08b1         cbz      r0, #0x2c0bc5d4
+2c0bc5d0 e9f7c6ff     bl       #0x2c0a6560
+2c0bc5d4 4ff4fa70     mov.w    r0, #0x1f4
+2c0bc5d8 e9f7deff     bl       #0x2c0a6598
+2c0bc5dc 3ff0dafe     bl       #0x2c0fc394

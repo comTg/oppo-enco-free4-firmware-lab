@@ -1,0 +1,385 @@
+[
+  {
+    "path": "/compatWhiteList/8",
+    "entry": {
+      "rssi": {
+        "rightOffset": 0,
+        "leftOffset": 0,
+        "secondRssi": 44,
+        "firstRssi": 44,
+        "flattenOffset": 2
+      },
+      "minVersion": 15003002,
+      "function": {
+        "strongNoiseReductionRealTime": 1,
+        "noiseReductionUIVersion": 2,
+        "fitDetection": 1,
+        "headSetSoundRecord": 0,
+        "highToneQuality": 1,
+        "noiseReductionMode": [
+          {
+            "modeType": 5,
+            "childrenMode": [
+              {
+                "modeType": 4,
+                "protocolIndex": 4
+              },
+              {
+                "modeType": 8,
+                "protocolIndex": 5
+              },
+              {
+                "modeType": 3,
+                "protocolIndex": 6
+              },
+              {
+                "modeType": 7,
+                "protocolIndex": 7
+              }
+            ],
+            "protocolIndex": 1
+          },
+          {
+            "modeType": 10,
+            "protocolIndex": 11
+          },
+          {
+            "modeType": 2,
+            "childrenMode": [
+              {
+                "modeType": 2,
+                "protocolIndex": 8
+              }
+            ],
+            "protocolIndex": 2
+          },
+          {
+            "modeType": 1,
+            "childrenMode": [
+              {
+                "modeType": 1,
+                "protocolIndex": 3
+              }
+            ],
+            "protocolIndex": 0
+          }
+        ],
+        "customDress": 1,
+        "hearingEnhancement": 1,
+        "callControl": [
+          {
+            "ear": 2,
+            "action": 29,
+            "support": 524800,
+            "showEar": 0,
+            "defaultFunction": 524288
+          },
+          {
+            "ear": 2,
+            "action": 30,
+            "support": 131584,
+            "showEar": 0
+          },
+          {
+            "ear": 2,
+            "action": 31,
+            "support": 262656,
+            "showEar": 0,
+            "defaultFunction": 262144
+          }
+        ],
+        "batteryInfo": 1,
+        "feedback": 1,
+        "related": 1,
+        "equalizer": 4,
+        "multiDevicesConnect": 1,
+        "hearingJudgeDb": 1,
+        "earphoneIdentity": 1,
+        "customEqualizer": 1,
+        "cleanGuide": 1,
+        "spatialDescriptionType": 2,
+        "functionIntroductionGuide": 1,
+        "autoFirmwareUpdate": 1,
+        "equalizerModeCompat": [
+          {
+            "modeType": 34,
+            "minFirmVersion": 118,
+            "tag": 0,
+            "protocolIndex": 7,
+            "order": 4
+          }
+        ],
+        "control": [
+          {
+            "ear": 2,
+            "action": 1,
+            "support": 516,
+            "showEar": 0
+          },
+          {
+            "ear": 2,
+            "action": 2,
+            "support": 8805,
+            "showEar": 0
+          },
+          {
+            "ear": 2,
+            "action": 3,
+            "support": 8801,
+            "showEar": 0
+          },
+          {
+            "ear": 2,
+            "minSelectCount": 1,
+            "action": 27,
+            "showEar": 0
+          },
+          {
+            "ear": 2,
+            "action": 5,
+            "support": 3584,
+            "showEar": 0
+          }
+        ],
+        "spatialHiResMutex": 1,
+        "promptVolume": 1,
+        "dialogTags": [
+          2
+        ],
+        "wearDetection": 1,
+        "fastDiscovery": 1,
+        "support3DModel": 1,
+        "controlAutoVolumeSupport": 1,
+        "controlGuideSupport": 1,
+        "spatialTypes": [
+          0,
+          1
+        ],
+        "equalizerMode": [
+          {
+            "modeType": 26,
+            "protocolIndex": 0
+          },
+          {
+            "modeType": 28,
+            "protocolIndex": 1
+          },
+          {
+            "modeType": 29,
+            "protocolIndex": 2
+          }
+        ],
+        "earScan": 1,
+        "heyFindDevice": 1,
+        "gameMode": 1
+      },
+      "name": "OPPO Enco Free4",
+      "id": "068C10",
+      "type": "T1",
+      "supportSpp": true,
+      "brand": "oppo",
+      "uuid": "0000079A-D102-11E1-9B23-00025B00A5A5"
+    }
+  },
+  {
+    "path": "/compatWhiteList/9",
+    "entry": {
+      "rssi": {
+        "rightOffset": 0,
+        "leftOffset": 0,
+        "secondRssi": 44,
+        "firstRssi": 44,
+        "flattenOffset": 2
+      },
+      "minVersion": 15003002,
+      "function": {
+        "strongNoiseReductionRealTime": 1,
+        "noiseReductionUIVersion": 2,
+        "fitDetection": 1,
+        "headSetSoundRecord": 0,
+        "highToneQuality": 1,
+        "noiseReductionMode": [
+          {
+            "modeType": 5,
+            "childrenMode": [
+              {
+                "modeType": 4,
+                "protocolIndex": 4
+              },
+              {
+                "modeType": 8,
+                "protocolIndex": 5
+              },
+              {
+                "modeType": 3,
+                "protocolIndex": 6
+              },
+              {
+                "modeType": 7,
+                "protocolIndex": 7
+              }
+            ],
+            "protocolIndex": 1
+          },
+          {
+            "modeType": 10,
+            "protocolIndex": 11
+          },
+          {
+            "modeType": 2,
+            "childrenMode": [
+              {
+                "modeType": 2,
+                "protocolIndex": 8
+              }
+            ],
+            "protocolIndex": 2
+          },
+          {
+            "modeType": 1,
+            "childrenMode": [
+              {
+                "modeType": 1,
+                "protocolIndex": 3
+              }
+            ],
+            "protocolIndex": 0
+          }
+        ],
+        "customDress": 1,
+        "hearingEnhancement": 1,
+        "callControl": [
+          {
+            "ear": 2,
+            "action": 29,
+            "support": 524800,
+            "showEar": 0,
+            "defaultFunction": 524288
+          },
+          {
+            "ear": 2,
+            "action": 30,
+            "support": 131584,
+            "showEar": 0
+          },
+          {
+            "ear": 2,
+            "action": 31,
+            "support": 262656,
+            "showEar": 0,
+            "defaultFunction": 262144
+          }
+        ],
+        "batteryInfo": 1,
+        "feedback": 1,
+        "related": 1,
+        "equalizer": 4,
+        "multiDevicesConnect": 1,
+        "hearingJudgeDb": 1,
+        "earphoneIdentity": 1,
+        "customEqualizer": 1,
+        "cleanGuide": 1,
+        "spatialDescriptionType": 2,
+        "functionIntroductionGuide": 1,
+        "autoFirmwareUpdate": 1,
+        "equalizerModeCompat": [
+          {
+            "modeType": 34,
+            "minFirmVersion": 118,
+            "tag": 0,
+            "protocolIndex": 7,
+            "order": 4
+          }
+        ],
+        "control": [
+          {
+            "ear": 2,
+            "action": 1,
+            "support": 516,
+            "showEar": 0
+          },
+          {
+            "ear": 2,
+            "action": 2,
+            "support": 8805,
+            "showEar": 0
+          },
+          {
+            "ear": 2,
+            "action": 3,
+            "support": 8801,
+            "showEar": 0
+          },
+          {
+            "ear": 2,
+            "minSelectCount": 1,
+            "action": 27,
+            "showEar": 0
+          },
+          {
+            "ear": 2,
+            "action": 5,
+            "support": 3584,
+            "showEar": 0
+          }
+        ],
+        "spatialHiResMutex": 1,
+        "promptVolume": 1,
+        "dialogTags": [
+          2
+        ],
+        "equalizerModeByVersion": [
+          {
+            "modeType": 40,
+            "minFirmVersion": 136,
+            "minAppVersion": 15011000,
+            "tag": 3,
+            "protocolIndex": 8,
+            "order": 6
+          }
+        ],
+        "wearDetection": 1,
+        "fastDiscovery": 1,
+        "support3DModel": 1,
+        "controlAutoVolumeSupport": 1,
+        "controlGuideSupport": 1,
+        "spatialTypes": [
+          0,
+          1
+        ],
+        "equalizerMode": [
+          {
+            "modeType": 26,
+            "protocolIndex": 0,
+            "order": 1
+          },
+          {
+            "modeType": 28,
+            "protocolIndex": 1,
+            "order": 2
+          },
+          {
+            "modeType": 29,
+            "protocolIndex": 2,
+            "order": 3
+          },
+          {
+            "modeType": 30,
+            "tag": 3,
+            "protocolIndex": 3,
+            "order": 5
+          }
+        ],
+        "earScan": 1,
+        "heyFindDevice": 1,
+        "gameMode": 1
+      },
+      "name": "OPPO Enco Free4（丹拿版）",
+      "id": "06C010",
+      "type": "T1",
+      "supportSpp": true,
+      "brand": "oppo",
+      "uuid": "0000079A-D102-11E1-9B23-00025B00A5A5"
+    }
+  }
+]

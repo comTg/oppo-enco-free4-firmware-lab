@@ -1,0 +1,52 @@
+{
+  "scope": "independent audit of captured wire bytes; does not establish boot or acoustic behavior",
+  "tx_packets": 2686,
+  "rx_packets": 2695,
+  "data_packets": 2626,
+  "data_bytes": 1312155,
+  "expected_image_bytes": 1312155,
+  "reconstructed_data_sha256": "b600c26e991816448ccc97b02a72e0ce70d11a198c6b6954b214a9ab85c8497e",
+  "expected_image_sha256": "b600c26e991816448ccc97b02a72e0ce70d11a198c6b6954b214a9ab85c8497e",
+  "entire_B_transmitted": true,
+  "block_verify_requests": 36,
+  "all_block_request_crcs_match": true,
+  "ota_control_confirmations": [
+    {
+      "command": "0300",
+      "sequence": 6,
+      "status": 8,
+      "payload_hex": "08010001808e0000d0115ca2cd16"
+    },
+    {
+      "command": "0300",
+      "sequence": 6,
+      "status": 0,
+      "payload_hex": "00010001808e0000d0115ca2cd16"
+    },
+    {
+      "command": "0301",
+      "sequence": 7,
+      "status": 0,
+      "payload_hex": "00010000000000"
+    },
+    {
+      "command": "0304",
+      "sequence": 110,
+      "status": 0,
+      "payload_hex": "000000"
+    },
+    {
+      "command": "0306",
+      "sequence": 111,
+      "status": 0,
+      "payload_hex": "00"
+    }
+  ],
+  "data_confirmation_status_counts": {
+    "0": 2626
+  },
+  "block_confirmation_status_counts": {
+    "0": 36
+  },
+  "protocol_commit_accepted": true
+}

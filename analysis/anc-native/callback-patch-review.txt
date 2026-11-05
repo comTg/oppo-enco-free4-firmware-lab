@@ -1,0 +1,49 @@
+2c0eb504 30b5         push     {r4, r5, lr}
+2c0eb506 83b0         sub      sp, #0xc
+2c0eb508 dbf73efe     bl       #0x2c0c7188
+2c0eb50c 0728         cmp      r0, #7
+2c0eb50e 03d0         beq      #0x2c0eb518
+2c0eb510 dbf73afe     bl       #0x2c0c7188
+2c0eb514 0c28         cmp      r0, #0xc
+2c0eb516 25d1         bne      #0x2c0eb564
+2c0eb518 f0f742fb     bl       #0x2c0dbba0
+2c0eb51c 80b1         cbz      r0, #0x2c0eb540
+2c0eb51e 164c         ldr      r4, [pc, #0x58] ; [2c0eb578]=2009dbcc 
+2c0eb520 0023         movs     r3, #0
+2c0eb522 2578         ldrb     r5, [r4]
+2c0eb524 154a         ldr      r2, [pc, #0x54] ; [2c0eb57c]=2c1bc200 'app_manage_anc_set'
+2c0eb526 1649         ldr      r1, [pc, #0x58] ; [2c0eb580]=ffc14a50 
+2c0eb528 0095         str      r5, [sp]
+2c0eb52a 4420         movs     r0, #0x44
+2c0eb52c ccf0f0fb     bl       #0x2c1b7d10
+2c0eb530 2570         strb     r5, [r4]
+2c0eb532 fff767ff     bl       #0x2c0eb404
+2c0eb536 0022         movs     r2, #0
+2c0eb538 124b         ldr      r3, [pc, #0x48] ; [2c0eb584]=200c0e84 
+2c0eb53a 1a70         strb     r2, [r3]
+2c0eb53c 03b0         add      sp, #0xc
+2c0eb53e 30bd         pop      {r4, r5, pc}
+2c0eb540 0d4c         ldr      r4, [pc, #0x34] ; [2c0eb578]=2009dbcc 
+2c0eb542 6423         movs     r3, #0x64
+2c0eb544 2578         ldrb     r5, [r4]
+2c0eb546 0d4a         ldr      r2, [pc, #0x34] ; [2c0eb57c]=2c1bc200 'app_manage_anc_set'
+2c0eb548 0d49         ldr      r1, [pc, #0x34] ; [2c0eb580]=ffc14a50 
+2c0eb54a 0095         str      r5, [sp]
+2c0eb54c 4420         movs     r0, #0x44
+2c0eb54e ccf0dffb     bl       #0x2c1b7d10
+2c0eb552 6420         movs     r0, #0x64
+2c0eb554 2570         strb     r5, [r4]
+2c0eb556 fff799fb     bl       #0x2c0eac8c
+2c0eb55a 0022         movs     r2, #0
+2c0eb55c 094b         ldr      r3, [pc, #0x24] ; [2c0eb584]=200c0e84 
+2c0eb55e 1a70         strb     r2, [r3]
+2c0eb560 03b0         add      sp, #0xc
+2c0eb562 30bd         pop      {r4, r5, pc}
+2c0eb564 dbf710fe     bl       #0x2c0c7188
+2c0eb568 3328         cmp      r0, #0x33
+2c0eb56a d8d1         bne      #0x2c0eb51e
+2c0eb56c f0f718fb     bl       #0x2c0dbba0
+2c0eb570 0028         cmp      r0, #0
+2c0eb572 e5d0         beq      #0x2c0eb540
+2c0eb574 d3e7         b        #0x2c0eb51e
+2c0eb576 00bf         nop      

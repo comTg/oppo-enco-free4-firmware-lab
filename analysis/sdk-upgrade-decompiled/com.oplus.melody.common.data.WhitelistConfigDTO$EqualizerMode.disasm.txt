@@ -1,0 +1,245 @@
+
+METHOD <clinit>()V
+000000 new-instance v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode$a;
+000004 invoke-direct v0, Ljava/lang/Object;-><init>()V
+00000a sput-object v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->CREATOR Landroid/os/Parcelable$Creator;
+00000e return-void 
+
+METHOD <init>()V
+000000 const/16 v9, 255
+000004 const/4 v10, 0
+000006 const/4 v1, 0
+000008 const/4 v2, 0
+00000a const/4 v3, 0
+00000c const/4 v4, 0
+00000e const/4 v5, 0
+000010 const/4 v6, 0
+000012 const/4 v7, 0
+000014 const/4 v8, 0
+000016 move-object v0, v11
+000018 invoke-direct/range v0 ... v10, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;-><init>(I I I I I I I I I Lkotlin/jvm/internal/e;)V
+00001e return-void 
+
+METHOD <init>(I I I I I I I I)V
+000000 invoke-direct v0, Lcom/oplus/melody/common/data/a;-><init>()V
+000006 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->protocolIndex I
+00000a iput v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->modeType I
+00000e iput v3, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->minFirmVersion I
+000012 iput v4, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->minAppVersion I
+000016 iput v5, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->tag I
+00001a iput v6, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->order I
+00001e iput v7, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->summaryId I
+000022 iput v8, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->colorId I
+000026 return-void 
+
+METHOD <init>(I I I I I I I I I Lkotlin/jvm/internal/e;)V
+000000 and-int/lit8 v11, v10, 1
+000004 const/4 v0, 0
+000006 if-eqz v11, +003h
+00000a move v2, v0
+00000c and-int/lit8 v11, v10, 2
+000010 if-eqz v11, +003h
+000014 move v3, v0
+000016 and-int/lit8 v11, v10, 4
+00001a if-eqz v11, +003h
+00001e move v4, v0
+000020 and-int/lit8 v11, v10, 8
+000024 if-eqz v11, +003h
+000028 move v5, v0
+00002a and-int/lit8 v11, v10, 16
+00002e if-eqz v11, +003h
+000032 const/4 v6, 1
+000034 and-int/lit8 v11, v10, 32
+000038 if-eqz v11, +003h
+00003c move v7, v0
+00003e and-int/lit8 v11, v10, 64
+000042 if-eqz v11, +003h
+000046 move v8, v0
+000048 and-int/lit16 v10, v10, 128
+00004c if-eqz v10, +00ch
+000050 move v10, v0
+000052 move v9, v8
+000054 move v8, v7
+000056 move v7, v6
+000058 move v6, v5
+00005a move v5, v4
+00005c move v4, v3
+00005e move v3, v2
+000060 move-object v2, v1
+000062 goto +3h
+000064 move v10, v9
+000066 goto -ah
+000068 invoke-direct/range v2 ... v10, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;-><init>(I I I I I I I I)V
+00006e return-void 
+
+METHOD copy$default(Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode; I I I I I I I I I Ljava/lang/Object;)Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;
+000000 and-int/lit8 v10, v9, 1
+000004 if-eqz v10, +004h
+000008 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->protocolIndex I
+00000c and-int/lit8 v10, v9, 2
+000010 if-eqz v10, +004h
+000014 iget v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->modeType I
+000018 and-int/lit8 v10, v9, 4
+00001c if-eqz v10, +004h
+000020 iget v3, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->minFirmVersion I
+000024 and-int/lit8 v10, v9, 8
+000028 if-eqz v10, +004h
+00002c iget v4, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->minAppVersion I
+000030 and-int/lit8 v10, v9, 16
+000034 if-eqz v10, +004h
+000038 iget v5, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->tag I
+00003c and-int/lit8 v10, v9, 32
+000040 if-eqz v10, +004h
+000044 iget v6, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->order I
+000048 and-int/lit8 v10, v9, 64
+00004c if-eqz v10, +004h
+000050 iget v7, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->summaryId I
+000054 and-int/lit16 v9, v9, 128
+000058 if-eqz v9, +004h
+00005c iget v8, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->colorId I
+000060 move v9, v7
+000062 move v10, v8
+000064 move v7, v5
+000066 move v8, v6
+000068 move v5, v3
+00006a move v6, v4
+00006c move v3, v1
+00006e move v4, v2
+000070 move-object v2, v0
+000072 invoke-virtual/range v2 ... v10, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->copy(I I I I I I I I)Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;
+000078 move-result-object v0
+00007a return-object v0
+
+METHOD component1()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->protocolIndex I
+000004 return v0
+
+METHOD component2()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->modeType I
+000004 return v0
+
+METHOD component3()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->minFirmVersion I
+000004 return v0
+
+METHOD component4()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->minAppVersion I
+000004 return v0
+
+METHOD component5()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->tag I
+000004 return v0
+
+METHOD component6()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->order I
+000004 return v0
+
+METHOD component7()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->summaryId I
+000004 return v0
+
+METHOD component8()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->colorId I
+000004 return v0
+
+METHOD copy(I I I I I I I I)Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;
+000000 new-instance v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;
+000004 move v1, v10
+000006 move v2, v11
+000008 move v3, v12
+00000a move v4, v13
+00000c move v5, v14
+00000e move v6, v15
+000010 move/from16 v7, v16
+000014 move/from16 v8, v17
+000018 invoke-direct/range v0 ... v8, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;-><init>(I I I I I I I I)V
+00001e return-object v0
+
+METHOD describeContents()I
+000000 const/4 v0, 0
+000002 return v0
+
+METHOD getColorId()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->colorId I
+000004 return v0
+
+METHOD getMinAppVersion()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->minAppVersion I
+000004 return v0
+
+METHOD getMinFirmVersion()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->minFirmVersion I
+000004 return v0
+
+METHOD getModeType()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->modeType I
+000004 return v0
+
+METHOD getOrder()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->order I
+000004 return v0
+
+METHOD getProtocolIndex()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->protocolIndex I
+000004 return v0
+
+METHOD getSummaryId()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->summaryId I
+000004 return v0
+
+METHOD getTag()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->tag I
+000004 return v0
+
+METHOD setColorId(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->colorId I
+000004 return-void 
+
+METHOD setMinAppVersion(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->minAppVersion I
+000004 return-void 
+
+METHOD setMinFirmVersion(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->minFirmVersion I
+000004 return-void 
+
+METHOD setModeType(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->modeType I
+000004 return-void 
+
+METHOD setOrder(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->order I
+000004 return-void 
+
+METHOD setProtocolIndex(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->protocolIndex I
+000004 return-void 
+
+METHOD setSummaryId(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->summaryId I
+000004 return-void 
+
+METHOD setTag(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->tag I
+000004 return-void 
+
+METHOD writeToParcel(Landroid/os/Parcel; I)V
+000000 const-string v2, "dest"
+000004 invoke-static v1, v2, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a iget v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->protocolIndex I
+00000e invoke-virtual v1, v2, Landroid/os/Parcel;->writeInt(I)V
+000014 iget v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->modeType I
+000018 invoke-virtual v1, v2, Landroid/os/Parcel;->writeInt(I)V
+00001e iget v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->minFirmVersion I
+000022 invoke-virtual v1, v2, Landroid/os/Parcel;->writeInt(I)V
+000028 iget v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->minAppVersion I
+00002c invoke-virtual v1, v2, Landroid/os/Parcel;->writeInt(I)V
+000032 iget v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->tag I
+000036 invoke-virtual v1, v2, Landroid/os/Parcel;->writeInt(I)V
+00003c iget v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->order I
+000040 invoke-virtual v1, v2, Landroid/os/Parcel;->writeInt(I)V
+000046 iget v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->summaryId I
+00004a invoke-virtual v1, v2, Landroid/os/Parcel;->writeInt(I)V
+000050 iget v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EqualizerMode;->colorId I
+000054 invoke-virtual v1, v2, Landroid/os/Parcel;->writeInt(I)V
+00005a return-void 

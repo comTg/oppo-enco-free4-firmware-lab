@@ -1,0 +1,17 @@
+[
+  {
+    "call": "0x2c0ba308",
+    "target": "0x2c0ebe38",
+    "name": "app_manage_enter_anc_mode"
+  },
+  {
+    "call": "0x2c0bc596",
+    "target": "0x2c0ba2b8",
+    "name": "enco_ui_set_noise_mode"
+  },
+  {
+    "call": "0x2c0cbdd6",
+    "target": "0x2c0ebe38",
+    "name": "app_manage_enter_anc_mode"
+  }
+]

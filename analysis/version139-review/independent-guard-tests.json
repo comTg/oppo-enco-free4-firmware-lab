@@ -1,0 +1,39 @@
+{
+  "created_utc": "2026-11-05T07:24:02.541449+00:00",
+  "mode": "all corruption is in memory; actual firmware files are not modified",
+  "crc_known_vector": "CBF43926",
+  "negative_checks": [
+    {
+      "name": "extra program-code difference outside approved fields",
+      "rejected": true,
+      "reason": "unapproved program differences outside real version/CRC fields"
+    },
+    {
+      "name": "protected ANC function corruption",
+      "rejected": true,
+      "reason": "protected region changed: anc_switch_mode_impl"
+    },
+    {
+      "name": "inner metadata still123",
+      "rejected": true,
+      "reason": "inner still123: unexpected SW_VER"
+    },
+    {
+      "name": "inner stored CRC tamper",
+      "rejected": true,
+      "reason": "bad inner CRC: CRC32 mismatch"
+    },
+    {
+      "name": "container declared length differs from LZMA EOS",
+      "rejected": true,
+      "reason": "bad stream length: declared size differs from independently found EOS"
+    },
+    {
+      "name": "program truncation",
+      "rejected": true,
+      "reason": "program length changed"
+    }
+  ],
+  "candidate_files_unchanged": true,
+  "validator_sha256": "473b5942b90eaa8379ec06568c6908a28b2d381d3620d32b2347727ceeda764c"
+}

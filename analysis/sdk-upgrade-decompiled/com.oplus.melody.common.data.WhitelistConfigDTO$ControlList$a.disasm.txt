@@ -1,0 +1,30 @@
+
+METHOD createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
+000000 const-string v0, "parcel"
+000004 invoke-static v7, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a invoke-virtual v7, Landroid/os/Parcel;->readInt()I
+000010 move-result v0
+000012 invoke-virtual v7, Landroid/os/Parcel;->readInt()I
+000018 move-result v1
+00001a if-nez v1, +004h
+00001e const/4 v7, 0
+000020 goto +16h
+000022 invoke-virtual v7, Landroid/os/Parcel;->readInt()I
+000028 move-result v1
+00002a new-instance v2, Ljava/util/ArrayList;
+00002e invoke-direct v2, v1, Ljava/util/ArrayList;-><init>(I)V
+000034 const/4 v3, 0
+000036 if-eq v3, v1, +00ah
+00003a sget-object v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;->CREATOR Landroid/os/Parcelable$Creator;
+00003e const/4 v5, 1
+000040 invoke-static v4, v7, v2, v3, v5, LA/b;->a(Landroid/os/Parcelable$Creator; Landroid/os/Parcel; Ljava/util/ArrayList; I I)I
+000046 move-result v3
+000048 goto -9h
+00004a move-object v7, v2
+00004c new-instance v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;
+000050 invoke-direct v1, v0, v7, Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;-><init>(I Ljava/util/List;)V
+000056 return-object v1
+
+METHOD newArray(I)[Ljava/lang/Object;
+000000 new-array v1, v1, [Lcom/oplus/melody/common/data/WhitelistConfigDTO$ControlList;
+000004 return-object v1

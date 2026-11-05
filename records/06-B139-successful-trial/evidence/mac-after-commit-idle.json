@@ -1,0 +1,30 @@
+[
+  {
+    "has_output" : true,
+    "id" : 48,
+    "name" : "DELL D2720DS",
+    "running" : 0,
+    "uid" : "10ACAD41-0000-0000-241E-0104C53C2278"
+  },
+  {
+    "has_output" : false,
+    "id" : 98,
+    "name" : "OPPO Enco Free4",
+    "running" : 0,
+    "uid" : "88-92-CC-E5-A3-C9:input"
+  },
+  {
+    "has_output" : true,
+    "id" : 92,
+    "name" : "OPPO Enco Free4",
+    "running" : 1,
+    "uid" : "88-92-CC-E5-A3-C9:output"
+  },
+  {
+    "has_output" : true,
+    "id" : 86,
+    "name" : "Mac mini扬声器",
+    "running" : 0,
+    "uid" : "BuiltInSpeakerDevice"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "pid": "29697",
+  "events": [
+    {
+      "action": "deep-anc-to-transparency",
+      "host_epoch_before": 1793852394.829752,
+      "host_epoch_after": 1793852394.8864949,
+      "host_monotonic_before": 0.579314583,
+      "status": 0
+    },
+    {
+      "action": "transparency-to-deep-anc",
+      "host_epoch_before": 1793852400.8915951,
+      "host_epoch_after": 1793852400.973897,
+      "host_monotonic_before": 6.641139333,
+      "status": 0
+    }
+  ],
+  "debug_tag_restored_to_empty": true,
+  "log_lines": 10
+}

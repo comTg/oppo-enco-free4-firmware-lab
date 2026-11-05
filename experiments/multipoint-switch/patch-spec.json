@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "status": "OFFLINE_EXPERIMENT_NOT_VALIDATED_ON_DEVICE",
+  "source": {
+    "ota": "firmware/B139/EXPERIMENTAL_B139.ota.bin",
+    "ota_sha256": "ac099061b9342f7a23dc755f7ef959072910a4c8f05f22910998aa169d9e2fe9",
+    "program": "firmware/B139/EXPERIMENTAL_B139.program.bin",
+    "program_sha256": "64c622c10a174120219abdacf787e03511b344de46ffa2a036cf2605852e0b18",
+    "code_base_version": 123,
+    "source_version": "139",
+    "chip": "best1502p",
+    "pid": "068C10",
+    "code_base_hex": "0x2c018000"
+  },
+  "target_version": "140",
+  "behaviour": {
+    "trigger": "B starts streaming or reports AVRCP PLAYING while both devices stream and A is current",
+    "condition": "A AVRCP play status == PAUSED(2) and A quick-switch filter idle",
+    "action": "start A QUICK_SWITCH_FILTER timer for 1000ms; expiry uses the original callback 0x2C15A5E0",
+    "unchanged": [
+      "A PLAYING (including silent playback) never triggers",
+      "STOPPED/unknown status never triggers",
+      "original 2000ms paused-path timer and 500ms AVRCP confirmation",
+      "focus policy app_bt_audio_music_ext_policy 0x2C158C3C",
+      "B139 ANC edits and protected regions"
+    ]
+  },
+  "hook_context": {
+    "r4": 0,
+    "r5": "triggering device id",
+    "r6": "app_bt_manager 0x200FC090",
+    "r7": "triggering device",
+    "flags": "set by cmp in hook, consumed by first cave instruction",
+    "callees": {
+      "0x2c1523ec": "app_bt_get_device",
+      "0x2c1b34dc": "osTimerStart"
+    },
+    "exit": "0x2c15bd1e returns r4 (0) exactly like the replaced b 0x2C15BD1E"
+  },
+  "device_fields": {
+    "0x7c": "AVRCP play status (0 stopped, 1 playing, 2 paused)",
+    "0x85": "quick-switch filter armed",
+    "0x88": "APP_AVRCP_QUICK_SWITCH_FILTER timer id",
+    "app_bt_manager+0x2B3": "current playing a2dp id"
+  },
+  "edits": [
+    {
+      "id": "avrcp_status_trace_preamble_compact",
+      "address_hex": "0x2c15bd4c",
+      "raw_offset_hex": "0x143d4c",
+      "length": 4,
+      "expected_hex": "4ff0010c",
+      "replacement_hex": "032414e0",
+      "effect": "Keep the only live effect (r4=3) of the AVRCP status trace block and jump over the freed bytes to 0x2C15BD7A.",
+      "before_disassembly": [
+        "2c15bd4c 4ff0010c   mov.w ip, #1"
+      ],
+      "after_disassembly": [
+        "2c15bd4c 0324       movs r4, #3",
+        "2c15bd4e 14e0       b #0x2c15bd7a"
+      ]
+    },
+    {
+      "id": "paused_current_arm_quick_switch",
+      "address_hex": "0x2c15bd50",
+      "raw_offset_hex": "0x143d50",
+      "length": 42,
+      "expected_hex": "0324784b2a467849cdf800c0452001965bf0d6ff3246714942205bf0d1ff23462a4643206e495bf0cbff",
+      "replacement_hex": "e5d0f6f74bfb90f87c30022bdfd190f8853043b9012380f88530d0f888004ff47a7157f0b3fbd2e700bf",
+      "effect": "If the triggering device is not current and the current device AVRCP status is PAUSED with its quick-switch filter idle, set dev+0x85=1 and osTimerStart(dev+0x88, 1000). Exit returns 0 like the original path.",
+      "before_disassembly": [
+        "2c15bd50 0324       movs r4, #3",
+        "2c15bd52 784b       ldr r3, [pc, #0x1e0]",
+        "2c15bd54 2a46       mov r2, r5",
+        "2c15bd56 7849       ldr r1, [pc, #0x1e0]",
+        "2c15bd58 cdf800c0   str.w ip, [sp]",
+        "2c15bd5c 4520       movs r0, #0x45",
+        "2c15bd5e 0196       str r6, [sp, #4]",
+        "2c15bd60 5bf0d6ff   bl #0x2c1b7d10",
+        "2c15bd64 3246       mov r2, r6",
+        "2c15bd66 7149       ldr r1, [pc, #0x1c4]",
+        "2c15bd68 4220       movs r0, #0x42",
+        "2c15bd6a 5bf0d1ff   bl #0x2c1b7d10",
+        "2c15bd6e 2346       mov r3, r4",
+        "2c15bd70 2a46       mov r2, r5",
+        "2c15bd72 4320       movs r0, #0x43",
+        "2c15bd74 6e49       ldr r1, [pc, #0x1b8]",
+        "2c15bd76 5bf0cbff   bl #0x2c1b7d10"
+      ],
+      "after_disassembly": [
+        "2c15bd50 e5d0       beq #0x2c15bd1e",
+        "2c15bd52 f6f74bfb   bl #0x2c1523ec",
+        "2c15bd56 90f87c30   ldrb.w r3, [r0, #0x7c]",
+        "2c15bd5a 022b       cmp r3, #2",
+        "2c15bd5c dfd1       bne #0x2c15bd1e",
+        "2c15bd5e 90f88530   ldrb.w r3, [r0, #0x85]",
+        "2c15bd62 43b9       cbnz r3, #0x2c15bd76",
+        "2c15bd64 0123       movs r3, #1",
+        "2c15bd66 80f88530   strb.w r3, [r0, #0x85]",
+        "2c15bd6a d0f88800   ldr.w r0, [r0, #0x88]",
+        "2c15bd6e 4ff47a71   mov.w r1, #0x3e8",
+        "2c15bd72 57f0b3fb   bl #0x2c1b34dc",
+        "2c15bd76 d2e7       b #0x2c15bd1e",
+        "2c15bd78 00bf       nop"
+      ]
+    },
+    {
+      "id": "both_streaming_exit_hook",
+      "address_hex": "0x2c15be92",
+      "raw_offset_hex": "0x143e92",
+      "length": 8,
+      "expected_hex": "2b4941205bf03bff",
+      "replacement_hex": "96f8b302a8425ae7",
+      "effect": "Replace the trace in the both-streaming exit with: r0=current a2dp id (app_bt_manager+0x2B3); compare with triggering id r5; branch to the cave. The following original b 0x2C15BD1E stays (now unreachable).",
+      "before_disassembly": [
+        "2c15be92 2b49       ldr r1, [pc, #0xac]",
+        "2c15be94 4120       movs r0, #0x41",
+        "2c15be96 5bf03bff   bl #0x2c1b7d10"
+      ],
+      "after_disassembly": [
+        "2c15be92 96f8b302   ldrb.w r0, [r6, #0x2b3]",
+        "2c15be96 a842       cmp r0, r5",
+        "2c15be98 5ae7       b #0x2c15bd50"
+      ]
+    }
+  ],
+  "reachability": {
+    "original_branches_into_reused_bytes": [],
+    "patched_entries_into_cave": [
+      "2c15be98 b #0x2c15bd50"
+    ]
+  },
+  "anc_spec_still_enforced": "config/patch-spec-123.json",
+  "limitations": [
+    "Static analysis plus emulation only; no runtime, acoustic, TWS sync, battery or stability validation.",
+    "Does not address A reporting PLAYING while silent.",
+    "Reliable recovery is not verified."
+  ]
+}

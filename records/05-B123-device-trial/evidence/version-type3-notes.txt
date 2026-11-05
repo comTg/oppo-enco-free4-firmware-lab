@@ -1,0 +1,11 @@
+当前回读结论：双耳 running138 / backup123；B未证实运行。
+
+依据实际17.6.5 APK（SHA256 eacb314e092cfb6c2f075eee834498412255cadf184978f3dc16400f6e1dd5d4）的DeviceVersionDTO.fromVersionList：type1→hardware，type2→running，type3→backup，type4→vendorCode。current-DeviceVersionDTO.java:96–107为映射；getRunning/getBackup与metadata保持同名。current-EarphoneUtils.java:192–222按running选择显示的当前版本；z()显示也读running。新回读6条为双耳各running138、backup123，以及充电盒hardware01、running105。
+
+backup123只表示协议/SDK报告的backup版本。它不等于“完整138备份”，不能证明存在两个完整可启动镜像，也不能证明123已经解压安装、可激活、可回滚。123静态stage reader C749C从暂存包尾SW_VER读取版本且先检查magicBE57EC1C；这个旧版函数支持“暂存软件版本”的解释，但未取得138程序/bootloader，当前未切换原因仍未知。
+
+正常App protocol0流程在8306 status0后结束OTA并等待耳机断连重连；所审查标准路径没有追加reboot/switch/activate命令。protocol>=1的030A upgrade-type切换不能据名称挪用到当前protocol0激活；不应猜补任何未知命令。
+
+主代理提供的真实传输/校验/提交证据说明：B完整传输，所有DATA与块校验通过，validation与commit被接受；不说明运行B。普通入盒合盖30秒取出后仍报告running138。没有第三次OTA；原欢律已恢复前台，helper已force-stop。切换速度未测。
+
+来源与哈希见version-type3-review-receipt.json；commit/TWS已更正分支和123边界见commit-followup.txt及postcommit-findings.json。

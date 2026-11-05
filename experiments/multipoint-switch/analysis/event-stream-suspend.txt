@@ -1,0 +1,43 @@
+# event 0xC stream suspend: stop quick switch, abandon focus
+# source program sha256 64c622c10a174120219abdacf787e03511b344de46ffa2a036cf2605852e0b18
+
+2c15bf4c 0024       movs r4, #0
+2c15bf4e 87f84041   strb.w r4, [r7, #0x140]
+2c15bf52 87f81341   strb.w r4, [r7, #0x113]
+2c15bf56 b5f79fff   bl #0x2c111e98
+2c15bf5a 97f88530   ldrb.w r3, [r7, #0x85]
+2c15bf5e 002b       cmp r3, #0
+2c15bf60 40f0c982   bne.w #0x2c15c4f6
+2c15bf64 2846       mov r0, r5
+2c15bf66 fdf71dff   bl #0x2c159da4
+2c15bf6a d7f84c01   ldr.w r0, [r7, #0x14c]
+2c15bf6e 57f0c7fa   bl #0x2c1b3500
+2c15bf72 2846       mov r0, r5
+2c15bf74 fdf716ff   bl #0x2c159da4
+2c15bf78 c14b       ldr r3, [pc, #0x304]
+2c15bf7a 93f84523   ldrb.w r2, [r3, #0x345]
+2c15bf7e 002a       cmp r2, #0
+2c15bf80 00f05483   beq.w #0x2c15c62c
+2c15bf84 93f84933   ldrb.w r3, [r3, #0x349]
+2c15bf88 23b1       cbz r3, #0x2c15bf94
+2c15bf8a 97f85530   ldrb.w r3, [r7, #0x55]
+2c15bf8e 002b       cmp r3, #0
+2c15bf90 40f09383   bne.w #0x2c15c6ba
+2c15bf94 0123       movs r3, #1
+2c15bf96 3868       ldr r0, [r7]
+2c15bf98 ba4a       ldr r2, [pc, #0x2e8]
+2c15bf9a 0490       str r0, [sp, #0x10]
+2c15bf9c b988       ldrh r1, [r7, #4]
+2c15bf9e 04a8       add r0, sp, #0x10
+2c15bfa0 adf81410   strh.w r1, [sp, #0x14]
+2c15bfa4 b97a       ldrb r1, [r7, #0xa]
+2c15bfa6 8df81730   strb.w r3, [sp, #0x17]
+2c15bfaa 8df81610   strb.w r1, [sp, #0x16]
+2c15bfae 8df81930   strb.w r3, [sp, #0x19]
+2c15bfb2 d7f81831   ldr.w r3, [r7, #0x118]
+2c15bfb6 cde90723   strd r2, r3, [sp, #0x1c]
+2c15bfba 49f0b7fe   bl #0x2c1a5d2c
+2c15bfbe 0023       movs r3, #0
+2c15bfc0 1c46       mov r4, r3
+2c15bfc2 87f81031   strb.w r3, [r7, #0x110]
+2c15bfc6 aae6       b #0x2c15bd1e

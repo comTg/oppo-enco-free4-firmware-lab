@@ -1,0 +1,107 @@
+本轮结果：已经把“慢在哪里”缩小到耳机接收命令之后的执行阶段，并在123版固件中定位到约2.5秒的具体串行等待链；138版实际文件尚未取得，因此还没有生成138补丁，也没有刷写耳机。
+
+用户目标：OPPO Enco Free4 在降噪/通透间切换要等2～3秒，希望寻找138固件并优化。目标产品ID为068C10；双耳当前版本由App接收到的耳机版本回复确认为138。最初提供的APK为16.7.1；本轮手机实际已运行17.6.5（versionCode 117006005）。静态App说明主要依据原16.7.1，下面的实时命令数据来自当前17.6.5，不把两者混为同一份代码。
+
+一、当前138耳机的实测命令时序
+
+在用户已进入Free4耳机页后，短暂从深度降噪切到通透，再切回深度降噪。两次都有成功响应，最终耳机页重新显示“降噪”选中、“深度降噪”。
+
+方向                       UI点击到发命令    发命令到收到应答    UI点击到App报告成功
+深度降噪 → 通透            约16 ms           326 ms              约390 ms
+通透 → 深度降噪            约44 ms           139 ms              约236 ms
+
+第一条控制命令：低16位0x0404，完整序列命令0x240404，payload=01 01 04。
+第二条：完整序列命令0x260404，payload=01 01 02。
+payload最后一字节是模式位图，04对应protocolIndex2通透，02对应protocolIndex1降噪。耳机返回的当前子模式分别为index8通透、index4深度降噪。
+
+这些数据测的是“命令应答”，不是麦克风录音测得的降噪声学生效时刻。用户随后确认：“仍慢，主要在提示音结束后变化。”因此可以确定命令交互本身没有用掉全部2～3秒，下一步应检查耳机内部的提示音同步及ANC过渡。
+证据：runtime/live-mode-protocol-evidence.log 和 live-mode-timing-summary.json。时长由同一手机日志时钟计算，不拿电脑和手机不同步的时钟相减。
+
+二、123版中找到的具体等待链
+
+分析输入：firmware123/firmware123-program.bin，SHA-256：
+6b4b4a616f2b39ec2ce24640bd969009a54b8d61a2bd69d08e7fa715fb92bb69。
+这是先前从官方CDN下载的123版包的完整解压镜像，不是138镜像。以下所有地址只属于123。
+
+普通控制入口：
+ela_set_noise_mode(0x2C0BC57C)
+→ enco_ui_set_noise_mode(0x2C0BA2B8)
+→ app_manage_enter_anc_mode(0x2C0EBE38)
+→ 模式应用定时器/提示音状态检查
+→ app_manage_anc_set
+→ app_manage_switch_to_assigned
+→ app_anc_switch_mode_impl(0x2C1056FC)。
+
+普通STRONG深度降噪→TRANSPARENCY通透的已追踪成功路径：
+1500 ms 管理层定时器
++450 ms 增益淡出
++100 ms 中间等待
++降噪系数切换及相关处理
++450 ms 增益淡入
+=约2500 ms显式请求等待，另有线程调度/计算/TWS等开销。
+
+关键代码位置：
+0x2C0EBECC–0x2C0EBED0：装入1500（0x5DC），启动/重启模式应用定时器。
+0x2C0EB504：定时器回调检查提示音ID及播放状态；部分状态下再延后100 ms重试。并非每次提示音都会额外增加一个固定时长。
+0x2C10711C：app_anc_fadeout，10次渐变，每轮等待45 ticks。
+0x2C105AC0–0x2C105AC2：中间等待100 ticks。
+0x2C107048：app_anc_fadein，10次渐变，每轮等待45 ticks。
+
+时间单位有代码依据：RTX配置结构0x2C23ACC4的tick_freq为1000，内核启动代码确实读出该字段交给Tick Setup。因此450 ticks可解释为约450 ms，不是凭立即数猜时间。
+模式名称也不是猜的：固件名称表中STRONG=0、TRANSPARENCY=3，经型号选择映射到对应内部ANC配置，再按类型进入上述过渡分支。具体反汇编和映射见native-123/findings.txt及其相邻证据文件。
+
+这条静态路径与用户在138版的“命令应答快、声音在提示音之后才变化、总计2～3秒”的观察一致，是很强的机制候选。但没有138镜像，尚不能确认它保留相同指令、相同等待常量和同一条分支。不能把123地址直接当138地址。
+
+三、能否通过App设置/控制端提速
+
+已检查root降噪/通透命令及正常子模式选择：子项index4深度降噪、index8通透最终仍汇入相同模式管理入口，未找到可靠的fast/skipPrompt标志。
+子模式选择可改变部分提示音标记，但在123中不能跳过普通模式的1500 ms分支；不把它当作已验证的快捷切换方法。
+type2/level只有通用协议结构线索，未发现Free4可用的快速切模式证据。
+anc_switch_byspp属于另一套低层/工厂控制路径，未证明能维护正常模式和TWS状态，没有向耳机试发未知命令。
+App里的5秒是响应超时，改小不会消除耳机内部等待。手势长按门槛也不是本次App点按钮后仍慢的全部原因。
+提示音音量设为0也没有已验证提速依据：1500 ms定时器决策不读音量，回调等待的是提示音播放状态；因此本轮没有修改提示音音量。
+证据：native-123/control-bypass-findings.txt。
+
+四、优化候选及验证边界
+
+优先候选：调整ANC状态机的调度，让实际ANC过渡和提示音播放适当地并行，减少“等待提示音后才应用模式”的串行间隔。先保留现有增益淡出、系数切换和淡入过程，并维持忙碌/优先级/TWS同步逻辑。
+
+如果当前138版确实沿用这条123机制，消除或重叠1500 ms这部分串行等待，理论上可把内部显式等待从约2.5秒缩短到约1秒，再加通信和调度等开销。这只是基于已知123路径的性能预算，不是138实机提速承诺。
+本轮没有把所有延时清零，没有制作可刷补丁。实际修改仍需先取得138匹配镜像，确认对应代码及校验/认证约束，再做声学生效时序、左右耳同步、提示音、连续切换和重连后的对比验证。
+
+五、138文件寻找结果
+
+国内服务：对同一个068C10做了原16.7.1支持的渠道/语言/软件版本组合查询，又用当前17.6.5的实际versionCode查询；已验证的这些正常请求均HTTP200/code0，仍返回123包1_all_123_0.bin。没有把它改名138。
+
+国际服务：从实际下载的HeyMelody 116.9.0 APK静态代码取得四个真实入口及各自的签名选择规则，未猜域名：
+https://iot-earbuds-in.allawnos.com/
+https://iot-earbuds-eu.allawnos.com/
+https://iot-earbuds-us.allawnos.com/
+https://iot-earbuds-sg.allawnos.com/
+使用相同目标PID068C10，分别携带软件版本138/zh-CN及123/en-US做正常查询；当前响应均HTTP200/code0，但无data，没有返回固件URL。这不能证明138从未存在，也不能证明厂商撤回了它。
+查询响应收据在firmware-search/china/和international/。
+
+国际APK来源及身份记录：
+https://www.apkmirror.com/apk/heytap/heymelody/heymelody-116-9-0-release/heymelody-116-9-0-android-apk-download/
+实际下载15,047,752字节，SHA-256为7e57eeef17d6882c44d300b36fb718d2e5bb49ba848ea6930453f07af19f7fb9，与下载页公布值一致。与用户原APK提取出的证书集合有49BD…8E3E这一共同证书；这是证书提取比较，不把它写成完整APK签名校验。没有安装该APK。
+
+已找到138的具体研究者附件入口：
+原帖：https://4pda.to/forum/index.php?showtopic=1106685&view=findpost&p=141151329
+附件：https://4pda.to/forum/dl/post/34656638/OnePlus_Buds_4_Flasher_138-aligned-debugSigned.apk.zip
+原帖标注14.2 MB，说明修改APK中的firmwareInfo JSON响应来指向固件URL。若取得这个APK，可仅静态读取其DEX中的下载URL，不需要安装或运行它。
+
+本次访客浏览器可读原帖，但准确附件地址显示站内404，未取得文件。不能确定是文件移除还是下载权限/访客限制；没有把这条入口记成已下载138。研究者还声称三种型号138相同，但没有拿到实包hash，故没有据此跨型号下载/刷写。
+下载状态、来源和空缺字段记录在firmware-search/public-source-check.json；downloaded=false，bytes/hash均为空。
+
+当前剩余的实质缺项：一份可读取的138原始OTA包，或上述包含138 URL的APK/其可信镜像。取得后才能继续做138与123的精确代码比对和补丁设计。对已知原帖的正常登录下载是否可行，仍未验证。
+
+六、本轮收尾状态
+
+已恢复深度降噪；临时log.tag.Melody_LogUtils属性已清空，并重启欢律使其按原日志设置重新初始化。收据见runtime/restoration-receipt.json。未升级、降级或刷写耳机；原APK与上一轮交付均保留。
+
+官方RTX对照源码：
+https://github.com/ARM-software/CMSIS_5/blob/develop/CMSIS/RTOS2/RTX/Source/rtx_delay.c
+https://github.com/ARM-software/CMSIS_5/blob/develop/CMSIS/RTOS2/RTX/Include/rtx_os.h
+https://github.com/ARM-software/CMSIS_5/blob/develop/CMSIS/RTOS2/RTX/Source/rtx_kernel.c
+
+全部文件的SHA-256见SHA256SUMS.txt。本目录包含123的原始包和解压镜像，以便复核静态结论；目录内没有138文件。

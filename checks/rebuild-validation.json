@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "scope": "local archived inputs only; no ADB/Bluetooth/network",
+  "checks": [
+    {
+      "file": "OFFLINE_ONLY_A.ota.bin",
+      "sha256": "02bd0a61bf3ea3573e39d67525cfa2e197386b68f9d60eab17d3717f301fa330",
+      "rebuild_byte_identical": true
+    },
+    {
+      "file": "OFFLINE_ONLY_A.program.bin",
+      "sha256": "8d93d3bf208a0c1ac874b68e3f007dcbe328cb711a78676416cb3f35204fc1e8",
+      "rebuild_byte_identical": true
+    },
+    {
+      "file": "OFFLINE_ONLY_B.ota.bin",
+      "sha256": "b600c26e991816448ccc97b02a72e0ce70d11a198c6b6954b214a9ab85c8497e",
+      "rebuild_byte_identical": true
+    },
+    {
+      "file": "OFFLINE_ONLY_B.program.bin",
+      "sha256": "2e378eb7e0577d64df9e97bd034d105d1dd3a06446b8ef24dace14a8cb2a9751",
+      "rebuild_byte_identical": true
+    },
+    {
+      "file": "EXPERIMENTAL_B139.ota.bin",
+      "sha256": "ac099061b9342f7a23dc755f7ef959072910a4c8f05f22910998aa169d9e2fe9",
+      "rebuild_byte_identical": true
+    },
+    {
+      "file": "EXPERIMENTAL_B139.program.bin",
+      "sha256": "64c622c10a174120219abdacf787e03511b344de46ffa2a036cf2605852e0b18",
+      "rebuild_byte_identical": true
+    }
+  ]
+}

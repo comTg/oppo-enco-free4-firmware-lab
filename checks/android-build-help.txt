@@ -1,0 +1,10 @@
+usage: build.py [-h] [--sdk SDK] [--java-home JAVA_HOME]
+
+Build the archived Android helper using a local SDK/JDK. Never installs it.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --sdk SDK             Installed Android SDK root (or
+                        ANDROID_SDK_ROOT/ANDROID_HOME)
+  --java-home JAVA_HOME
+                        Installed JDK17 root (or JAVA_HOME)

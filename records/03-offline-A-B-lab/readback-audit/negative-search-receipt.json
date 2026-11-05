@@ -1,0 +1,9 @@
+{
+  "scope": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/jadx-out/sources",
+  "file_count": 8674,
+  "pattern": "readFlash|flashRead|readMemory|memoryRead|dumpFlash|flashDump|dumpFirmware|firmwareDump|readEEPROM|readEeprom|readback|read_back|read_flash|flash_read|read_memory|memory_read|dump_flash|flash_dump|dump_firmware|firmware_dump",
+  "case_sensitive": true,
+  "hit_count": 0,
+  "hits": [],
+  "limitation": "A name search cannot establish absence in obfuscated, native, encrypted, conditional, undocumented, or other-version code. It supplements the reviewed OTA data flow."
+}

@@ -1,0 +1,27 @@
+
+METHOD a(Landroid/content/Context;)LG4/f;
+000000 sget-object v0, LG4/f;->a LG4/f;
+000004 if-nez v0, +027h
+000008 const-class v0, LG4/f;
+00000c monitor-enter v0
+00000e sget-object v1, LG4/f;->a LG4/f;
+000012 if-nez v1, +01ch
+000016 new-instance v1, LG4/f;
+00001a invoke-direct v1, Ljava/lang/Object;-><init>()V
+000020 invoke-virtual v3, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+000026 move-result-object v3
+000028 new-instance v2, Ljava/util/HashMap;
+00002c invoke-direct v2, Ljava/util/HashMap;-><init>()V
+000032 invoke-virtual v3, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+000038 const/4 v3, 0
+00003a invoke-static v3, v3, v3, LG4/b;->b(Ljava/lang/String; Lcom/heytap/upgrade/model/UpgradeInfo; LR3/c$b;)LG4/b;
+000040 sput-object v1, LG4/f;->a LG4/f;
+000044 goto +3h
+000046 move-exception v3
+000048 goto +3h
+00004a monitor-exit v0
+00004c goto +3h
+00004e monitor-exit v0
+000050 throw v3
+000052 sget-object v3, LG4/f;->a LG4/f;
+000056 return-object v3

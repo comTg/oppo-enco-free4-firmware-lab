@@ -1,0 +1,46 @@
+{
+  "scope": "independent audit of captured wire bytes; does not establish boot or acoustic behavior",
+  "tx_packets": 2681,
+  "rx_packets": 2685,
+  "data_packets": 2626,
+  "data_bytes": 1312155,
+  "expected_image_bytes": 1312155,
+  "reconstructed_data_sha256": "ac099061b9342f7a23dc755f7ef959072910a4c8f05f22910998aa169d9e2fe9",
+  "expected_image_sha256": "ac099061b9342f7a23dc755f7ef959072910a4c8f05f22910998aa169d9e2fe9",
+  "entire_B139_transmitted": true,
+  "block_verify_requests": 36,
+  "all_block_request_crcs_match": true,
+  "ota_control_confirmations": [
+    {
+      "command": "0300",
+      "sequence": 8,
+      "status": 0,
+      "payload_hex": "00010001808e0000d0117fea9a72"
+    },
+    {
+      "command": "0301",
+      "sequence": 9,
+      "status": 0,
+      "payload_hex": "00010000000000"
+    },
+    {
+      "command": "0304",
+      "sequence": 112,
+      "status": 0,
+      "payload_hex": "000000"
+    },
+    {
+      "command": "0306",
+      "sequence": 113,
+      "status": 0,
+      "payload_hex": "00"
+    }
+  ],
+  "data_confirmation_status_counts": {
+    "0": 2626
+  },
+  "block_confirmation_status_counts": {
+    "0": 36
+  },
+  "protocol_commit_accepted": true
+}

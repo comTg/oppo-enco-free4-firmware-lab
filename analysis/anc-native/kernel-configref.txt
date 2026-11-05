@@ -1,0 +1,57 @@
+2c1b2d80 41fc         .byte    0x41, 0xfc
+2c1b2d82 009b         ldr      r3, [sp]
+2c1b2d84 78b1         cbz      r0, #0x2c1b2da6
+2c1b2d86 1249         ldr      r1, [pc, #0x48] ; [2c1b2dd0]=2c23acc4 
+2c1b2d88 0246         mov      r2, r0
+2c1b2d8a 45f00205     orr      r5, r5, #2
+2c1b2d8e 53e7         b        #0x2c1b2c38
+2c1b2d90 0122         movs     r2, #1
+2c1b2d92 5c21         movs     r1, #0x5c
+2c1b2d94 d9f88000     ldr.w    r0, [sb, #0x80]
+2c1b2d98 fef734fc     bl       #0x2c1b1604
+2c1b2d9c 0446         mov      r4, r0
+2c1b2d9e 009b         ldr      r3, [sp]
+2c1b2da0 002c         cmp      r4, #0
+2c1b2da2 b5d0         beq      #0x2c1b2d10
+2c1b2da4 10e0         b        #0x2c1b2dc8
+2c1b2da6 002d         cmp      r5, #0
+2c1b2da8 b2d0         beq      #0x2c1b2d10
+2c1b2daa d9f88850     ldr.w    r5, [sb, #0x88]
+2c1b2dae 2146         mov      r1, r4
+2c1b2db0 25b1         cbz      r5, #0x2c1b2dbc
+2c1b2db2 2846         mov      r0, r5
+2c1b2db4 00f070fe     bl       #0x2c1b3a98
+2c1b2db8 0024         movs     r4, #0
+2c1b2dba aae7         b        #0x2c1b2d12
+2c1b2dbc d9f88000     ldr.w    r0, [sb, #0x80]
+2c1b2dc0 fef760fc     bl       #0x2c1b1684
+2c1b2dc4 2c46         mov      r4, r5
+2c1b2dc6 a4e7         b        #0x2c1b2d12
+2c1b2dc8 2a46         mov      r2, r5
+2c1b2dca 0125         movs     r5, #1
+2c1b2dcc 30e7         b        #0x2c1b2c30
+2c1b2dce 00bf         nop      
+2c1b2dd0 c4ac         add      r4, sp, #0x310
+2c1b2dd2 232c         cmp      r4, #0x23
+2c1b2dd4 a52e         cmp      r6, #0xa5
+2c1b2dd6 5ae2         b        #0x2c1b328e
+2c1b2dd8 cd23         movs     r3, #0xcd
+2c1b2dda 1b0c         lsrs     r3, r3, #0x10
+2c1b2ddc d8bd         pop      {r3, r4, r6, r7, pc}
+2c1b2dde 1120         movs     r0, #0x11
+2c1b2de0 b522         movs     r2, #0xb5
+2c1b2de2 1b0c         lsrs     r3, r3, #0x10
+2c1b2de4 80f2         .byte    0x80, 0xf2
+2c1b2de6 0920         movs     r0, #9
+2c1b2de8 08b3         cbz      r0, #0x2c1b2e2e
+2c1b2dea 08b5         push     {r3, lr}
+2c1b2dec 0278         ldrb     r2, [r0]
+2c1b2dee f12a         cmp      r2, #0xf1
+2c1b2df0 17d1         bne      #0x2c1b2e22
+2c1b2df2 4a1e         subs     r2, r1, #1
+2c1b2df4 372a         cmp      r2, #0x37
+2c1b2df6 14d8         bhi      #0x2c1b2e22
+2c1b2df8 4278         ldrb     r2, [r0, #1]
+2c1b2dfa 042a         cmp      r2, #4
+2c1b2dfc 14d0         beq      #0x2c1b2e28
+2c1b2dfe 90f9         .byte    0x90, 0xf9

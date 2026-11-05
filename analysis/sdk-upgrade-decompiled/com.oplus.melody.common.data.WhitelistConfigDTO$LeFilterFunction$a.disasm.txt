@@ -1,0 +1,36 @@
+
+METHOD createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
+000000 const-string v0, "parcel"
+000004 invoke-static v8, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a new-instance v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;
+00000e invoke-virtual v8, Landroid/os/Parcel;->readInt()I
+000014 move-result v2
+000016 invoke-virtual v8, Landroid/os/Parcel;->readInt()I
+00001c move-result v3
+00001e invoke-virtual v8, Landroid/os/Parcel;->readString()Ljava/lang/String;
+000024 move-result-object v4
+000026 invoke-virtual v8, Landroid/os/Parcel;->readInt()I
+00002c move-result v0
+00002e if-eqz v0, +005h
+000032 const/4 v0, 1
+000034 move v5, v0
+000036 goto +3h
+000038 const/4 v0, 0
+00003a goto -3h
+00003c invoke-virtual v8, Landroid/os/Parcel;->readInt()I
+000042 move-result v0
+000044 if-nez v0, +005h
+000048 const/4 v8, 0
+00004a move-object v6, v8
+00004c goto +ah
+00004e invoke-virtual v8, Landroid/os/Parcel;->readInt()I
+000054 move-result v8
+000056 invoke-static v8, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+00005c move-result-object v8
+00005e goto -ah
+000060 invoke-direct/range v1 ... v6, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;-><init>(I I Ljava/lang/String; Z Ljava/lang/Integer;)V
+000066 return-object v1
+
+METHOD newArray(I)[Ljava/lang/Object;
+000000 new-array v1, v1, [Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;
+000004 return-object v1

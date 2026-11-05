@@ -1,0 +1,23 @@
+2c0ebeb0 eb1e         subs     r3, r5, #3
+2c0ebeb2 012b         cmp      r3, #1
+2c0ebeb4 6dd9         bls      #0x2c0ebf92
+2c0ebeb6 fff7eff8     bl       #0x2c0eb098
+2c0ebeba 0df031fb     bl       #0x2c0f9520
+2c0ebebe 0028         cmp      r0, #0
+2c0ebec0 63d1         bne      #0x2c0ebf8a
+2c0ebec2 2378         ldrb     r3, [r4]
+2c0ebec4 062b         cmp      r3, #6
+2c0ebec6 44d0         beq      #0x2c0ebf52
+2c0ebec8 082b         cmp      r3, #8
+2c0ebeca 42d0         beq      #0x2c0ebf52
+2c0ebecc 40f2dc50     movw     r0, #0x5dc
+2c0ebed0 fef7dcfe     bl       #0x2c0eac8c
+2c0ebed4 874b         ldr      r3, [pc, #0x21c] ; [2c0ec0f4]=2009dbce 
+2c0ebed6 2078         ldrb     r0, [r4]
+2c0ebed8 1978         ldrb     r1, [r3]
+2c0ebeda 874a         ldr      r2, [pc, #0x21c] ; [2c0ec0f8]=2c1bc190 'app_manage_enter_anc_mode'
+2c0ebedc 3b46         mov      r3, r7
+2c0ebede cde90010     strd     r1, r0, [sp]
+2c0ebee2 8649         ldr      r1, [pc, #0x218] ; [2c0ec0fc]=ffc14cbc 
+2c0ebee4 4520         movs     r0, #0x45
+2c0ebee6 cbf013ff     bl       #0x2c1b7d10

@@ -1,0 +1,103 @@
+
+METHOD <clinit>()V
+000000 new-instance v0, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO$a;
+000004 invoke-direct v0, Ljava/lang/Object;-><init>()V
+00000a sput-object v0, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;->CREATOR Landroid/os/Parcelable$Creator;
+00000e return-void 
+
+METHOD <init>(I I I I)V
+000000 invoke-direct v0, Lcom/oplus/melody/common/data/a;-><init>()V
+000006 iput v1, v0, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;->deviceType I
+00000a iput v2, v0, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;->deviceButton I
+00000e iput v3, v0, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;->buttonAction I
+000012 iput v4, v0, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;->function I
+000016 return-void 
+
+METHOD <init>(Lcom/oplus/melody/btsdk/api/data/KeyFunctionInfo;)V
+000000 const-string v0, "info"
+000004 invoke-static v4, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a invoke-virtual v4, Lcom/oplus/melody/btsdk/api/data/KeyFunctionInfo;->getDeviceType()I
+000010 move-result v0
+000012 invoke-virtual v4, Lcom/oplus/melody/btsdk/api/data/KeyFunctionInfo;->getDeviceButton()I
+000018 move-result v1
+00001a invoke-virtual v4, Lcom/oplus/melody/btsdk/api/data/KeyFunctionInfo;->getButtonAction()I
+000020 move-result v2
+000022 invoke-virtual v4, Lcom/oplus/melody/btsdk/api/data/KeyFunctionInfo;->getFunction()I
+000028 move-result v4
+00002a invoke-direct v3, v0, v1, v2, v4, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;-><init>(I I I I)V
+000030 return-void 
+
+METHOD copy$default(Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO; I I I I I Ljava/lang/Object;)Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;
+000000 and-int/lit8 v6, v5, 1
+000004 if-eqz v6, +004h
+000008 iget v1, v0, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;->deviceType I
+00000c and-int/lit8 v6, v5, 2
+000010 if-eqz v6, +004h
+000014 iget v2, v0, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;->deviceButton I
+000018 and-int/lit8 v6, v5, 4
+00001c if-eqz v6, +004h
+000020 iget v3, v0, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;->buttonAction I
+000024 and-int/lit8 v5, v5, 8
+000028 if-eqz v5, +004h
+00002c iget v4, v0, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;->function I
+000030 invoke-virtual v0, v1, v2, v3, v4, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;->copy(I I I I)Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;
+000036 move-result-object v0
+000038 return-object v0
+
+METHOD component1()I
+000000 iget v0, v1, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;->deviceType I
+000004 return v0
+
+METHOD component2()I
+000000 iget v0, v1, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;->deviceButton I
+000004 return v0
+
+METHOD component3()I
+000000 iget v0, v1, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;->buttonAction I
+000004 return v0
+
+METHOD component4()I
+000000 iget v0, v1, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;->function I
+000004 return v0
+
+METHOD copy(I I I I)Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;
+000000 new-instance v0, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;
+000004 invoke-direct v0, v2, v3, v4, v5, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;-><init>(I I I I)V
+00000a return-object v0
+
+METHOD describeContents()I
+000000 const/4 v0, 0
+000002 return v0
+
+METHOD getButtonAction()I
+000000 iget v0, v1, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;->buttonAction I
+000004 return v0
+
+METHOD getDeviceButton()I
+000000 iget v0, v1, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;->deviceButton I
+000004 return v0
+
+METHOD getDeviceType()I
+000000 iget v0, v1, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;->deviceType I
+000004 return v0
+
+METHOD getFunction()I
+000000 iget v0, v1, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;->function I
+000004 return v0
+
+METHOD setFunction(I)V
+000000 iput v1, v0, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;->function I
+000004 return-void 
+
+METHOD writeToParcel(Landroid/os/Parcel; I)V
+000000 const-string v2, "dest"
+000004 invoke-static v1, v2, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a iget v2, v0, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;->deviceType I
+00000e invoke-virtual v1, v2, Landroid/os/Parcel;->writeInt(I)V
+000014 iget v2, v0, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;->deviceButton I
+000018 invoke-virtual v1, v2, Landroid/os/Parcel;->writeInt(I)V
+00001e iget v2, v0, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;->buttonAction I
+000022 invoke-virtual v1, v2, Landroid/os/Parcel;->writeInt(I)V
+000028 iget v2, v0, Lcom/oplus/melody/model/repository/earphone/KeyFunctionInfoDTO;->function I
+00002c invoke-virtual v1, v2, Landroid/os/Parcel;->writeInt(I)V
+000032 return-void 

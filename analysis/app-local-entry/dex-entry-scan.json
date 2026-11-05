@@ -1,0 +1,194 @@
+{
+  "counts": {
+    "classes": 16906,
+    "methods": 93404,
+    "instructions": 1822211,
+    "const16013": 0,
+    "const16016_control": 1
+  },
+  "hits": [
+    {
+      "dex": 1,
+      "class": "LH6/b;",
+      "source_file": "UploadServiceImpl.java",
+      "method": "a",
+      "descriptor": "(Lcom/oppo/obus/common/report/core/entity/v32/Message; Lq6/a; I Ljava/lang/String; Z Lcom/oplus/drs/core/net/domain/DomainSelector$a;)LG6/a;",
+      "offset": "0x514",
+      "op": "const-string",
+      "args": "v1, \"application/octet-stream\"",
+      "tags": [
+        "file-picker-candidate"
+      ]
+    },
+    {
+      "dex": 1,
+      "class": "Landroidx/core/content/FileProvider;",
+      "source_file": "FileProvider.java",
+      "method": "getType",
+      "descriptor": "(Landroid/net/Uri;)Ljava/lang/String;",
+      "offset": "0x52",
+      "op": "const-string",
+      "args": "v3, \"application/octet-stream\"",
+      "tags": [
+        "file-picker-candidate"
+      ]
+    },
+    {
+      "dex": 1,
+      "class": "Landroidx/core/content/FileProvider;",
+      "source_file": "FileProvider.java",
+      "method": "getTypeAnonymous",
+      "descriptor": "(Landroid/net/Uri;)Ljava/lang/String;",
+      "offset": "0x0",
+      "op": "const-string",
+      "args": "v1, \"application/octet-stream\"",
+      "tags": [
+        "file-picker-candidate"
+      ]
+    },
+    {
+      "dex": 1,
+      "class": "Landroidx/media3/exoplayer/drm/h;",
+      "source_file": "HttpMediaDrmCallback.java",
+      "method": "a",
+      "descriptor": "(Ljava/util/UUID; Landroidx/media3/exoplayer/drm/f$a;)Landroidx/media3/exoplayer/drm/j;",
+      "offset": "0x6a",
+      "op": "const-string",
+      "args": "v6, \"application/octet-stream\"",
+      "tags": [
+        "file-picker-candidate"
+      ]
+    },
+    {
+      "dex": 1,
+      "class": "Lcom/customer/feedback/sdk/activity/FeedbackActivity$feedbackg;",
+      "source_file": "SourceFile",
+      "method": "onShowFileChooser",
+      "descriptor": "(Landroid/webkit/WebView; Landroid/webkit/ValueCallback; Landroid/webkit/WebChromeClient$FileChooserParams;)Z",
+      "offset": "0x34",
+      "op": "const-string",
+      "args": "v1, \"android.intent.action.GET_CONTENT\"",
+      "tags": [
+        "file-picker-candidate"
+      ]
+    },
+    {
+      "dex": 1,
+      "class": "Lcom/customer/feedback/sdk/activity/FeedbackActivity$feedbackk;",
+      "source_file": "SourceFile",
+      "method": "onShowFileChooser",
+      "descriptor": "(Landroid/webkit/WebView; Landroid/webkit/ValueCallback; Landroid/webkit/WebChromeClient$FileChooserParams;)Z",
+      "offset": "0x34",
+      "op": "const-string",
+      "args": "v1, \"android.intent.action.GET_CONTENT\"",
+      "tags": [
+        "file-picker-candidate"
+      ]
+    },
+    {
+      "dex": 1,
+      "class": "Lcom/heytap/headset/component/about/AboutFragment;",
+      "source_file": "AboutFragment.kt",
+      "method": "k",
+      "descriptor": "(Landroidx/preference/Preference;)Z",
+      "offset": "0xe2",
+      "op": "const-string",
+      "args": "v6, \"/demo_beta/main\"",
+      "tags": [
+        "demo-route"
+      ]
+    },
+    {
+      "dex": 1,
+      "class": "Lcom/heytap/webview/extension/fragment/WebChromeClient;",
+      "source_file": "WebChromeClient.kt",
+      "method": "openFileChooser",
+      "descriptor": "(Landroid/webkit/ValueCallback; Ljava/lang/String; Ljava/lang/String;)V",
+      "offset": "0x32",
+      "op": "const-string",
+      "args": "v2, \"android.intent.action.GET_CONTENT\"",
+      "tags": [
+        "file-picker-candidate"
+      ]
+    },
+    {
+      "dex": 1,
+      "class": "Le/b;",
+      "source_file": "ActivityResultContracts.kt",
+      "method": "a",
+      "descriptor": "(Landroid/content/Context; Ljava/lang/Object;)Landroid/content/Intent;",
+      "offset": "0x114",
+      "op": "const-string",
+      "args": "v0, \"android.intent.action.OPEN_DOCUMENT\"",
+      "tags": [
+        "file-picker-candidate"
+      ]
+    },
+    {
+      "dex": 3,
+      "class": "LAb/t;",
+      "source_file": "R8$$SyntheticClass",
+      "method": "onClick",
+      "descriptor": "(Landroid/content/DialogInterface; I)V",
+      "offset": "0x21c",
+      "op": "const-string",
+      "args": "v2, \"android.intent.action.OPEN_DOCUMENT\"",
+      "tags": [
+        "file-picker-candidate"
+      ]
+    },
+    {
+      "dex": 3,
+      "class": "LWa/a;",
+      "source_file": "MelodyUiManager.java",
+      "method": "S",
+      "descriptor": "(Lcom/heytap/headset/HeyMelodyApplication; I I Ljava/lang/String; Ljava/lang/String;)V",
+      "offset": "0x20",
+      "op": "const-string",
+      "args": "v3, \"param_file_path\"",
+      "tags": [
+        "local-path-parameter"
+      ]
+    },
+    {
+      "dex": 3,
+      "class": "Lcom/oplus/melody/btsdk/manager/service/BluetoothService$a;",
+      "source_file": "BluetoothService.java",
+      "method": "handleMessage",
+      "descriptor": "(Landroid/os/Message;)V",
+      "offset": "0x1a58",
+      "op": "const-string",
+      "args": "v4, \"param_file_path\"",
+      "tags": [
+        "local-path-parameter"
+      ]
+    },
+    {
+      "dex": 3,
+      "class": "Lcom/oplus/melody/model/repository/personaldress/e;",
+      "source_file": "PersonalDressRepositoryServerImpl.kt",
+      "method": "u",
+      "descriptor": "(Ljava/lang/String; Ljava/lang/String;)V",
+      "offset": "0x16",
+      "op": "invoke-static",
+      "args": "v0, v1, v2, v5, v4, LWa/a;->S(Lcom/heytap/headset/HeyMelodyApplication; I I Ljava/lang/String; Ljava/lang/String;)V",
+      "tags": [
+        "upgrade-helper-caller"
+      ]
+    },
+    {
+      "dex": 3,
+      "class": "Lva/m;",
+      "source_file": "FirmwareRepositoryServerImpl.java",
+      "method": "v",
+      "descriptor": "(Ljava/io/File; Ljava/lang/String; I)V",
+      "offset": "0x42",
+      "op": "invoke-static",
+      "args": "v0, v6, v1, v5, v4, LWa/a;->S(Lcom/heytap/headset/HeyMelodyApplication; I I Ljava/lang/String; Ljava/lang/String;)V",
+      "tags": [
+        "upgrade-helper-caller"
+      ]
+    }
+  ],
+  "limitation": "Static direct references only; no reflection/dynamic code proof and no live reachability test."
+}

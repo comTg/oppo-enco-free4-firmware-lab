@@ -1,0 +1,217 @@
+2c0c7c80 5a40         eors     r2, r3
+2c0c7c82 4ff00003     mov.w    r3, #0
+2c0c7c86 17d1         bne      #0x2c0c7cb8
+2c0c7c88 4ff4fa71     mov.w    r1, #0x1f4
+2c0c7c8c 144b         ldr      r3, [pc, #0x50] ; [2c0c7ce0]=200b3738 
+2c0c7c8e 1868         ldr      r0, [r3]
+2c0c7c90 06b0         add      sp, #0x18
+2c0c7c92 bde87040     pop.w    {r4, r5, r6, lr}
+2c0c7c96 def745bc     b.w      #0x2c0a6524
+2c0c7c9a 084b         ldr      r3, [pc, #0x20] ; [2c0c7cbc]=20074610 
+2c0c7c9c 1a68         ldr      r2, [r3]
+2c0c7c9e 059b         ldr      r3, [sp, #0x14]
+2c0c7ca0 5a40         eors     r2, r3
+2c0c7ca2 4ff00003     mov.w    r3, #0
+2c0c7ca6 07d1         bne      #0x2c0c7cb8
+2c0c7ca8 4220         movs     r0, #0x42
+2c0c7caa 054a         ldr      r2, [pc, #0x14] ; [2c0c7cc0]=2c1bb0fc 'enco_leak_detect_trigger_delay_handler'
+2c0c7cac 0d49         ldr      r1, [pc, #0x34] ; [2c0c7ce4]=ffc0c8f0 
+2c0c7cae 06b0         add      sp, #0x18
+2c0c7cb0 bde87040     pop.w    {r4, r5, r6, lr}
+2c0c7cb4 f0f02cb8     b.w      #0x2c1b7d10
+2c0c7cb8 ccf766fd     bl       #0x2c094788
+2c0c7cbc 1046         mov      r0, r2
+2c0c7cbe 0720         movs     r0, #7
+2c0c7cc0 fcb0         sub      sp, #0x1f0
+2c0c7cc2 1b2c         cmp      r4, #0x1b
+2c0c7cc4 ecc8         ldm      r0!, {r2, r3, r5, r6, r7}
+2c0c7cc6 c0ff3c37     vbic.i32 d19, #0x8c000000
+2c0c7cca 0b20         movs     r0, #0xb
+2c0c7ccc 58c9         ldm      r1!, {r3, r4, r6}
+2c0c7cce c0ff         .byte    0xc0, 0xff
+2c0c7cd0 d4af         add      r7, sp, #0x350
+2c0c7cd2 1b2c         cmp      r4, #0x1b
+2c0c7cd4 d4c6         stm      r6!, {r2, r4, r6, r7}
+2c0c7cd6 c0ff         .byte    0xc0, 0xff
+2c0c7cd8 0cc9         ldm      r1!, {r2, r3}
+2c0c7cda c0ff         .byte    0xc0, 0xff
+2c0c7cdc 40c9         ldm      r1!, {r6}
+2c0c7cde c0ff3837     vbic.i32 d19, #0x88000000
+2c0c7ce2 0b20         movs     r0, #0xb
+2c0c7ce4 f0c8         ldm      r0!, {r4, r5, r6, r7}
+2c0c7ce6 c0ff10b5     vorr.i32 d27, #0x800000
+2c0c7cea 0446         mov      r4, r0
+2c0c7cec 044a         ldr      r2, [pc, #0x10] ; [2c0c7d00]=2c1bb038 'enco_leak_detect_set_local_status'
+2c0c7cee 2346         mov      r3, r4
+2c0c7cf0 4320         movs     r0, #0x43
+2c0c7cf2 0449         ldr      r1, [pc, #0x10] ; [2c0c7d04]=ffc0c670 
+2c0c7cf4 f0f00cf8     bl       #0x2c1b7d10
+2c0c7cf8 034b         ldr      r3, [pc, #0xc] ; [2c0c7d08]=200b373c 
+2c0c7cfa dc70         strb     r4, [r3, #3]
+2c0c7cfc 10bd         pop      {r4, pc}
+2c0c7cfe 00bf         nop      
+2c0c7d00 38b0         add      sp, #0xe0
+2c0c7d02 1b2c         cmp      r4, #0x1b
+2c0c7d04 70c6         stm      r6!, {r4, r5, r6}
+2c0c7d06 c0ff3c37     vbic.i32 d19, #0x8c000000
+2c0c7d0a 0b20         movs     r0, #0xb
+2c0c7d0c 10b5         push     {r4, lr}
+2c0c7d0e 064c         ldr      r4, [pc, #0x18] ; [2c0c7d28]=200b373c 
+2c0c7d10 064a         ldr      r2, [pc, #0x18] ; [2c0c7d2c]=2c1bb01c 'enco_leak_detect_is_running'
+2c0c7d12 e378         ldrb     r3, [r4, #3]
+2c0c7d14 0649         ldr      r1, [pc, #0x18] ; [2c0c7d30]=ffc0c680 
+2c0c7d16 4320         movs     r0, #0x43
+2c0c7d18 eff0faff     bl       #0x2c1b7d10
+2c0c7d1c e078         ldrb     r0, [r4, #3]
+2c0c7d1e 0038         subs     r0, #0
+2c0c7d20 18bf         it       ne
+2c0c7d22 0120         movne    r0, #1
+2c0c7d24 10bd         pop      {r4, pc}
+2c0c7d26 00bf         nop      
+2c0c7d28 3c37         adds     r7, #0x3c
+2c0c7d2a 0b20         movs     r0, #0xb
+2c0c7d2c 1cb0         add      sp, #0x70
+2c0c7d2e 1b2c         cmp      r4, #0x1b
+2c0c7d30 80c6         stm      r6!, {r7}
+2c0c7d32 c0ff         .byte    0xc0, 0xff
+2c0c7d34 70b5         push     {r4, r5, r6, lr}
+2c0c7d36 1c4b         ldr      r3, [pc, #0x70] ; [2c0c7da8]=20074610 
+2c0c7d38 1c4d         ldr      r5, [pc, #0x70] ; [2c0c7dac]=200b373c 
+2c0c7d3a 82b0         sub      sp, #8
+2c0c7d3c 1b68         ldr      r3, [r3]
+2c0c7d3e 0193         str      r3, [sp, #4]
+2c0c7d40 4ff00003     mov.w    r3, #0
+2c0c7d44 ab78         ldrb     r3, [r5, #2]
+2c0c7d46 0c46         mov      r4, r1
+2c0c7d48 012b         cmp      r3, #1
+2c0c7d4a 1bd0         beq      #0x2c0c7d84
+2c0c7d4c 0126         movs     r6, #1
+2c0c7d4e 0b46         mov      r3, r1
+2c0c7d50 174a         ldr      r2, [pc, #0x5c] ; [2c0c7db0]=2c1baffc 'enco_leak_detect_tws_sync_send'
+2c0c7d52 1849         ldr      r1, [pc, #0x60] ; [2c0c7db4]=ffc0c6b8 
+2c0c7d54 4320         movs     r0, #0x43
+2c0c7d56 eff0dbff     bl       #0x2c1b7d10
+2c0c7d5a 6b78         ldrb     r3, [r5, #1]
+2c0c7d5c 0321         movs     r1, #3
+2c0c7d5e 6846         mov      r0, sp
+2c0c7d60 8df80230     strb.w   r3, [sp, #2]
+2c0c7d64 8df80140     strb.w   r4, [sp, #1]
+2c0c7d68 8df80060     strb.w   r6, [sp]
+2c0c7d6c f9f750fe     bl       #0x2c0c1a10
+2c0c7d70 0d4b         ldr      r3, [pc, #0x34] ; [2c0c7da8]=20074610 
+2c0c7d72 ae70         strb     r6, [r5, #2]
+2c0c7d74 1a68         ldr      r2, [r3]
+2c0c7d76 019b         ldr      r3, [sp, #4]
+2c0c7d78 5a40         eors     r2, r3
+2c0c7d7a 4ff00003     mov.w    r3, #0
+2c0c7d7e 11d1         bne      #0x2c0c7da4
+2c0c7d80 02b0         add      sp, #8
+2c0c7d82 70bd         pop      {r4, r5, r6, pc}
+2c0c7d84 084b         ldr      r3, [pc, #0x20] ; [2c0c7da8]=20074610 
+2c0c7d86 1a68         ldr      r2, [r3]
+2c0c7d88 019b         ldr      r3, [sp, #4]
+2c0c7d8a 5a40         eors     r2, r3
+2c0c7d8c 4ff00003     mov.w    r3, #0
+2c0c7d90 08d1         bne      #0x2c0c7da4
+2c0c7d92 0b46         mov      r3, r1
+2c0c7d94 4320         movs     r0, #0x43
+2c0c7d96 064a         ldr      r2, [pc, #0x18] ; [2c0c7db0]=2c1baffc 'enco_leak_detect_tws_sync_send'
+2c0c7d98 0749         ldr      r1, [pc, #0x1c] ; [2c0c7db8]=ffc0c690 
+2c0c7d9a 02b0         add      sp, #8
+2c0c7d9c bde87040     pop.w    {r4, r5, r6, lr}
+2c0c7da0 eff0b6bf     b.w      #0x2c1b7d10
+2c0c7da4 ccf7f0fc     bl       #0x2c094788
+2c0c7da8 1046         mov      r0, r2
+2c0c7daa 0720         movs     r0, #7
+2c0c7dac 3c37         adds     r7, #0x3c
+2c0c7dae 0b20         movs     r0, #0xb
+2c0c7db0 fcaf         add      r7, sp, #0x3f0
+2c0c7db2 1b2c         cmp      r4, #0x1b
+2c0c7db4 b8c6         stm      r6!, {r3, r4, r5, r7}
+2c0c7db6 c0ff90c6     vqshlu.s64 d28, d0, #0
+2c0c7dba c0ff         .byte    0xc0, 0xff
+2c0c7dbc 70b5         push     {r4, r5, r6, lr}
+2c0c7dbe 0c46         mov      r4, r1
+2c0c7dc0 1546         mov      r5, r2
+2c0c7dc2 82b0         sub      sp, #8
+2c0c7dc4 0346         mov      r3, r0
+2c0c7dc6 204a         ldr      r2, [pc, #0x80] ; [2c0c7e48]=2c1baf94 '_enco_leak_detect_stop_impl'
+2c0c7dc8 2049         ldr      r1, [pc, #0x80] ; [2c0c7e4c]=ffc0cab8 
+2c0c7dca 4520         movs     r0, #0x45
+2c0c7dcc cde90045     strd     r4, r5, [sp]
+2c0c7dd0 eff09eff     bl       #0x2c1b7d10
+2c0c7dd4 0023         movs     r3, #0
+2c0c7dd6 0322         movs     r2, #3
+2c0c7dd8 1d49         ldr      r1, [pc, #0x74] ; [2c0c7e50]=200b3738 
+2c0c7dda 1e4e         ldr      r6, [pc, #0x78] ; [2c0c7e54]=200b373c 
+2c0c7ddc 0868         ldr      r0, [r1]
+2c0c7dde 3370         strb     r3, [r6]
+2c0c7de0 f270         strb     r2, [r6, #3]
+2c0c7de2 b360         str      r3, [r6, #8]
+2c0c7de4 08b1         cbz      r0, #0x2c0c7dea
+2c0c7de6 def7bbfb     bl       #0x2c0a6560
+2c0c7dea cdb9         cbnz     r5, #0x2c0c7e20
+2c0c7dec 0021         movs     r1, #0
+2c0c7dee 0420         movs     r0, #4
+2c0c7df0 3cf04afd     bl       #0x2c104888
+2c0c7df4 0121         movs     r1, #1
+2c0c7df6 1e22         movs     r2, #0x1e
+2c0c7df8 0846         mov      r0, r1
+2c0c7dfa fff717f9     bl       #0x2c0c702c
+2c0c7dfe 24f0dbf9     bl       #0x2c0ec1b8
+2c0c7e02 0121         movs     r1, #1
+2c0c7e04 0320         movs     r0, #3
+2c0c7e06 fff795f8     bl       #0x2c0c6f34
+2c0c7e0a 0021         movs     r1, #0
+2c0c7e0c 0846         mov      r0, r1
+2c0c7e0e 00f053fc     bl       #0x2c0c86b8
+2c0c7e12 042c         cmp      r4, #4
+2c0c7e14 09d0         beq      #0x2c0c7e2a
+2c0c7e16 02b0         add      sp, #8
+2c0c7e18 bde87040     pop.w    {r4, r5, r6, lr}
+2c0c7e1c fff746b8     b.w      #0x2c0c6eac
+2c0c7e20 2146         mov      r1, r4
+2c0c7e22 f078         ldrb     r0, [r6, #3]
+2c0c7e24 fff786ff     bl       #0x2c0c7d34
+2c0c7e28 e0e7         b        #0x2c0c7dec
+2c0c7e2a 91f0f7fc     bl       #0x2c15981c
+2c0c7e2e ff28         cmp      r0, #0xff
+2c0c7e30 f1d0         beq      #0x2c0c7e16
+2c0c7e32 0346         mov      r3, r0
+2c0c7e34 044a         ldr      r2, [pc, #0x10] ; [2c0c7e48]=2c1baf94 '_enco_leak_detect_stop_impl'
+2c0c7e36 0849         ldr      r1, [pc, #0x20] ; [2c0c7e58]=ffc0cad8 
+2c0c7e38 4320         movs     r0, #0x43
+2c0c7e3a eff069ff     bl       #0x2c1b7d10
+2c0c7e3e 4ff4fa70     mov.w    r0, #0x1f4
+2c0c7e42 def7a9fb     bl       #0x2c0a6598
+2c0c7e46 e6e7         b        #0x2c0c7e16
+2c0c7e48 94af         add      r7, sp, #0x250
+2c0c7e4a 1b2c         cmp      r4, #0x1b
+2c0c7e4c b8ca         ldm      r2!, {r3, r4, r5, r7}
+2c0c7e4e c0ff3837     vbic.i32 d19, #0x88000000
+2c0c7e52 0b20         movs     r0, #0xb
+2c0c7e54 3c37         adds     r7, #0x3c
+2c0c7e56 0b20         movs     r0, #0xb
+2c0c7e58 d8ca         ldm      r2!, {r3, r4, r6, r7}
+2c0c7e5a c0ff         .byte    0xc0, 0xff
+2c0c7e5c f0b5         push     {r4, r5, r6, r7, lr}
+2c0c7e5e 0446         mov      r4, r0
+2c0c7e60 0d46         mov      r5, r1
+2c0c7e62 5d4b         ldr      r3, [pc, #0x174] ; [2c0c7fd8]=20074610 
+2c0c7e64 87b0         sub      sp, #0x1c
+2c0c7e66 1b68         ldr      r3, [r3]
+2c0c7e68 0593         str      r3, [sp, #0x14]
+2c0c7e6a 4ff00003     mov.w    r3, #0
+2c0c7e6e 5b4a         ldr      r2, [pc, #0x16c] ; [2c0c7fdc]=2c1bb124 'enco_leak_detect_start'
+2c0c7e70 2b46         mov      r3, r5
+2c0c7e72 5b49         ldr      r1, [pc, #0x16c] ; [2c0c7fe0]=ffc0c7dc 
+2c0c7e74 4420         movs     r0, #0x44
+2c0c7e76 0094         str      r4, [sp]
+2c0c7e78 eff04aff     bl       #0x2c1b7d10
+2c0c7e7c 00f016fc     bl       #0x2c0c86ac
+2c0c7e80 0028         cmp      r0, #0
+2c0c7e82 62d1         bne      #0x2c0c7f4a
+2c0c7e84 33f098f8     bl       #0x2c0fafb8
+2c0c7e88 0028         cmp      r0, #0
+2c0c7e8a 4ed1         bne      #0x2c0c7f2a
+2c0c7e8c 33f08ef8     bl       #0x2c0fafac

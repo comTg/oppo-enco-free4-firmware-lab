@@ -1,0 +1,174 @@
+
+METHOD <clinit>()V
+000000 new-instance v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction$a;
+000004 invoke-direct v0, Ljava/lang/Object;-><init>()V
+00000a sput-object v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->CREATOR Landroid/os/Parcelable$Creator;
+00000e return-void 
+
+METHOD <init>()V
+000000 const/16 v6, 31
+000004 const/4 v7, 0
+000006 const/4 v1, 0
+000008 const/4 v2, 0
+00000a const/4 v3, 0
+00000c const/4 v4, 0
+00000e const/4 v5, 0
+000010 move-object v0, v8
+000012 invoke-direct/range v0 ... v7, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;-><init>(I I Ljava/lang/String; Z Ljava/lang/Integer; I Lkotlin/jvm/internal/e;)V
+000018 return-void 
+
+METHOD <init>(I I Ljava/lang/String; Z Ljava/lang/Integer;)V
+000000 invoke-direct v0, Lcom/oplus/melody/common/data/a;-><init>()V
+000006 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->minAppVersion I
+00000a iput v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->minFirmVersion I
+00000e iput-object v3, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->functionType Ljava/lang/String;
+000012 iput-boolean v4, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->needConnectSpp Z
+000016 iput-object v5, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->minVersion Ljava/lang/Integer;
+00001a return-void 
+
+METHOD <init>(I I Ljava/lang/String; Z Ljava/lang/Integer; I Lkotlin/jvm/internal/e;)V
+000000 and-int/lit8 v9, v8, 1
+000004 const/4 v0, 0
+000006 if-eqz v9, +003h
+00000a move v3, v0
+00000c and-int/lit8 v9, v8, 2
+000010 if-eqz v9, +003h
+000014 move v4, v0
+000016 and-int/lit8 v9, v8, 4
+00001a const/4 v1, 0
+00001c if-eqz v9, +003h
+000020 move-object v5, v1
+000022 and-int/lit8 v9, v8, 8
+000026 if-eqz v9, +003h
+00002a move v6, v0
+00002c and-int/lit8 v8, v8, 16
+000030 if-eqz v8, +009h
+000034 move-object v8, v1
+000036 move v7, v6
+000038 move-object v6, v5
+00003a move v5, v4
+00003c move v4, v3
+00003e move-object v3, v2
+000040 goto +3h
+000042 move-object v8, v7
+000044 goto -7h
+000046 invoke-direct/range v3 ... v8, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;-><init>(I I Ljava/lang/String; Z Ljava/lang/Integer;)V
+00004c return-void 
+
+METHOD component5()Ljava/lang/Integer;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->minVersion Ljava/lang/Integer;
+000004 return-object v0
+
+METHOD copy$default(Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction; I I Ljava/lang/String; Z Ljava/lang/Integer; I Ljava/lang/Object;)Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;
+000000 and-int/lit8 v7, v6, 1
+000004 if-eqz v7, +004h
+000008 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->minAppVersion I
+00000c and-int/lit8 v7, v6, 2
+000010 if-eqz v7, +004h
+000014 iget v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->minFirmVersion I
+000018 and-int/lit8 v7, v6, 4
+00001c if-eqz v7, +004h
+000020 iget-object v3, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->functionType Ljava/lang/String;
+000024 and-int/lit8 v7, v6, 8
+000028 if-eqz v7, +004h
+00002c iget-boolean v4, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->needConnectSpp Z
+000030 and-int/lit8 v6, v6, 16
+000034 if-eqz v6, +004h
+000038 iget-object v5, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->minVersion Ljava/lang/Integer;
+00003c move v6, v4
+00003e move-object v7, v5
+000040 move v4, v2
+000042 move-object v5, v3
+000044 move-object v2, v0
+000046 move v3, v1
+000048 invoke-virtual/range v2 ... v7, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->copy(I I Ljava/lang/String; Z Ljava/lang/Integer;)Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;
+00004e move-result-object v0
+000050 return-object v0
+
+METHOD getMinVersion$annotations()V
+000000 return-void 
+
+METHOD component1()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->minAppVersion I
+000004 return v0
+
+METHOD component2()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->minFirmVersion I
+000004 return v0
+
+METHOD component3()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->functionType Ljava/lang/String;
+000004 return-object v0
+
+METHOD component4()Z
+000000 iget-boolean v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->needConnectSpp Z
+000004 return v0
+
+METHOD copy(I I Ljava/lang/String; Z Ljava/lang/Integer;)Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;
+000000 new-instance v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;
+000004 move v1, v7
+000006 move v2, v8
+000008 move-object v3, v9
+00000a move v4, v10
+00000c move-object v5, v11
+00000e invoke-direct/range v0 ... v5, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;-><init>(I I Ljava/lang/String; Z Ljava/lang/Integer;)V
+000014 return-object v0
+
+METHOD describeContents()I
+000000 const/4 v0, 0
+000002 return v0
+
+METHOD getFunctionType()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->functionType Ljava/lang/String;
+000004 return-object v0
+
+METHOD getMinAppVersion()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->minAppVersion I
+000004 return v0
+
+METHOD getMinFirmVersion()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->minFirmVersion I
+000004 return v0
+
+METHOD getNeedConnectSpp()Z
+000000 iget-boolean v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->needConnectSpp Z
+000004 return v0
+
+METHOD setFunctionType(Ljava/lang/String;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->functionType Ljava/lang/String;
+000004 return-void 
+
+METHOD setMinAppVersion(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->minAppVersion I
+000004 return-void 
+
+METHOD setMinFirmVersion(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->minFirmVersion I
+000004 return-void 
+
+METHOD setNeedConnectSpp(Z)V
+000000 iput-boolean v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->needConnectSpp Z
+000004 return-void 
+
+METHOD writeToParcel(Landroid/os/Parcel; I)V
+000000 const-string v3, "dest"
+000004 invoke-static v2, v3, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a iget v3, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->minAppVersion I
+00000e invoke-virtual v2, v3, Landroid/os/Parcel;->writeInt(I)V
+000014 iget v3, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->minFirmVersion I
+000018 invoke-virtual v2, v3, Landroid/os/Parcel;->writeInt(I)V
+00001e iget-object v3, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->functionType Ljava/lang/String;
+000022 invoke-virtual v2, v3, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
+000028 iget-boolean v3, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->needConnectSpp Z
+00002c invoke-virtual v2, v3, Landroid/os/Parcel;->writeInt(I)V
+000032 iget-object v3, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$LeFilterFunction;->minVersion Ljava/lang/Integer;
+000036 if-nez v3, +007h
+00003a const/4 v3, 0
+00003c invoke-virtual v2, v3, Landroid/os/Parcel;->writeInt(I)V
+000042 return-void 
+000044 const/4 v0, 1
+000046 invoke-virtual v2, v0, Landroid/os/Parcel;->writeInt(I)V
+00004c invoke-virtual v3, Ljava/lang/Integer;->intValue()I
+000052 move-result v3
+000054 invoke-virtual v2, v3, Landroid/os/Parcel;->writeInt(I)V
+00005a return-void 

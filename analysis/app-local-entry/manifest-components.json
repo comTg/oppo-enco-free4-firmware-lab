@@ -1,0 +1,1867 @@
+{
+  "target_sdk": "36",
+  "application_permission": null,
+  "application_debuggable": null,
+  "declared_permissions": [
+    {
+      "name": "com.heytap.headset.permission.COMPONENT_SAFE",
+      "protectionLevel": "0x00000002"
+    },
+    {
+      "name": "com.heytap.headset.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+      "protectionLevel": "0x00000002"
+    }
+  ],
+  "components": [
+    {
+      "type": "activity",
+      "name": "com.heytap.headset.component.scan.StartScanActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.heytap.headset.component.scan.ScanActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.heytap.headset.component.startup.StartupActivity",
+      "exported": "true",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [
+            "android.intent.action.MAIN"
+          ],
+          "categories": [
+            "android.intent.category.LAUNCHER"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.heytap.headset.component.mydevicelist.MyDeviceListActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.heytap.headset.component.mydevicelist.MyDeviceListActivityForCombine",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.heytap.headset.component.detail.DeviceDetailActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.heytap.headset.component.about.FindAppUpgradeActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.heytap.headset.component.about.AboutActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.heytap.headset.component.supporteddevices.SupportedDevicesActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.heytap.headset.component.scan.ConnectGuideActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.heytap.headset.component.lab.LabActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.heytap.headset.component.keepaliveguide.KeepAliveGuideActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.heytap.headset.component.keepaliveguide.KeepAliveGuideDetailActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.heytap.headset.component.keepaliveguide.KeepAliveGuideImagesViewPagerActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.heytap.headset.component.discovery.HeyDiscoveryJumpActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.base.StandardActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.zenmode.main.ZenModeMainActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.zenmode.scene.ZenModeSceneActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.zenmode.v2.ZenModeMainActivityV2",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.zenmode.v2.ZenModeSceneActivityV2",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.sound.main.SoundMainActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.sound.playing.SoundPlayingActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.fitdetection.FitDetectionActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.multidevicesconnnect.MultipleDevicesConnectionActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.control.guide.GuideEarDetectActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.control.guide.ControlGuideActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.spatialaudio.SpatialAudioActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.voiceassist.VoiceAssistActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.highaudio.HighAudioActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.voiceassist.VoiceCommandActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.hearingenhance.HearingEnhancementActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.dress.PersonalDressActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.dress.PersonalDressDetailActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.dress.custom.CustomDressActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.widget.MelodyCropActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.automaticfirmwareupdate.FirmwareUpgradeActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [
+            "com.heytap.headset.action.FIRMWARE_UPGRADE"
+          ],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.equalizer.CustomEqActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.autovolume.ControlAutoVolumeActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.longpressvolume.LongPressVolumeActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.taplevelsetting.TapLevelSettingActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.dress.PersonalDressSeriesDetailActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.control.guide.GuideEntranceActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.cleandirty.CleanDirtyActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.honorwall.HonorWallActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.tutorialguide.TutorialGuideFunctionsActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.tutorialguide.equalizer.TutorialGuideEqualizerActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.tutorialguide.noise.TutorialGuideNoiseActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.tutorialguide.spatialaudio.TutorialGuideSpatialAudioActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.tutorialguide.multiconnect.TutorialGuideMultiConnectActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.tutorialguide.adaptivehearing.TutorialGuideAdaptiveHearingActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.tutorialguide.aiclearcall.TutorialGuideAIClearCallActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.tutorialguide.smartbluetooth.TutorialGuideSmartBluetoothActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.tutorialguide.voiceassist.TutorialGuideVoiceAssistActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.tutorialguide.aitranslation.TutorialGuideAITranslationActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.tutorialguide.airealtimetranslation.TutorialGuideAIRealtimeTranslationActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.tutorialguide.aisummary.TutorialGuideAISummaryActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.tutorialguide.gamelowlatency.TutorialGuideGameLowLatencyActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.wearingvideotutorial.WearingVideoTutorialActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.sound.settings.SoundSettingsActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.dress.carousel.CarouselDressListActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.dress.carousel.CarouselDressEditActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.sleepdetection.SleepDetectionActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.privacyprotectioncenter.PrivacyProtectionCenterActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.privacyprotectioncenter.datacollection.CollectionDetailInfoActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.privacyprotectioncenter.datacollection.CollectionListActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.control.guide.videoguide.VideoGuideActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "provider",
+      "name": "com.heytap.headset.HeyMelodyFileProvider",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": "com.heytap.headset.fileprovider",
+      "grantUriPermissions": "true",
+      "filters": []
+    },
+    {
+      "type": "service",
+      "name": "com.heytap.headset.service.KeepAliveBgService",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "service",
+      "name": "com.heytap.headset.service.KeepAliveFgService",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "service",
+      "name": "com.heytap.headset.service.KeepAliveJobService",
+      "exported": null,
+      "enabled": null,
+      "permission": "android.permission.BIND_JOB_SERVICE",
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "service",
+      "name": "com.heytap.headset.service.FirmwareUpgradeDeamonService",
+      "exported": "false",
+      "enabled": "true",
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "receiver",
+      "name": "com.heytap.headset.receiver.KeepAliveReceiver",
+      "exported": "true",
+      "enabled": "false",
+      "permission": "oplus.permission.OPLUS_COMPONENT_SAFE",
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [
+            "android.bluetooth.a2dp.profile.action.CONNECTION_STATE_CHANGED",
+            "android.bluetooth.headset.profile.action.CONNECTION_STATE_CHANGED",
+            "android.bluetooth.device.action.ACL_CONNECTED",
+            "android.bluetooth.device.action.ACL_DISCONNECTED",
+            "android.intent.action.MY_PACKAGE_REPLACED"
+          ],
+          "categories": [],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.customer.feedback.sdk.activity.FeedbackActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [
+            "com.customer.feedback.START"
+          ],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        },
+        {
+          "actions": [
+            "android.intent.action.VIEW"
+          ],
+          "categories": [
+            "android.intent.category.DEFAULT",
+            "android.intent.category.BROWSABLE"
+          ],
+          "data": [
+            {
+              "scheme": "fat",
+              "host": "fb",
+              "path": "/main"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.app.discovery.DiscoveryDialogActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.app.statement.StatementActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [
+            "com.heytap.headset.intent.action.STATEMENT"
+          ],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.app.statement.PermissionRqActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.app.statement.MyDeviceStatementRqActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "service",
+      "name": "com.oplus.melody.btsdk.manager.service.BluetoothService",
+      "exported": "false",
+      "enabled": "true",
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [
+            "com.heytap.headset.btsdk.action.BLUETOOTH_SERVICE"
+          ],
+          "categories": [],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "receiver",
+      "name": "com.oplus.melody.app.receiver.PlaceHolderReceiver",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "service",
+      "name": "com.oplus.melody.heytranslation.service.SimultaneousTranslationForegroundService",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.heytranslation.component.main.HeyTranslationMainActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.heytranslation.component.dialogue.HeyDialogueTranslationActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.heytranslation.component.simultaneous.HeySimultaneousTranslationActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.heytranslation.component.setting.HeyTranslationSettingActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.heytranslation.component.history.HeyTranslationHistoryActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.heytranslation.component.history.detail.HeyTranslationDialogueHistoryDetailActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.heytranslation.component.history.detail.HeyTranslationSimultaneousHistoryDetailActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "service",
+      "name": "com.oplus.melody.alive.service.MelodyAliveService",
+      "exported": "false",
+      "enabled": "true",
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [
+            "com.heytap.headset.alive.action.SEND_COMMAND"
+          ],
+          "categories": [],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "provider",
+      "name": "com.oplus.melody.alive.provider.MelodyAlivePreferencesProvider",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": "com.heytap.headset.alive.PreferencesProvider",
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "provider",
+      "name": "com.oplus.melody.alive.provider.MelodyAliveProvider",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": "com.heytap.headset.alive.WhitelistProvider",
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "provider",
+      "name": "com.oplus.melody.alive.provider.MelodyAliveRepositoryProvider",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": "com.heytap.headset.alive.RepositoryProvider",
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.aitranslation.AITranslationActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.aisummary.AISummaryActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.control.EarControlActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.finddevice.FindDeviceActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.finddevice.guide.FindDeviceGuideActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.camera.HeadsetShootActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.headmotion.HeadMotionActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.headmotion.HeadMotionTryActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.voiceassist.gmn.GmnVoiceAssistActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.about.MelodyAboutActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.lab.MelodyLabActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.about.PrivacyActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.gamemode.GameSetActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.moresetting.MoreSettingActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.meetingassist.MeetingAssistActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.deviceinfo.DeviceInfoActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.dropdetection.DropDetectionActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.ui.component.detail.speechperception.SpeechPerceptionActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.health.ui.SpineHealthActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.health.ui.settings.SpineHealthSettingsActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.health.ui.settings.SpineHealthDescActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.health.ui.settings.HealthCloudManageActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.health.ui.calibration.CalibrationPrepareActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.health.ui.calibration.CalibrationWearDetectActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.health.ui.calibration.CalibrationDetectActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.health.ui.calibration.CalibrationResultActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.health.ui.mobility.MobilityIntroActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.health.ui.mobility.MobilityEvaluateActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.health.ui.mobility.MobilityResultsActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.health.ui.mobility.MobilityHistoryActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.health.ui.exercise.SpineExerciseListActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.melody.health.ui.exercise.SpineExercisePlayActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "service",
+      "name": "com.oplus.melody.health.module.service.HeadsetRpcMsgService",
+      "exported": "true",
+      "enabled": "true",
+      "permission": "com.oplus.permission.safe.IOT",
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [
+            "com.oplus.melody.rpc.action.RPC_SERVICE"
+          ],
+          "categories": [],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "service",
+      "name": "com.oplus.melody.model.repository.soundplay.MelodyMediaSessionService",
+      "exported": "false",
+      "enabled": null,
+      "permission": "com.oppo.permission.safe.IOT",
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [
+            "androidx.media3.session.MediaSessionService"
+          ],
+          "categories": [],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "provider",
+      "name": "com.oplus.accountsdk.open.core.AcOpenCoreProvider",
+      "exported": "false",
+      "enabled": "true",
+      "permission": null,
+      "authorities": "com.heytap.headset.account.open.sdk.AcOpenCoreProvider",
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.accountsdk.open.core.web.AcOpenWebActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [
+            "com.usercenter.action.activity.SDK_CORE_LOGIN"
+          ],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": "com.oplus.accountsdk.open.core.web.AcOpenWebUrlSyncActivity",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [
+            "com.usercenter.action.activity.SDK_CORE_SETTING"
+          ],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        },
+        {
+          "actions": [
+            "com.usercenter.action.activity.SDK_CORE_VERIFY"
+          ],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        },
+        {
+          "actions": [
+            "com.usercenter.action.activity.SDK_CORE_VERIFY_TEENAGE"
+          ],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        },
+        {
+          "actions": [
+            "com.usercenter.action.activity.SDK_CORE_EXPLICIT_OAUTH"
+          ],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "provider",
+      "name": "com.oplus.accountsdk.open.core.AcOpenFileProvider",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": "com.heytap.headset.ac_open_verify_sys_fileprovider",
+      "grantUriPermissions": "true",
+      "filters": []
+    },
+    {
+      "type": "provider",
+      "name": "com.oplus.drs.rom.sdk.comm.provider.StandaloneTrackProvider",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": "com.heytap.headset.drs.standalone.track",
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "provider",
+      "name": "com.oplus.drs.core.component.DrsChannelProvider",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": "com.heytap.headset.auth.drs.channel.Provider",
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "service",
+      "name": "com.oplus.drs.core.component.DrsChannelService",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [
+            "com.oplus.framework.network.drs.action.DRS_CHANNEL"
+          ],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "service",
+      "name": "com.oplus.drs.core.schduler.UploadJobService",
+      "exported": "false",
+      "enabled": null,
+      "permission": "android.permission.BIND_JOB_SERVICE",
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "provider",
+      "name": "androidx.core.content.FileProvider",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": "com.heytap.headset.fileProvider",
+      "grantUriPermissions": "true",
+      "filters": []
+    },
+    {
+      "type": "receiver",
+      "name": "com.oplus.melody.common.receiver.NotificationReceiver",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "provider",
+      "name": "com.heytap.webview.extension.utils.FileProvider",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": "com.heytap.headset.WebExt.fileProvider",
+      "grantUriPermissions": "true",
+      "filters": []
+    },
+    {
+      "type": "service",
+      "name": "androidx.room.MultiInstanceInvalidationService",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "receiver",
+      "name": "androidx.profileinstaller.ProfileInstallReceiver",
+      "exported": "true",
+      "enabled": "true",
+      "permission": "android.permission.DUMP",
+      "authorities": null,
+      "grantUriPermissions": null,
+      "filters": [
+        {
+          "actions": [
+            "androidx.profileinstaller.action.INSTALL_PROFILE"
+          ],
+          "categories": [],
+          "data": []
+        },
+        {
+          "actions": [
+            "androidx.profileinstaller.action.SKIP_FILE"
+          ],
+          "categories": [],
+          "data": []
+        },
+        {
+          "actions": [
+            "androidx.profileinstaller.action.SAVE_PROFILE"
+          ],
+          "categories": [],
+          "data": []
+        },
+        {
+          "actions": [
+            "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+          ],
+          "categories": [],
+          "data": []
+        }
+      ]
+    },
+    {
+      "type": "provider",
+      "name": "com.oplus.tingle.ipc.internal.TingleProvider",
+      "exported": "false",
+      "enabled": null,
+      "permission": null,
+      "authorities": "com.heytap.headset.tingle",
+      "grantUriPermissions": null,
+      "filters": []
+    },
+    {
+      "type": "provider",
+      "name": "com.oplus.epona.internal.EponaProvider",
+      "exported": "true",
+      "enabled": null,
+      "permission": "com.oplus.permission.safe.SECURITY",
+      "authorities": "com.heytap.headset.oplus.epona",
+      "grantUriPermissions": null,
+      "filters": []
+    }
+  ]
+}

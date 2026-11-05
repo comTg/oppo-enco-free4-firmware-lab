@@ -1,0 +1,175 @@
+{
+  "format_note": "Observed 0xffffffff followed by big-endian compressed lengths and complete LZMA-Alone streams; no firmware writes",
+  "chunks": [
+    {
+      "size_field_offset": 4,
+      "compressed_offset": 8,
+      "compressed_bytes": 84840,
+      "decompressed_offset": 0,
+      "decompressed_bytes": 131072,
+      "sha256": "fd89a54ddc5f89e3094cb6bc38525c2ab177cff8b6fc212c86c789465890924b"
+    },
+    {
+      "size_field_offset": 84848,
+      "compressed_offset": 84852,
+      "compressed_bytes": 71569,
+      "decompressed_offset": 131072,
+      "decompressed_bytes": 131072,
+      "sha256": "12e50d193944907cfd0de007bf75d01fa489b1d85ffa729f9872f1bfce0c63ff"
+    },
+    {
+      "size_field_offset": 156421,
+      "compressed_offset": 156425,
+      "compressed_bytes": 69708,
+      "decompressed_offset": 262144,
+      "decompressed_bytes": 131072,
+      "sha256": "b42582e777e128e42cb2fac94c16a511857fd32153ae386dc8e55a5f2f5073df"
+    },
+    {
+      "size_field_offset": 226133,
+      "compressed_offset": 226137,
+      "compressed_bytes": 70485,
+      "decompressed_offset": 393216,
+      "decompressed_bytes": 131072,
+      "sha256": "f0fe5ee44f93f203ad9a7dc9ca58703267ce5555ae3cfe4d0a1db29c750823c8"
+    },
+    {
+      "size_field_offset": 296622,
+      "compressed_offset": 296626,
+      "compressed_bytes": 81470,
+      "decompressed_offset": 524288,
+      "decompressed_bytes": 131072,
+      "sha256": "a3c1065d44e01ae912c79008c26a2efdbf5a77c73d11a7331fae725f07b15740"
+    },
+    {
+      "size_field_offset": 378096,
+      "compressed_offset": 378100,
+      "compressed_bytes": 72897,
+      "decompressed_offset": 655360,
+      "decompressed_bytes": 131072,
+      "sha256": "466e54358187363702d11bf96c8fed7ab74cee2bf80d361ca1dd9db244b04a1b"
+    },
+    {
+      "size_field_offset": 450997,
+      "compressed_offset": 451001,
+      "compressed_bytes": 74464,
+      "decompressed_offset": 786432,
+      "decompressed_bytes": 131072,
+      "sha256": "91d158b3229739b2b09ebce3b53b7641766280aed3808d3c3056d43e4ef8643a"
+    },
+    {
+      "size_field_offset": 525465,
+      "compressed_offset": 525469,
+      "compressed_bytes": 84445,
+      "decompressed_offset": 917504,
+      "decompressed_bytes": 131072,
+      "sha256": "a13e2efc4a411dd6c0dedda55d1e7af9af6a977fe7f6548f93ba52482008ca25"
+    },
+    {
+      "size_field_offset": 609914,
+      "compressed_offset": 609918,
+      "compressed_bytes": 79493,
+      "decompressed_offset": 1048576,
+      "decompressed_bytes": 131072,
+      "sha256": "15a94b03b15c5f5eb7c6e60ea568450613c952de4d717d2275ac44caf5c1db36"
+    },
+    {
+      "size_field_offset": 689411,
+      "compressed_offset": 689415,
+      "compressed_bytes": 81427,
+      "decompressed_offset": 1179648,
+      "decompressed_bytes": 131072,
+      "sha256": "55988095c1fe38fb5a8eed043518fcf2a27b5e788b1f54bad4fa4ae35159e741"
+    },
+    {
+      "size_field_offset": 770842,
+      "compressed_offset": 770846,
+      "compressed_bytes": 84885,
+      "decompressed_offset": 1310720,
+      "decompressed_bytes": 131072,
+      "sha256": "d52c5a3c5da4fcec5c8cb22e7722d8b22809ce85bad62e2c653c298d582248ba"
+    },
+    {
+      "size_field_offset": 855731,
+      "compressed_offset": 855735,
+      "compressed_bytes": 80867,
+      "decompressed_offset": 1441792,
+      "decompressed_bytes": 131072,
+      "sha256": "fb1bbf5d758eac3de43bf87e7f65ee72b1f87b5ee7bd7b72df06740be9d91c4b"
+    },
+    {
+      "size_field_offset": 936602,
+      "compressed_offset": 936606,
+      "compressed_bytes": 82974,
+      "decompressed_offset": 1572864,
+      "decompressed_bytes": 131072,
+      "sha256": "d96b426a9e32d34e305108d74a1c6c3c7e63086c2c571365951153d0fc27495a"
+    },
+    {
+      "size_field_offset": 1019580,
+      "compressed_offset": 1019584,
+      "compressed_bytes": 48494,
+      "decompressed_offset": 1703936,
+      "decompressed_bytes": 131072,
+      "sha256": "7f6ae739aa97a73e4e0578eee08fbc24e3600228f3cd0be2e577b47963cc160f"
+    },
+    {
+      "size_field_offset": 1068078,
+      "compressed_offset": 1068082,
+      "compressed_bytes": 78714,
+      "decompressed_offset": 1835008,
+      "decompressed_bytes": 131072,
+      "sha256": "5efc46e0f9c08643ae233b06f9b5ddcac9706274ddcd21b41d7aba2c8423ecf9"
+    },
+    {
+      "size_field_offset": 1146796,
+      "compressed_offset": 1146800,
+      "compressed_bytes": 62495,
+      "decompressed_offset": 1966080,
+      "decompressed_bytes": 131072,
+      "sha256": "4bc1dcc40f32c2216a9bd08f89bfc50c5197b1e965eeae99ccd358f6d4f0ef88"
+    },
+    {
+      "size_field_offset": 1209295,
+      "compressed_offset": 1209299,
+      "compressed_bytes": 90034,
+      "decompressed_offset": 2097152,
+      "decompressed_bytes": 131072,
+      "sha256": "47953b783dff5c7167e6624fceb5dc6050fbe738da6ed8ef1871ea5e11303ffb"
+    },
+    {
+      "size_field_offset": 1299333,
+      "compressed_offset": 1299337,
+      "compressed_bytes": 12567,
+      "decompressed_offset": 2228224,
+      "decompressed_bytes": 99284,
+      "sha256": "57c82f22c8d8e381fbd4dd61f1fb878dcf6528237159338ad3d32eea9a4f8d2a"
+    }
+  ],
+  "program_bytes": 2327508,
+  "program_sha256": "6b4b4a616f2b39ec2ce24640bd969009a54b8d61a2bd69d08e7fa715fb92bb69",
+  "trailer_offset": 1311904,
+  "trailer_bytes": 247,
+  "metadata": {
+    "CRC32_OF_IMAGE": "0xC08AB19E",
+    "CHIP": "best1502p",
+    "KERNEL": "RTX5",
+    "SW_VER": "123",
+    "HW_VER": "002",
+    "MFR_ID": "0",
+    "PID": "0x068C10",
+    "NV_REC_DEV_VER": "2",
+    "FLASH_BASE": "0x2C000000",
+    "FLASH_NC_BASE": "0x28000000",
+    "OTA_CODE_OFFSET": "0x18000",
+    "BUILD_DATE": "May 16 2025 18:58:34",
+    "REV_INFO": "3e46941-dirty:kepler"
+  },
+  "crc32_candidates": {
+    "program": "0xa4189790",
+    "program_skip4": "0x2b422acd",
+    "package_before_trailer": "0xd0f9bae7",
+    "package_skip4_before_trailer": "0x13ad586f",
+    "program_skip8": "0xe6f302ed"
+  }
+}

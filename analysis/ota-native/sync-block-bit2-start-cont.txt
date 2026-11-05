@@ -1,0 +1,92 @@
+2c0a6878 3040         ands     r0, r6
+2c0a687a 54f081b9     b.w      #0x2c0fab80
+2c0a687e 53f0fbfb     bl       #0x2c0fa078
+2c0a6882 c0b9         cbnz     r0, #0x2c0a68b6
+2c0a6884 384a         ldr      r2, [pc, #0xe0] ; [2c0a6968]=200b1918 
+2c0a6886 394b         ldr      r3, [pc, #0xe4] ; [2c0a696c]=2009cd82 
+2c0a6888 1288         ldrh     r2, [r2]
+2c0a688a 1a80         strh     r2, [r3]
+2c0a688c 20f0cefa     bl       #0x2c0c6e2c
+2c0a6890 0128         cmp      r0, #1
+2c0a6892 03d9         bls      #0x2c0a689c
+2c0a6894 9df80530     ldrb.w   r3, [sp, #5]
+2c0a6898 012b         cmp      r3, #1
+2c0a689a 31d9         bls      #0x2c0a6900
+2c0a689c 304a         ldr      r2, [pc, #0xc0] ; [2c0a6960]=200b18e2 
+2c0a689e 314b         ldr      r3, [pc, #0xc4] ; [2c0a6964]=2009cd7a 
+2c0a68a0 1288         ldrh     r2, [r2]
+2c0a68a2 1a80         strh     r2, [r3]
+2c0a68a4 03b0         add      sp, #0xc
+2c0a68a6 30bd         pop      {r4, r5, pc}
+2c0a68a8 0321         movs     r1, #3
+2c0a68aa 0120         movs     r0, #1
+2c0a68ac 12f03efb     bl       #0x2c0b8f2c
+2c0a68b0 0028         cmp      r0, #0
+2c0a68b2 81d1         bne      #0x2c0a67b8
+2c0a68b4 8ae7         b        #0x2c0a67cc
+2c0a68b6 0421         movs     r1, #4
+2c0a68b8 2046         mov      r0, r4
+2c0a68ba 12f037fb     bl       #0x2c0b8f2c
+2c0a68be 0028         cmp      r0, #0
+2c0a68c0 42d0         beq      #0x2c0a6948
+2c0a68c2 2a4b         ldr      r3, [pc, #0xa8] ; [2c0a696c]=2009cd82 
+2c0a68c4 b3f90000     ldrsh.w  r0, [r3]
+2c0a68c8 0028         cmp      r0, #0
+2c0a68ca 02dd         ble      #0x2c0a68d2
+2c0a68cc 0138         subs     r0, #1
+2c0a68ce 00b2         sxth     r0, r0
+2c0a68d0 1880         strh     r0, [r3]
+2c0a68d2 0028         cmp      r0, #0
+2c0a68d4 dad1         bne      #0x2c0a688c
+2c0a68d6 4ff6ff72     movw     r2, #0xffff
+2c0a68da 0121         movs     r1, #1
+2c0a68dc 1a80         strh     r2, [r3]
+2c0a68de 54f04ff9     bl       #0x2c0fab80
+2c0a68e2 d3e7         b        #0x2c0a688c
+2c0a68e4 53f056fe     bl       #0x2c0fa594
+2c0a68e8 2046         mov      r0, r4
+2c0a68ea 08f0bbff     bl       #0x2c0af864
+2c0a68ee 76e7         b        #0x2c0a67de
+2c0a68f0 1f4c         ldr      r4, [pc, #0x7c] ; [2c0a6970]=200b18e8 
+2c0a68f2 2068         ldr      r0, [r4]
+2c0a68f4 f0b1         cbz      r0, #0x2c0a6934
+2c0a68f6 41f28831     movw     r1, #0x1388
+2c0a68fa 0cf1effd     bl       #0x2c1b34dc
+2c0a68fe 65e7         b        #0x2c0a67cc
+2c0a6900 184c         ldr      r4, [pc, #0x60] ; [2c0a6964]=2009cd7a 
+2c0a6902 b4f90030     ldrsh.w  r3, [r4]
+2c0a6906 002b         cmp      r3, #0
+2c0a6908 02dd         ble      #0x2c0a6910
+2c0a690a 013b         subs     r3, #1
+2c0a690c 1bb2         sxth     r3, r3
+2c0a690e 2380         strh     r3, [r4]
+2c0a6910 002b         cmp      r3, #0
+2c0a6912 7ff42daf     bne.w    #0x2c0a6770
+2c0a6916 52f003fe     bl       #0x2c0f9520
+2c0a691a 10b1         cbz      r0, #0x2c0a6922
+2c0a691c 52f0e2fe     bl       #0x2c0f96e4
+2c0a6920 10b1         cbz      r0, #0x2c0a6928
+2c0a6922 52f0fdfd     bl       #0x2c0f9520
+2c0a6926 b0b9         cbnz     r0, #0x2c0a6956
+2c0a6928 20f082fa     bl       #0x2c0c6e30
+2c0a692c 4ff6ff73     movw     r3, #0xffff
+2c0a6930 2380         strh     r3, [r4]
+2c0a6932 1de7         b        #0x2c0a6770
+2c0a6934 0246         mov      r2, r0
+2c0a6936 0146         mov      r1, r0
+2c0a6938 0e48         ldr      r0, [pc, #0x38] ; [2c0a6974]=2c220450 
+2c0a693a 0af195fb     bl       #0x2c1b1068
+2c0a693e 2060         str      r0, [r4]
+2c0a6940 0028         cmp      r0, #0
+2c0a6942 3ff443af     beq.w    #0x2c0a67cc
+2c0a6946 d6e7         b        #0x2c0a68f6
+2c0a6948 0421         movs     r1, #4
+2c0a694a 0320         movs     r0, #3
+2c0a694c 12f0eefa     bl       #0x2c0b8f2c
+2c0a6950 0028         cmp      r0, #0
+2c0a6952 b6d1         bne      #0x2c0a68c2
+2c0a6954 96e7         b        #0x2c0a6884
+2c0a6956 53f0f3f8     bl       #0x2c0f9b40
+2c0a695a 0028         cmp      r0, #0
+2c0a695c e4d1         bne      #0x2c0a6928
+2c0a695e e5e7         b        #0x2c0a692c

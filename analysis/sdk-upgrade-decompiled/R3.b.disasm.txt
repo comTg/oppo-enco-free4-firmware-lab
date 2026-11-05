@@ -1,0 +1,51 @@
+
+METHOD <clinit>()V
+000000 const-string v0, "AppUpgradeManager"
+000004 const-string v1, "init..."
+000008 invoke-static v0, v1, Lcom/oplus/melody/common/util/u;->b(Ljava/lang/String; Ljava/lang/String;)V
+00000e sget-object v0, Lcom/heytap/upgrade/UpgradeSDK;->a Lcom/heytap/upgrade/UpgradeSDK;
+000012 invoke-static LS8/b;->a()LS8/b;
+000018 move-result-object v1
+00001a invoke-virtual v1, LS8/b;->g()Z
+000020 sget-object v1, Lcom/heytap/upgrade/enums/ServerType;->a Lcom/heytap/upgrade/enums/ServerType;
+000024 new-instance v2, LG4/e;
+000028 invoke-direct v2, Ljava/lang/Object;-><init>()V
+00002e const/4 v3, 0
+000030 iput-boolean v3, v2, LG4/e;->a Z
+000034 iput-object v1, v2, LG4/e;->b Lcom/heytap/upgrade/enums/ServerType;
+000038 const/4 v4, 0
+00003a iput-object v4, v2, LG4/e;->c Ljava/io/File;
+00003e invoke-static LS8/b;->a()LS8/b;
+000044 move-result-object v5
+000046 invoke-virtual v5, LS8/b;->g()Z
+00004c iput-boolean v3, v2, LG4/e;->a Z
+000050 iput-object v1, v2, LG4/e;->b Lcom/heytap/upgrade/enums/ServerType;
+000054 new-instance v1, Ljava/io/File;
+000058 sget-object v3, Lcom/oplus/melody/common/util/j;->a Lcom/heytap/headset/HeyMelodyApplication;
+00005c const-string v5, "context"
+000060 if-eqz v3, +019h
+000064 invoke-virtual v3, Landroid/content/Context;->getFilesDir()Ljava/io/File;
+00006a move-result-object v3
+00006c const-string v6, "heymelody-upgrade-download"
+000070 invoke-direct v1, v3, v6, Ljava/io/File;-><init>(Ljava/io/File; Ljava/lang/String;)V
+000076 iput-object v1, v2, LG4/e;->c Ljava/io/File;
+00007a sget-object v1, Lcom/oplus/melody/common/util/j;->a Lcom/heytap/headset/HeyMelodyApplication;
+00007e if-eqz v1, +006h
+000082 invoke-virtual v0, v1, v2, Lcom/heytap/upgrade/UpgradeSDK;->f(Lcom/heytap/headset/HeyMelodyApplication; LG4/e;)V
+000088 return-void 
+00008a invoke-static v5, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000090 throw v4
+000092 invoke-static v5, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000098 throw v4
+
+METHOD a()V
+000000 sget-object v0, Lcom/oplus/melody/common/util/I;->a Lcom/oplus/melody/common/util/I;
+000004 sget-object v0, Lcom/oplus/melody/common/util/j;->a Lcom/heytap/headset/HeyMelodyApplication;
+000008 if-eqz v0, +008h
+00000c const/16 v1, 10101
+000010 invoke-static v1, v0, Lcom/oplus/melody/common/util/I;->a(I Landroid/content/Context;)V
+000016 return-void 
+000018 const-string v0, "context"
+00001c invoke-static v0, Lkotlin/jvm/internal/i;->j(Ljava/lang/String;)V
+000022 const/4 v0, 0
+000024 throw v0

@@ -1,0 +1,83 @@
+{
+  "created_utc": "2026-11-05T06:56:50.672612+00:00",
+  "scope": "independent static integration review plus pure-Java paired-stream simulation; no device commands",
+  "result": "pass within tested offline scope",
+  "java": "OpenJDK17",
+  "codec_checks": 300,
+  "protocol_cases": [
+    {
+      "name": "NORMAL",
+      "data_packets": 2883,
+      "commit_requests": 1,
+      "checks": "actual B bytes, increasing offsets, MTU512,4096 block boundaries,CRC32 perblock,validationstatus2then0"
+    },
+    {
+      "name": "COMPLETE_IND",
+      "data_packets": 2883,
+      "commit_requests": 1,
+      "checks": "validation only0305,8305same-seq ACK, no8304 needed"
+    },
+    {
+      "name": "VERSION_TEXT",
+      "data_packets": 2883,
+      "commit_requests": 1,
+      "checks": "lastversion trailingNUL and trailingcomma accepted using App matching split/trim"
+    },
+    {
+      "name": "EARLY_COMPLETE_IND",
+      "data_packets": 2883,
+      "commit_requests": 1,
+      "checks": "early0305ACKed andignored; stillrequiresstandardvalidation"
+    },
+    {
+      "name": "BLOCK_REJECT",
+      "data_packets": 9,
+      "commit_requests": 0
+    },
+    {
+      "name": "VALIDATION_REJECT",
+      "data_packets": 2883,
+      "commit_requests": 0
+    },
+    {
+      "name": "ERROR_IND",
+      "data_packets": 1,
+      "commit_requests": 0,
+      "checks": "same-seq8308payload00 beforestop"
+    },
+    {
+      "name": "BAD_START",
+      "data_packets": 0,
+      "commit_requests": 0
+    }
+  ],
+  "correction_reviewed": "Version parser now uses raw.split(\",\") and version.trim(), matching inspected App handling. Early0305 bound tovalidationPhase. No root-owned implementation files edited bythisagent.",
+  "files": {
+    "src/cn/local/free4trial/OpoCodec.java": {
+      "sha256": "357c0d68a4a8115cb8c46f1dc646de36df474b11f70d73e754b35ef5125cc612",
+      "size": 9905
+    },
+    "src/cn/local/free4trial/TrialEngine.java": {
+      "sha256": "0b9b8728817b0e2cba64fce7ca130c57b01534e169e6b27e6946dac12307717b",
+      "size": 13880
+    },
+    "src/cn/local/free4trial/MainActivity.java": {
+      "sha256": "e22f6c7af6cc79337a246104cbee7eae13c76069f7dd523cedd21004e4482fdb",
+      "size": 8277
+    },
+    "test/CodecTest.java": {
+      "sha256": "f46ae5f491162b12672156e4eeff69b15cae0043fda97ec1cd42fd561acbaccd",
+      "size": 11863
+    },
+    "test/ProtocolHarness.java": {
+      "sha256": "0e5a1d411d61b23dd709d227064af594f954546881cad7b111287e5722845e0c",
+      "size": 8138
+    }
+  },
+  "limitations": [
+    "No Android compilation or phone execution bythisagent",
+    "No claimof138downgradeacceptance,bootrecovery,signaturerulesoracoustic improvement",
+    "Numericalopcode/seq fields validated bycodec; expectedCFM/opcode/seq association enforced byEngine",
+    "OtheragentownsadditionalSYNC/DATArejectionandtimeouttests"
+  ]
+}

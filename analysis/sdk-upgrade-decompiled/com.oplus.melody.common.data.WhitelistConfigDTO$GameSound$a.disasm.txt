@@ -1,0 +1,17 @@
+
+METHOD createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
+000000 const-string v0, "parcel"
+000004 invoke-static v4, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a new-instance v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$GameSound;
+00000e invoke-virtual v4, Landroid/os/Parcel;->readInt()I
+000014 move-result v1
+000016 invoke-virtual v4, Landroid/os/Parcel;->readString()Ljava/lang/String;
+00001c move-result-object v2
+00001e invoke-virtual v4, Landroid/os/Parcel;->createStringArrayList()Ljava/util/ArrayList;
+000024 move-result-object v4
+000026 invoke-direct v0, v1, v2, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO$GameSound;-><init>(I Ljava/lang/String; Ljava/util/List;)V
+00002c return-object v0
+
+METHOD newArray(I)[Ljava/lang/Object;
+000000 new-array v1, v1, [Lcom/oplus/melody/common/data/WhitelistConfigDTO$GameSound;
+000004 return-object v1

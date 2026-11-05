@@ -1,0 +1,17 @@
+This review concerns only the bound OPPO Enco Free4 version-123 sample and pure offline candidates. No image or OTA file was emitted by this reviewer, no device commands were sent, and no install/flash procedure was produced.
+
+Bound input program SHA-256:6b4b4a616f2b39ec2ce24640bd969009a54b8d61a2bd69d08e7fa715fb92bb69
+Bound original OTA SHA-256:d734479e28d6a7cb040dd3e464c778debd5833fc28ea313f28b228ca1db14197
+Code mapping base:0x2C018000. Never apply these offsets to138.
+
+Edit1:raw0xD3ECC / VA0x2C0EBECC,40f2dc50 ->4ff4fa70. Capstone:movw r0,#1500 ->mov.w r0,#500. Both4-byte instructions leave condition flags unchanged. This changes the ordinary app_manage_enter_anc_mode initial timer argument only; does not alter the timer helper or every global1500 value.
+Edit2:raw0xD3724 / VA0x2C0EB724,40f2dc50 ->4ff4fa70. Same decoding/width/flag properties. This is the separate app_manage_anc_status_change (cycling/state path) timer argument. Dynamic coverage of every physical gesture is not established.
+Edit3:raw0xD351C / VA0x2C0EB51C,80b1 ->00bf. Capstone:cbz r0,#0x2C0EB540 ->nop. Both2-byte instructions leave flags unchanged. It removes only the retry branch after the prompt data predicate for current promptIDs7/12, falling through to the original ANC-apply path at0x2C0EB51E. It retains the predicate call itself, function prologue/epilogue, mode handling, state flag cleanup,app_manage_anc_set and downstream TWS synchronization. The separate0x33 branch at0x2C0EB564-576 is unchanged.
+
+CandidateA contains edits1+2; it changes8 actual bytes in two4-byte instruction spans. CandidateB contains edits1+2+3; it changes10 actual bytes in those spans. In-memory review asserts unchanged image length and that every changed byte lies inside the named expected instruction spans. The two450ms gain-ramp bodies and entire app_anc_switch_mode_impl byte ranges are unchanged, as are the original apply/state-clear body and0x33 retry branch.
+
+Important refinement to the prompt-wait description:0x2C0DBBA0 calls0x2C1AF9FC, reads global0x201110A8 and returns1 for values<=1499 and0 for values>1499. This global is initialized from0x201110B0 on prompt start and updated through a decoder's in/out record. It is plausibly remaining encoded stream data/sample units, not a measured millisecond timer or a simple boolean. Its exact unit is not proven. The apply callback retries100ms when its result is0 for promptIDs7/12 (and separately0x33). CandidateA's500ms initial timer can therefore still be followed by retries; it must not be advertised as a guaranteed1000ms speedup.
+
+CandidateB deliberately allows the existing normal ANC apply path earlier while prompt7/12 may still be playing. The remaining450+100+450ms coefficient/gain sequence is preserved in the code, but preservation does not establish acoustic quality or stability during overlap. The callback is shared by other state/wear paths, so this behavior change is not restricted solely to a foreground App tap.
+
+No claims are made about sound quality, pop/click suppression, cancellation strength, TWS consistency, wear detection, battery, long-run behavior, recovery, signature policy or installability. CRC updates/recompression performed elsewhere must be verified independently; matching CRCs do not make a candidate safe or bootable.

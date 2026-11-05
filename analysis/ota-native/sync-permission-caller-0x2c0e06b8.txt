@@ -1,0 +1,61 @@
+2c0e0668 10f0defd     bl       #0x2c0f1228
+2c0e066c 0322         movs     r2, #3
+2c0e066e 0f4b         ldr      r3, [pc, #0x3c] ; [2c0e06ac]=200bf494 
+2c0e0670 0f48         ldr      r0, [pc, #0x3c] ; [2c0e06b0]=08000101 
+2c0e0672 104e         ldr      r6, [pc, #0x40] ; [2c0e06b4]=200bf470 
+2c0e0674 9df80810     ldrb.w   r1, [sp, #8]
+2c0e0678 1860         str      r0, [r3]
+2c0e067a 3068         ldr      r0, [r6]
+2c0e067c 5c71         strb     r4, [r3, #5]
+2c0e067e 1975         strb     r1, [r3, #0x14]
+2c0e0680 1a71         strb     r2, [r3, #4]
+2c0e0682 30b1         cbz      r0, #0x2c0e0692
+2c0e0684 c5f76cff     bl       #0x2c0a6560
+2c0e0688 40f6b831     movw     r1, #0xbb8
+2c0e068c 3068         ldr      r0, [r6]
+2c0e068e c5f749ff     bl       #0x2c0a6524
+2c0e0692 054b         ldr      r3, [pc, #0x14] ; [2c0e06a8]=20074610 
+2c0e0694 1a68         ldr      r2, [r3]
+2c0e0696 039b         ldr      r3, [sp, #0xc]
+2c0e0698 5a40         eors     r2, r3
+2c0e069a 4ff00003     mov.w    r3, #0
+2c0e069e 01d1         bne      #0x2c0e06a4
+2c0e06a0 04b0         add      sp, #0x10
+2c0e06a2 70bd         pop      {r4, r5, r6, pc}
+2c0e06a4 b4f770f8     bl       #0x2c094788
+2c0e06a8 1046         mov      r0, r2
+2c0e06aa 0720         movs     r0, #7
+2c0e06ac 94f40b20     eors     r0, r4, #0x8b000
+2c0e06b0 0101         lsls     r1, r0, #4
+2c0e06b2 0008         lsrs     r0, r0, #0x20
+2c0e06b4 70f40b20     orns     r0, r0, #0x8b000
+2c0e06b8 01f050be     b.w      #0x2c0e235c
+2c0e06bc 01f03cb8     b.w      #0x2c0e1738
+2c0e06c0 10b5         push     {r4, lr}
+2c0e06c2 0446         mov      r4, r0
+2c0e06c4 01f038f8     bl       #0x2c0e1738
+2c0e06c8 00b9         cbnz     r0, #0x2c0e06cc
+2c0e06ca 10bd         pop      {r4, pc}
+2c0e06cc 01f0d8fd     bl       #0x2c0e2280
+2c0e06d0 a042         cmp      r0, r4
+2c0e06d2 01d0         beq      #0x2c0e06d8
+2c0e06d4 ff2c         cmp      r4, #0xff
+2c0e06d6 f8d1         bne      #0x2c0e06ca
+2c0e06d8 01f01cfe     bl       #0x2c0e2314
+2c0e06dc bde81040     pop.w    {r4, lr}
+2c0e06e0 8368         ldr      r3, [r0, #8]
+2c0e06e2 1847         bx       r3
+2c0e06e4 2de9f041     push.w   {r4, r5, r6, r7, r8, lr}
+2c0e06e8 644b         ldr      r3, [pc, #0x190] ; [2c0e087c]=200bf470 
+2c0e06ea 0446         mov      r4, r0
+2c0e06ec 6448         ldr      r0, [pc, #0x190] ; [2c0e0880]=20074610 
+2c0e06ee 82b0         sub      sp, #8
+2c0e06f0 0068         ldr      r0, [r0]
+2c0e06f2 0190         str      r0, [sp, #4]
+2c0e06f4 4ff00000     mov.w    r0, #0
+2c0e06f8 1868         ldr      r0, [r3]
+2c0e06fa 0e46         mov      r6, r1
+2c0e06fc 1746         mov      r7, r2
+2c0e06fe c5f72fff     bl       #0x2c0a6560
+2c0e0702 01f007fe     bl       #0x2c0e2314
+2c0e0706 e388         ldrh     r3, [r4, #6]

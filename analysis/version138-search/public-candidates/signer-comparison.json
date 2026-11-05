@@ -1,0 +1,14 @@
+{
+  "provided_apk_cert_sha256": [
+    "49 BD 5F 8F 3F 68 7A A3 C7 1E 79 D5 70 03 44 55 D6 89 45 C3 EC 45 BB 5F 18 61 69 B8 50 3C 8E 3E",
+    "64 AA FA F1 D5 BC 91 55 A9 E4 17 A8 49 E4 F8 ED A1 D0 D1 34 16 67 C2 8E D7 C4 43 C7 6F 82 0B 9A"
+  ],
+  "international_apk_cert_sha256": [
+    "49 BD 5F 8F 3F 68 7A A3 C7 1E 79 D5 70 03 44 55 D6 89 45 C3 EC 45 BB 5F 18 61 69 B8 50 3C 8E 3E"
+  ],
+  "same_signer": false,
+  "overlapping_certificates_sha256": [
+    "49 BD 5F 8F 3F 68 7A A3 C7 1E 79 D5 70 03 44 55 D6 89 45 C3 EC 45 BB 5F 18 61 69 B8 50 3C 8E 3E"
+  ],
+  "note": "Certificate extraction comparison only; not a full APK signature integrity verification."
+}

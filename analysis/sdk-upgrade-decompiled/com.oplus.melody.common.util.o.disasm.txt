@@ -1,0 +1,86 @@
+
+METHOD <init>()V
+000000 const/4 v4, 7
+000002 const/4 v5, 0
+000004 const/4 v1, 0
+000006 const/4 v2, 0
+000008 const/4 v3, 0
+00000a move-object v0, v6
+00000c invoke-direct/range v0 ... v5, Lcom/oplus/melody/common/util/o;-><init>(I Lcom/oplus/melody/common/util/o$a; Ljava/util/List; I Lkotlin/jvm/internal/e;)V
+000012 return-void 
+
+METHOD <init>(I Lcom/oplus/melody/common/util/o$a; Ljava/util/List;)V
+000000 invoke-direct v0, Lcom/oplus/melody/common/data/a;-><init>()V
+000006 iput v1, v0, Lcom/oplus/melody/common/util/o;->protocolVersion I
+00000a iput-object v2, v0, Lcom/oplus/melody/common/util/o;->headerInfo Lcom/oplus/melody/common/util/o$a;
+00000e iput-object v3, v0, Lcom/oplus/melody/common/util/o;->sectionList Ljava/util/List;
+000012 return-void 
+
+METHOD <init>(I Lcom/oplus/melody/common/util/o$a; Ljava/util/List; I Lkotlin/jvm/internal/e;)V
+000000 and-int/lit8 v6, v5, 1
+000004 if-eqz v6, +003h
+000008 const/4 v2, 0
+00000a and-int/lit8 v6, v5, 2
+00000e const/4 v0, 0
+000010 if-eqz v6, +003h
+000014 move-object v3, v0
+000016 and-int/lit8 v5, v5, 4
+00001a if-eqz v5, +003h
+00001e move-object v4, v0
+000020 invoke-direct v1, v2, v3, v4, Lcom/oplus/melody/common/util/o;-><init>(I Lcom/oplus/melody/common/util/o$a; Ljava/util/List;)V
+000026 return-void 
+
+METHOD copy$default(Lcom/oplus/melody/common/util/o; I Lcom/oplus/melody/common/util/o$a; Ljava/util/List; I Ljava/lang/Object;)Lcom/oplus/melody/common/util/o;
+000000 and-int/lit8 v5, v4, 1
+000004 if-eqz v5, +004h
+000008 iget v1, v0, Lcom/oplus/melody/common/util/o;->protocolVersion I
+00000c and-int/lit8 v5, v4, 2
+000010 if-eqz v5, +004h
+000014 iget-object v2, v0, Lcom/oplus/melody/common/util/o;->headerInfo Lcom/oplus/melody/common/util/o$a;
+000018 and-int/lit8 v4, v4, 4
+00001c if-eqz v4, +004h
+000020 iget-object v3, v0, Lcom/oplus/melody/common/util/o;->sectionList Ljava/util/List;
+000024 invoke-virtual v0, v1, v2, v3, Lcom/oplus/melody/common/util/o;->copy(I Lcom/oplus/melody/common/util/o$a; Ljava/util/List;)Lcom/oplus/melody/common/util/o;
+00002a move-result-object v0
+00002c return-object v0
+
+METHOD component1()I
+000000 iget v0, v1, Lcom/oplus/melody/common/util/o;->protocolVersion I
+000004 return v0
+
+METHOD component2()Lcom/oplus/melody/common/util/o$a;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/util/o;->headerInfo Lcom/oplus/melody/common/util/o$a;
+000004 return-object v0
+
+METHOD component3()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/util/o;->sectionList Ljava/util/List;
+000004 return-object v0
+
+METHOD copy(I Lcom/oplus/melody/common/util/o$a; Ljava/util/List;)Lcom/oplus/melody/common/util/o;
+000000 new-instance v0, Lcom/oplus/melody/common/util/o;
+000004 invoke-direct v0, v2, v3, v4, Lcom/oplus/melody/common/util/o;-><init>(I Lcom/oplus/melody/common/util/o$a; Ljava/util/List;)V
+00000a return-object v0
+
+METHOD getHeaderInfo()Lcom/oplus/melody/common/util/o$a;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/util/o;->headerInfo Lcom/oplus/melody/common/util/o$a;
+000004 return-object v0
+
+METHOD getProtocolVersion()I
+000000 iget v0, v1, Lcom/oplus/melody/common/util/o;->protocolVersion I
+000004 return v0
+
+METHOD getSectionList()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/util/o;->sectionList Ljava/util/List;
+000004 return-object v0
+
+METHOD setHeaderInfo(Lcom/oplus/melody/common/util/o$a;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/util/o;->headerInfo Lcom/oplus/melody/common/util/o$a;
+000004 return-void 
+
+METHOD setProtocolVersion(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/util/o;->protocolVersion I
+000004 return-void 
+
+METHOD setSectionList(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/util/o;->sectionList Ljava/util/List;
+000004 return-void 

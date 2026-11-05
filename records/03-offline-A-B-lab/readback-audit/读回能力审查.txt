@@ -1,0 +1,77 @@
+# Enco Free4 固件读回能力静态审查
+
+## 结论
+
+在已提取的欢律 16.7.1 普通蓝牙 OTA 路径里，**没有发现把耳机当前 FLASH／升级镜像下载回主机的明确接口**。所核对的 OTA 数据流是：App 读取本地升级文件，向耳机发送文件片段；耳机返回状态、续传位置、传输参数和校验结果。它不能作为已具备读取用户耳机 138 固件能力的依据。
+
+这是一项有边界的静态结论，不是“耳机硬件绝对无法读出”的证明。没有向耳机发送任何命令，也没有改变手机、耳机设置。没有验证工厂接口、Boot ROM、SWD/JTAG、焊盘连接、芯片锁定、其他 App 版本或耳机 138 版内部实现。
+
+## `getUpgradeImage` / `getUpgradeImageInfo` 的真实用途
+
+这两个名字在本次 JADX 输出中只出现于 `com/oplus/melody/model/net/data/DevicePictureInfoDO.java`，不在蓝牙 OTA 实现中。
+
+- 第 15–32 行：它是 `DevicePictureInfoDO`，`upgradeImage` 和 `upgradeImageInfo` 都是 `String`，与 `boxImage`、`connectedImage`、`leftEarImage`、`rightEarImage`、`unconnectedImage` 等图片字段并列。
+- 第 82–89、197–202 行：getter 仅返回字段，无蓝牙、文件或 FLASH 读取动作。
+- 第 222–242 行：它们以普通 String 写入 Parcel／由构造函数赋值。
+- `model/net/m.java:34–39` 将 HTTP 结果描述为 `List<DevicePictureInfoDO>`；`model/net/C.java:199–212` 只把 productId、language、color 放入 `imageInfoList`；`r.java:29–34 → u.java:32–33 → E.java:25–26` 对应网络 `v1/earphone/firmwareImage` 图片资源接口。这个 HTTP 名称也不能解释成耳机读取固件。
+
+据字段模型可判断它们表示升级界面相关图片信息。未找到这两个 getter 的其他直接调用点，故不声称已验证实际显示这两张图片的具体 UI。它们肯定不构成 flash dump API。
+
+## 实际 OTA 的数据方向
+
+核心实现是 JADX 输出中 `p222q8/c.java`，其 SourceFile 为 `UpgradeStateMachine.java`。`p222q8/a.java` 的 SourceFile 为 `HeadSetProcessor.java`。类名经过混淆，不应只搜索原始包名。
+
+调用链：
+
+1. `HeadsetCoreService.java:2568–2591` 接收升级文件路径并交给 UpgradeManager。
+2. `protocol/upgrade/UpgradeManager.java:760–778` 用本地 `new File(str13)` 创建 `UpgradeFileInfo`，检查后调用 processor 的 `f(List, listener)`。
+3. `p131j8/d.java:16–58` 保存 `java.io.File`，从这个文件解析包头并计算本地 MD5。
+4. `p222q8/a.java:249–301` 要求本地文件存在，再创建 UpgradeStateMachine。
+5. `p222q8/c.java:1027–1054` 使用 `new RandomAccessFile(file, "r")` 并跳至包内分段偏移和续传偏移；第 1057–1113 行将本地文件读入 byte[]，作为 `CMD_UPGRADE_DATA_REQ` 发往耳机。
+
+`p222q8/c.java:264–272` 的发送 helper 调用 `HeadsetCoreService.u0`，日志名明确为 `sendCommandToDevice`。第 223–255 行确认接收 helper 为 `onCfmReceivedFromDevice`。入站 Packet 经 `UpgradeManager.java:791–802 → p222q8/a.java:177–186` 按 command ID 分派给同一个状态机。普通主机请求使用 0x03xx；确认通常设置 0x8000，但有两个入站 indication 仍使用低位 command ID，不能机械地仅凭高位判断方向。
+
+| 线上命令 | 正常方向 | 本次实现所处理的意义 | 关键源码行（`p222q8/c.java`） |
+| --- | --- | --- | --- |
+| 0x0300 SYNC_REQ / 0x8300 SYNC_CFM | App → 耳机 / 耳机 → App | 协商升级类型、续传状态、块大小、片段大小；不传镜像内容 | 489–501、665–735 |
+| 0x0301 START_REQ / 0x8301 START_CFM | App → 耳机 / 耳机 → App | 请求带本地包的分段大小、版本、hash 等；确认带 status、type、resume point、4 字节 offset | 620–661、817–891 |
+| 0x0302 DATA_REQ / 0x8302 DATA_CFM | App → 耳机 / 耳机 → App | 请求为 4 字节本地传输 offset + 本地文件片段；确认必须恰为 3 字节，解析为 status + 2 字节下次发送等待时间 | 893–960、1057–1113 |
+| 0x0303 BLOCK_VERIFY_REQ / 0x8303 BLOCK_VERIFY_CFM | App → 耳机 / 耳机 → App | 请求为块 offset 和 CRC32；确认是结果，出错可要求从某 offset 重发 | 968–1021、1119–1123 |
+| 0x0304 IS_VALIDATION_DONE_REQ / 0x8304 CFM | App → 耳机 / 耳机 → App | 请求空 payload；确认 status，处理中带重试等待时间 | 1260–1263、1283–1323 |
+| 0x0305 TRANSFER_COMPLETE_IND / 0x8305 RSP | 耳机 → App / App → 耳机 | 耳机通知校验／传输完成，App 回状态确认并进入下一分段／提交 | 1237–1256；回包 helper 258–262 |
+| 0x0306 COMMIT_REQ / 0x8306 COMMIT_CFM | App → 耳机 / 耳机 → App | 提交升级；确认必须 1 字节 status。后台升级分支可暂不提交 | 1180–1208 |
+| 0x0307 ABORT_REQ / 0x8307 ABORT_CFM | App → 耳机 / 耳机 → App | 取消升级和取消确认 | 445–451、503–510 |
+| 0x0308 ERROR_IND / 0x8308 ERROR_RSP | 耳机 → App / App → 耳机 | 耳机错误指示；App 回确认并停止 | 418–433；回包 helper 258–262 |
+| 0x030A SWITCH_REQ / 0x830A SWITCH_CFM | App → 耳机 / 耳机 → App | 升级传输模式切换，受包格式分支控制 | 455–465、519–529 |
+| 0x030B GET_MTU_REQ / 0x830B GET_MTU_CFM | App → 耳机 / 耳机 → App | 可选 MTU 查询，受白名单能力控制；回包解析 status、type 和 2 字节 MTU | 468–487、533–541 |
+
+其中 `CMD_DATA_REQUEST`、`CMD_PREPARE_TRANSFER` 等 0x010000xx 是 App 内部 Handler 事件，不是新增的耳机读命令。0x020000xx 为内部超时事件。尤其 `DATA_CFM` 的“DATA”只是已发送片段的确认，代码不把它写成镜像文件，也不从中提取 flash 内容。
+
+## 独立调试数据路径，不能与 OTA 读回混同
+
+此 APK **确实有耳机 → App 的调试数据接收能力**，所以不能写成“没有任何从耳机下载数据的机制”。但所见代码没有把该数据定义为可按地址读取的 FLASH 或完整升级镜像。
+
+- `HeadsetCoreService.java:3551–3560`：0x0F00 切换 debug，发送 type、level、module 三个字节。
+- 同文件第 2950–2973 行：0x0F01 `handleRecvDebugData` 接收 type + 任意调试数据片段，累计长度，每 8192 字节确认一次。
+- 第 2975–2988 行：0x0F02 处理停止调试／数据结束。
+- 第 3017–3031 行：0x8F00 switch-debug 确认可带总长度。
+- 第 3815–3828 行：0x0F03 可发送含 `"cmd":` 的 UTF-8 诊断 JSON；第 3034–3050 行解析 0x8F03 诊断 JSON 结果。
+- `p142k8/c.java:33–45`：debug 命令发送受协议支持列表和合法蓝牙地址检查；未验证 Free4 068C10／138 实机是否支持这些命令，也未测试诊断白名单、认证或可用 JSON 子命令。
+
+本次没有找到 debug 命令定义了 `flash read`、指定存储地址和长度读取、flash dump、firmware dump，或把这些调试片段重组为固件的明确流程。通用诊断 JSON 容器并不能证明固件读回子命令存在。不能直接使用这一调试路径对用户耳机试探。
+
+## 123 固件字符串能证实什么
+
+`firmware123-program.strings.txt:4861–4865` 有 `hal_spi_norflash_erase/write/read/get_id`；第 7952 行有 `norflash_api_read failed! ret = %d, addr = 0x%x.`。这些只说明固件里有访问自身非易失存储的本地函数／错误日志。固件读取自身参数、校准数据和升级区域都可能需要它们，字符串不能证明蓝牙可远程调用，更不能证明当前 138 版开放读回。
+
+同时第 7924–7935 行出现 TOTA 监督器、SPP 缓冲、`BULK_WRITE_DATA`、`ERASE_BURN_DATA`；第 10068–10076 行有常规 `OTA_UPGRADE_*` 命令名称；第 10115–10118 行有 `SWITCH_DEBUG/SEND_DEBUG_DATA/STOP_DEBUG/DIAGNOSTIC`。这些表明存在升级／调试相关实现，但**没有证明 TOTA／工厂烧录协议当前可从用户已连接蓝牙链路访问，也没有证明 FLASH read 指令**。
+
+不以其他 BEST 芯片公开 SDK、其他产品 TOTA 源码或工厂工具功能替代本型号的可达性证据。本次无需引入这些资料，也没有浏览／下载额外固件。
+
+## 证据文件及剩余缺口
+
+- `evidence-excerpts.txt`：关键源码原文及行号；固件字符串包含原二进制偏移。
+- `source-manifest.json`：APK、123 原包、程序区、字符串和关键源码的 SHA256，便于确认审查对象。
+- `negative-search-receipt.json`：8674 个 Java 文件中，对明确 readback／flash-read／memory-read／firmware-dump 名称的补充搜索，命中 0。命名搜索只作补充，核心结论来自上面读取文件和收发命令的控制流。
+
+仍需独立证据才能建立实际 138 读回方案：本型号当前固件明确支持的读取协议、可到达的端点、授权／鉴权方式、返回地址范围和读出格式，或者本设备经验证的硬件读取方式。当前这些均未获得。因此无法把“从现有正常欢律 OTA 把 138 备份下来”作为一个已可执行步骤。此结论本身也不判断把 123 修改后降级刷入是否可行；该问题另需版本兼容、签名／校验、分区和失败恢复证据。

@@ -1,0 +1,676 @@
+
+METHOD <clinit>()V
+000000 new-instance v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$a;
+000004 invoke-direct v0, Ljava/lang/Object;-><init>()V
+00000a sput-object v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->CREATOR Landroid/os/Parcelable$Creator;
+00000e return-void 
+
+METHOD <init>()V
+000000 const v20, 524287
+000006 const/16 v21, 0
+00000a const/4 v1, 0
+00000c const/4 v2, 0
+00000e const/4 v3, 0
+000010 const/4 v4, 0
+000012 const/4 v5, 0
+000014 const/4 v6, 0
+000016 const/4 v7, 0
+000018 const/4 v8, 0
+00001a const/4 v9, 0
+00001c const/4 v10, 0
+00001e const/4 v11, 0
+000020 const/4 v12, 0
+000022 const/4 v13, 0
+000024 const/4 v14, 0
+000026 const/4 v15, 0
+000028 const/16 v16, 0
+00002c const/16 v17, 0
+000030 const/16 v18, 0
+000034 const/16 v19, 0
+000038 move-object/from16 v0, v22
+00003c invoke-direct/range v0 ... v21, Lcom/oplus/melody/common/data/WhitelistConfigDTO;-><init>(Ljava/lang/String; Ljava/lang/String; Ljava/util/List; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Lcom/oplus/melody/common/data/WhitelistConfigDTO$Rssi; I I I I I Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function; Z Z I Z Ljava/lang/Integer; Ljava/util/Map; I Lkotlin/jvm/internal/e;)V
+000042 return-void 
+
+METHOD <init>(Ljava/lang/String; Ljava/lang/String; Ljava/util/List; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Lcom/oplus/melody/common/data/WhitelistConfigDTO$Rssi; I I I I I Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function; Z Z I Z Ljava/lang/Integer; Ljava/util/Map;)V
+000000 const-string v0, "id"
+000004 invoke-static v2, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a const-string v0, "type"
+00000e invoke-static v6, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+000014 invoke-direct v1, Lcom/oplus/melody/common/data/a;-><init>()V
+00001a iput-object v2, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->id Ljava/lang/String;
+00001e iput-object v3, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->name Ljava/lang/String;
+000022 iput-object v4, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->children Ljava/util/List;
+000026 iput-object v5, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->brand Ljava/lang/String;
+00002a iput-object v6, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->type Ljava/lang/String;
+00002e iput-object v7, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->uuid Ljava/lang/String;
+000032 iput-object v8, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->rssi Lcom/oplus/melody/common/data/WhitelistConfigDTO$Rssi;
+000036 iput v9, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->minRssi I
+00003a iput v10, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->minVersion I
+00003e iput v11, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->podsVersion I
+000042 iput v12, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->opsPodsVersion I
+000046 iput v13, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->coreFrom I
+00004a iput-object v14, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->function Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+00004e iput-boolean v15, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->supportSpp Z
+000052 move/from16 v2, v16
+000056 iput-boolean v2, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->fuzzyMatchName Z
+00005a move/from16 v2, v17
+00005e iput v2, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->defaultColor I
+000062 move/from16 v2, v18
+000066 iput-boolean v2, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->supportRlmDeviceFunction Z
+00006a move-object/from16 v2, v19
+00006e iput-object v2, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->protocolType Ljava/lang/Integer;
+000072 move-object/from16 v2, v20
+000076 iput-object v2, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->btDelayReport Ljava/util/Map;
+00007a return-void 
+
+METHOD <init>(Ljava/lang/String; Ljava/lang/String; Ljava/util/List; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Lcom/oplus/melody/common/data/WhitelistConfigDTO$Rssi; I I I I I Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function; Z Z I Z Ljava/lang/Integer; Ljava/util/Map; I Lkotlin/jvm/internal/e;)V
+000000 move/from16 v0, v40
+000004 and-int/lit8 v1, v0, 1
+000008 const-string v2, ""
+00000c if-eqz v1, +004h
+000010 move-object v1, v2
+000012 goto +3h
+000014 move-object/from16 v1, v21
+000018 and-int/lit8 v3, v0, 2
+00001c if-eqz v3, +004h
+000020 const/4 v3, 0
+000022 goto +3h
+000024 move-object/from16 v3, v22
+000028 and-int/lit8 v5, v0, 4
+00002c if-eqz v5, +004h
+000030 const/4 v5, 0
+000032 goto +3h
+000034 move-object/from16 v5, v23
+000038 and-int/lit8 v6, v0, 8
+00003c if-eqz v6, +004h
+000040 const/4 v6, 0
+000042 goto +3h
+000044 move-object/from16 v6, v24
+000048 and-int/lit8 v7, v0, 16
+00004c if-eqz v7, +003h
+000050 goto +3h
+000052 move-object/from16 v2, v25
+000056 and-int/lit8 v7, v0, 32
+00005a if-eqz v7, +004h
+00005e const/4 v7, 0
+000060 goto +3h
+000062 move-object/from16 v7, v26
+000066 and-int/lit8 v8, v0, 64
+00006a if-eqz v8, +004h
+00006e const/4 v8, 0
+000070 goto +3h
+000072 move-object/from16 v8, v27
+000076 and-int/lit16 v9, v0, 128
+00007a if-eqz v9, +005h
+00007e const/16 v9, 50
+000082 goto +3h
+000084 move/from16 v9, v28
+000088 and-int/lit16 v10, v0, 256
+00008c if-eqz v10, +004h
+000090 const/4 v10, 0
+000092 goto +3h
+000094 move/from16 v10, v29
+000098 and-int/lit16 v12, v0, 512
+00009c if-eqz v12, +004h
+0000a0 const/4 v12, 0
+0000a2 goto +3h
+0000a4 move/from16 v12, v30
+0000a8 and-int/lit16 v13, v0, 1024
+0000ac if-eqz v13, +004h
+0000b0 const/4 v13, 0
+0000b2 goto +3h
+0000b4 move/from16 v13, v31
+0000b8 and-int/lit16 v14, v0, 2048
+0000bc if-eqz v14, +004h
+0000c0 const/4 v14, 0
+0000c2 goto +3h
+0000c4 move/from16 v14, v32
+0000c8 and-int/lit16 v15, v0, 4096
+0000cc if-eqz v15, +004h
+0000d0 const/4 v15, 0
+0000d2 goto +3h
+0000d4 move-object/from16 v15, v33
+0000d8 and-int/lit16 v4, v0, 8192
+0000dc if-eqz v4, +004h
+0000e0 const/4 v4, 0
+0000e2 goto +3h
+0000e4 move/from16 v4, v34
+0000e8 and-int/lit16 v11, v0, 16384
+0000ec if-eqz v11, +004h
+0000f0 const/4 v11, 0
+0000f2 goto +3h
+0000f4 move/from16 v11, v35
+0000f8 const v16, 32768
+0000fe and-int v16, v0, v16
+000102 if-eqz v16, +005h
+000106 const/16 v16, -1
+00010a goto +3h
+00010c move/from16 v16, v36
+000110 const/high16 v17, 65536
+000114 and-int v17, v0, v17
+000118 if-eqz v17, +005h
+00011c const/16 v17, 0
+000120 goto +3h
+000122 move/from16 v17, v37
+000126 const/high16 v18, 131072
+00012a and-int v18, v0, v18
+00012e if-eqz v18, +005h
+000132 const/16 v18, 0
+000136 goto +3h
+000138 move-object/from16 v18, v38
+00013c const/high16 v19, 262144
+000140 and-int v0, v0, v19
+000144 if-eqz v0, +02bh
+000148 const/16 v40, 0
+00014c move-object/from16 v21, v20
+000150 move-object/from16 v22, v1
+000154 move-object/from16 v26, v2
+000158 move-object/from16 v23, v3
+00015c move/from16 v35, v4
+000160 move-object/from16 v24, v5
+000164 move-object/from16 v25, v6
+000168 move-object/from16 v27, v7
+00016c move-object/from16 v28, v8
+000170 move/from16 v29, v9
+000174 move/from16 v30, v10
+000178 move/from16 v36, v11
+00017c move/from16 v31, v12
+000180 move/from16 v32, v13
+000184 move/from16 v33, v14
+000188 move-object/from16 v34, v15
+00018c move/from16 v37, v16
+000190 move/from16 v38, v17
+000194 move-object/from16 v39, v18
+000198 goto +4h
+00019a move-object/from16 v40, v39
+00019e goto -29h
+0001a0 invoke-direct/range v21 ... v40, Lcom/oplus/melody/common/data/WhitelistConfigDTO;-><init>(Ljava/lang/String; Ljava/lang/String; Ljava/util/List; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Lcom/oplus/melody/common/data/WhitelistConfigDTO$Rssi; I I I I I Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function; Z Z I Z Ljava/lang/Integer; Ljava/util/Map;)V
+0001a6 return-void 
+
+METHOD component18()Ljava/lang/Integer;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->protocolType Ljava/lang/Integer;
+000004 return-object v0
+
+METHOD component8()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->minRssi I
+000004 return v0
+
+METHOD copy$default(Lcom/oplus/melody/common/data/WhitelistConfigDTO; Ljava/lang/String; Ljava/lang/String; Ljava/util/List; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Lcom/oplus/melody/common/data/WhitelistConfigDTO$Rssi; I I I I I Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function; Z Z I Z Ljava/lang/Integer; Ljava/util/Map; I Ljava/lang/Object;)Lcom/oplus/melody/common/data/WhitelistConfigDTO;
+000000 move-object/from16 v0, v17
+000004 move/from16 v1, v37
+000008 and-int/lit8 v2, v1, 1
+00000c if-eqz v2, +005h
+000010 iget-object v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->id Ljava/lang/String;
+000014 goto +3h
+000016 move-object/from16 v2, v18
+00001a and-int/lit8 v3, v1, 2
+00001e if-eqz v3, +005h
+000022 iget-object v3, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->name Ljava/lang/String;
+000026 goto +3h
+000028 move-object/from16 v3, v19
+00002c and-int/lit8 v4, v1, 4
+000030 if-eqz v4, +005h
+000034 iget-object v4, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->children Ljava/util/List;
+000038 goto +3h
+00003a move-object/from16 v4, v20
+00003e and-int/lit8 v5, v1, 8
+000042 if-eqz v5, +005h
+000046 iget-object v5, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->brand Ljava/lang/String;
+00004a goto +3h
+00004c move-object/from16 v5, v21
+000050 and-int/lit8 v6, v1, 16
+000054 if-eqz v6, +005h
+000058 iget-object v6, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->type Ljava/lang/String;
+00005c goto +3h
+00005e move-object/from16 v6, v22
+000062 and-int/lit8 v7, v1, 32
+000066 if-eqz v7, +005h
+00006a iget-object v7, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->uuid Ljava/lang/String;
+00006e goto +3h
+000070 move-object/from16 v7, v23
+000074 and-int/lit8 v8, v1, 64
+000078 if-eqz v8, +005h
+00007c iget-object v8, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->rssi Lcom/oplus/melody/common/data/WhitelistConfigDTO$Rssi;
+000080 goto +3h
+000082 move-object/from16 v8, v24
+000086 and-int/lit16 v9, v1, 128
+00008a if-eqz v9, +005h
+00008e iget v9, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->minRssi I
+000092 goto +3h
+000094 move/from16 v9, v25
+000098 and-int/lit16 v10, v1, 256
+00009c if-eqz v10, +005h
+0000a0 iget v10, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->minVersion I
+0000a4 goto +3h
+0000a6 move/from16 v10, v26
+0000aa and-int/lit16 v11, v1, 512
+0000ae if-eqz v11, +005h
+0000b2 iget v11, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->podsVersion I
+0000b6 goto +3h
+0000b8 move/from16 v11, v27
+0000bc and-int/lit16 v12, v1, 1024
+0000c0 if-eqz v12, +005h
+0000c4 iget v12, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->opsPodsVersion I
+0000c8 goto +3h
+0000ca move/from16 v12, v28
+0000ce and-int/lit16 v13, v1, 2048
+0000d2 if-eqz v13, +005h
+0000d6 iget v13, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->coreFrom I
+0000da goto +3h
+0000dc move/from16 v13, v29
+0000e0 and-int/lit16 v14, v1, 4096
+0000e4 if-eqz v14, +005h
+0000e8 iget-object v14, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->function Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+0000ec goto +3h
+0000ee move-object/from16 v14, v30
+0000f2 and-int/lit16 v15, v1, 8192
+0000f6 if-eqz v15, +005h
+0000fa iget-boolean v15, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->supportSpp Z
+0000fe goto +3h
+000100 move/from16 v15, v31
+000104 move-object/from16 v18, v2
+000108 and-int/lit16 v2, v1, 16384
+00010c if-eqz v2, +005h
+000110 iget-boolean v2, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->fuzzyMatchName Z
+000114 goto +3h
+000116 move/from16 v2, v32
+00011a const v16, 32768
+000120 and-int v16, v1, v16
+000124 if-eqz v16, +005h
+000128 iget v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->defaultColor I
+00012c goto +3h
+00012e move/from16 v1, v33
+000132 const/high16 v16, 65536
+000136 and-int v16, v37, v16
+00013a move/from16 v19, v1
+00013e if-eqz v16, +005h
+000142 iget-boolean v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->supportRlmDeviceFunction Z
+000146 goto +3h
+000148 move/from16 v1, v34
+00014c const/high16 v16, 131072
+000150 and-int v16, v37, v16
+000154 move/from16 v20, v1
+000158 if-eqz v16, +005h
+00015c iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->protocolType Ljava/lang/Integer;
+000160 goto +3h
+000162 move-object/from16 v1, v35
+000166 const/high16 v16, 262144
+00016a and-int v16, v37, v16
+00016e if-eqz v16, +02fh
+000172 move-object/from16 v21, v1
+000176 iget-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->btDelayReport Ljava/util/Map;
+00017a move-object/from16 v36, v21
+00017e move-object/from16 v37, v1
+000182 move/from16 v34, v19
+000186 move/from16 v35, v20
+00018a move/from16 v33, v2
+00018e move-object/from16 v20, v3
+000192 move-object/from16 v21, v4
+000196 move-object/from16 v22, v5
+00019a move-object/from16 v23, v6
+00019e move-object/from16 v24, v7
+0001a2 move-object/from16 v25, v8
+0001a6 move/from16 v26, v9
+0001aa move/from16 v27, v10
+0001ae move/from16 v28, v11
+0001b2 move/from16 v29, v12
+0001b6 move/from16 v30, v13
+0001ba move-object/from16 v31, v14
+0001be move/from16 v32, v15
+0001c2 move-object/from16 v19, v18
+0001c6 move-object/from16 v18, v0
+0001ca goto +6h
+0001cc move-object/from16 v37, v36
+0001d0 move-object/from16 v36, v1
+0001d4 goto -29h
+0001d6 invoke-virtual/range v18 ... v37, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->copy(Ljava/lang/String; Ljava/lang/String; Ljava/util/List; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Lcom/oplus/melody/common/data/WhitelistConfigDTO$Rssi; I I I I I Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function; Z Z I Z Ljava/lang/Integer; Ljava/util/Map;)Lcom/oplus/melody/common/data/WhitelistConfigDTO;
+0001dc move-result-object v0
+0001de return-object v0
+
+METHOD getProtocolType$annotations()V
+000000 return-void 
+
+METHOD component1()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->id Ljava/lang/String;
+000004 return-object v0
+
+METHOD component10()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->podsVersion I
+000004 return v0
+
+METHOD component11()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->opsPodsVersion I
+000004 return v0
+
+METHOD component12()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->coreFrom I
+000004 return v0
+
+METHOD component13()Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->function Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+000004 return-object v0
+
+METHOD component14()Z
+000000 iget-boolean v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->supportSpp Z
+000004 return v0
+
+METHOD component15()Z
+000000 iget-boolean v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->fuzzyMatchName Z
+000004 return v0
+
+METHOD component16()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->defaultColor I
+000004 return v0
+
+METHOD component17()Z
+000000 iget-boolean v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->supportRlmDeviceFunction Z
+000004 return v0
+
+METHOD component19()Ljava/util/Map;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->btDelayReport Ljava/util/Map;
+000004 return-object v0
+
+METHOD component2()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->name Ljava/lang/String;
+000004 return-object v0
+
+METHOD component3()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->children Ljava/util/List;
+000004 return-object v0
+
+METHOD component4()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->brand Ljava/lang/String;
+000004 return-object v0
+
+METHOD component5()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->type Ljava/lang/String;
+000004 return-object v0
+
+METHOD component6()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->uuid Ljava/lang/String;
+000004 return-object v0
+
+METHOD component7()Lcom/oplus/melody/common/data/WhitelistConfigDTO$Rssi;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->rssi Lcom/oplus/melody/common/data/WhitelistConfigDTO$Rssi;
+000004 return-object v0
+
+METHOD component9()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->minVersion I
+000004 return v0
+
+METHOD copy(Ljava/lang/String; Ljava/lang/String; Ljava/util/List; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Lcom/oplus/melody/common/data/WhitelistConfigDTO$Rssi; I I I I I Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function; Z Z I Z Ljava/lang/Integer; Ljava/util/Map;)Lcom/oplus/melody/common/data/WhitelistConfigDTO;
+000000 const-string v0, "id"
+000004 move-object/from16 v2, v22
+000008 invoke-static v2, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000e const-string v0, "type"
+000012 move-object/from16 v6, v26
+000016 invoke-static v6, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00001c new-instance v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;
+000020 move-object/from16 v3, v23
+000024 move-object/from16 v4, v24
+000028 move-object/from16 v5, v25
+00002c move-object/from16 v7, v27
+000030 move-object/from16 v8, v28
+000034 move/from16 v9, v29
+000038 move/from16 v10, v30
+00003c move/from16 v11, v31
+000040 move/from16 v12, v32
+000044 move/from16 v13, v33
+000048 move-object/from16 v14, v34
+00004c move/from16 v15, v35
+000050 move/from16 v16, v36
+000054 move/from16 v17, v37
+000058 move/from16 v18, v38
+00005c move-object/from16 v19, v39
+000060 move-object/from16 v20, v40
+000064 invoke-direct/range v1 ... v20, Lcom/oplus/melody/common/data/WhitelistConfigDTO;-><init>(Ljava/lang/String; Ljava/lang/String; Ljava/util/List; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Lcom/oplus/melody/common/data/WhitelistConfigDTO$Rssi; I I I I I Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function; Z Z I Z Ljava/lang/Integer; Ljava/util/Map;)V
+00006a return-object v1
+
+METHOD describeContents()I
+000000 const/4 v0, 0
+000002 return v0
+
+METHOD getBrand()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->brand Ljava/lang/String;
+000004 return-object v0
+
+METHOD getBtDelayReport()Ljava/util/Map;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->btDelayReport Ljava/util/Map;
+000004 return-object v0
+
+METHOD getChildren()Ljava/util/List;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->children Ljava/util/List;
+000004 return-object v0
+
+METHOD getCoreFrom()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->coreFrom I
+000004 return v0
+
+METHOD getDefaultColor()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->defaultColor I
+000004 return v0
+
+METHOD getFunction()Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->function Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+000004 return-object v0
+
+METHOD getFuzzyMatchName()Z
+000000 iget-boolean v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->fuzzyMatchName Z
+000004 return v0
+
+METHOD getId()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->id Ljava/lang/String;
+000004 return-object v0
+
+METHOD getMinRssi()I
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->rssi Lcom/oplus/melody/common/data/WhitelistConfigDTO$Rssi;
+000004 if-eqz v0, +007h
+000008 invoke-virtual v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Rssi;->getSecondRssi()I
+00000e move-result v0
+000010 return v0
+000012 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->minRssi I
+000016 return v0
+
+METHOD getMinVersion()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->minVersion I
+000004 return v0
+
+METHOD getName()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->name Ljava/lang/String;
+000004 return-object v0
+
+METHOD getOpsPodsVersion()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->opsPodsVersion I
+000004 return v0
+
+METHOD getPodsVersion()I
+000000 iget v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->podsVersion I
+000004 return v0
+
+METHOD getRssi()Lcom/oplus/melody/common/data/WhitelistConfigDTO$Rssi;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->rssi Lcom/oplus/melody/common/data/WhitelistConfigDTO$Rssi;
+000004 return-object v0
+
+METHOD getSupportRlmDeviceFunction()Z
+000000 iget-boolean v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->supportRlmDeviceFunction Z
+000004 return v0
+
+METHOD getSupportSpp()Z
+000000 iget-boolean v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->supportSpp Z
+000004 return v0
+
+METHOD getType()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->type Ljava/lang/String;
+000004 return-object v0
+
+METHOD getUuid()Ljava/lang/String;
+000000 iget-object v0, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->uuid Ljava/lang/String;
+000004 return-object v0
+
+METHOD setBrand(Ljava/lang/String;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->brand Ljava/lang/String;
+000004 return-void 
+
+METHOD setBtDelayReport(Ljava/util/Map;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->btDelayReport Ljava/util/Map;
+000004 return-void 
+
+METHOD setChildren(Ljava/util/List;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->children Ljava/util/List;
+000004 return-void 
+
+METHOD setCoreFrom(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->coreFrom I
+000004 return-void 
+
+METHOD setDefaultColor(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->defaultColor I
+000004 return-void 
+
+METHOD setFunction(Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->function Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+000004 return-void 
+
+METHOD setFuzzyMatchName(Z)V
+000000 iput-boolean v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->fuzzyMatchName Z
+000004 return-void 
+
+METHOD setId(Ljava/lang/String;)V
+000000 const-string v0, "<set-?>"
+000004 invoke-static v2, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a iput-object v2, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->id Ljava/lang/String;
+00000e return-void 
+
+METHOD setMinVersion(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->minVersion I
+000004 return-void 
+
+METHOD setName(Ljava/lang/String;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->name Ljava/lang/String;
+000004 return-void 
+
+METHOD setOpsPodsVersion(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->opsPodsVersion I
+000004 return-void 
+
+METHOD setPodsVersion(I)V
+000000 iput v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->podsVersion I
+000004 return-void 
+
+METHOD setRssi(Lcom/oplus/melody/common/data/WhitelistConfigDTO$Rssi;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->rssi Lcom/oplus/melody/common/data/WhitelistConfigDTO$Rssi;
+000004 return-void 
+
+METHOD setSupportRlmDeviceFunction(Z)V
+000000 iput-boolean v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->supportRlmDeviceFunction Z
+000004 return-void 
+
+METHOD setSupportSpp(Z)V
+000000 iput-boolean v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->supportSpp Z
+000004 return-void 
+
+METHOD setType(Ljava/lang/String;)V
+000000 const-string v0, "<set-?>"
+000004 invoke-static v2, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a iput-object v2, v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->type Ljava/lang/String;
+00000e return-void 
+
+METHOD setUuid(Ljava/lang/String;)V
+000000 iput-object v1, v0, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->uuid Ljava/lang/String;
+000004 return-void 
+
+METHOD writeToParcel(Landroid/os/Parcel; I)V
+000000 const-string v0, "dest"
+000004 invoke-static v5, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->id Ljava/lang/String;
+00000e invoke-virtual v5, v0, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
+000014 iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->name Ljava/lang/String;
+000018 invoke-virtual v5, v0, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
+00001e iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->children Ljava/util/List;
+000022 const/4 v1, 1
+000024 const/4 v2, 0
+000026 if-nez v0, +006h
+00002a invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+000030 goto +15h
+000032 invoke-static v5, v1, v0, LAa/A;->g(Landroid/os/Parcel; I Ljava/util/List;)Ljava/util/Iterator;
+000038 move-result-object v0
+00003a invoke-interface v0, Ljava/util/Iterator;->hasNext()Z
+000040 move-result v3
+000042 if-eqz v3, +00ch
+000046 invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+00004c move-result-object v3
+00004e check-cast v3, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;
+000052 invoke-virtual v3, v5, v6, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Child;->writeToParcel(Landroid/os/Parcel; I)V
+000058 goto -fh
+00005a iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->brand Ljava/lang/String;
+00005e invoke-virtual v5, v0, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
+000064 iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->type Ljava/lang/String;
+000068 invoke-virtual v5, v0, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
+00006e iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->uuid Ljava/lang/String;
+000072 invoke-virtual v5, v0, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
+000078 iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->rssi Lcom/oplus/melody/common/data/WhitelistConfigDTO$Rssi;
+00007c if-nez v0, +006h
+000080 invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+000086 goto +7h
+000088 invoke-virtual v5, v1, Landroid/os/Parcel;->writeInt(I)V
+00008e invoke-virtual v0, v5, v6, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Rssi;->writeToParcel(Landroid/os/Parcel; I)V
+000094 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->minRssi I
+000098 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+00009e iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->minVersion I
+0000a2 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0000a8 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->podsVersion I
+0000ac invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0000b2 iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->opsPodsVersion I
+0000b6 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0000bc iget v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->coreFrom I
+0000c0 invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+0000c6 iget-object v0, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->function Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+0000ca if-nez v0, +006h
+0000ce invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+0000d4 goto +7h
+0000d6 invoke-virtual v5, v1, Landroid/os/Parcel;->writeInt(I)V
+0000dc invoke-virtual v0, v5, v6, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->writeToParcel(Landroid/os/Parcel; I)V
+0000e2 iget-boolean v6, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->supportSpp Z
+0000e6 invoke-virtual v5, v6, Landroid/os/Parcel;->writeInt(I)V
+0000ec iget-boolean v6, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->fuzzyMatchName Z
+0000f0 invoke-virtual v5, v6, Landroid/os/Parcel;->writeInt(I)V
+0000f6 iget v6, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->defaultColor I
+0000fa invoke-virtual v5, v6, Landroid/os/Parcel;->writeInt(I)V
+000100 iget-boolean v6, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->supportRlmDeviceFunction Z
+000104 invoke-virtual v5, v6, Landroid/os/Parcel;->writeInt(I)V
+00010a iget-object v6, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->protocolType Ljava/lang/Integer;
+00010e if-nez v6, +006h
+000112 invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+000118 goto +bh
+00011a invoke-virtual v5, v1, Landroid/os/Parcel;->writeInt(I)V
+000120 invoke-virtual v6, Ljava/lang/Integer;->intValue()I
+000126 move-result v6
+000128 invoke-virtual v5, v6, Landroid/os/Parcel;->writeInt(I)V
+00012e iget-object v6, v4, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->btDelayReport Ljava/util/Map;
+000132 if-nez v6, +006h
+000136 invoke-virtual v5, v2, Landroid/os/Parcel;->writeInt(I)V
+00013c return-void 
+00013e invoke-virtual v5, v1, Landroid/os/Parcel;->writeInt(I)V
+000144 invoke-interface v6, Ljava/util/Map;->size()I
+00014a move-result v0
+00014c invoke-virtual v5, v0, Landroid/os/Parcel;->writeInt(I)V
+000152 invoke-interface v6, Ljava/util/Map;->entrySet()Ljava/util/Set;
+000158 move-result-object v6
+00015a invoke-interface v6, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+000160 move-result-object v6
+000162 invoke-interface v6, Ljava/util/Iterator;->hasNext()Z
+000168 move-result v0
+00016a if-eqz v0, +01bh
+00016e invoke-interface v6, Ljava/util/Iterator;->next()Ljava/lang/Object;
+000174 move-result-object v0
+000176 check-cast v0, Ljava/util/Map$Entry;
+00017a invoke-interface v0, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+000180 move-result-object v1
+000182 check-cast v1, Ljava/lang/String;
+000186 invoke-virtual v5, v1, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
+00018c invoke-interface v0, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+000192 move-result-object v0
+000194 check-cast v0, Ljava/lang/String;
+000198 invoke-virtual v5, v0, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
+00019e goto -1eh
+0001a0 return-void 

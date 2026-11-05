@@ -1,0 +1,254 @@
+{
+  "review_scope": "Independent review of actual candidate result files; no builder/spec implementation imported or run.",
+  "method": "Read files directly; detect LZMA stream ends before comparing declared frame lengths; independently compute both CRCs; exhaustively account for program byte differences and restore original; decode actual instruction bytes with Capstone.",
+  "capstone_version": "5.0.7",
+  "source_program_sha256": "6b4b4a616f2b39ec2ce24640bd969009a54b8d61a2bd69d08e7fa715fb92bb69",
+  "source_ota_sha256": "d734479e28d6a7cb040dd3e464c778debd5833fc28ea313f28b228ca1db14197",
+  "original_pair_decompresses_identically": true,
+  "original_inner_crc": {
+    "marker_offset": 2327373,
+    "covered_end_exclusive": 2327390,
+    "stored_hex": "61e616d9",
+    "independently_calculated_hex": "61e616d9",
+    "matches": true,
+    "scope": "offset0 through ASCII CRC32_OF_IMAGE=0x prefix; excludes stored eight hex digits and all subsequent bytes"
+  },
+  "original_outer_crc": {
+    "marker_offset": 1311904,
+    "covered_end_exclusive": 1311921,
+    "stored_hex": "c08ab19e",
+    "independently_calculated_hex": "c08ab19e",
+    "matches": true,
+    "scope": "offset0 through ASCII CRC32_OF_IMAGE=0x prefix; excludes stored eight hex digits and all subsequent bytes"
+  },
+  "candidates": [
+    {
+      "candidate": "A",
+      "ota_path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/patch123/built-candidates/OFFLINE_ONLY_A.ota.bin",
+      "program_path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/patch123/built-candidates/OFFLINE_ONLY_A.program.bin",
+      "ota_bytes": 1312159,
+      "ota_sha256": "02bd0a61bf3ea3573e39d67525cfa2e197386b68f9d60eab17d3717f301fa330",
+      "program_bytes": 2327508,
+      "program_sha256": "8d93d3bf208a0c1ac874b68e3f007dcbe328cb711a78676416cb3f35204fc1e8",
+      "independent_lzma_stream_end_and_frame_length_check": true,
+      "ota_expansion_equals_supplied_program_byte_for_byte": true,
+      "chunk_count": 18,
+      "compressed_chunks_changed_zero_based": [
+        6,
+        17
+      ],
+      "expanded_chunks_changed_zero_based": [
+        6,
+        17
+      ],
+      "total_changed_program_bytes": 15,
+      "all_program_differences_accounted_for_by_instruction_edits_and_inner_crc": true,
+      "restoring_only_named_instruction_spans_and_crc_reproduces_original": true,
+      "software_version_retained": "123",
+      "pid_retained": "068C10",
+      "inner_crc": {
+        "marker_offset": 2327373,
+        "covered_end_exclusive": 2327390,
+        "stored_hex": "8e66a88d",
+        "independently_calculated_hex": "8e66a88d",
+        "matches": true,
+        "scope": "offset0 through ASCII CRC32_OF_IMAGE=0x prefix; excludes stored eight hex digits and all subsequent bytes"
+      },
+      "outer_crc": {
+        "marker_offset": 1311912,
+        "covered_end_exclusive": 1311929,
+        "stored_hex": "c61fdb2d",
+        "independently_calculated_hex": "c61fdb2d",
+        "matches": true,
+        "scope": "offset0 through ASCII CRC32_OF_IMAGE=0x prefix; excludes stored eight hex digits and all subsequent bytes"
+      },
+      "instructions": [
+        {
+          "name": "app_specified_timer",
+          "offset_hex": "0xd3ecc",
+          "virtual_address": "0x2c0ebecc",
+          "original_hex": "40f2dc50",
+          "actual_hex": "4ff4fa70",
+          "original_disassembly": "movw r0, #0x5dc",
+          "actual_disassembly": "mov.w r0, #0x1f4",
+          "same_width_and_flags_behavior": true
+        },
+        {
+          "name": "cycle_state_timer",
+          "offset_hex": "0xd3724",
+          "virtual_address": "0x2c0eb724",
+          "original_hex": "40f2dc50",
+          "actual_hex": "4ff4fa70",
+          "original_disassembly": "movw r0, #0x5dc",
+          "actual_disassembly": "mov.w r0, #0x1f4",
+          "same_width_and_flags_behavior": true
+        },
+        {
+          "name": "prompt_7_12_retry",
+          "offset_hex": "0xd351c",
+          "virtual_address": "0x2c0eb51c",
+          "original_hex": "80b1",
+          "actual_hex": "80b1",
+          "original_disassembly": "cbz r0, #0x2c0eb540",
+          "actual_disassembly": "cbz r0, #0x2c0eb540",
+          "same_width_and_flags_behavior": true
+        }
+      ],
+      "protected_regions": [
+        {
+          "name": "anc_switch_mode_impl",
+          "start_raw": "0xed6fc",
+          "end_raw_exclusive": "0xee07c",
+          "unchanged": true,
+          "sha256": "e5f514d987ad3932f725ddfe9e3a152d1468e387f925fc44e0342cb7f8b8fe23"
+        },
+        {
+          "name": "anc_fadein",
+          "start_raw": "0xef048",
+          "end_raw_exclusive": "0xef100",
+          "unchanged": true,
+          "sha256": "14bc38992ab2908632e44df5447027f381ce59b833d60b268d9208a37fd610b5"
+        },
+        {
+          "name": "anc_fadeout",
+          "start_raw": "0xef11c",
+          "end_raw_exclusive": "0xef1c0",
+          "unchanged": true,
+          "sha256": "63e44a41bbc4bbea36458c868d0041b6fe2ead769d2769390c54a106a5467638"
+        },
+        {
+          "name": "original_apply_state_cleanup",
+          "start_raw": "0xd351e",
+          "end_raw_exclusive": "0xd353e",
+          "unchanged": true,
+          "sha256": "c11135eb82509fb5e2379b15480ca1e536cee15dd28c085d36419d7b497ce13a"
+        },
+        {
+          "name": "prompt_0x33_retry",
+          "start_raw": "0xd3564",
+          "end_raw_exclusive": "0xd3576",
+          "unchanged": true,
+          "sha256": "68cf243cf33ebe375aa3831c9e4454342671ae8b18505c804a2817b855617c9c"
+        }
+      ],
+      "static_review_passed": true,
+      "runtime_verified": false,
+      "installability_verified": false
+    },
+    {
+      "candidate": "B",
+      "ota_path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/patch123/built-candidates/OFFLINE_ONLY_B.ota.bin",
+      "program_path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/patch123/built-candidates/OFFLINE_ONLY_B.program.bin",
+      "ota_bytes": 1312155,
+      "ota_sha256": "b600c26e991816448ccc97b02a72e0ce70d11a198c6b6954b214a9ab85c8497e",
+      "program_bytes": 2327508,
+      "program_sha256": "2e378eb7e0577d64df9e97bd034d105d1dd3a06446b8ef24dace14a8cb2a9751",
+      "independent_lzma_stream_end_and_frame_length_check": true,
+      "ota_expansion_equals_supplied_program_byte_for_byte": true,
+      "chunk_count": 18,
+      "compressed_chunks_changed_zero_based": [
+        6,
+        17
+      ],
+      "expanded_chunks_changed_zero_based": [
+        6,
+        17
+      ],
+      "total_changed_program_bytes": 18,
+      "all_program_differences_accounted_for_by_instruction_edits_and_inner_crc": true,
+      "restoring_only_named_instruction_spans_and_crc_reproduces_original": true,
+      "software_version_retained": "123",
+      "pid_retained": "068C10",
+      "inner_crc": {
+        "marker_offset": 2327373,
+        "covered_end_exclusive": 2327390,
+        "stored_hex": "d4ce4906",
+        "independently_calculated_hex": "d4ce4906",
+        "matches": true,
+        "scope": "offset0 through ASCII CRC32_OF_IMAGE=0x prefix; excludes stored eight hex digits and all subsequent bytes"
+      },
+      "outer_crc": {
+        "marker_offset": 1311908,
+        "covered_end_exclusive": 1311925,
+        "stored_hex": "dd8b7108",
+        "independently_calculated_hex": "dd8b7108",
+        "matches": true,
+        "scope": "offset0 through ASCII CRC32_OF_IMAGE=0x prefix; excludes stored eight hex digits and all subsequent bytes"
+      },
+      "instructions": [
+        {
+          "name": "app_specified_timer",
+          "offset_hex": "0xd3ecc",
+          "virtual_address": "0x2c0ebecc",
+          "original_hex": "40f2dc50",
+          "actual_hex": "4ff4fa70",
+          "original_disassembly": "movw r0, #0x5dc",
+          "actual_disassembly": "mov.w r0, #0x1f4",
+          "same_width_and_flags_behavior": true
+        },
+        {
+          "name": "cycle_state_timer",
+          "offset_hex": "0xd3724",
+          "virtual_address": "0x2c0eb724",
+          "original_hex": "40f2dc50",
+          "actual_hex": "4ff4fa70",
+          "original_disassembly": "movw r0, #0x5dc",
+          "actual_disassembly": "mov.w r0, #0x1f4",
+          "same_width_and_flags_behavior": true
+        },
+        {
+          "name": "prompt_7_12_retry",
+          "offset_hex": "0xd351c",
+          "virtual_address": "0x2c0eb51c",
+          "original_hex": "80b1",
+          "actual_hex": "00bf",
+          "original_disassembly": "cbz r0, #0x2c0eb540",
+          "actual_disassembly": "nop ",
+          "same_width_and_flags_behavior": true
+        }
+      ],
+      "protected_regions": [
+        {
+          "name": "anc_switch_mode_impl",
+          "start_raw": "0xed6fc",
+          "end_raw_exclusive": "0xee07c",
+          "unchanged": true,
+          "sha256": "e5f514d987ad3932f725ddfe9e3a152d1468e387f925fc44e0342cb7f8b8fe23"
+        },
+        {
+          "name": "anc_fadein",
+          "start_raw": "0xef048",
+          "end_raw_exclusive": "0xef100",
+          "unchanged": true,
+          "sha256": "14bc38992ab2908632e44df5447027f381ce59b833d60b268d9208a37fd610b5"
+        },
+        {
+          "name": "anc_fadeout",
+          "start_raw": "0xef11c",
+          "end_raw_exclusive": "0xef1c0",
+          "unchanged": true,
+          "sha256": "63e44a41bbc4bbea36458c868d0041b6fe2ead769d2769390c54a106a5467638"
+        },
+        {
+          "name": "original_apply_state_cleanup",
+          "start_raw": "0xd351e",
+          "end_raw_exclusive": "0xd353e",
+          "unchanged": true,
+          "sha256": "c11135eb82509fb5e2379b15480ca1e536cee15dd28c085d36419d7b497ce13a"
+        },
+        {
+          "name": "prompt_0x33_retry",
+          "start_raw": "0xd3564",
+          "end_raw_exclusive": "0xd3576",
+          "unchanged": true,
+          "sha256": "68cf243cf33ebe375aa3831c9e4454342671ae8b18505c804a2817b855617c9c"
+        }
+      ],
+      "static_review_passed": true,
+      "runtime_verified": false,
+      "installability_verified": false
+    }
+  ],
+  "device_operations_performed": false,
+  "conclusion": "Both actual candidates pass the stated offline structural, CRC, difference and instruction reviews. This does not validate acoustic behavior, performance, booting, signatures, recovery or flashing."
+}

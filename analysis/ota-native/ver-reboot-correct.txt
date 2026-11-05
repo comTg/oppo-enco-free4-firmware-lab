@@ -1,0 +1,46 @@
+2c0c0260 bfb9         cbnz     r7, #0x2c0c0292
+2c0c0262 0849         ldr      r1, [pc, #0x20] ; [2c0c0284]=200b286c 
+2c0c0264 cb74         strb     r3, [r1, #0x13]
+2c0c0266 0b75         strb     r3, [r1, #0x14]
+2c0c0268 8b75         strb     r3, [r1, #0x16]
+2c0c026a 4b75         strb     r3, [r1, #0x15]
+2c0c026c d5e7         b        #0x2c0c021a
+2c0c026e 084a         ldr      r2, [pc, #0x20] ; [2c0c0290]=66666667 
+2c0c0270 0a3b         subs     r3, #0xa
+2c0c0272 82fb0302     smull    r0, r2, r2, r3
+2c0c0276 db17         asrs     r3, r3, #0x1f
+2c0c0278 c3eba203     rsb      r3, r3, r2, asr #2
+2c0c027c dbb2         uxtb     r3, r3
+2c0c027e dbe7         b        #0x2c0c0238
+2c0c0280 ccb2         uxtb     r4, r1
+2c0c0282 c0ff         .byte    0xc0, 0xff
+2c0c0284 6c28         cmp      r0, #0x6c
+2c0c0286 0b20         movs     r0, #0xb
+2c0c0288 cdcc         ldm      r4!, {r0, r2, r3, r6, r7}
+2c0c028a cccc         ldm      r4!, {r2, r3, r6, r7}
+2c0c028c 8328         cmp      r0, #0x83
+2c0c028e 0b20         movs     r0, #0xb
+2c0c0290 6766         str      r7, [r4, #0x64]
+2c0c0292 6666         str      r6, [r4, #0x64]
+2c0c0294 08b5         push     {r3, lr}
+2c0c0296 39f069f9     bl       #0x2c0f956c
+2c0c029a 074a         ldr      r2, [pc, #0x1c] ; [2c0c02b8]=2c1bab70 'enco_ver_reboot_timerout_handler'
+2c0c029c 0346         mov      r3, r0
+2c0c029e 0749         ldr      r1, [pc, #0x1c] ; [2c0c02bc]=ffc0a890 
+2c0c02a0 4320         movs     r0, #0x43
+2c0c02a2 f7f035fd     bl       #0x2c1b7d10
+2c0c02a6 0648         ldr      r0, [pc, #0x18] ; [2c0c02c0]=2c1c6180 'ver reboot'
+2c0c02a8 0cf026fb     bl       #0x2c0cc8f8
+2c0c02ac bde80840     pop.w    {r3, lr}
+2c0c02b0 0020         movs     r0, #0
+2c0c02b2 f1f787b9     b.w      #0x2c0b15c4
+2c0c02b6 00bf         nop      
+2c0c02b8 70ab         add      r3, sp, #0x1c0
+2c0c02ba 1b2c         cmp      r4, #0x1b
+2c0c02bc 90a8         add      r0, sp, #0x240
+2c0c02be c0ff8061     vaddw.u8 q11, q8, d0
+2c0c02c2 1c2c         cmp      r4, #0x1c
+2c0c02c4 10b5         push     {r4, lr}
+2c0c02c6 2ded028b     vpush    {d8}
+2c0c02ca 82b0         sub      sp, #8
+2c0c02cc 46f04cfa     bl       #0x2c106768

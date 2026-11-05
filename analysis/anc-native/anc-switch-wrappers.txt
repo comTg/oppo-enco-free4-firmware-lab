@@ -1,0 +1,130 @@
+2c106850 5a40         eors     r2, r3
+2c106852 4ff00003     mov.w    r3, #0
+2c106856 09d1         bne      #0x2c10686c
+2c106858 09b0         add      sp, #0x24
+2c10685a bde8f083     pop.w    {r4, r5, r6, r7, r8, sb, pc}
+2c10685e 40f40054     orr      r4, r0, #0x2000
+2c106862 dce7         b        #0x2c10681e
+2c106864 0122         movs     r2, #1
+2c106866 064b         ldr      r3, [pc, #0x18] ; [2c106880]=200e1859 
+2c106868 1a70         strb     r2, [r3]
+2c10686a d8e7         b        #0x2c10681e
+2c10686c 8df78cff     bl       #0x2c094788
+2c106870 1046         mov      r0, r2
+2c106872 0720         movs     r0, #7
+2c106874 04cf         ldm      r7!, {r2}
+2c106876 1b2c         cmp      r4, #0x1b
+2c106878 8c98         ldr      r0, [sp, #0x230]
+2c10687a c1ff         .byte    0xc1, 0xff
+2c10687c 4e18         adds     r6, r1, r1
+2c10687e 0e20         movs     r0, #0xe
+2c106880 5918         adds     r1, r3, r1
+2c106882 0e20         movs     r0, #0xe
+2c106884 014b         ldr      r3, [pc, #4] ; [2c10688c]=200e184c 
+2c106886 1878         ldrb     r0, [r3]
+2c106888 7047         bx       lr
+2c10688a 00bf         nop      
+2c10688c 4c18         adds     r4, r1, r1
+2c10688e 0e20         movs     r0, #0xe
+2c106890 30b5         push     {r4, r5, lr}
+2c106892 144d         ldr      r5, [pc, #0x50] ; [2c1068e4]=200e1858 
+2c106894 144a         ldr      r2, [pc, #0x50] ; [2c1068e8]=200e184d 
+2c106896 2b78         ldrb     r3, [r5]
+2c106898 83b0         sub      sp, #0xc
+2c10689a 8342         cmp      r3, r0
+2c10689c 1070         strb     r0, [r2]
+2c10689e 02d1         bne      #0x2c1068a6
+2c1068a0 0020         movs     r0, #0
+2c1068a2 03b0         add      sp, #0xc
+2c1068a4 30bd         pop      {r4, r5, pc}
+2c1068a6 114b         ldr      r3, [pc, #0x44] ; [2c1068ec]=200e1850 
+2c1068a8 114a         ldr      r2, [pc, #0x44] ; [2c1068f0]=2c1bd0a8 'app_anc_switch'
+2c1068aa 1b78         ldrb     r3, [r3]
+2c1068ac 1149         ldr      r1, [pc, #0x44] ; [2c1068f4]=ffc19750 
+2c1068ae 0090         str      r0, [sp]
+2c1068b0 2870         strb     r0, [r5]
+2c1068b2 0446         mov      r4, r0
+2c1068b4 4420         movs     r0, #0x44
+2c1068b6 b1f02bfa     bl       #0x2c1b7d10
+2c1068ba 40f6b831     movw     r1, #0xbb8
+2c1068be 0b20         movs     r0, #0xb
+2c1068c0 aff790fe     bl       #0x2c0b65e4
+2c1068c4 c0f7a2fa     bl       #0x2c0c6e0c
+2c1068c8 30b9         cbnz     r0, #0x2c1068d8
+2c1068ca 0021         movs     r1, #0
+2c1068cc 2046         mov      r0, r4
+2c1068ce fdf7c3fd     bl       #0x2c104458
+2c1068d2 0020         movs     r0, #0
+2c1068d4 03b0         add      sp, #0xc
+2c1068d6 30bd         pop      {r4, r5, pc}
+2c1068d8 0021         movs     r1, #0
+2c1068da 0220         movs     r0, #2
+2c1068dc 0bf044fd     bl       #0x2c112368
+2c1068e0 f3e7         b        #0x2c1068ca
+2c1068e2 00bf         nop      
+2c1068e4 5818         adds     r0, r3, r1
+2c1068e6 0e20         movs     r0, #0xe
+2c1068e8 4d18         adds     r5, r1, r1
+2c1068ea 0e20         movs     r0, #0xe
+2c1068ec 5018         adds     r0, r2, r1
+2c1068ee 0e20         movs     r0, #0xe
+2c1068f0 a8d0         beq      #0x2c106844
+2c1068f2 1b2c         cmp      r4, #0x1b
+2c1068f4 5097         str      r7, [sp, #0x140]
+2c1068f6 c1ff10b5     vorr.i32 d27, #0x900000
+2c1068fa 0446         mov      r4, r0
+2c1068fc dff870c0     ldr.w    ip, [pc, #0x70] ; [2c106970]=20074610 
+2c106900 154b         ldr      r3, [pc, #0x54] ; [2c106958]=200e1850 
+2c106902 8ab0         sub      sp, #0x28
+2c106904 dcf800c0     ldr.w    ip, [ip]
+2c106908 cdf824c0     str.w    ip, [sp, #0x24]
+2c10690c 4ff0000c     mov.w    ip, #0
+2c106910 1b78         ldrb     r3, [r3]
+2c106912 124a         ldr      r2, [pc, #0x48] ; [2c10695c]=2c1bd090 'app_anc_switch_locally'
+2c106914 1249         ldr      r1, [pc, #0x48] ; [2c106960]=ffc19768 
+2c106916 4420         movs     r0, #0x44
+2c106918 0094         str      r4, [sp]
+2c10691a b1f0f9f9     bl       #0x2c1b7d10
+2c10691e 0023         movs     r3, #0
+2c106920 4420         movs     r0, #0x44
+2c106922 104a         ldr      r2, [pc, #0x40] ; [2c106964]=2c1bd07c 'app_anc_post_msg'
+2c106924 1049         ldr      r1, [pc, #0x40] ; [2c106968]=ffc19870 
+2c106926 0094         str      r4, [sp]
+2c106928 b1f0f2f9     bl       #0x2c1b7d10
+2c10692c 0f4b         ldr      r3, [pc, #0x3c] ; [2c10696c]=200e184e 
+2c10692e 1b78         ldrb     r3, [r3]
+2c106930 2bb1         cbz      r3, #0x2c10693e
+2c106932 0023         movs     r3, #0
+2c106934 02a8         add      r0, sp, #8
+2c106936 cde90234     strd     r3, r4, [sp, #8]
+2c10693a fef759fc     bl       #0x2c1051f0
+2c10693e 0c4b         ldr      r3, [pc, #0x30] ; [2c106970]=20074610 
+2c106940 1a68         ldr      r2, [r3]
+2c106942 099b         ldr      r3, [sp, #0x24]
+2c106944 5a40         eors     r2, r3
+2c106946 4ff00003     mov.w    r3, #0
+2c10694a 02d1         bne      #0x2c106952
+2c10694c 0020         movs     r0, #0
+2c10694e 0ab0         add      sp, #0x28
+2c106950 10bd         pop      {r4, pc}
+2c106952 8df719ff     bl       #0x2c094788
+2c106956 00bf         nop      
+2c106958 5018         adds     r0, r2, r1
+2c10695a 0e20         movs     r0, #0xe
+2c10695c 90d0         beq      #0x2c106880
+2c10695e 1b2c         cmp      r4, #0x1b
+2c106960 6897         str      r7, [sp, #0x1a0]
+2c106962 c1ff         .byte    0xc1, 0xff
+2c106964 7cd0         beq      #0x2c106a60
+2c106966 1b2c         cmp      r4, #0x1b
+2c106968 7098         ldr      r0, [sp, #0x1c0]
+2c10696a c1ff         .byte    0xc1, 0xff
+2c10696c 4e18         adds     r6, r1, r1
+2c10696e 0e20         movs     r0, #0xe
+2c106970 1046         mov      r0, r2
+2c106972 0720         movs     r0, #7
+2c106974 10b5         push     {r4, lr}
+2c106976 2c4a         ldr      r2, [pc, #0xb0] ; [2c106a28]=2c1bd06c 'app_anc_init'
+2c106978 2c49         ldr      r1, [pc, #0xb0] ; [2c106a2c]=ffc19780 
+2c10697a 4220         movs     r0, #0x42
+2c10697c b1f0c8f9     bl       #0x2c1b7d10

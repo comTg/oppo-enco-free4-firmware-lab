@@ -1,0 +1,42 @@
+{
+  "algorithm": "CRC-32/ISO-HDLC reflected polynomial0xEDB88320, init/xorout0xFFFFFFFF",
+  "coverage": "file[0:CRC32_OF_IMAGE=0x prefix end]",
+  "results": [
+    {
+      "file": "1_all_123_0.bin",
+      "crc_value_hex": "0xc08ab19e",
+      "value_offset": 1311921,
+      "independent_bitwise_crc_match": true
+    },
+    {
+      "file": "firmware123-program.bin",
+      "crc_value_hex": "0x61e616d9",
+      "value_offset": 2327390,
+      "independent_bitwise_crc_match": true
+    },
+    {
+      "file": "OFFLINE_ONLY_A.program.bin",
+      "crc_value_hex": "0x8e66a88d",
+      "value_offset": 2327390,
+      "independent_bitwise_crc_match": true
+    },
+    {
+      "file": "OFFLINE_ONLY_B.program.bin",
+      "crc_value_hex": "0xd4ce4906",
+      "value_offset": 2327390,
+      "independent_bitwise_crc_match": true
+    },
+    {
+      "file": "OFFLINE_ONLY_B.ota.bin",
+      "crc_value_hex": "0xdd8b7108",
+      "value_offset": 1311925,
+      "independent_bitwise_crc_match": true
+    },
+    {
+      "file": "OFFLINE_ONLY_A.ota.bin",
+      "crc_value_hex": "0xc61fdb2d",
+      "value_offset": 1311929,
+      "independent_bitwise_crc_match": true
+    }
+  ]
+}

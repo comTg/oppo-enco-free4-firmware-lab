@@ -1,0 +1,866 @@
+
+METHOD <clinit>()V
+000000 const-string v0, "^(\d+)_([\da-zA-Z]+)_(\d+)(?:_(\d+))?"
+000004 invoke-static v0, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+00000a move-result-object v0
+00000c sput-object v0, Ll9/q;->l Ljava/util/regex/Pattern;
+000010 return-void 
+
+METHOD <init>()V
+000000 invoke-direct v3, Ll9/a;-><init>()V
+000006 new-instance v0, LM8/l;
+00000a sget-object v1, Ljava/util/concurrent/TimeUnit;->MINUTES Ljava/util/concurrent/TimeUnit;
+00000e const-wide/16 v1, 1
+000012 invoke-direct v0, v1, v2, LM8/l;-><init>(J)V
+000018 iput-object v0, v3, Ll9/q;->j LM8/l;
+00001c new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
+000020 invoke-direct v0, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
+000026 iput-object v0, v3, Ll9/q;->k Ljava/util/concurrent/ConcurrentHashMap;
+00002a return-void 
+
+METHOD a(Ljava/lang/String;)V
+000000 const-string v0, "FirmwareRepository"
+000004 const-string v1, "start cancel Upgrade -----"
+000008 invoke-static v0, v1, Lcom/oplus/melody/common/util/u;->b(Ljava/lang/String; Ljava/lang/String;)V
+00000e sget-object v0, Lcom/oplus/melody/common/util/j;->a Lcom/heytap/headset/HeyMelodyApplication;
+000012 const/16 v1, 1009
+000016 const-string v2, "param_address"
+00001a invoke-static v0, v1, v2, v4, v0, Lbb/c;->g(Lcom/heytap/headset/HeyMelodyApplication; I Ljava/lang/String; Ljava/lang/String; Lcom/heytap/headset/HeyMelodyApplication;)V
+000020 return-void 
+
+METHOD b(Lcom/oplus/melody/btsdk/api/data/UpgradeStateInfo;)V
+000000 iget-object v1, v10, Lcom/oplus/melody/btsdk/api/data/UpgradeStateInfo;->mAddress Ljava/lang/String;
+000004 invoke-virtual v9, v1, Ll9/q;->r(Ljava/lang/String;)Ll9/r;
+00000a move-result-object v6
+00000c invoke-static Lcom/oplus/melody/common/util/u;->l()Z
+000012 move-result v0
+000014 if-eqz v0, +03bh
+000018 new-instance v0, Ljava/lang/StringBuilder;
+00001c const-string v2, "finishUpgrade oldStatus="
+000020 invoke-direct v0, v2, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+000026 iget-object v2, v6, Ll9/r;->c Ljava/util/concurrent/atomic/AtomicInteger;
+00002a invoke-virtual v2, Ljava/util/concurrent/atomic/AtomicInteger;->get()I
+000030 move-result v2
+000032 invoke-virtual v0, v2, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+000038 const-string v2, ", upgradeStatus="
+00003c invoke-virtual v0, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000042 iget v2, v10, Lcom/oplus/melody/btsdk/api/data/UpgradeStateInfo;->mUpgradeFinishStatus I
+000046 invoke-virtual v0, v2, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+00004c const-string v2, ", address="
+000050 invoke-virtual v0, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000056 invoke-static v1, Lcom/oplus/melody/common/util/u;->r(Ljava/lang/String;)Ljava/lang/String;
+00005c move-result-object v2
+00005e invoke-virtual v0, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000064 const-string v2, ", upgradeType="
+000068 invoke-virtual v0, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+00006e iget v2, v6, Ll9/r;->g I
+000072 invoke-virtual v0, v2, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+000078 invoke-virtual v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+00007e move-result-object v0
+000080 const-string v2, "FirmwareRepository"
+000084 invoke-static v2, v0, Lcom/oplus/melody/common/util/u;->b(Ljava/lang/String; Ljava/lang/String;)V
+00008a invoke-virtual v9, v1, Ll9/q;->i(Ljava/lang/String;)Z
+000090 move-result v0
+000092 if-nez v0, +003h
+000096 return-void 
+000098 iget-object v0, v6, Ll9/r;->a Landroidx/lifecycle/u;
+00009c invoke-static v0, v10, LM8/e;->l(Landroidx/lifecycle/u; Ljava/lang/Object;)V
+0000a2 iget v0, v10, Lcom/oplus/melody/btsdk/api/data/UpgradeStateInfo;->mUpgradeFinishStatus I
+0000a6 const/4 v2, 1
+0000a8 if-nez v0, +004h
+0000ac move v7, v2
+0000ae goto +3h
+0000b0 const/4 v0, 0
+0000b2 move v7, v0
+0000b4 invoke-static Lcom/oplus/melody/model/repository/earphone/c;->E()Lcom/oplus/melody/model/repository/earphone/c;
+0000ba move-result-object v0
+0000bc invoke-virtual v0, v1, Lcom/oplus/melody/model/repository/earphone/c;->w(Ljava/lang/String;)Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;
+0000c2 move-result-object v8
+0000c4 if-eqz v8, +032h
+0000c8 iget-object v0, v6, Ll9/r;->b Landroidx/lifecycle/u;
+0000cc invoke-virtual v0, Landroidx/lifecycle/s;->d()Ljava/lang/Object;
+0000d2 move-result-object v3
+0000d4 if-eqz v3, +00eh
+0000d8 invoke-virtual v0, Landroidx/lifecycle/s;->d()Ljava/lang/Object;
+0000de move-result-object v0
+0000e0 check-cast v0, Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;
+0000e4 invoke-virtual v0, Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;->getSoftwareVersion()Ljava/lang/String;
+0000ea move-result-object v0
+0000ec move-object v5, v0
+0000ee goto +4h
+0000f0 const-string v0, ""
+0000f4 goto -4h
+0000f6 invoke-virtual v8, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getProductId()Ljava/lang/String;
+0000fc move-result-object v0
+0000fe invoke-static v8, Lcom/oplus/melody/model/repository/earphone/T;->s(Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;)Ljava/lang/String;
+000104 move-result-object v4
+000106 iget v3, v6, Ll9/r;->g I
+00010a if-nez v3, +003h
+00010e const/4 v2, 2
+000110 sget-object v3, Lcom/oplus/melody/track/constant/AppConstant$OtaState;->l Lcom/oplus/melody/track/constant/AppConstant$OtaState;
+000114 invoke-virtual v3, Lcom/oplus/melody/track/constant/AppConstant$OtaState;->a()I
+00011a move-result v3
+00011c iget v10, v10, Lcom/oplus/melody/btsdk/api/data/UpgradeStateInfo;->mUpgradeFinishStatus I
+000120 add-int/2addr v3, v10
+000122 invoke-static/range v0 ... v5, LZ4/e;->I(Ljava/lang/String; Ljava/lang/String; I I Ljava/lang/String; Ljava/lang/String;)V
+000128 if-eqz v7, +004h
+00012c const/4 v10, 3
+00012e goto +2h
+000130 const/4 v10, 4
+000132 new-instance v0, LAa/n;
+000136 const/16 v2, 10
+00013a invoke-direct v0, v6, v10, v2, LAa/n;-><init>(Ljava/lang/Object; I I)V
+000140 const-string v2, "FirmwareRepositoryValueHolder"
+000144 invoke-static v2, v0, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+00014a iget-object v0, v6, Ll9/r;->c Ljava/util/concurrent/atomic/AtomicInteger;
+00014e invoke-virtual v0, v10, Ljava/util/concurrent/atomic/AtomicInteger;->set(I)V
+000154 if-nez v7, +01ah
+000158 invoke-static v8, Lcom/oplus/melody/model/repository/earphone/T;->o(Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;)Z
+00015e move-result v10
+000160 if-eqz v10, +014h
+000164 new-instance v10, Ll9/j;
+000168 const/4 v0, 0
+00016a invoke-direct v10, v9, v1, v0, Ll9/j;-><init>(Ll9/q; Ljava/lang/String; I)V
+000170 sget-object v0, Ljava/util/concurrent/TimeUnit;->MINUTES Ljava/util/concurrent/TimeUnit;
+000174 const-wide/16 v1, 10
+000178 invoke-virtual v0, v1, v2, Ljava/util/concurrent/TimeUnit;->toMillis(J)J
+00017e move-result-wide v0
+000180 invoke-virtual v6, v10, v0, v1, Ll9/r;->b(Ljava/lang/Runnable; J)V
+000186 return-void 
+000188 const/4 v10, 0
+00018a const-wide/16 v0, 0
+00018e invoke-virtual v6, v10, v0, v1, Ll9/r;->b(Ljava/lang/Runnable; J)V
+000194 return-void 
+
+METHOD c(Ljava/lang/String;)Landroidx/lifecycle/s;
+000000 invoke-virtual v0, v1, Ll9/q;->r(Ljava/lang/String;)Ll9/r;
+000006 move-result-object v1
+000008 iget-object v1, v1, Ll9/r;->b Landroidx/lifecycle/u;
+00000c return-object v1
+
+METHOD d(Ljava/lang/String;)Landroidx/lifecycle/s;
+000000 invoke-virtual v3, v4, Ll9/q;->r(Ljava/lang/String;)Ll9/r;
+000006 move-result-object v4
+000008 iget-object v0, v4, Ll9/r;->a Landroidx/lifecycle/u;
+00000c new-instance v1, Landroidx/media3/exoplayer/w;
+000010 const/16 v2, 24
+000014 invoke-direct v1, v4, v2, Landroidx/media3/exoplayer/w;-><init>(Ljava/lang/Object; I)V
+00001a invoke-static v0, v1, LM8/e;->h(Landroidx/lifecycle/s; Lm/a;)Landroidx/lifecycle/t;
+000020 move-result-object v4
+000022 return-object v4
+
+METHOD f(Ljava/lang/String;)I
+000000 invoke-virtual v0, v1, Ll9/q;->r(Ljava/lang/String;)Ll9/r;
+000006 move-result-object v1
+000008 iget-object v1, v1, Ll9/r;->c Ljava/util/concurrent/atomic/AtomicInteger;
+00000c invoke-virtual v1, Ljava/util/concurrent/atomic/AtomicInteger;->get()I
+000012 move-result v1
+000014 return v1
+
+METHOD g(Ljava/lang/String;)I
+000000 invoke-virtual v0, v1, Ll9/q;->r(Ljava/lang/String;)Ll9/r;
+000006 move-result-object v1
+000008 iget v1, v1, Ll9/r;->g I
+00000c return v1
+
+METHOD h(Ljava/lang/String;)Z
+000000 invoke-virtual v0, v1, Ll9/q;->r(Ljava/lang/String;)Ll9/r;
+000006 move-result-object v1
+000008 iget-boolean v1, v1, Ll9/r;->f Z
+00000c return v1
+
+METHOD handleMessage(Landroid/os/Message;)Z
+000000 const/16 v1, 10
+000004 invoke-virtual v11, Landroid/os/Message;->getData()Landroid/os/Bundle;
+00000a move-result-object v2
+00000c iget v3, v11, Landroid/os/Message;->what I
+000010 const-string v4, "FirmwareRepositoryValueHolder"
+000014 const-class v5, Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;
+000018 const-string v6, "arg3"
+00001c const/4 v7, 1
+00001e const-string v8, "arg2"
+000022 const-string v9, "arg1"
+000026 packed-switch v3, +0000135h
+00002c goto/16 +0e7h
+000030 invoke-virtual v2, v9, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+000036 move-result-object v1
+000038 const/4 v3, 0
+00003a invoke-virtual v2, v8, v3, Landroid/os/BaseBundle;->getBoolean(Ljava/lang/String; Z)Z
+000040 move-result v2
+000042 invoke-virtual v10, v1, v2, Ll9/q;->n(Ljava/lang/String; Z)V
+000048 goto/16 +0d9h
+00004c invoke-static v2, v8, v5, Lcom/oplus/melody/common/util/r;->g(Landroid/os/Bundle; Ljava/lang/String; Ljava/lang/Class;)Landroid/os/Parcelable;
+000052 move-result-object v1
+000054 check-cast v1, Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;
+000058 invoke-virtual v2, v6, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+00005e move-result-object v3
+000060 invoke-virtual v2, v9, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+000066 move-result-object v2
+000068 if-eqz v2, +0c9h
+00006c if-eqz v1, +0c7h
+000070 sget-object v4, LM8/F;->c LM8/o;
+000074 new-instance v4, Lba/z;
+000078 invoke-direct v4, v11, v7, Lba/z;-><init>(Ljava/lang/Object; I)V
+00007e invoke-virtual v10, v2, v1, v3, v4, Ll9/q;->p(Ljava/lang/String; Lcom/oplus/melody/model/repository/firmware/FirmwareDTO; Ljava/lang/String; Lcom/oplus/melody/model/repository/zenmode/c;)Ljava/util/concurrent/CompletableFuture;
+000084 move-result-object v1
+000086 invoke-static v11, v1, LM8/F;->c(Landroid/os/Message; Ljava/util/concurrent/CompletableFuture;)V
+00008c return v7
+00008e invoke-virtual v2, v9, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+000094 move-result-object v1
+000096 invoke-virtual v10, v1, Ll9/q;->a(Ljava/lang/String;)V
+00009c goto/16 +0afh
+0000a0 invoke-virtual v2, v9, Landroid/os/BaseBundle;->getInt(Ljava/lang/String;)I
+0000a6 move-result v3
+0000a8 invoke-virtual v2, v8, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+0000ae move-result-object v5
+0000b0 new-instance v8, Ljava/io/File;
+0000b4 invoke-virtual v2, v6, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+0000ba move-result-object v2
+0000bc invoke-direct v8, v2, Ljava/io/File;-><init>(Ljava/lang/String;)V
+0000c2 const-string v2, "startLocalUpgrade "
+0000c6 const-string v6, " type="
+0000ca const-string v9, " file="
+0000ce invoke-static v3, v2, v5, v6, v9, Lb8/c;->j(I Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Ljava/lang/StringBuilder;
+0000d4 move-result-object v2
+0000d6 invoke-virtual v2, v8, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+0000dc invoke-virtual v2, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+0000e2 move-result-object v2
+0000e4 const-string v6, "FirmwareRepository"
+0000e8 invoke-static v6, v2, Lcom/oplus/melody/common/util/u;->f(Ljava/lang/String; Ljava/lang/String;)V
+0000ee invoke-virtual v10, v5, Ll9/q;->r(Ljava/lang/String;)Ll9/r;
+0000f4 move-result-object v2
+0000f6 invoke-virtual v2, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+0000fc new-instance v6, LAa/n;
+000100 const/4 v9, 2
+000102 invoke-direct v6, v2, v9, v1, LAa/n;-><init>(Ljava/lang/Object; I I)V
+000108 invoke-static v4, v6, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+00010e iget-object v1, v2, Ll9/r;->c Ljava/util/concurrent/atomic/AtomicInteger;
+000112 invoke-virtual v1, v9, Ljava/util/concurrent/atomic/AtomicInteger;->set(I)V
+000118 invoke-virtual v10, v8, v5, v3, Ll9/q;->v(Ljava/io/File; Ljava/lang/String; I)V
+00011e goto +6eh
+000120 const-class v1, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;
+000124 invoke-static v2, v8, v1, Lcom/oplus/melody/common/util/r;->g(Landroid/os/Bundle; Ljava/lang/String; Ljava/lang/Class;)Landroid/os/Parcelable;
+00012a move-result-object v1
+00012c check-cast v1, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;
+000130 invoke-virtual v2, v9, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+000136 move-result-object v2
+000138 invoke-virtual v10, v1, v2, Ll9/q;->o(Lcom/oplus/melody/model/repository/earphone/EarphoneDTO; Ljava/lang/String;)V
+00013e goto +5eh
+000140 invoke-virtual v2, v9, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+000146 move-result-object v1
+000148 invoke-virtual v2, v8, Landroid/os/BaseBundle;->getInt(Ljava/lang/String;)I
+00014e move-result v2
+000150 invoke-virtual v10, v1, Ll9/q;->r(Ljava/lang/String;)Ll9/r;
+000156 move-result-object v1
+000158 invoke-virtual v1, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+00015e new-instance v3, LM8/D;
+000162 const/4 v5, 7
+000164 invoke-direct v3, v1, v2, v5, LM8/D;-><init>(Ljava/lang/Object; I I)V
+00016a invoke-static v4, v3, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000170 iput v2, v1, Ll9/r;->g I
+000174 goto +43h
+000176 invoke-virtual v2, v9, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+00017c move-result-object v3
+00017e invoke-virtual v2, v8, Landroid/os/BaseBundle;->getInt(Ljava/lang/String;)I
+000184 move-result v2
+000186 invoke-virtual v10, v3, Ll9/q;->r(Ljava/lang/String;)Ll9/r;
+00018c move-result-object v3
+00018e invoke-virtual v3, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+000194 new-instance v5, LAa/n;
+000198 invoke-direct v5, v3, v2, v1, LAa/n;-><init>(Ljava/lang/Object; I I)V
+00019e invoke-static v4, v5, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+0001a4 iget-object v1, v3, Ll9/r;->c Ljava/util/concurrent/atomic/AtomicInteger;
+0001a8 invoke-virtual v1, v2, Ljava/util/concurrent/atomic/AtomicInteger;->set(I)V
+0001ae goto +26h
+0001b0 invoke-virtual v2, v9, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+0001b6 move-result-object v1
+0001b8 invoke-virtual v10, v1, Ll9/q;->m(Ljava/lang/String;)V
+0001be goto +1eh
+0001c0 invoke-static v2, v8, v5, Lcom/oplus/melody/common/util/r;->g(Landroid/os/Bundle; Ljava/lang/String; Ljava/lang/Class;)Landroid/os/Parcelable;
+0001c6 move-result-object v1
+0001c8 check-cast v1, Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;
+0001cc invoke-virtual v2, v9, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+0001d2 move-result-object v2
+0001d4 if-eqz v2, +013h
+0001d8 if-eqz v1, +011h
+0001dc sget-object v3, LM8/F;->c LM8/o;
+0001e0 new-instance v3, Lba/z;
+0001e4 invoke-direct v3, v11, v7, Lba/z;-><init>(Ljava/lang/Object; I)V
+0001ea invoke-virtual v10, v2, v1, v3, Ll9/q;->q(Ljava/lang/String; Lcom/oplus/melody/model/repository/firmware/FirmwareDTO; Lcom/oplus/melody/model/repository/zenmode/c;)Ljava/util/concurrent/CompletableFuture;
+0001f0 move-result-object v1
+0001f2 invoke-static v11, v1, LM8/F;->c(Landroid/os/Message; Ljava/util/concurrent/CompletableFuture;)V
+0001f8 return v7
+0001fa const/4 v1, 0
+0001fc invoke-static v11, v1, LM8/F;->g(Landroid/os/Message; Landroid/os/Bundle;)V
+000202 return v7
+000204 sget-object v1, LM8/F;->c LM8/o;
+000208 invoke-virtual v2, v9, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+00020e move-result-object v1
+000210 invoke-virtual v2, v8, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+000216 move-result-object v3
+000218 invoke-virtual v2, v6, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+00021e move-result-object v4
+000220 const-string v5, "arg4"
+000224 invoke-virtual v2, v5, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+00022a move-result-object v5
+00022c const-string v6, "arg5"
+000230 invoke-virtual v2, v6, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+000236 move-result-object v2
+000238 move-object v0, v5
+00023a move-object v5, v2
+00023c move-object v2, v3
+00023e move-object v3, v4
+000240 move-object v4, v0
+000242 move-object v0, v10
+000244 invoke-virtual/range v0 ... v5, Ll9/q;->l(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+00024a move-result-object v1
+00024c invoke-static v11, v1, LM8/F;->c(Landroid/os/Message; Ljava/util/concurrent/CompletableFuture;)V
+000252 return v7
+000254 sget-object v1, LM8/F;->c LM8/o;
+000258 invoke-virtual v2, v9, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+00025e move-result-object v1
+000260 invoke-virtual v10, v1, Ll9/q;->d(Ljava/lang/String;)Landroidx/lifecycle/s;
+000266 move-result-object v1
+000268 invoke-static v11, v1, LM8/F;->h(Landroid/os/Message; Landroidx/lifecycle/s;)V
+00026e return v7
+000270 sget-object v1, LM8/F;->c LM8/o;
+000274 invoke-virtual v2, v9, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+00027a move-result-object v1
+00027c invoke-virtual v10, v1, Ll9/q;->r(Ljava/lang/String;)Ll9/r;
+000282 move-result-object v1
+000284 iget-object v1, v1, Ll9/r;->b Landroidx/lifecycle/u;
+000288 invoke-static v11, v1, LM8/F;->h(Landroid/os/Message; Landroidx/lifecycle/s;)V
+00028e return v7
+000290 packed-switch-payload 3e81 3e82 3e83 3e84 3e85 3e86 3e87 3e88 3e89 3e8a 3e8b 3e8c 3e8d 3e8e 3e8f 3e90 3e91 3e92
+
+METHOD i(Ljava/lang/String;)Z
+000000 invoke-virtual v2, v3, Ll9/q;->r(Ljava/lang/String;)Ll9/r;
+000006 move-result-object v3
+000008 iget-object v3, v3, Ll9/r;->c Ljava/util/concurrent/atomic/AtomicInteger;
+00000c invoke-virtual v3, Ljava/util/concurrent/atomic/AtomicInteger;->get()I
+000012 move-result v3
+000014 const/4 v0, 1
+000016 if-eq v3, v0, +008h
+00001a const/4 v1, 2
+00001c if-ne v3, v1, +003h
+000020 goto +3h
+000022 const/4 v3, 0
+000024 return v3
+000026 return v0
+
+METHOD j(Lcom/oplus/melody/btsdk/api/data/UpgradeStateInfo;)V
+000000 iget-object v0, v4, Lcom/oplus/melody/btsdk/api/data/UpgradeStateInfo;->mAddress Ljava/lang/String;
+000004 invoke-virtual v3, v0, Ll9/q;->r(Ljava/lang/String;)Ll9/r;
+00000a move-result-object v0
+00000c invoke-static Lcom/oplus/melody/common/util/u;->l()Z
+000012 move-result v1
+000014 if-eqz v1, +02fh
+000018 new-instance v1, Ljava/lang/StringBuilder;
+00001c const-string v2, "onUpgradeProgress percent="
+000020 invoke-direct v1, v2, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+000026 iget v2, v4, Lcom/oplus/melody/btsdk/api/data/UpgradeStateInfo;->mUpgradePercent I
+00002a invoke-virtual v1, v2, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+000030 const-string v2, ", address="
+000034 invoke-virtual v1, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+00003a iget-object v2, v4, Lcom/oplus/melody/btsdk/api/data/UpgradeStateInfo;->mAddress Ljava/lang/String;
+00003e invoke-static v2, Lcom/oplus/melody/common/util/u;->r(Ljava/lang/String;)Ljava/lang/String;
+000044 move-result-object v2
+000046 invoke-virtual v1, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+00004c const-string v2, ", upgradeType="
+000050 invoke-virtual v1, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000056 iget v2, v0, Ll9/r;->g I
+00005a invoke-virtual v1, v2, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+000060 invoke-virtual v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+000066 move-result-object v1
+000068 const-string v2, "FirmwareRepository"
+00006c invoke-static v2, v1, Lcom/oplus/melody/common/util/u;->b(Ljava/lang/String; Ljava/lang/String;)V
+000072 iget-object v0, v0, Ll9/r;->a Landroidx/lifecycle/u;
+000076 invoke-static v0, v4, LM8/e;->l(Landroidx/lifecycle/u; Ljava/lang/Object;)V
+00007c return-void 
+
+METHOD k(Lcom/oplus/melody/btsdk/api/data/UpgradeStateInfo;)V
+000000 iget-object v0, v9, Lcom/oplus/melody/btsdk/api/data/UpgradeStateInfo;->mAddress Ljava/lang/String;
+000004 invoke-virtual v8, v0, Ll9/q;->r(Ljava/lang/String;)Ll9/r;
+00000a move-result-object v0
+00000c invoke-static Lcom/oplus/melody/common/util/u;->l()Z
+000012 move-result v1
+000014 if-eqz v1, +025h
+000018 new-instance v1, Ljava/lang/StringBuilder;
+00001c const-string v2, "onUpgradeStart upgradeType="
+000020 invoke-direct v1, v2, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+000026 iget v2, v0, Ll9/r;->g I
+00002a invoke-virtual v1, v2, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+000030 const-string v2, ", address="
+000034 invoke-virtual v1, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+00003a iget-object v2, v9, Lcom/oplus/melody/btsdk/api/data/UpgradeStateInfo;->mAddress Ljava/lang/String;
+00003e invoke-static v2, Lcom/oplus/melody/common/util/u;->r(Ljava/lang/String;)Ljava/lang/String;
+000044 move-result-object v2
+000046 invoke-virtual v1, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+00004c invoke-virtual v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+000052 move-result-object v1
+000054 const-string v2, "FirmwareRepository"
+000058 invoke-static v2, v1, Lcom/oplus/melody/common/util/u;->b(Ljava/lang/String; Ljava/lang/String;)V
+00005e iget-object v1, v0, Ll9/r;->a Landroidx/lifecycle/u;
+000062 invoke-static v1, v9, LM8/e;->l(Landroidx/lifecycle/u; Ljava/lang/Object;)V
+000068 invoke-static Lcom/oplus/melody/model/repository/earphone/c;->E()Lcom/oplus/melody/model/repository/earphone/c;
+00006e move-result-object v1
+000070 iget-object v2, v9, Lcom/oplus/melody/btsdk/api/data/UpgradeStateInfo;->mAddress Ljava/lang/String;
+000074 invoke-virtual v1, v2, Lcom/oplus/melody/model/repository/earphone/c;->w(Ljava/lang/String;)Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;
+00007a move-result-object v1
+00007c if-eqz v1, +020h
+000080 invoke-virtual v1, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getProductId()Ljava/lang/String;
+000086 move-result-object v2
+000088 iget-object v3, v9, Lcom/oplus/melody/btsdk/api/data/UpgradeStateInfo;->mAddress Ljava/lang/String;
+00008c invoke-static v1, Lcom/oplus/melody/model/repository/earphone/T;->s(Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;)Ljava/lang/String;
+000092 move-result-object v6
+000094 iget v9, v0, Ll9/r;->g I
+000098 if-nez v9, +005h
+00009c const/4 v9, 2
+00009e move v4, v9
+0000a0 goto +3h
+0000a2 const/4 v9, 1
+0000a4 goto -3h
+0000a6 sget-object v9, Lcom/oplus/melody/track/constant/AppConstant$OtaState;->k Lcom/oplus/melody/track/constant/AppConstant$OtaState;
+0000aa invoke-virtual v9, Lcom/oplus/melody/track/constant/AppConstant$OtaState;->a()I
+0000b0 move-result v5
+0000b2 const-string v7, ""
+0000b6 invoke-static/range v2 ... v7, LZ4/e;->I(Ljava/lang/String; Ljava/lang/String; I I Ljava/lang/String; Ljava/lang/String;)V
+0000bc return-void 
+
+METHOD l(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+000000 sget-object v0, Lcom/oplus/melody/common/util/j;->a Lcom/heytap/headset/HeyMelodyApplication;
+000004 const v1, 2131887012
+00000a invoke-virtual v0, v1, Landroid/content/Context;->getString(I)Ljava/lang/String;
+000010 move-result-object v7
+000012 move-object v2, v11
+000014 move-object v3, v12
+000016 move-object v4, v13
+000018 move-object v5, v14
+00001a move-object v6, v15
+00001c filled-new-array/range v2 ... v7, [Ljava/lang/String;
+000022 move-result-object v11
+000024 move-object v8, v7
+000026 move-object v7, v6
+000028 move-object v6, v5
+00002a move-object v5, v4
+00002c move-object v4, v3
+00002e move-object v3, v2
+000030 invoke-static v11, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+000036 move-result-object v11
+000038 const-string v12, ","
+00003c invoke-static v12, v11, Landroid/text/TextUtils;->join(Ljava/lang/CharSequence; Ljava/lang/Iterable;)Ljava/lang/String;
+000042 move-result-object v2
+000044 new-instance v11, Ljava/lang/StringBuilder;
+000048 const-string v12, "requestFirmwareInfo("
+00004c invoke-direct v11, v12, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+000052 invoke-virtual v11, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000058 const/16 v12, 41
+00005c invoke-virtual v11, v12, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+000062 invoke-virtual v11, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+000068 move-result-object v11
+00006a move-object v9, v2
+00006c new-instance v2, Ll9/o;
+000070 invoke-direct/range v2 ... v9, Ll9/o;-><init>(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+000076 move-object v4, v5
+000078 iget-object v12, v10, Ll9/q;->j LM8/l;
+00007c const/4 v13, 0
+00007e invoke-virtual v12, v11, v13, v2, LM8/l;->a(Ljava/lang/String; Z LH/f;)Ljava/util/concurrent/CompletableFuture;
+000084 move-result-object v11
+000086 new-instance v0, Ll9/p;
+00008a move-object v1, v10
+00008c move-object v5, v7
+00008e move-object v2, v9
+000090 invoke-direct/range v0 ... v5, Ll9/p;-><init>(Ll9/q; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+000096 invoke-virtual v11, v0, Ljava/util/concurrent/CompletableFuture;->thenApply(Ljava/util/function/Function;)Ljava/util/concurrent/CompletableFuture;
+00009c move-result-object v11
+00009e return-object v11
+
+METHOD m(Ljava/lang/String;)V
+000000 new-instance v0, LA9/B;
+000004 const/16 v1, 29
+000008 invoke-direct v0, v6, v1, LA9/B;-><init>(Ljava/lang/String; I)V
+00000e const-string v1, "FirmwareRepository"
+000012 invoke-static v1, v0, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000018 invoke-virtual v5, v6, Ll9/q;->r(Ljava/lang/String;)Ll9/r;
+00001e move-result-object v6
+000020 iget-object v0, v6, Ll9/r;->a Landroidx/lifecycle/u;
+000024 const/4 v1, 0
+000026 invoke-static v0, v1, LM8/e;->l(Landroidx/lifecycle/u; Ljava/lang/Object;)V
+00002c new-instance v0, LM8/D;
+000030 const/16 v2, 255
+000034 const/4 v3, 7
+000036 invoke-direct v0, v6, v2, v3, LM8/D;-><init>(Ljava/lang/Object; I I)V
+00003c const-string v3, "FirmwareRepositoryValueHolder"
+000040 invoke-static v3, v0, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000046 iput v2, v6, Ll9/r;->g I
+00004a new-instance v0, LAa/n;
+00004e const/4 v2, 0
+000050 const/16 v4, 10
+000054 invoke-direct v0, v6, v2, v4, LAa/n;-><init>(Ljava/lang/Object; I I)V
+00005a invoke-static v3, v0, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000060 iget-object v0, v6, Ll9/r;->c Ljava/util/concurrent/atomic/AtomicInteger;
+000064 invoke-virtual v0, v2, Ljava/util/concurrent/atomic/AtomicInteger;->set(I)V
+00006a new-instance v0, Lcom/oplus/melody/common/addon/a;
+00006e const/16 v2, 23
+000072 invoke-direct v0, v6, v2, Lcom/oplus/melody/common/addon/a;-><init>(Ljava/lang/Object; I)V
+000078 invoke-static v3, v0, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+00007e iget-object v0, v6, Ll9/r;->e Ll9/s;
+000082 if-eqz v0, +005h
+000086 invoke-interface v0, Ll9/s;->a()V
+00008c iput-object v1, v6, Ll9/r;->e Ll9/s;
+000090 const-wide/16 v2, 0
+000094 invoke-virtual v6, v1, v2, v3, Ll9/r;->b(Ljava/lang/Runnable; J)V
+00009a return-void 
+
+METHOD n(Ljava/lang/String; Z)V
+000000 invoke-virtual v2, v3, Ll9/q;->r(Ljava/lang/String;)Ll9/r;
+000006 move-result-object v3
+000008 invoke-virtual v3, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+00000e new-instance v0, LFa/l;
+000012 const/4 v1, 5
+000014 invoke-direct v0, v3, v4, v1, LFa/l;-><init>(Ljava/lang/Object; Z I)V
+00001a const-string v1, "FirmwareRepositoryValueHolder"
+00001e invoke-static v1, v0, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000024 iput-boolean v4, v3, Ll9/r;->f Z
+000028 return-void 
+
+METHOD o(Lcom/oplus/melody/model/repository/earphone/EarphoneDTO; Ljava/lang/String;)V
+000000 const/4 v0, 1
+000002 invoke-static LA9/c;->f()LA9/c;
+000008 move-result-object v1
+00000a invoke-virtual v5, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getProductId()Ljava/lang/String;
+000010 move-result-object v2
+000012 invoke-virtual v5, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getName()Ljava/lang/String;
+000018 move-result-object v3
+00001a invoke-virtual v1, v2, v3, LA9/c;->c(Ljava/lang/String; Ljava/lang/String;)Lcom/oplus/melody/common/data/WhitelistConfigDTO;
+000020 move-result-object v1
+000022 const-string v2, "FirmwareRepository"
+000026 if-eqz v1, +065h
+00002a invoke-virtual v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->getFunction()Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+000030 move-result-object v3
+000032 if-eqz v3, +05fh
+000036 invoke-virtual v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO;->getFunction()Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;
+00003c move-result-object v1
+00003e invoke-virtual v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Function;->getAutoFirmwareUpdate()I
+000044 move-result v1
+000046 const/4 v3, 0
+000048 invoke-static v1, v3, Lcom/oplus/melody/common/util/T;->e(I Z)Z
+00004e move-result v1
+000050 if-nez v1, +003h
+000054 goto +4eh
+000056 new-instance v1, Ll9/e;
+00005a invoke-direct v1, v5, v6, v0, Ll9/e;-><init>(Lcom/oplus/melody/model/repository/earphone/EarphoneDTO; Ljava/lang/String; I)V
+000060 invoke-static v2, v1, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000066 invoke-virtual v4, v5, Ll9/q;->s(Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;)Ljava/util/concurrent/CompletableFuture;
+00006c move-result-object v1
+00006e invoke-static v5, Lcom/oplus/melody/model/repository/earphone/T;->o(Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;)Z
+000074 move-result v2
+000076 if-eqz v2, +017h
+00007a invoke-virtual v4, v6, Ll9/q;->r(Ljava/lang/String;)Ll9/r;
+000080 move-result-object v5
+000082 new-instance v1, Ll9/j;
+000086 invoke-direct v1, v4, v6, v0, Ll9/j;-><init>(Ll9/q; Ljava/lang/String; I)V
+00008c sget-object v6, Ljava/util/concurrent/TimeUnit;->SECONDS Ljava/util/concurrent/TimeUnit;
+000090 const-wide/16 v2, 30
+000094 invoke-virtual v6, v2, v3, Ljava/util/concurrent/TimeUnit;->toMillis(J)J
+00009a move-result-wide v2
+00009c invoke-virtual v5, v1, v2, v3, Ll9/r;->b(Ljava/lang/Runnable; J)V
+0000a2 return-void 
+0000a4 invoke-virtual v4, v6, Ll9/q;->r(Ljava/lang/String;)Ll9/r;
+0000aa move-result-object v6
+0000ac const/4 v0, 0
+0000ae const-wide/16 v2, 0
+0000b2 invoke-virtual v6, v0, v2, v3, Ll9/r;->b(Ljava/lang/Runnable; J)V
+0000b8 sget-object v6, Lcom/oplus/melody/common/util/j;->a Lcom/heytap/headset/HeyMelodyApplication;
+0000bc invoke-static v6, Lcom/oplus/melody/common/util/K;->t(Landroid/content/Context;)Z
+0000c2 move-result v0
+0000c4 if-nez v0, +015h
+0000c8 sget-object v0, Lcom/oplus/melody/common/util/I;->a Lcom/oplus/melody/common/util/I;
+0000cc const-string v0, "headset_channel"
+0000d0 invoke-static v6, v0, Lcom/oplus/melody/common/util/I;->c(Landroid/content/Context; Ljava/lang/String;)Z
+0000d6 move-result v0
+0000d8 if-eqz v0, +00bh
+0000dc new-instance v0, LE9/b;
+0000e0 const/4 v2, 2
+0000e2 invoke-direct v0, v2, v5, v6, LE9/b;-><init>(I Ljava/lang/Object; Ljava/lang/Object;)V
+0000e8 invoke-virtual v1, v0, Ljava/util/concurrent/CompletableFuture;->thenAccept(Ljava/util/function/Consumer;)Ljava/util/concurrent/CompletableFuture;
+0000ee return-void 
+0000f0 new-instance v0, Ljava/lang/StringBuilder;
+0000f4 const-string v1, "startAutoUpgrade NOT_SUPPORT "
+0000f8 invoke-direct v0, v1, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+0000fe invoke-virtual v5, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getProductId()Ljava/lang/String;
+000104 move-result-object v5
+000106 invoke-virtual v0, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+00010c const-string v5, " for "
+000110 invoke-virtual v0, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000116 invoke-static v6, Lcom/oplus/melody/common/util/u;->r(Ljava/lang/String;)Ljava/lang/String;
+00011c move-result-object v5
+00011e invoke-virtual v0, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000124 invoke-virtual v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+00012a move-result-object v5
+00012c invoke-static v2, v5, Lcom/oplus/melody/common/util/u;->x(Ljava/lang/String; Ljava/lang/String;)V
+000132 return-void 
+
+METHOD p(Ljava/lang/String; Lcom/oplus/melody/model/repository/firmware/FirmwareDTO; Ljava/lang/String; Lcom/oplus/melody/model/repository/zenmode/c;)Ljava/util/concurrent/CompletableFuture;
+000000 invoke-virtual v2, v3, Ll9/q;->r(Ljava/lang/String;)Ll9/r;
+000006 move-result-object v0
+000008 invoke-virtual v2, v3, v4, v6, Ll9/q;->q(Ljava/lang/String; Lcom/oplus/melody/model/repository/firmware/FirmwareDTO; Lcom/oplus/melody/model/repository/zenmode/c;)Ljava/util/concurrent/CompletableFuture;
+00000e move-result-object v4
+000010 new-instance v6, LQ9/f;
+000014 const/4 v1, 1
+000016 invoke-direct v6, v2, v0, v3, v1, LQ9/f;-><init>(Ljava/lang/Object; Ljava/lang/Object; Ljava/lang/Object; I)V
+00001c invoke-virtual v4, v6, Ljava/util/concurrent/CompletableFuture;->thenAccept(Ljava/util/function/Consumer;)Ljava/util/concurrent/CompletableFuture;
+000022 move-result-object v4
+000024 new-instance v6, Ll9/d;
+000028 invoke-direct v6, v2, v0, v3, v5, Ll9/d;-><init>(Ll9/q; Ll9/r; Ljava/lang/String; Ljava/lang/String;)V
+00002e sget-object v3, LM8/L$c;->b Landroidx/media3/session/m;
+000032 invoke-virtual v4, v6, v3, Ljava/util/concurrent/CompletableFuture;->whenCompleteAsync(Ljava/util/function/BiConsumer; Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+000038 move-result-object v3
+00003a return-object v3
+
+METHOD q(Ljava/lang/String; Lcom/oplus/melody/model/repository/firmware/FirmwareDTO; Lcom/oplus/melody/model/repository/zenmode/c;)Ljava/util/concurrent/CompletableFuture;
+000000 invoke-virtual v15, Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;->getDownloadSize()I
+000006 move-result v0
+000008 int-to-long v2, v0
+00000a invoke-virtual v15, Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;->getDownloadUrl()Ljava/lang/String;
+000010 move-result-object v0
+000012 invoke-virtual v15, Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;->getName()Ljava/lang/String;
+000018 move-result-object v5
+00001a invoke-virtual v15, Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;->getDownloadSha256()Ljava/lang/String;
+000020 move-result-object v4
+000022 new-instance v1, Ljava/io/File;
+000026 sget-object v6, Lcom/oplus/melody/common/util/j;->a Lcom/heytap/headset/HeyMelodyApplication;
+00002a invoke-virtual v6, Landroid/content/Context;->getFilesDir()Ljava/io/File;
+000030 move-result-object v6
+000032 new-instance v7, Ljava/lang/StringBuilder;
+000036 const-string v8, "melody-model-firmware"
+00003a invoke-direct v7, v8, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+000040 sget-object v8, Ljava/io/File;->separator Ljava/lang/String;
+000044 invoke-virtual v7, v8, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+00004a invoke-virtual v15, Lcom/oplus/melody/model/repository/firmware/FirmwareDTO;->getProductId()Ljava/lang/String;
+000050 move-result-object v8
+000052 invoke-virtual v7, v8, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000058 invoke-virtual v7, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+00005e move-result-object v7
+000060 invoke-direct v1, v6, v7, Ljava/io/File;-><init>(Ljava/io/File; Ljava/lang/String;)V
+000066 new-instance v9, Ljava/io/File;
+00006a invoke-direct v9, v1, v5, Ljava/io/File;-><init>(Ljava/io/File; Ljava/lang/String;)V
+000070 new-instance v1, Ll9/c;
+000074 move-object v6, v4
+000076 move-object v4, v9
+000078 invoke-direct/range v1 ... v6, Ll9/c;-><init>(J Ljava/io/File; Ljava/lang/String; Ljava/lang/String;)V
+00007e move-object v4, v6
+000080 invoke-static v1, Ljava/util/concurrent/CompletableFuture;->supplyAsync(Ljava/util/function/Supplier;)Ljava/util/concurrent/CompletableFuture;
+000086 move-result-object v1
+000088 new-instance v6, Li9/h;
+00008c const/4 v7, 1
+00008e invoke-direct v6, v7, v9, Li9/h;-><init>(I Ljava/io/File;)V
+000094 invoke-virtual v1, v6, Ljava/util/concurrent/CompletableFuture;->exceptionally(Ljava/util/function/Function;)Ljava/util/concurrent/CompletableFuture;
+00009a move-result-object v12
+00009c new-instance v1, Ll9/m;
+0000a0 move-object v11, v14
+0000a2 move-object v8, v15
+0000a4 move-wide v6, v2
+0000a6 move-object v10, v5
+0000a8 move-object v2, v13
+0000aa move-object/from16 v5, v16
+0000ae move-object v3, v0
+0000b0 invoke-direct/range v1 ... v11, Ll9/m;-><init>(Ll9/q; Ljava/lang/String; Ljava/lang/String; Lcom/oplus/melody/model/repository/zenmode/c; J Lcom/oplus/melody/model/repository/firmware/FirmwareDTO; Ljava/io/File; Ljava/lang/String; Ljava/lang/String;)V
+0000b6 invoke-virtual v12, v1, Ljava/util/concurrent/CompletableFuture;->thenCompose(Ljava/util/function/Function;)Ljava/util/concurrent/CompletableFuture;
+0000bc move-result-object v14
+0000be return-object v14
+
+METHOD r(Ljava/lang/String;)Ll9/r;
+000000 iget-object v0, v3, Ll9/q;->k Ljava/util/concurrent/ConcurrentHashMap;
+000004 new-instance v1, Lcom/oplus/melody/model/repository/hearingenhance/b;
+000008 const/16 v2, 18
+00000c invoke-direct v1, v2, Lcom/oplus/melody/model/repository/hearingenhance/b;-><init>(I)V
+000012 invoke-virtual v0, v4, v1, Ljava/util/concurrent/ConcurrentHashMap;->computeIfAbsent(Ljava/lang/Object; Ljava/util/function/Function;)Ljava/lang/Object;
+000018 move-result-object v4
+00001a check-cast v4, Ll9/r;
+00001e return-object v4
+
+METHOD s(Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;)Ljava/util/concurrent/CompletableFuture;
+000000 invoke-virtual v7, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getMacAddress()Ljava/lang/String;
+000006 move-result-object v1
+000008 invoke-virtual v7, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getDeviceVersionList()Ljava/util/List;
+00000e move-result-object v0
+000010 if-nez v0, +004h
+000014 sget-object v0, Ljava/util/Collections;->EMPTY_LIST Ljava/util/List;
+000018 invoke-static v1, v0, Lcom/oplus/melody/model/repository/earphone/T;->h(Ljava/lang/String; Ljava/util/List;)Lcom/oplus/melody/model/repository/earphone/DeviceVersionDTO;
+00001e move-result-object v0
+000020 if-nez v0, +01eh
+000024 new-instance v7, Ljava/lang/StringBuilder;
+000028 const-string v0, "The main device not found "
+00002c invoke-direct v7, v0, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+000032 invoke-static v1, Lcom/oplus/melody/common/util/u;->r(Ljava/lang/String;)Ljava/lang/String;
+000038 move-result-object v0
+00003a invoke-virtual v7, v0, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000040 invoke-virtual v7, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+000046 move-result-object v7
+000048 const/4 v0, 0
+00004a invoke-static v0, v7, Lcom/oplus/melody/common/helper/MelodyException;->e(I Ljava/lang/String;)Lcom/oplus/melody/common/helper/MelodyException;
+000050 move-result-object v7
+000052 invoke-static v7, LM8/N;->b(Lcom/oplus/melody/common/helper/MelodyException;)Ljava/util/concurrent/CompletableFuture;
+000058 move-result-object v7
+00005a return-object v7
+00005c new-instance v2, Ll9/e;
+000060 const/4 v3, 0
+000062 invoke-direct v2, v7, v1, v3, Ll9/e;-><init>(Lcom/oplus/melody/model/repository/earphone/EarphoneDTO; Ljava/lang/String; I)V
+000068 const-string v3, "FirmwareRepository"
+00006c invoke-static v3, v2, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000072 invoke-virtual v0, Lcom/oplus/melody/model/repository/earphone/DeviceVersionDTO;->getRunning()Ljava/lang/String;
+000078 move-result-object v2
+00007a const-string v3, ""
+00007e if-nez v2, +004h
+000082 move-object v4, v3
+000084 goto +2h
+000086 move-object v4, v2
+000088 invoke-virtual v0, Lcom/oplus/melody/model/repository/earphone/DeviceVersionDTO;->getHardware()Ljava/lang/String;
+00008e move-result-object v2
+000090 if-nez v2, +003h
+000094 move-object v2, v3
+000096 invoke-virtual v0, Lcom/oplus/melody/model/repository/earphone/DeviceVersionDTO;->getVendorCode()Ljava/lang/String;
+00009c move-result-object v0
+00009e if-nez v0, +004h
+0000a2 move-object v5, v3
+0000a4 goto +2h
+0000a6 move-object v5, v0
+0000a8 invoke-virtual v7, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getProductId()Ljava/lang/String;
+0000ae move-result-object v7
+0000b0 move-object v0, v6
+0000b2 move-object v3, v2
+0000b4 move-object v2, v7
+0000b6 invoke-virtual/range v0 ... v5, Ll9/q;->l(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+0000bc move-result-object v7
+0000be return-object v7
+
+METHOD t(Ljava/io/File; Ljava/lang/String;)V
+000000 invoke-virtual v6, v8, Ll9/q;->r(Ljava/lang/String;)Ll9/r;
+000006 move-result-object v0
+000008 invoke-static Lcom/oplus/melody/model/repository/earphone/c;->E()Lcom/oplus/melody/model/repository/earphone/c;
+00000e move-result-object v1
+000010 invoke-virtual v1, v8, Lcom/oplus/melody/model/repository/earphone/c;->w(Ljava/lang/String;)Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;
+000016 move-result-object v1
+000018 invoke-static v1, Lcom/oplus/melody/model/repository/earphone/T;->o(Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;)Z
+00001e move-result v2
+000020 const-string v3, "FirmwareRepository"
+000024 const/4 v4, 1
+000026 if-eqz v2, +01ch
+00002a invoke-virtual v1, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getConnectionState()I
+000030 move-result v2
+000032 const/4 v5, 2
+000034 if-ne v2, v5, +015h
+000038 invoke-virtual v0, v4, v5, Ll9/r;->a(I I)Z
+00003e move-result v2
+000040 if-eqz v2, +00fh
+000044 new-instance v0, Ll9/l;
+000048 const/4 v1, 0
+00004a invoke-direct v0, v8, v1, Ll9/l;-><init>(Ljava/lang/String; I)V
+000050 invoke-static v3, v0, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000056 invoke-virtual v6, v7, v8, v4, Ll9/q;->v(Ljava/io/File; Ljava/lang/String; I)V
+00005c return-void 
+00005e const/4 v7, 4
+000060 if-nez v1, +010h
+000064 new-instance v1, Ljava/lang/StringBuilder;
+000068 const-string v2, "startAutoUpgradeAfterLoading IGNORE earphone is null, address="
+00006c invoke-direct v1, v2, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+000072 invoke-static v1, v8, v3, Lcom/heytap/mspsdk/a;->g(Ljava/lang/StringBuilder; Ljava/lang/String; Ljava/lang/String;)V
+000078 invoke-virtual v0, v4, v7, Ll9/r;->a(I I)Z
+00007e return-void 
+000080 new-instance v2, Ljava/lang/StringBuilder;
+000084 const-string v5, "startAutoUpgradeAfterLoading ERROR status="
+000088 invoke-direct v2, v5, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+00008e iget-object v5, v0, Ll9/r;->c Ljava/util/concurrent/atomic/AtomicInteger;
+000092 invoke-virtual v5, Ljava/util/concurrent/atomic/AtomicInteger;->get()I
+000098 move-result v5
+00009a invoke-virtual v2, v5, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+0000a0 const-string v5, " autoOtaSwitch="
+0000a4 invoke-virtual v2, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0000aa invoke-virtual v1, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getAutoOTASwitch()I
+0000b0 move-result v5
+0000b2 invoke-virtual v2, v5, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+0000b8 const-string v5, " connectionState="
+0000bc invoke-virtual v2, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0000c2 invoke-virtual v1, Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;->getConnectionState()I
+0000c8 move-result v1
+0000ca invoke-virtual v2, v1, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+0000d0 const-string v1, " address="
+0000d4 invoke-virtual v2, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0000da invoke-static v8, Lcom/oplus/melody/common/util/u;->r(Ljava/lang/String;)Ljava/lang/String;
+0000e0 move-result-object v8
+0000e2 invoke-virtual v2, v8, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0000e8 invoke-virtual v2, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+0000ee move-result-object v8
+0000f0 invoke-static v3, v8, Lcom/oplus/melody/common/util/u;->x(Ljava/lang/String; Ljava/lang/String;)V
+0000f6 invoke-virtual v0, v4, v7, Ll9/r;->a(I I)Z
+0000fc return-void 
+
+METHOD u(Ljava/lang/String;)V
+000000 invoke-static Lcom/oplus/melody/model/repository/earphone/c;->E()Lcom/oplus/melody/model/repository/earphone/c;
+000006 move-result-object v0
+000008 invoke-virtual v0, v8, Lcom/oplus/melody/model/repository/earphone/c;->w(Ljava/lang/String;)Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;
+00000e move-result-object v4
+000010 invoke-static v4, Lcom/oplus/melody/model/repository/earphone/T;->o(Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;)Z
+000016 move-result v0
+000018 const-string v1, "FirmwareRepository"
+00001c if-nez v0, +00dh
+000020 new-instance v0, Ljava/lang/StringBuilder;
+000024 const-string v2, "startAutoUpgradeInner OFF "
+000028 invoke-direct v0, v2, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+00002e invoke-static v0, v8, v1, Lcom/heytap/mspsdk/a;->g(Ljava/lang/StringBuilder; Ljava/lang/String; Ljava/lang/String;)V
+000034 return-void 
+000036 invoke-virtual v7, v8, Ll9/q;->r(Ljava/lang/String;)Ll9/r;
+00003c move-result-object v5
+00003e iget-object v0, v5, Ll9/r;->c Ljava/util/concurrent/atomic/AtomicInteger;
+000042 invoke-virtual v0, Ljava/util/concurrent/atomic/AtomicInteger;->get()I
+000048 move-result v6
+00004a if-eqz v6, +011h
+00004e const/4 v0, 4
+000050 if-eq v6, v0, +00eh
+000054 const-string v0, "startAutoUpgradeInner oldStatus="
+000058 const-string v2, " address="
+00005c invoke-static v6, v0, v2, LVa/b;->l(I Ljava/lang/String; Ljava/lang/String;)Ljava/lang/StringBuilder;
+000062 move-result-object v0
+000064 invoke-static v0, v8, v1, Lcom/heytap/mspsdk/a;->g(Ljava/lang/StringBuilder; Ljava/lang/String; Ljava/lang/String;)V
+00006a return-void 
+00006c new-instance v0, LR7/j;
+000070 invoke-direct v0, v4, v8, LR7/j;-><init>(Lcom/oplus/melody/model/repository/earphone/EarphoneDTO; Ljava/lang/String;)V
+000076 invoke-static v1, v0, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+00007c invoke-virtual v7, v4, Ll9/q;->s(Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;)Ljava/util/concurrent/CompletableFuture;
+000082 move-result-object v0
+000084 new-instance v1, Ll9/h;
+000088 move-object v2, v7
+00008a move-object v3, v8
+00008c invoke-direct/range v1 ... v6, Ll9/h;-><init>(Ll9/q; Ljava/lang/String; Lcom/oplus/melody/model/repository/earphone/EarphoneDTO; Ll9/r; I)V
+000092 invoke-virtual v0, v1, Ljava/util/concurrent/CompletableFuture;->thenComposeAsync(Ljava/util/function/Function;)Ljava/util/concurrent/CompletableFuture;
+000098 move-result-object v8
+00009a new-instance v0, Ll9/i;
+00009e invoke-direct v0, v7, v3, v5, v4, Ll9/i;-><init>(Ll9/q; Ljava/lang/String; Ll9/r; Lcom/oplus/melody/model/repository/earphone/EarphoneDTO;)V
+0000a4 invoke-virtual v8, v0, Ljava/util/concurrent/CompletableFuture;->thenAccept(Ljava/util/function/Consumer;)Ljava/util/concurrent/CompletableFuture;
+0000aa move-result-object v8
+0000ac new-instance v0, LB9/A;
+0000b0 const/16 v1, 9
+0000b4 invoke-direct v0, v1, v3, v5, LB9/A;-><init>(I Ljava/lang/Object; Ljava/lang/Object;)V
+0000ba invoke-virtual v8, v0, Ljava/util/concurrent/CompletableFuture;->exceptionally(Ljava/util/function/Function;)Ljava/util/concurrent/CompletableFuture;
+0000c0 return-void 
+
+METHOD v(Ljava/io/File; Ljava/lang/String; I)V
+000000 invoke-virtual v3, v5, Ll9/q;->r(Ljava/lang/String;)Ll9/r;
+000006 move-result-object v0
+000008 invoke-virtual v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+00000e new-instance v1, LM8/D;
+000012 const/4 v2, 7
+000014 invoke-direct v1, v0, v6, v2, LM8/D;-><init>(Ljava/lang/Object; I I)V
+00001a const-string v2, "FirmwareRepositoryValueHolder"
+00001e invoke-static v2, v1, Lcom/oplus/melody/common/util/u;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000024 iput v6, v0, Ll9/r;->g I
+000028 iget-object v0, v0, Ll9/r;->a Landroidx/lifecycle/u;
+00002c const/4 v1, 0
+00002e invoke-virtual v0, v1, Landroidx/lifecycle/s;->i(Ljava/lang/Object;)V
+000034 sget-object v0, Lcom/oplus/melody/common/util/j;->a Lcom/heytap/headset/HeyMelodyApplication;
+000038 const/4 v1, 1
+00003a invoke-virtual v4, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+000040 move-result-object v4
+000042 invoke-static v0, v6, v1, v5, v4, Lb0/c;->I(Lcom/heytap/headset/HeyMelodyApplication; I I Ljava/lang/String; Ljava/lang/String;)V
+000048 return-void 

@@ -1,0 +1,459 @@
+{
+  "created_utc": "2026-11-05T07:24:01.785447+00:00",
+  "method": "Independent read-only parser; EOS-derived chunk boundaries; own reflected CRC; exhaustive byte-difference restoration",
+  "imports_builder": false,
+  "device_operations": false,
+  "inputs": {
+    "original_ota": {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/1_all_123_0.bin",
+      "bytes": 1312151,
+      "sha256": "d734479e28d6a7cb040dd3e464c778debd5833fc28ea313f28b228ca1db14197"
+    },
+    "original_program": {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/firmware123-program.bin",
+      "bytes": 2327508,
+      "sha256": "6b4b4a616f2b39ec2ce24640bd969009a54b8d61a2bd69d08e7fa715fb92bb69"
+    },
+    "b123_ota": {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/patch123/built-candidates/OFFLINE_ONLY_B.ota.bin",
+      "bytes": 1312155,
+      "sha256": "b600c26e991816448ccc97b02a72e0ce70d11a198c6b6954b214a9ab85c8497e"
+    },
+    "b123_program": {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/patch123/built-candidates/OFFLINE_ONLY_B.program.bin",
+      "bytes": 2327508,
+      "sha256": "2e378eb7e0577d64df9e97bd034d105d1dd3a06446b8ef24dace14a8cb2a9751"
+    }
+  },
+  "baseline": {
+    "original_program": {
+      "metadata_start": 2327020,
+      "version": "123",
+      "version_value_offset": 2327055,
+      "crc_value_offset": 2327390,
+      "stored_crc32": "61E616D9",
+      "calculated_crc32": "61E616D9",
+      "crc_matches": true,
+      "crc_coverage": "[0, crc_value_offset), including ASCII 0x prefix; excludes value and following bytes"
+    },
+    "b123_program": {
+      "metadata_start": 2327020,
+      "version": "123",
+      "version_value_offset": 2327055,
+      "crc_value_offset": 2327390,
+      "stored_crc32": "D4CE4906",
+      "calculated_crc32": "D4CE4906",
+      "crc_matches": true,
+      "crc_coverage": "[0, crc_value_offset), including ASCII 0x prefix; excludes value and following bytes"
+    },
+    "original_outer": {
+      "metadata_start": 1311904,
+      "version": "123",
+      "version_value_offset": 1311964,
+      "crc_value_offset": 1311921,
+      "stored_crc32": "C08AB19E",
+      "calculated_crc32": "C08AB19E",
+      "crc_matches": true,
+      "crc_coverage": "[0, crc_value_offset), including ASCII 0x prefix; excludes value and following bytes"
+    },
+    "b123_outer": {
+      "metadata_start": 1311908,
+      "version": "123",
+      "version_value_offset": 1311968,
+      "crc_value_offset": 1311925,
+      "stored_crc32": "DD8B7108",
+      "calculated_crc32": "DD8B7108",
+      "crc_matches": true,
+      "crc_coverage": "[0, crc_value_offset), including ASCII 0x prefix; excludes value and following bytes"
+    },
+    "b_edits": [
+      {
+        "name": "specified_mode_timer",
+        "offset": "0xd3ecc",
+        "original": "40f2dc50",
+        "candidate": "4ff4fa70"
+      },
+      {
+        "name": "cycle_status_timer",
+        "offset": "0xd3724",
+        "original": "40f2dc50",
+        "candidate": "4ff4fa70"
+      },
+      {
+        "name": "prompt_7_12_retry",
+        "offset": "0xd351c",
+        "original": "80b1",
+        "candidate": "00bf"
+      }
+    ],
+    "protected": [
+      {
+        "name": "anc_switch_mode_impl",
+        "start": "0xed6fc",
+        "end_exclusive": "0xee07c",
+        "sha256": "e5f514d987ad3932f725ddfe9e3a152d1468e387f925fc44e0342cb7f8b8fe23",
+        "unchanged": true
+      },
+      {
+        "name": "anc_fadein",
+        "start": "0xef048",
+        "end_exclusive": "0xef100",
+        "sha256": "14bc38992ab2908632e44df5447027f381ce59b833d60b268d9208a37fd610b5",
+        "unchanged": true
+      },
+      {
+        "name": "anc_fadeout",
+        "start": "0xef11c",
+        "end_exclusive": "0xef1c0",
+        "sha256": "63e44a41bbc4bbea36458c868d0041b6fe2ead769d2769390c54a106a5467638",
+        "unchanged": true
+      },
+      {
+        "name": "apply_state_cleanup",
+        "start": "0xd351e",
+        "end_exclusive": "0xd353e",
+        "sha256": "c11135eb82509fb5e2379b15480ca1e536cee15dd28c085d36419d7b497ce13a",
+        "unchanged": true
+      },
+      {
+        "name": "prompt_0x33_retry",
+        "start": "0xd3564",
+        "end_exclusive": "0xd3576",
+        "sha256": "68cf243cf33ebe375aa3831c9e4454342671ae8b18505c804a2817b855617c9c",
+        "unchanged": true
+      }
+    ],
+    "all_baseline_checks_passed": true
+  },
+  "status": "OFFLINE_STRUCTURE_REVIEW_PASSED",
+  "candidate_static_passed": true,
+  "candidate": {
+    "ota": {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/outputs/enco-free4-B139-trial/candidates/EXPERIMENTAL_B139.ota.bin",
+      "bytes": 1312155,
+      "sha256": "ac099061b9342f7a23dc755f7ef959072910a4c8f05f22910998aa169d9e2fe9"
+    },
+    "program": {
+      "path": "/Users/admin/Documents/Codex/2026-11-04/4/outputs/enco-free4-B139-trial/candidates/EXPERIMENTAL_B139.program.bin",
+      "bytes": 2327508,
+      "sha256": "64c622c10a174120219abdacf787e03511b344de46ffa2a036cf2605852e0b18"
+    },
+    "inner": {
+      "metadata_start": 2327020,
+      "version": "139",
+      "version_value_offset": 2327055,
+      "crc_value_offset": 2327390,
+      "stored_crc32": "6EB1232F",
+      "calculated_crc32": "6EB1232F",
+      "crc_matches": true,
+      "crc_coverage": "[0, crc_value_offset), including ASCII 0x prefix; excludes value and following bytes"
+    },
+    "outer": {
+      "metadata_start": 1311908,
+      "version": "139",
+      "version_value_offset": 1311968,
+      "crc_value_offset": 1311925,
+      "stored_crc32": "E3892E56",
+      "calculated_crc32": "E3892E56",
+      "crc_matches": true,
+      "crc_coverage": "[0, crc_value_offset), including ASCII 0x prefix; excludes value and following bytes"
+    },
+    "container": {
+      "tail_start": 1311908,
+      "chunk_count": 18,
+      "chunks": [
+        {
+          "index": 0,
+          "length_field_offset": 4,
+          "declared_compressed_bytes": 84840,
+          "independent_stream_bytes": 84840,
+          "raw_bytes": 131072,
+          "compressed_sha256": "1efd67c9cc08de400f663e45bbf8968e464488b6ae5599a72cd40d228255a313",
+          "raw_sha256": "fd89a54ddc5f89e3094cb6bc38525c2ab177cff8b6fc212c86c789465890924b"
+        },
+        {
+          "index": 1,
+          "length_field_offset": 84848,
+          "declared_compressed_bytes": 71569,
+          "independent_stream_bytes": 71569,
+          "raw_bytes": 131072,
+          "compressed_sha256": "75fa0aff3e6d1e5c426a1d07ed519604cd9ac77fba427d5bda1b04ed9d3762d7",
+          "raw_sha256": "12e50d193944907cfd0de007bf75d01fa489b1d85ffa729f9872f1bfce0c63ff"
+        },
+        {
+          "index": 2,
+          "length_field_offset": 156421,
+          "declared_compressed_bytes": 69708,
+          "independent_stream_bytes": 69708,
+          "raw_bytes": 131072,
+          "compressed_sha256": "e4c9e1c68a6449200c95f32483e5f399b79dccdfbffe4c2e5e48fb156c1b5c0c",
+          "raw_sha256": "b42582e777e128e42cb2fac94c16a511857fd32153ae386dc8e55a5f2f5073df"
+        },
+        {
+          "index": 3,
+          "length_field_offset": 226133,
+          "declared_compressed_bytes": 70485,
+          "independent_stream_bytes": 70485,
+          "raw_bytes": 131072,
+          "compressed_sha256": "765a4aa150256e1f3bf474485183c37cb491ec0fe171d7ef399dd737c9efaad5",
+          "raw_sha256": "f0fe5ee44f93f203ad9a7dc9ca58703267ce5555ae3cfe4d0a1db29c750823c8"
+        },
+        {
+          "index": 4,
+          "length_field_offset": 296622,
+          "declared_compressed_bytes": 81470,
+          "independent_stream_bytes": 81470,
+          "raw_bytes": 131072,
+          "compressed_sha256": "5b8bac19d74fa1c10ce53ccae83255f41489e2ac2fa60f84401423dc6692a3a0",
+          "raw_sha256": "a3c1065d44e01ae912c79008c26a2efdbf5a77c73d11a7331fae725f07b15740"
+        },
+        {
+          "index": 5,
+          "length_field_offset": 378096,
+          "declared_compressed_bytes": 72897,
+          "independent_stream_bytes": 72897,
+          "raw_bytes": 131072,
+          "compressed_sha256": "b1b7ea52e6c7498b873bf82efc62c636a948847deba3f49605417f33f9fec426",
+          "raw_sha256": "466e54358187363702d11bf96c8fed7ab74cee2bf80d361ca1dd9db244b04a1b"
+        },
+        {
+          "index": 6,
+          "length_field_offset": 450997,
+          "declared_compressed_bytes": 74468,
+          "independent_stream_bytes": 74468,
+          "raw_bytes": 131072,
+          "compressed_sha256": "a348334e4c1a28ab81298fd4775977ce87695f42257b2061cc9131654f596acc",
+          "raw_sha256": "9e0f218c38ac47c14689c945775fdcdd325802ab8d6bee598a4f16a89f356c0b"
+        },
+        {
+          "index": 7,
+          "length_field_offset": 525469,
+          "declared_compressed_bytes": 84445,
+          "independent_stream_bytes": 84445,
+          "raw_bytes": 131072,
+          "compressed_sha256": "890d8885fc0def066c683354c1a906fe82bdad17f15fa51756db46d7f8ca773a",
+          "raw_sha256": "a13e2efc4a411dd6c0dedda55d1e7af9af6a977fe7f6548f93ba52482008ca25"
+        },
+        {
+          "index": 8,
+          "length_field_offset": 609918,
+          "declared_compressed_bytes": 79493,
+          "independent_stream_bytes": 79493,
+          "raw_bytes": 131072,
+          "compressed_sha256": "e01fe9272811cac4e9cbf7dc0942b3e8eedd13d5d5f4bf71a403b6af0bd50a15",
+          "raw_sha256": "15a94b03b15c5f5eb7c6e60ea568450613c952de4d717d2275ac44caf5c1db36"
+        },
+        {
+          "index": 9,
+          "length_field_offset": 689415,
+          "declared_compressed_bytes": 81427,
+          "independent_stream_bytes": 81427,
+          "raw_bytes": 131072,
+          "compressed_sha256": "a9086c80db269491625013067553a3b5be4691ed3aad68cf5477bab09770563e",
+          "raw_sha256": "55988095c1fe38fb5a8eed043518fcf2a27b5e788b1f54bad4fa4ae35159e741"
+        },
+        {
+          "index": 10,
+          "length_field_offset": 770846,
+          "declared_compressed_bytes": 84885,
+          "independent_stream_bytes": 84885,
+          "raw_bytes": 131072,
+          "compressed_sha256": "bf6a1c221d696f4e6dd06abc0a2fb93d31a26201eace128b793d0a6c9db0e4f9",
+          "raw_sha256": "d52c5a3c5da4fcec5c8cb22e7722d8b22809ce85bad62e2c653c298d582248ba"
+        },
+        {
+          "index": 11,
+          "length_field_offset": 855735,
+          "declared_compressed_bytes": 80867,
+          "independent_stream_bytes": 80867,
+          "raw_bytes": 131072,
+          "compressed_sha256": "bea97350e128ec624d7e9aeda9ad3ffe02bfe113265fb6708cdee1e3f3e50373",
+          "raw_sha256": "fb1bbf5d758eac3de43bf87e7f65ee72b1f87b5ee7bd7b72df06740be9d91c4b"
+        },
+        {
+          "index": 12,
+          "length_field_offset": 936606,
+          "declared_compressed_bytes": 82974,
+          "independent_stream_bytes": 82974,
+          "raw_bytes": 131072,
+          "compressed_sha256": "e2286b991485c229af85cbabf1cfc7ea90d95b01eb585ad8d2f6f4ed363cf830",
+          "raw_sha256": "d96b426a9e32d34e305108d74a1c6c3c7e63086c2c571365951153d0fc27495a"
+        },
+        {
+          "index": 13,
+          "length_field_offset": 1019584,
+          "declared_compressed_bytes": 48494,
+          "independent_stream_bytes": 48494,
+          "raw_bytes": 131072,
+          "compressed_sha256": "82d89d38197a7cbadc79d93da43a1340d1d463a40b68523f1ea25a269ca404b1",
+          "raw_sha256": "7f6ae739aa97a73e4e0578eee08fbc24e3600228f3cd0be2e577b47963cc160f"
+        },
+        {
+          "index": 14,
+          "length_field_offset": 1068082,
+          "declared_compressed_bytes": 78714,
+          "independent_stream_bytes": 78714,
+          "raw_bytes": 131072,
+          "compressed_sha256": "cfe0df76037649552e091cb30e4b10be9d1d527590c0b95f5f7a632d72f7f654",
+          "raw_sha256": "5efc46e0f9c08643ae233b06f9b5ddcac9706274ddcd21b41d7aba2c8423ecf9"
+        },
+        {
+          "index": 15,
+          "length_field_offset": 1146800,
+          "declared_compressed_bytes": 62495,
+          "independent_stream_bytes": 62495,
+          "raw_bytes": 131072,
+          "compressed_sha256": "1a3eba499ba80058f59c948a218c96da2e979efc619e9e12e6ce58f89d0d562c",
+          "raw_sha256": "4bc1dcc40f32c2216a9bd08f89bfc50c5197b1e965eeae99ccd358f6d4f0ef88"
+        },
+        {
+          "index": 16,
+          "length_field_offset": 1209299,
+          "declared_compressed_bytes": 90034,
+          "independent_stream_bytes": 90034,
+          "raw_bytes": 131072,
+          "compressed_sha256": "f2932cd11de906094aa7910fd067de19fa3d0fecfdee127927a96d39ca9501e4",
+          "raw_sha256": "47953b783dff5c7167e6624fceb5dc6050fbe738da6ed8ef1871ea5e11303ffb"
+        },
+        {
+          "index": 17,
+          "length_field_offset": 1299337,
+          "declared_compressed_bytes": 12567,
+          "independent_stream_bytes": 12567,
+          "raw_bytes": 99284,
+          "compressed_sha256": "280e14ed400e3f8f053ba508329b2e639a71af99d30d874d2c971fb51ac4d00d",
+          "raw_sha256": "2ef0fa30fff3ddc9af8c253fd94453e944a8230de18c9f63d21b189b71574ce0"
+        }
+      ]
+    },
+    "compressed_chunks_changed_from_b123": [
+      17
+    ],
+    "expanded_chunks_changed_from_b123": [
+      17
+    ],
+    "program_diff_from_b123": [
+      {
+        "start": 2327056,
+        "start_hex": "0x238210",
+        "end_exclusive": 2327058,
+        "before_hex": "3233",
+        "after_hex": "3339"
+      },
+      {
+        "start": 2327390,
+        "start_hex": "0x23835e",
+        "end_exclusive": 2327398,
+        "before_hex": "4434434534393036",
+        "after_hex": "3645423132333246"
+      }
+    ],
+    "program_diff_from_original123": [
+      {
+        "start": 865564,
+        "start_hex": "0xd351c",
+        "end_exclusive": 865566,
+        "before_hex": "80b1",
+        "after_hex": "00bf"
+      },
+      {
+        "start": 866084,
+        "start_hex": "0xd3724",
+        "end_exclusive": 866088,
+        "before_hex": "40f2dc50",
+        "after_hex": "4ff4fa70"
+      },
+      {
+        "start": 868044,
+        "start_hex": "0xd3ecc",
+        "end_exclusive": 868048,
+        "before_hex": "40f2dc50",
+        "after_hex": "4ff4fa70"
+      },
+      {
+        "start": 2327056,
+        "start_hex": "0x238210",
+        "end_exclusive": 2327058,
+        "before_hex": "3233",
+        "after_hex": "3339"
+      },
+      {
+        "start": 2327391,
+        "start_hex": "0x23835f",
+        "end_exclusive": 2327398,
+        "before_hex": "31453631364439",
+        "after_hex": "45423132333246"
+      }
+    ],
+    "outer_tail_diff_from_b123": [
+      {
+        "start": 17,
+        "start_hex": "0x11",
+        "end_exclusive": 19,
+        "before_hex": "4444",
+        "after_hex": "4533"
+      },
+      {
+        "start": 20,
+        "start_hex": "0x14",
+        "end_exclusive": 25,
+        "before_hex": "4237313038",
+        "after_hex": "3932453536"
+      },
+      {
+        "start": 61,
+        "start_hex": "0x3d",
+        "end_exclusive": 63,
+        "before_hex": "3233",
+        "after_hex": "3339"
+      }
+    ],
+    "protected_regions": [
+      {
+        "name": "anc_switch_mode_impl",
+        "start": "0xed6fc",
+        "end_exclusive": "0xee07c",
+        "sha256": "e5f514d987ad3932f725ddfe9e3a152d1468e387f925fc44e0342cb7f8b8fe23",
+        "unchanged": true
+      },
+      {
+        "name": "anc_fadein",
+        "start": "0xef048",
+        "end_exclusive": "0xef100",
+        "sha256": "14bc38992ab2908632e44df5447027f381ce59b833d60b268d9208a37fd610b5",
+        "unchanged": true
+      },
+      {
+        "name": "anc_fadeout",
+        "start": "0xef11c",
+        "end_exclusive": "0xef1c0",
+        "sha256": "63e44a41bbc4bbea36458c868d0041b6fe2ead769d2769390c54a106a5467638",
+        "unchanged": true
+      },
+      {
+        "name": "apply_state_cleanup",
+        "start": "0xd351e",
+        "end_exclusive": "0xd353e",
+        "sha256": "c11135eb82509fb5e2379b15480ca1e536cee15dd28c085d36419d7b497ce13a",
+        "unchanged": true
+      },
+      {
+        "name": "prompt_0x33_retry",
+        "start": "0xd3564",
+        "end_exclusive": "0xd3576",
+        "sha256": "68cf243cf33ebe375aa3831c9e4454342671ae8b18505c804a2817b855617c9c",
+        "unchanged": true
+      }
+    ],
+    "B_code_edits_preserved": true,
+    "metadata_139_consistent": true,
+    "unapproved_program_differences": false,
+    "ota_expansion_equals_program": true
+  },
+  "official_139": false,
+  "vendor_signature_verified": false,
+  "installability_verified": false,
+  "running_firmware_verified": false,
+  "recovery_verified": false,
+  "acoustic_effect_verified": false
+}

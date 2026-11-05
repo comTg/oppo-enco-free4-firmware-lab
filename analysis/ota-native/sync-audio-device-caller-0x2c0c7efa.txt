@@ -1,0 +1,79 @@
+2c0c7e82 62d1         bne      #0x2c0c7f4a
+2c0c7e84 33f098f8     bl       #0x2c0fafb8
+2c0c7e88 0028         cmp      r0, #0
+2c0c7e8a 4ed1         bne      #0x2c0c7f2a
+2c0c7e8c 33f08ef8     bl       #0x2c0fafac
+2c0c7e90 0028         cmp      r0, #0
+2c0c7e92 4ad1         bne      #0x2c0c7f2a
+2c0c7e94 31f044fb     bl       #0x2c0f9520
+2c0c7e98 0028         cmp      r0, #0
+2c0c7e9a 65d0         beq      #0x2c0c7f68
+2c0c7e9c 0221         movs     r1, #2
+2c0c7e9e 0846         mov      r0, r1
+2c0c7ea0 f1f700f9     bl       #0x2c0b90a4
+2c0c7ea4 0928         cmp      r0, #9
+2c0c7ea6 58d9         bls      #0x2c0c7f5a
+2c0c7ea8 0221         movs     r1, #2
+2c0c7eaa 0320         movs     r0, #3
+2c0c7eac f1f7faf8     bl       #0x2c0b90a4
+2c0c7eb0 0928         cmp      r0, #9
+2c0c7eb2 52d9         bls      #0x2c0c7f5a
+2c0c7eb4 0521         movs     r1, #5
+2c0c7eb6 0220         movs     r0, #2
+2c0c7eb8 f1f738f8     bl       #0x2c0b8f2c
+2c0c7ebc 0028         cmp      r0, #0
+2c0c7ebe 5ad1         bne      #0x2c0c7f76
+2c0c7ec0 0521         movs     r1, #5
+2c0c7ec2 0320         movs     r0, #3
+2c0c7ec4 f1f732f8     bl       #0x2c0b8f2c
+2c0c7ec8 0646         mov      r6, r0
+2c0c7eca 0028         cmp      r0, #0
+2c0c7ecc 53d1         bne      #0x2c0c7f76
+2c0c7ece 2046         mov      r0, r4
+2c0c7ed0 28f07cff     bl       #0x2c0f0dcc
+2c0c7ed4 03a9         add      r1, sp, #0xc
+2c0c7ed6 31f0cfff     bl       #0x2c0f9e78
+2c0c7eda 03a8         add      r0, sp, #0xc
+2c0c7edc 5ff080fb     bl       #0x2c1275e0
+2c0c7ee0 0028         cmp      r0, #0
+2c0c7ee2 4fd0         beq      #0x2c0c7f84
+2c0c7ee4 0127         movs     r7, #1
+2c0c7ee6 3f4b         ldr      r3, [pc, #0xfc] ; [2c0c7fe4]=200b373c 
+2c0c7ee8 2046         mov      r0, r4
+2c0c7eea 1c70         strb     r4, [r3]
+2c0c7eec df70         strb     r7, [r3, #3]
+2c0c7eee 28f06dff     bl       #0x2c0f0dcc
+2c0c7ef2 e7f75bfc     bl       #0x2c0af7ac
+2c0c7ef6 3946         mov      r1, r7
+2c0c7ef8 0020         movs     r0, #0
+2c0c7efa 00f0ddfb     bl       #0x2c0c86b8
+2c0c7efe 31f093fb     bl       #0x2c0f9628
+2c0c7f02 0028         cmp      r0, #0
+2c0c7f04 57d0         beq      #0x2c0c7fb6
+2c0c7f06 fef7b9ff     bl       #0x2c0c6e7c
+2c0c7f0a fff78df8     bl       #0x2c0c7028
+2c0c7f0e 0021         movs     r1, #0
+2c0c7f10 0320         movs     r0, #3
+2c0c7f12 fff70ff8     bl       #0x2c0c6f34
+2c0c7f16 0520         movs     r0, #5
+2c0c7f18 24f012f9     bl       #0x2c0ec140
+2c0c7f1c 0023         movs     r3, #0
+2c0c7f1e 2a46         mov      r2, r5
+2c0c7f20 1421         movs     r1, #0x14
+2c0c7f22 0420         movs     r0, #4
+2c0c7f24 00f08efb     bl       #0x2c0c8644
+2c0c7f28 05e0         b        #0x2c0c7f36
+2c0c7f2a 4220         movs     r0, #0x42
+2c0c7f2c 2b4a         ldr      r2, [pc, #0xac] ; [2c0c7fdc]=2c1bb124 'enco_leak_detect_start'
+2c0c7f2e 2e49         ldr      r1, [pc, #0xb8] ; [2c0c7fe8]=ffc0c830 
+2c0c7f30 eff0eefe     bl       #0x2c1b7d10
+2c0c7f34 0926         movs     r6, #9
+2c0c7f36 284b         ldr      r3, [pc, #0xa0] ; [2c0c7fd8]=20074610 
+2c0c7f38 1a68         ldr      r2, [r3]
+2c0c7f3a 059b         ldr      r3, [sp, #0x14]
+2c0c7f3c 5a40         eors     r2, r3
+2c0c7f3e 4ff00003     mov.w    r3, #0
+2c0c7f42 47d1         bne      #0x2c0c7fd4
+2c0c7f44 3046         mov      r0, r6
+2c0c7f46 07b0         add      sp, #0x1c
+2c0c7f48 f0bd         pop      {r4, r5, r6, r7, pc}

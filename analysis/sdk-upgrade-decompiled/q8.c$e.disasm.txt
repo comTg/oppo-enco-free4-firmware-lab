@@ -1,0 +1,567 @@
+
+METHOD <init>(Lq8/c;)V
+000000 iput-object v1, v0, Lq8/c$e;->k Lq8/c;
+000004 const-string v1, "TransferState"
+000008 invoke-direct v0, v1, Lq8/c$a;-><init>(Ljava/lang/String;)V
+00000e const/4 v1, 0
+000010 iput-object v1, v0, Lq8/c$e;->b Ljava/io/RandomAccessFile;
+000014 const/4 v1, 0
+000016 iput v1, v0, Lq8/c$e;->c I
+00001a iput v1, v0, Lq8/c$e;->d I
+00001e iput v1, v0, Lq8/c$e;->e I
+000022 iput v1, v0, Lq8/c$e;->f I
+000026 iput v1, v0, Lq8/c$e;->g I
+00002a iput v1, v0, Lq8/c$e;->h I
+00002e iput v1, v0, Lq8/c$e;->j I
+000032 return-void 
+
+METHOD a()V
+000000 return-void 
+
+METHOD b()V
+000000 iget-object v0, v2, Lq8/c$e;->k Lq8/c;
+000004 const v1, 16777221
+00000a invoke-virtual v0, v1, LH8/c;->c(I)V
+000010 const v1, 16777222
+000016 invoke-virtual v0, v1, LH8/c;->c(I)V
+00001c iget-object v0, v2, Lq8/c$e;->b Ljava/io/RandomAccessFile;
+000020 sget v1, Lcom/oplus/melody/common/util/n;->a I
+000024 if-eqz v0, +008h
+000028 invoke-interface v0, Ljava/io/Closeable;->close()V
+00002e goto +3h
+000030 move-exception v0
+000032 throw v0
+000034 const/4 v0, 0
+000036 iput-object v0, v2, Lq8/c$e;->b Ljava/io/RandomAccessFile;
+00003a return-void 
+
+METHOD c(Landroid/os/Message;)Z
+000000 move-object/from16 v1, v16
+000004 move-object/from16 v0, v17
+000008 const-string v2, "The offset is "
+00000c iget-object v3, v1, Lq8/c$e;->k Lq8/c;
+000010 invoke-static v3, v0, v1, Lq8/c;->h(Lq8/c; Landroid/os/Message; Lq8/c$a;)V
+000016 iget v4, v0, Landroid/os/Message;->what I
+00001a const/4 v5, 0
+00001c const/4 v6, 4
+00001e const/4 v7, 1
+000020 iget-object v8, v3, Lq8/c;->f Lq8/c$g;
+000024 iget-object v9, v3, Lq8/c;->h Lq8/c$b;
+000028 const v10, 33554437
+00002e const v11, 33554438
+000034 const/4 v12, 5
+000036 const/4 v13, 2
+000038 const v14, 16777225
+00003e const-string v15, "UpgradeStateMachine"
+000042 packed-switch v4, +000044fh
+000048 packed-switch v4, +0000456h
+00004e packed-switch v4, +000045dh
+000054 return v5
+000056 invoke-virtual v3, v14, v12, LH8/c;->e(I I)V
+00005c invoke-virtual v3, v9, LH8/c;->g(LH8/a;)V
+000062 return v7
+000064 const/16 v0, 8
+000068 new-array v0, v0, [B
+00006c iget v2, v1, Lq8/c$e;->g I
+000070 invoke-static v2, v5, v6, v0, LZ4/e;->g(I I I [B)V
+000076 iget-object v2, v1, Lq8/c$e;->i Ljava/util/zip/CRC32;
+00007a invoke-virtual v2, Ljava/util/zip/CRC32;->getValue()J
+000080 move-result-wide v4
+000082 long-to-int v2, v4
+000084 invoke-static v2, v6, v6, v0, LZ4/e;->g(I I I [B)V
+00008a const/16 v2, 771
+00008e invoke-static v3, v2, v0, v11, Lq8/c;->l(Lq8/c; I [B I)Z
+000094 return v7
+000096 iget v0, v3, Lq8/c;->r I
+00009a iget v2, v1, Lq8/c$e;->f I
+00009e iget v4, v1, Lq8/c$e;->c I
+0000a2 sub-int/2addr v2, v4
+0000a4 invoke-static v0, v2, Ljava/lang/Math;->min(I I)I
+0000aa move-result v4
+0000ac iget-boolean v8, v3, Lq8/c;->p Z
+0000b0 if-eqz v8, +012h
+0000b4 iget v8, v3, Lq8/c;->q I
+0000b8 iget v11, v1, Lq8/c$e;->h I
+0000bc sub-int/2addr v8, v11
+0000be invoke-static v4, v8, Ljava/lang/Math;->min(I I)I
+0000c4 move-result v4
+0000c6 if-gez v4, +007h
+0000ca const-string v11, "block left "
+0000ce invoke-static v8, v11, v15, Lb8/c;->l(I Ljava/lang/String; Ljava/lang/String;)V
+0000d4 if-gez v4, +01bh
+0000d8 new-instance v8, Ljava/lang/StringBuilder;
+0000dc const-string v11, "Read size is not valid. transferSize = "
+0000e0 invoke-direct v8, v11, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+0000e6 invoke-virtual v8, v0, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+0000ec const-string v0, ", file left = "
+0000f0 invoke-virtual v8, v0, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0000f6 invoke-virtual v8, v2, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+0000fc invoke-virtual v8, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+000102 move-result-object v0
+000104 invoke-static v15, v0, LI8/a;->f(Ljava/lang/String; Ljava/lang/String;)V
+00010a if-gez v4, +009h
+00010e invoke-virtual v3, v14, v13, LH8/c;->e(I I)V
+000114 invoke-virtual v3, v9, LH8/c;->g(LH8/a;)V
+00011a return v7
+00011c add-int/lit8 v0, v4, 4
+000120 new-array v0, v0, [B
+000124 iget v2, v1, Lq8/c$e;->c I
+000128 invoke-static v2, v5, v6, v0, LZ4/e;->g(I I I [B)V
+00012e move v2, v4
+000130 move v5, v6
+000132 if-lez v2, +042h
+000136 iget-object v8, v1, Lq8/c$e;->b Ljava/io/RandomAccessFile;
+00013a invoke-virtual v8, v0, v5, v2, Ljava/io/RandomAccessFile;->read([B I I)I
+000140 move-result v8
+000142 if-gez v8, +02ah
+000146 new-instance v8, Ljava/lang/StringBuilder;
+00014a invoke-direct v8, Ljava/lang/StringBuilder;-><init>()V
+000150 const-string v11, "Read failed. offset = "
+000154 invoke-virtual v8, v11, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+00015a iget v11, v1, Lq8/c$e;->c I
+00015e add-int/2addr v11, v5
+000160 invoke-virtual v8, v11, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+000166 const-string v5, ", left = "
+00016a invoke-virtual v8, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000170 invoke-virtual v8, v2, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+000176 const-string v5, ", readSize = "
+00017a invoke-virtual v8, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000180 invoke-virtual v8, v4, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+000186 invoke-virtual v8, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+00018c move-result-object v5
+00018e invoke-static v15, v5, LI8/a;->f(Ljava/lang/String; Ljava/lang/String;)V
+000194 goto +11h
+000196 sub-int/2addr v2, v8
+000198 add-int/2addr v5, v8
+00019a goto -34h
+00019c const-string v0, "Exception when read data from stream"
+0001a0 invoke-static v15, v0, LI8/a;->f(Ljava/lang/String; Ljava/lang/String;)V
+0001a6 invoke-virtual v3, v14, v7, LH8/c;->e(I I)V
+0001ac invoke-virtual v3, v9, LH8/c;->g(LH8/a;)V
+0001b2 goto/16 +28eh
+0001b6 if-lez v2, +00eh
+0001ba const-string v0, "Read operation has been interrupted."
+0001be invoke-static v15, v0, LI8/a;->f(Ljava/lang/String; Ljava/lang/String;)V
+0001c4 invoke-virtual v3, v14, v7, LH8/c;->e(I I)V
+0001ca invoke-virtual v3, v9, LH8/c;->g(LH8/a;)V
+0001d0 return v7
+0001d2 const/16 v2, 770
+0001d6 invoke-static v3, v2, v0, v10, Lq8/c;->l(Lq8/c; I [B I)Z
+0001dc iput v4, v1, Lq8/c$e;->d I
+0001e0 iget-boolean v2, v3, Lq8/c;->p Z
+0001e4 if-eqz v2, +00ch
+0001e8 iget-object v2, v1, Lq8/c$e;->i Ljava/util/zip/CRC32;
+0001ec invoke-virtual v2, v0, v6, v4, Ljava/util/zip/CRC32;->update([B I I)V
+0001f2 iget v0, v1, Lq8/c$e;->h I
+0001f6 add-int/2addr v0, v4
+0001f8 iput v0, v1, Lq8/c$e;->h I
+0001fc new-instance v0, Lcom/oplus/melody/btsdk/protocol/commands/l;
+000200 const/16 v2, 26
+000204 invoke-direct v0, v1, v2, Lcom/oplus/melody/btsdk/protocol/commands/l;-><init>(Ljava/lang/Object; I)V
+00020a invoke-static v15, v0, LI8/a;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+000210 return v7
+000212 iget-object v0, v3, Lq8/c;->o Lj8/d;
+000216 iget-object v4, v0, Lj8/d;->a Ljava/io/File;
+00021a iget v6, v3, Lq8/c;->s I
+00021e invoke-virtual v0, v6, Lj8/d;->a(I)Lcom/oplus/melody/common/util/o$b;
+000224 move-result-object v0
+000226 if-eqz v0, +00eh
+00022a invoke-virtual v0, Lcom/oplus/melody/common/util/o$b;->getOffset()I
+000230 move-result v6
+000232 iput v6, v1, Lq8/c$e;->e I
+000236 invoke-virtual v0, Lcom/oplus/melody/common/util/o$b;->getSizeCompress()I
+00023c move-result v0
+00023e iput v0, v1, Lq8/c$e;->f I
+000242 iget v0, v1, Lq8/c$e;->c I
+000246 iget v6, v1, Lq8/c$e;->f I
+00024a if-le v0, v6, +024h
+00024e new-instance v0, Ljava/lang/StringBuilder;
+000252 invoke-direct v0, v2, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+000258 iget v2, v1, Lq8/c$e;->c I
+00025c invoke-virtual v0, v2, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+000262 const-string v2, " greater than that of the file "
+000266 invoke-virtual v0, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+00026c iget v2, v1, Lq8/c$e;->f I
+000270 invoke-virtual v0, v2, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+000276 invoke-virtual v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+00027c move-result-object v0
+00027e invoke-static v15, v0, LI8/a;->f(Ljava/lang/String; Ljava/lang/String;)V
+000284 invoke-virtual v3, v14, v13, LH8/c;->e(I I)V
+00028a invoke-virtual v3, v9, LH8/c;->g(LH8/a;)V
+000290 return v7
+000292 new-instance v0, Ljava/io/RandomAccessFile;
+000296 const-string v2, "r"
+00029a invoke-direct v0, v4, v2, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File; Ljava/lang/String;)V
+0002a0 iput-object v0, v1, Lq8/c$e;->b Ljava/io/RandomAccessFile;
+0002a4 iget v2, v1, Lq8/c$e;->e I
+0002a8 iget v4, v1, Lq8/c$e;->c I
+0002ac add-int/2addr v2, v4
+0002ae invoke-virtual v0, v2, Ljava/io/RandomAccessFile;->skipBytes(I)I
+0002b4 iget-boolean v0, v3, Lq8/c;->p Z
+0002b8 if-eqz v0, +00fh
+0002bc new-instance v0, Ljava/util/zip/CRC32;
+0002c0 invoke-direct v0, Ljava/util/zip/CRC32;-><init>()V
+0002c6 iput-object v0, v1, Lq8/c$e;->i Ljava/util/zip/CRC32;
+0002ca iget v0, v1, Lq8/c$e;->c I
+0002ce iput v0, v1, Lq8/c$e;->g I
+0002d2 iput v5, v1, Lq8/c$e;->h I
+0002d6 const v2, 16777221
+0002dc invoke-virtual v3, v2, LH8/c;->d(I)V
+0002e2 return v7
+0002e4 invoke-virtual v3, v14, v7, LH8/c;->e(I I)V
+0002ea invoke-virtual v3, v9, LH8/c;->g(LH8/a;)V
+0002f0 goto/16 +1efh
+0002f4 iget-object v0, v0, Landroid/os/Message;->obj Ljava/lang/Object;
+0002f8 check-cast v0, Lo8/a;
+0002fc invoke-static v3, v0, v11, Lq8/c;->j(Lq8/c; Lo8/a; I)Z
+000302 move-result v2
+000304 if-nez v2, +008h
+000308 const-string v0, "Receive CMD_UPGRADE_BLOCK_VERIFY_CFM twice!!"
+00030c invoke-static v15, v0, LI8/a;->l(Ljava/lang/String; Ljava/lang/String;)V
+000312 return v7
+000314 iget-object v0, v0, Lo8/a;->d [B
+000318 array-length v2, v0
+00031a if-nez v2, +00eh
+00031e const-string v0, "The length of block verify confirm is 0"
+000322 invoke-static v15, v0, LI8/a;->f(Ljava/lang/String; Ljava/lang/String;)V
+000328 invoke-virtual v3, v14, v13, LH8/c;->e(I I)V
+00032e invoke-virtual v3, v9, LH8/c;->g(LH8/a;)V
+000334 return v7
+000336 aget-byte v2, v0, v5
+00033a new-instance v4, LAa/n;
+00033e const/16 v10, 13
+000342 invoke-direct v4, v1, v2, v10, LAa/n;-><init>(Ljava/lang/Object; I I)V
+000348 invoke-static v15, v4, LI8/a;->c(Ljava/lang/String; Ljava/util/function/Supplier;)V
+00034e const/16 v4, 19
+000352 if-eq v2, v4, +006h
+000356 const/16 v10, 17
+00035a if-ne v2, v10, +07eh
+00035e iget v10, v1, Lq8/c$e;->j I
+000362 add-int/lit8 v11, v10, 1
+000366 iput v11, v1, Lq8/c$e;->j I
+00036a const/4 v11, 3
+00036c if-ge v10, v11, +075h
+000370 if-ne v2, v4, +00ch
+000374 array-length v4, v0
+000376 if-gt v12, v4, +007h
+00037a invoke-static v0, v7, v6, v7, LZ4/e;->n([B I I Z)I
+000380 move-result v0
+000382 goto +8h
+000384 const/4 v0, -1
+000386 goto +6h
+000388 iget v0, v1, Lq8/c$e;->c I
+00038c iget v4, v1, Lq8/c$e;->h I
+000390 sub-int/2addr v0, v4
+000392 invoke-static Lcom/oplus/melody/common/util/u;->l()Z
+000398 move-result v4
+00039a if-eqz v4, +029h
+00039e new-instance v4, Ljava/lang/StringBuilder;
+0003a2 const-string v6, "processMessage: 0x"
+0003a6 invoke-direct v4, v6, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+0003ac invoke-static v2, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
+0003b2 move-result-object v6
+0003b4 invoke-virtual v4, v6, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0003ba const-string v6, " resend offset="
+0003be invoke-virtual v4, v6, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0003c4 invoke-virtual v4, v0, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+0003ca const-string v6, " total="
+0003ce invoke-virtual v4, v6, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0003d4 iget v6, v1, Lq8/c$e;->f I
+0003d8 invoke-virtual v4, v6, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+0003de invoke-virtual v4, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+0003e4 move-result-object v4
+0003e6 invoke-static v15, v4, LI8/a;->a(Ljava/lang/String; Ljava/lang/String;)V
+0003ec if-ltz v0, +035h
+0003f0 iget v4, v1, Lq8/c$e;->f I
+0003f4 if-ge v0, v4, +031h
+0003f8 iget-object v4, v1, Lq8/c$e;->b Ljava/io/RandomAccessFile;
+0003fc iget v6, v1, Lq8/c$e;->e I
+000400 add-int/2addr v6, v0
+000402 int-to-long v10, v6
+000404 invoke-virtual v4, v10, v11, Ljava/io/RandomAccessFile;->seek(J)V
+00040a iput v0, v1, Lq8/c$e;->c I
+00040e iput v5, v1, Lq8/c$e;->h I
+000412 iget-object v0, v1, Lq8/c$e;->i Ljava/util/zip/CRC32;
+000416 if-eqz v0, +005h
+00041a invoke-virtual v0, Ljava/util/zip/CRC32;->reset()V
+000420 const v4, 16777221
+000426 goto +3h
+000428 move-exception v0
+00042a goto +5h
+00042c invoke-virtual v3, v4, LH8/c;->d(I)V
+000432 return v7
+000434 new-instance v4, Ljava/lang/StringBuilder;
+000438 const-string v6, "transfer msg error "
+00043c invoke-direct v4, v6, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+000442 invoke-virtual v4, v0, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+000448 invoke-virtual v4, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+00044e move-result-object v0
+000450 invoke-static v15, v0, LI8/a;->f(Ljava/lang/String; Ljava/lang/String;)V
+000456 if-eqz v2, +029h
+00045a new-instance v0, Ljava/lang/StringBuilder;
+00045e const-string v4, "Block verify check failed. offset "
+000462 invoke-direct v0, v4, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+000468 iget v4, v1, Lq8/c$e;->g I
+00046c invoke-virtual v0, v4, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+000472 const-string v4, ", status 0x"
+000476 invoke-virtual v0, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+00047c invoke-static v2, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
+000482 move-result-object v4
+000484 invoke-virtual v0, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+00048a invoke-virtual v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+000490 move-result-object v0
+000492 invoke-static v15, v0, LI8/a;->f(Ljava/lang/String; Ljava/lang/String;)V
+000498 invoke-virtual v3, v14, v2, LH8/c;->e(I I)V
+00049e invoke-virtual v3, v9, LH8/c;->g(LH8/a;)V
+0004a4 goto/16 +115h
+0004a8 iget v0, v1, Lq8/c$e;->g I
+0004ac iget v2, v1, Lq8/c$e;->h I
+0004b0 add-int/2addr v0, v2
+0004b2 iput v0, v1, Lq8/c$e;->g I
+0004b6 iput v5, v1, Lq8/c$e;->h I
+0004ba iput v5, v1, Lq8/c$e;->j I
+0004be iget-object v0, v1, Lq8/c$e;->i Ljava/util/zip/CRC32;
+0004c2 if-eqz v0, +005h
+0004c6 invoke-virtual v0, Ljava/util/zip/CRC32;->reset()V
+0004cc iget v0, v1, Lq8/c$e;->c I
+0004d0 iget v2, v1, Lq8/c$e;->d I
+0004d4 add-int/2addr v0, v2
+0004d6 iget v2, v1, Lq8/c$e;->f I
+0004da if-ne v0, v2, +00dh
+0004de const v2, 16777223
+0004e4 invoke-virtual v3, v2, LH8/c;->d(I)V
+0004ea invoke-virtual v3, v8, LH8/c;->g(LH8/a;)V
+0004f0 goto/16 +0efh
+0004f4 const v2, 16777221
+0004fa invoke-virtual v3, v2, LH8/c;->d(I)V
+000500 goto/16 +0e7h
+000504 iget-object v0, v0, Landroid/os/Message;->obj Ljava/lang/Object;
+000508 check-cast v0, Lo8/a;
+00050c invoke-static v3, v0, v10, Lq8/c;->j(Lq8/c; Lo8/a; I)Z
+000512 move-result v2
+000514 if-nez v2, +008h
+000518 const-string v0, "Receive CMD_UPGRADE_DATA_CFM twice!!"
+00051c invoke-static v15, v0, LI8/a;->l(Ljava/lang/String; Ljava/lang/String;)V
+000522 return v7
+000524 iget-object v0, v0, Lo8/a;->d [B
+000528 array-length v2, v0
+00052a const-string v4, ", total = "
+00052e const-string v6, ", last size = "
+000532 if-nez v2, +025h
+000536 new-instance v0, Ljava/lang/StringBuilder;
+00053a const-string v2, "The data length of data confirm is 0, offset = "
+00053e invoke-direct v0, v2, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+000544 iget v2, v1, Lq8/c$e;->c I
+000548 invoke-virtual v0, v2, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+00054e invoke-virtual v0, v6, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000554 iget v2, v1, Lq8/c$e;->d I
+000558 invoke-virtual v0, v2, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+00055e invoke-virtual v0, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000564 iget v2, v1, Lq8/c$e;->f I
+000568 invoke-static v0, v2, v15, LV9/T;->i(Ljava/lang/StringBuilder; I Ljava/lang/String;)V
+00056e invoke-virtual v3, v14, v13, LH8/c;->e(I I)V
+000574 invoke-virtual v3, v9, LH8/c;->g(LH8/a;)V
+00057a return v7
+00057c aget-byte v2, v0, v5
+000580 if-eqz v2, +026h
+000584 const-string v0, "Error occured when receiving data confirm. dataCfmStatus="
+000588 const-string v5, ", offset = "
+00058c invoke-static v2, v0, v5, LVa/b;->l(I Ljava/lang/String; Ljava/lang/String;)Ljava/lang/StringBuilder;
+000592 move-result-object v0
+000594 iget v5, v1, Lq8/c$e;->c I
+000598 invoke-virtual v0, v5, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+00059e invoke-virtual v0, v6, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0005a4 iget v5, v1, Lq8/c$e;->d I
+0005a8 invoke-virtual v0, v5, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+0005ae invoke-virtual v0, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0005b4 iget v4, v1, Lq8/c$e;->f I
+0005b8 invoke-static v0, v4, v15, LV9/T;->i(Ljava/lang/StringBuilder; I Ljava/lang/String;)V
+0005be invoke-virtual v3, v14, v2, LH8/c;->e(I I)V
+0005c4 invoke-virtual v3, v9, LH8/c;->g(LH8/a;)V
+0005ca return v7
+0005cc array-length v2, v0
+0005ce const/4 v11, 3
+0005d0 if-eq v2, v11, +025h
+0005d4 new-instance v0, Ljava/lang/StringBuilder;
+0005d8 const-string v2, "The data length of data confirm is not valid, offset = "
+0005dc invoke-direct v0, v2, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+0005e2 iget v2, v1, Lq8/c$e;->c I
+0005e6 invoke-virtual v0, v2, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+0005ec invoke-virtual v0, v6, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0005f2 iget v2, v1, Lq8/c$e;->d I
+0005f6 invoke-virtual v0, v2, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+0005fc invoke-virtual v0, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000602 iget v2, v1, Lq8/c$e;->f I
+000606 invoke-static v0, v2, v15, LV9/T;->i(Ljava/lang/StringBuilder; I Ljava/lang/String;)V
+00060c invoke-virtual v3, v14, v13, LH8/c;->e(I I)V
+000612 invoke-virtual v3, v9, LH8/c;->g(LH8/a;)V
+000618 return v7
+00061a invoke-static v0, v7, v13, v7, LZ4/e;->n([B I I Z)I
+000620 move-result v0
+000622 iget v2, v1, Lq8/c$e;->c I
+000626 iget v4, v1, Lq8/c$e;->d I
+00062a add-int/2addr v2, v4
+00062c iput v2, v1, Lq8/c$e;->c I
+000630 iput v5, v1, Lq8/c$e;->d I
+000634 invoke-static v3, v2, Lq8/c;->i(Lq8/c; I)V
+00063a iget v2, v1, Lq8/c$e;->c I
+00063e iget v4, v1, Lq8/c$e;->d I
+000642 add-int/2addr v2, v4
+000644 iget v6, v1, Lq8/c$e;->f I
+000648 if-ne v2, v6, +003h
+00064c move v5, v7
+00064e if-eqz v5, +01ch
+000652 iget v2, v3, Lq8/c;->r I
+000656 if-ne v4, v2, +018h
+00065a const-string v2, "Success receive the data, need send empty request."
+00065e invoke-static v15, v2, LI8/a;->a(Ljava/lang/String; Ljava/lang/String;)V
+000664 int-to-long v4, v0
+000666 iget-object v0, v3, LH8/c;->b LH8/c$c;
+00066a if-nez v0, +003h
+00066e goto +30h
+000670 const v2, 16777221
+000676 invoke-static v0, v2, Landroid/os/Message;->obtain(Landroid/os/Handler; I)Landroid/os/Message;
+00067c move-result-object v2
+00067e invoke-virtual v0, v2, v4, v5, Landroid/os/Handler;->sendMessageDelayed(Landroid/os/Message; J)Z
+000684 return v7
+000686 iget-boolean v2, v3, Lq8/c;->p Z
+00068a if-eqz v2, +011h
+00068e iget v2, v1, Lq8/c$e;->h I
+000692 iget v4, v3, Lq8/c;->q I
+000696 if-eq v2, v4, +004h
+00069a if-eqz v5, +009h
+00069e const v0, 16777222
+0006a4 invoke-virtual v3, v0, LH8/c;->d(I)V
+0006aa return v7
+0006ac if-eqz v5, +00ch
+0006b0 const v2, 16777223
+0006b6 invoke-virtual v3, v2, LH8/c;->d(I)V
+0006bc invoke-virtual v3, v8, LH8/c;->g(LH8/a;)V
+0006c2 return v7
+0006c4 int-to-long v4, v0
+0006c6 iget-object v0, v3, LH8/c;->b LH8/c$c;
+0006ca if-nez v0, +003h
+0006ce return v7
+0006d0 const v2, 16777221
+0006d6 invoke-static v0, v2, Landroid/os/Message;->obtain(Landroid/os/Handler; I)Landroid/os/Message;
+0006dc move-result-object v2
+0006de invoke-virtual v0, v2, v4, v5, Landroid/os/Handler;->sendMessageDelayed(Landroid/os/Message; J)Z
+0006e4 return v7
+0006e6 iget-object v0, v0, Landroid/os/Message;->obj Ljava/lang/Object;
+0006ea check-cast v0, Lo8/a;
+0006ee const v2, 33554435
+0006f4 invoke-static v3, v0, v2, Lq8/c;->j(Lq8/c; Lo8/a; I)Z
+0006fa move-result v2
+0006fc if-nez v2, +008h
+000700 const-string v0, "Receive CMD_UPGRADE_START_CFM twice!!"
+000704 invoke-static v15, v0, LI8/a;->l(Ljava/lang/String; Ljava/lang/String;)V
+00070a return v7
+00070c iget-object v0, v0, Lo8/a;->d [B
+000710 array-length v2, v0
+000712 if-nez v2, +00eh
+000716 const-string v0, "The length of start confirm data 0."
+00071a invoke-static v15, v0, LI8/a;->f(Ljava/lang/String; Ljava/lang/String;)V
+000720 invoke-virtual v3, v14, v13, LH8/c;->e(I I)V
+000726 invoke-virtual v3, v9, LH8/c;->g(LH8/a;)V
+00072c return v7
+00072e aget-byte v2, v0, v5
+000732 if-eqz v2, +00eh
+000736 const-string v0, "The status code of start confirm is failure, code="
+00073a invoke-static v2, v0, v15, Lb8/c;->l(I Ljava/lang/String; Ljava/lang/String;)V
+000740 invoke-virtual v3, v14, v7, LH8/c;->e(I I)V
+000746 invoke-virtual v3, v9, LH8/c;->g(LH8/a;)V
+00074c return v7
+00074e array-length v2, v0
+000750 const/4 v4, 7
+000752 if-ge v2, v4, +00eh
+000756 const-string v0, "The data length of start confirm is not valid"
+00075a invoke-static v15, v0, LI8/a;->f(Ljava/lang/String; Ljava/lang/String;)V
+000760 invoke-virtual v3, v14, v13, LH8/c;->e(I I)V
+000766 invoke-virtual v3, v9, LH8/c;->g(LH8/a;)V
+00076c return v7
+00076e aget-byte v2, v0, v7
+000772 aget-byte v2, v0, v13
+000776 if-ne v2, v7, +011h
+00077a const-string v0, "Resume point PRE_VALIDATE indicate the device need to be validated"
+00077e invoke-static v15, v0, LI8/a;->a(Ljava/lang/String; Ljava/lang/String;)V
+000784 const v2, 16777223
+00078a invoke-virtual v3, v2, LH8/c;->d(I)V
+000790 invoke-virtual v3, v8, LH8/c;->g(LH8/a;)V
+000796 return v7
+000798 iget-object v4, v3, Lq8/c;->g Lq8/c$f;
+00079c const v8, 16777224
+0007a2 if-ne v2, v13, +00eh
+0007a6 const-string v0, "Resume point PRE_UPGRADE indicate the device need to be upgraded."
+0007aa invoke-static v15, v0, LI8/a;->a(Ljava/lang/String; Ljava/lang/String;)V
+0007b0 invoke-virtual v3, v8, LH8/c;->d(I)V
+0007b6 invoke-virtual v3, v4, LH8/c;->g(LH8/a;)V
+0007bc return v7
+0007be const/4 v11, 3
+0007c0 if-ne v2, v11, +056h
+0007c4 iget v0, v3, Lq8/c;->s I
+0007c8 add-int/2addr v0, v7
+0007ca iput v0, v3, Lq8/c;->s I
+0007ce iget-object v2, v3, Lq8/c;->o Lj8/d;
+0007d2 invoke-virtual v2, Lj8/d;->b()I
+0007d8 move-result v2
+0007da if-ge v0, v2, +021h
+0007de new-instance v0, Ljava/lang/StringBuilder;
+0007e2 const-string v2, "Resume point POST_UPGRADE indicate sending next file "
+0007e6 invoke-direct v0, v2, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+0007ec iget v2, v3, Lq8/c;->s I
+0007f0 invoke-virtual v0, v2, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+0007f6 invoke-virtual v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+0007fc move-result-object v0
+0007fe invoke-static v15, v0, LI8/a;->l(Ljava/lang/String; Ljava/lang/String;)V
+000804 const v0, 16777219
+00080a invoke-virtual v3, v0, v5, LH8/c;->e(I I)V
+000810 iget-object v0, v3, Lq8/c;->d Lq8/c$d;
+000814 invoke-virtual v3, v0, LH8/c;->g(LH8/a;)V
+00081a return v7
+00081c iget-object v0, v3, Lq8/c;->o Lj8/d;
+000820 iget-object v0, v0, Lj8/d;->d Lsd/b;
+000824 invoke-interface v0, Lsd/b;->getValue()Ljava/lang/Object;
+00082a move-result-object v0
+00082c check-cast v0, Ljava/lang/Number;
+000830 invoke-virtual v0, Ljava/lang/Number;->intValue()I
+000836 move-result v0
+000838 if-lt v0, v7, +00eh
+00083c const-string v0, "Resume point POST_UPGRADE indicate that the device need to be upgraded."
+000840 invoke-static v15, v0, LI8/a;->a(Ljava/lang/String; Ljava/lang/String;)V
+000846 invoke-virtual v3, v8, LH8/c;->d(I)V
+00084c invoke-virtual v3, v4, LH8/c;->g(LH8/a;)V
+000852 return v7
+000854 const-string v0, "Resume point POST_UPGRADE indicate that the device has been upgraded."
+000858 invoke-static v15, v0, LI8/a;->a(Ljava/lang/String; Ljava/lang/String;)V
+00085e invoke-virtual v3, v14, v5, LH8/c;->e(I I)V
+000864 invoke-virtual v3, v9, LH8/c;->g(LH8/a;)V
+00086a return v7
+00086c if-nez v2, +02eh
+000870 const/4 v11, 3
+000872 invoke-static v0, v11, v6, v7, LZ4/e;->n([B I I Z)I
+000878 move-result v0
+00087a iput v0, v1, Lq8/c$e;->c I
+00087e new-instance v0, Ljava/lang/StringBuilder;
+000882 const-string v2, "Resume point START indicate that the file offset is "
+000886 invoke-direct v0, v2, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+00088c iget v2, v1, Lq8/c$e;->c I
+000890 invoke-virtual v0, v2, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+000896 invoke-virtual v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+00089c move-result-object v0
+00089e invoke-static v15, v0, LI8/a;->l(Ljava/lang/String; Ljava/lang/String;)V
+0008a4 iget v0, v1, Lq8/c$e;->c I
+0008a8 if-gez v0, +009h
+0008ac invoke-virtual v3, v14, v13, LH8/c;->e(I I)V
+0008b2 invoke-virtual v3, v9, LH8/c;->g(LH8/a;)V
+0008b8 return v7
+0008ba const v0, 16777220
+0008c0 invoke-virtual v3, v0, LH8/c;->d(I)V
+0008c6 return v7
+0008c8 const-string v0, "Could not recognize the resume point value. "
+0008cc invoke-static v2, v0, v15, Lb8/c;->l(I Ljava/lang/String; Ljava/lang/String;)V
+0008d2 invoke-virtual v3, v14, v13, LH8/c;->e(I I)V
+0008d8 invoke-virtual v3, v9, LH8/c;->g(LH8/a;)V
+0008de return v7
+0008e0 packed-switch-payload 8301 8302 8303
+0008f4 packed-switch-payload 1000004 1000005 1000006
+000908 packed-switch-payload 2000001 2000002 2000003 2000004 2000005 2000006 2000007 2000008

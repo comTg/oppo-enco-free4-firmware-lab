@@ -1,0 +1,50 @@
+2c0cc300 b0fa80f0     clz      r0, r0
+2c0cc304 4009         lsrs     r0, r0, #5
+2c0cc306 05b0         add      sp, #0x14
+2c0cc308 30bd         pop      {r4, r5, pc}
+2c0cc30a 00bf         nop      
+2c0cc30c b8d2         bhs      #0x2c0cc280
+2c0cc30e 0920         movs     r0, #9
+2c0cc310 30eec0ff     cdp      p15, #3, c15, c0, c0, #6
+2c0cc314 08b5         push     {r3, lr}
+2c0cc316 eaf77df8     bl       #0x2c0b6414
+2c0cc31a 0228         cmp      r0, #2
+2c0cc31c 18bf         it       ne
+2c0cc31e 0b20         movne    r0, #0xb
+2c0cc320 08bd         pop      {r3, pc}
+2c0cc322 00bf         nop      
+2c0cc324 0520         movs     r0, #5
+2c0cc326 7047         bx       lr
+2c0cc328 10b5         push     {r4, lr}
+2c0cc32a 1b4c         ldr      r4, [pc, #0x6c] ; [2c0cc398]=2009d2b8 
+2c0cc32c 4120         movs     r0, #0x41
+2c0cc32e 1b49         ldr      r1, [pc, #0x6c] ; [2c0cc39c]=ffc0ee5c 
+2c0cc330 ebf0eefc     bl       #0x2c1b7d10
+2c0cc334 237b         ldrb     r3, [r4, #0xc]
+2c0cc336 1a4a         ldr      r2, [pc, #0x68] ; [2c0cc3a0]=2009d2b4 
+2c0cc338 052b         cmp      r3, #5
+2c0cc33a 1370         strb     r3, [r2]
+2c0cc33c 1ad8         bhi      #0x2c0cc374
+2c0cc33e 032b         cmp      r3, #3
+2c0cc340 26d8         bhi      #0x2c0cc390
+2c0cc342 9fed181a     vldr     s2, [pc, #0x60] ; [2c0cc3a4]=3f266666 
+2c0cc346 f7ee007a     vmov.f32 s15, #1.000000e+00
+2c0cc34a 023b         subs     r3, #2
+2c0cc34c 012b         cmp      r3, #1
+2c0cc34e 88bf         it       hi
+2c0cc350 b0ee671a     vmovhi.f32 s2, s15
+2c0cc354 0422         movs     r2, #4
+2c0cc356 0121         movs     r1, #1
+2c0cc358 f7ee000a     vmov.f32 s1, #1.000000e+00
+2c0cc35c b0ee410a     vmov.f32 s0, s2
+2c0cc360 0520         movs     r0, #5
+2c0cc362 3af007fa     bl       #0x2c106774
+2c0cc366 237b         ldrb     r3, [r4, #0xc]
+2c0cc368 012b         cmp      r3, #1
+2c0cc36a 0dd9         bls      #0x2c0cc388
+2c0cc36c bde81040     pop.w    {r4, lr}
+2c0cc370 fcf70eba     b.w      #0x2c0c8790
+2c0cc374 9fed0c1a     vldr     s2, [pc, #0x30] ; [2c0cc3a8]=00000000 
+2c0cc378 f7ee007a     vmov.f32 s15, #1.000000e+00
+2c0cc37c 063b         subs     r3, #6
+2c0cc37e 012b         cmp      r3, #1

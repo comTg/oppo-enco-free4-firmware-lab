@@ -1,0 +1,68 @@
+{
+  "scope": "Read-only child review; no device commands and no package mutation.",
+  "current_app_sha256": "eacb314e092cfb6c2f075eee834498412255cadf184978f3dc16400f6e1dd5d4",
+  "B_program_sha256": "2e378eb7e0577d64df9e97bd034d105d1dd3a06446b8ef24dace14a8cb2a9751",
+  "B_OTA_sha256": "b600c26e991816448ccc97b02a72e0ce70d11a198c6b6954b214a9ab85c8497e",
+  "files": [
+    {
+      "name": "version-field-review.json",
+      "sha256": "c807f03e5832a4bcefd95a0a8d651de268c9f969684f164150365cb17fa9e6ac",
+      "bytes": 9253
+    },
+    {
+      "name": "version139-review.txt",
+      "sha256": "fc3a21190328e4ea56719b4750083d3619ef61960d9abead86a54dc70d8f71e5",
+      "bytes": 2168
+    },
+    {
+      "name": "native-current-and-staged-version-readers.txt",
+      "sha256": "af331998c34803159fc2e1957aa272209a60d7ae90306176077934407d5abcc9",
+      "bytes": 5814
+    },
+    {
+      "name": "native-metadata-SW-decision.txt",
+      "sha256": "7c05d2c269b5eb8980c4db982545a26f82a59ef5dcd7c5d161ba5d86cdde31ef",
+      "bytes": 9462
+    },
+    {
+      "name": "current-ear-status-bytecode.txt",
+      "sha256": "013e074027cc5f8800b23825c84e6d62a28a143cd2087896d1d067abb079a217",
+      "bytes": 3592
+    },
+    {
+      "name": "current-StatusInfo.java",
+      "sha256": "6d7ba83849a430f03f62eaace20f568e73d03cccafd16e98cf938e6c0e59539b",
+      "bytes": 3243
+    },
+    {
+      "name": "ear-status-query.txt",
+      "sha256": "6f324ee93cfa922ad49f832300f4bf1c12413cc74296be05c0a89a9e67cb850e",
+      "bytes": 1737
+    },
+    {
+      "name": "current-ProtocolManager.java",
+      "sha256": "b47dabaa91938b437ff2490a18d3750e3d9b5b45e483536c284bdfefbbebcde8",
+      "bytes": 1501
+    },
+    {
+      "name": "current-PollCommandManager.java",
+      "sha256": "87e1392b3f63f1a87bec4687dc8f7b0e2a3db9365892d7b68041d94337357c5b",
+      "bytes": 28104
+    }
+  ],
+  "decompilations": [
+    {
+      "class": "com.oplus.melody.btsdk.api.data.StatusInfo",
+      "exit_code": 0
+    },
+    {
+      "class": "w8.b",
+      "exit_code": 0
+    },
+    {
+      "class": "com.oplus.melody.btsdk.protocol.commands.m",
+      "exit_code": 3,
+      "scope": "whole class decompilation reports2errors; not treated as complete. Query builder and StatusInfo polarity independently checked from rawDEX; response header parser evidence is16.7 oldSDK."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+
+METHOD <init>()V
+000000 invoke-direct v1, Ljava/lang/Object;-><init>()V
+000006 sget-object v0, Ljava/util/Collections;->EMPTY_SET Ljava/util/Set;
+00000a iput-object v0, v1, Lcom/oplus/melody/btsdk/protocol/upgrade/UpgradeManager$a;->c Ljava/util/Set;
+00000e return-void 

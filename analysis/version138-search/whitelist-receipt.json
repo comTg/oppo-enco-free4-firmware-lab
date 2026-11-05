@@ -1,0 +1,21 @@
+{
+  "label": "whitelist",
+  "status": 200,
+  "code": 0,
+  "body": {
+    "platform": "android",
+    "channel": "2",
+    "versionCode": "116007001"
+  },
+  "version": "2610120001",
+  "name": null,
+  "data": {
+    "downloadUrl": "https://iot-earbuds-cn.heytapimage.com/earbuds/test-report-20261012161418225-hey-17.6-1012.headset",
+    "fileName": "hey-17.6-1012.headset",
+    "id": "999348546147443712",
+    "size": "240486",
+    "version": "2610120001"
+  },
+  "content": null,
+  "response_sha256": "12a0685a58b7d6658510be70ae2f2be4b19904ee4f817b3cba6d6fa2bc4f1d3b"
+}

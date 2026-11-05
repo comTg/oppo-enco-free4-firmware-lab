@@ -1,0 +1,45 @@
+
+METHOD createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
+000000 const-string v0, "parcel"
+000004 invoke-static v14, v0, Lkotlin/jvm/internal/i;->e(Ljava/lang/Object; Ljava/lang/String;)V
+00000a invoke-virtual v14, Landroid/os/Parcel;->readInt()I
+000010 move-result v2
+000012 invoke-virtual v14, Landroid/os/Parcel;->readInt()I
+000018 move-result v3
+00001a invoke-virtual v14, Landroid/os/Parcel;->readInt()I
+000020 move-result v4
+000022 invoke-virtual v14, Landroid/os/Parcel;->readInt()I
+000028 move-result v5
+00002a invoke-virtual v14, Landroid/os/Parcel;->readInt()I
+000030 move-result v6
+000032 invoke-virtual v14, Landroid/os/Parcel;->readInt()I
+000038 move-result v7
+00003a invoke-virtual v14, Landroid/os/Parcel;->readInt()I
+000040 move-result v8
+000042 invoke-virtual v14, Landroid/os/Parcel;->readInt()I
+000048 move-result v9
+00004a invoke-virtual v14, Landroid/os/Parcel;->readInt()I
+000050 move-result v0
+000052 if-nez v0, +005h
+000056 const/4 v14, 0
+000058 move-object v10, v14
+00005a goto +16h
+00005c invoke-virtual v14, Landroid/os/Parcel;->readInt()I
+000062 move-result v0
+000064 new-instance v1, Ljava/util/ArrayList;
+000068 invoke-direct v1, v0, Ljava/util/ArrayList;-><init>(I)V
+00006e const/4 v10, 0
+000070 if-eq v10, v0, +00ah
+000074 sget-object v11, Lcom/oplus/melody/common/data/WhitelistConfigDTO$EntryStrModify;->CREATOR Landroid/os/Parcelable$Creator;
+000078 const/4 v12, 1
+00007a invoke-static v11, v14, v1, v10, v12, LA/b;->a(Landroid/os/Parcelable$Creator; Landroid/os/Parcel; Ljava/util/ArrayList; I I)I
+000080 move-result v10
+000082 goto -9h
+000084 move-object v10, v1
+000086 new-instance v1, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;
+00008a invoke-direct/range v1 ... v10, Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;-><init>(I I I I I I I I Ljava/util/List;)V
+000090 return-object v1
+
+METHOD newArray(I)[Ljava/lang/Object;
+000000 new-array v1, v1, [Lcom/oplus/melody/common/data/WhitelistConfigDTO$Control;
+000004 return-object v1

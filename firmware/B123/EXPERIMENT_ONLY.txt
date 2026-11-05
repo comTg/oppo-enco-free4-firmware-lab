@@ -1,0 +1,4 @@
+Offline version-123 research candidates. Not tested on hardware.
+No downgrade, boot, recovery, signature, acoustic, or TWS validation.
+Version remains123. No 138 image or backup is included.
+Do not treat checksum/round-trip success as device compatibility.

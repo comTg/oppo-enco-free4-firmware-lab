@@ -1,0 +1,31 @@
+# APP_AVRCP_QUICK_SWITCH_FILTER timer callback: switch only if still streaming and not PLAYING
+# source program sha256 64c622c10a174120219abdacf787e03511b344de46ffa2a036cf2605852e0b18
+
+2c15a5e0 10b5       push {r4, lr}
+2c15a5e2 0446       mov r4, r0
+2c15a5e4 0023       movs r3, #0
+2c15a5e6 94f87c20   ldrb.w r2, [r4, #0x7c]
+2c15a5ea 82b0       sub sp, #8
+2c15a5ec 84f88530   strb.w r3, [r4, #0x85]
+2c15a5f0 94f84430   ldrb.w r3, [r4, #0x44]
+2c15a5f4 0092       str r2, [sp]
+2c15a5f6 4420       movs r0, #0x44
+2c15a5f8 0c49       ldr r1, [pc, #0x30]
+2c15a5fa a27a       ldrb r2, [r4, #0xa]
+2c15a5fc 5df088fb   bl #0x2c1b7d10
+2c15a600 94f84430   ldrb.w r3, [r4, #0x44]
+2c15a604 1bb1       cbz r3, #0x2c15a60e
+2c15a606 94f87c30   ldrb.w r3, [r4, #0x7c]
+2c15a60a 012b       cmp r3, #1
+2c15a60c 01d1       bne #0x2c15a612
+2c15a60e 02b0       add sp, #8
+2c15a610 10bd       pop {r4, pc}
+2c15a612 ccf7a9f9   bl #0x2c126968
+2c15a616 20b1       cbz r0, #0x2c15a622
+2c15a618 2046       mov r0, r4
+2c15a61a c7f749fa   bl #0x2c121ab0
+2c15a61e 0028       cmp r0, #0
+2c15a620 f5d0       beq #0x2c15a60e
+2c15a622 02b0       add sp, #8
+2c15a624 bde81040   pop.w {r4, lr}
+2c15a628 c3f7f8bc   b.w #0x2c11e01c

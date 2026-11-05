@@ -1,0 +1,270 @@
+{
+  "scope": "Read-only examination of actual B123 files; no candidate constructed and no device access.",
+  "source_program": {
+    "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/patch123/built-candidates/OFFLINE_ONLY_B.program.bin",
+    "bytes": 2327508,
+    "sha256": "2e378eb7e0577d64df9e97bd034d105d1dd3a06446b8ef24dace14a8cb2a9751"
+  },
+  "source_ota": {
+    "path": "/Users/admin/Documents/Codex/2026-11-04/4/work/headset-analysis/patch123/built-candidates/OFFLINE_ONLY_B.ota.bin",
+    "bytes": 1312155,
+    "sha256": "b600c26e991816448ccc97b02a72e0ce70d11a198c6b6954b214a9ab85c8497e"
+  },
+  "ota_expansion_equals_program": true,
+  "lzma_chunks": [
+    {
+      "index": 0,
+      "ota_data_start": 8,
+      "compressed_length": 84840,
+      "program_start": 0,
+      "program_length": 131072
+    },
+    {
+      "index": 1,
+      "ota_data_start": 84852,
+      "compressed_length": 71569,
+      "program_start": 131072,
+      "program_length": 131072
+    },
+    {
+      "index": 2,
+      "ota_data_start": 156425,
+      "compressed_length": 69708,
+      "program_start": 262144,
+      "program_length": 131072
+    },
+    {
+      "index": 3,
+      "ota_data_start": 226137,
+      "compressed_length": 70485,
+      "program_start": 393216,
+      "program_length": 131072
+    },
+    {
+      "index": 4,
+      "ota_data_start": 296626,
+      "compressed_length": 81470,
+      "program_start": 524288,
+      "program_length": 131072
+    },
+    {
+      "index": 5,
+      "ota_data_start": 378100,
+      "compressed_length": 72897,
+      "program_start": 655360,
+      "program_length": 131072
+    },
+    {
+      "index": 6,
+      "ota_data_start": 451001,
+      "compressed_length": 74468,
+      "program_start": 786432,
+      "program_length": 131072
+    },
+    {
+      "index": 7,
+      "ota_data_start": 525473,
+      "compressed_length": 84445,
+      "program_start": 917504,
+      "program_length": 131072
+    },
+    {
+      "index": 8,
+      "ota_data_start": 609922,
+      "compressed_length": 79493,
+      "program_start": 1048576,
+      "program_length": 131072
+    },
+    {
+      "index": 9,
+      "ota_data_start": 689419,
+      "compressed_length": 81427,
+      "program_start": 1179648,
+      "program_length": 131072
+    },
+    {
+      "index": 10,
+      "ota_data_start": 770850,
+      "compressed_length": 84885,
+      "program_start": 1310720,
+      "program_length": 131072
+    },
+    {
+      "index": 11,
+      "ota_data_start": 855739,
+      "compressed_length": 80867,
+      "program_start": 1441792,
+      "program_length": 131072
+    },
+    {
+      "index": 12,
+      "ota_data_start": 936610,
+      "compressed_length": 82974,
+      "program_start": 1572864,
+      "program_length": 131072
+    },
+    {
+      "index": 13,
+      "ota_data_start": 1019588,
+      "compressed_length": 48494,
+      "program_start": 1703936,
+      "program_length": 131072
+    },
+    {
+      "index": 14,
+      "ota_data_start": 1068086,
+      "compressed_length": 78714,
+      "program_start": 1835008,
+      "program_length": 131072
+    },
+    {
+      "index": 15,
+      "ota_data_start": 1146804,
+      "compressed_length": 62495,
+      "program_start": 1966080,
+      "program_length": 131072
+    },
+    {
+      "index": 16,
+      "ota_data_start": 1209303,
+      "compressed_length": 90034,
+      "program_start": 2097152,
+      "program_length": 131072
+    },
+    {
+      "index": 17,
+      "ota_data_start": 1299341,
+      "compressed_length": 12567,
+      "program_start": 2228224,
+      "program_length": 99284
+    }
+  ],
+  "program_version_field": {
+    "marker_raw_offset": 2327048,
+    "marker_raw_hex": "0x238208",
+    "digits_raw_offset": 2327055,
+    "digits_raw_hex": "0x23820f",
+    "expected_hex": "313233",
+    "expected_ascii": "123",
+    "proposed_hex": "313339",
+    "proposed_ascii": "139",
+    "minimal_changed_raw_offsets": [
+      "0x238210",
+      "0x238211"
+    ]
+  },
+  "outer_version_field_before_recompression_only": {
+    "marker_raw_offset": 1311961,
+    "marker_raw_hex": "0x1404d9",
+    "digits_raw_offset": 1311968,
+    "digits_raw_hex": "0x1404e0",
+    "expected_hex": "313233",
+    "expected_ascii": "123",
+    "proposed_hex": "313339",
+    "proposed_ascii": "139",
+    "minimal_changed_raw_offsets": [
+      "0x1404e1",
+      "0x1404e2"
+    ]
+  },
+  "program_crc": {
+    "marker_offset": 2327373,
+    "covered_end_exclusive": 2327390,
+    "value_raw_hex": "0x23835e",
+    "value": "D4CE4906",
+    "verified": true
+  },
+  "outer_crc": {
+    "marker_offset": 1311908,
+    "covered_end_exclusive": 1311925,
+    "value_raw_hex": "0x1404b5",
+    "value": "DD8B7108",
+    "verified": true
+  },
+  "all_SW_VER_keys": [
+    {
+      "carrier": "B.program",
+      "SW_VER_occurrences": [
+        {
+          "offset": "0x1ae2bc",
+          "following": "b'SW_VER=\\x00HW_VER=\\x00MFR_'"
+        },
+        {
+          "offset": "0x238208",
+          "following": "b'SW_VER=123\\nHW_VER=00'"
+        }
+      ]
+    },
+    {
+      "carrier": "B.ota",
+      "SW_VER_occurrences": [
+        {
+          "offset": "0x1404d9",
+          "following": "b'SW_VER=123\\nHW_VER=00'"
+        }
+      ]
+    }
+  ],
+  "ASCII_123_occurrences_program": [
+    {
+      "offset": "0x26532",
+      "context": "b'\\x000123456789ABCDEF\\x0001'",
+      "classification": "hexadecimal digit lookup table; leave unchanged"
+    },
+    {
+      "offset": "0x26543",
+      "context": "b'\\x000123456789abcdef\\x00\\x00\\xac'",
+      "classification": "hexadecimal digit lookup table; leave unchanged"
+    },
+    {
+      "offset": "0x26879",
+      "context": "b'\\x000123456789ABCDEF\\x00\\x00\\x00'",
+      "classification": "hexadecimal digit lookup table; leave unchanged"
+    },
+    {
+      "offset": "0x2688d",
+      "context": "b'\\x000123456789abcdef\\x00\\x00\\x00'",
+      "classification": "hexadecimal digit lookup table; leave unchanged"
+    },
+    {
+      "offset": "0x23820f",
+      "context": "b'R=123\\nHW_VER=002\\nMFR'",
+      "classification": "real version metadata"
+    }
+  ],
+  "additional_chip_metadata": [
+    {
+      "offset": "0x1f9849",
+      "context": "b'CHIP=best1502p\\nCHIP_SUBSYS=sensor_hub\\nKERNEL=NUTTX\\nBUILD_DATE=Apr 25 2025 21:44:53\\nREV_INFO=1195177-dirty:nx_bestbsp_sensor\\n\\x00\\x00\\x00\\x01)\\x08\\xb5\\x07\\xd1Bh\\x00\\xf1\\x08\\x01\\x00 \\x00\\xf0k\\xfb\\x00 \\x08\\xbd\\x08)\\x08\\xd1\\x00\\xf5\\x00S\\x00\\xf5<'",
+      "action": "leave unchanged"
+    },
+    {
+      "offset": "0x2381ed",
+      "context": "b'CHIP=best1502p\\nKERNEL=RTX5\\nSW_VER=123\\nHW_VER=002\\nMFR_ID=0\\nPID=0x068C10\\nNV_REC_DEV_VER=2\\n__userdata_start=0x283FC000\\nUSER_SEC_SIZE=0x1000\\n__aud_start=0x283FE000\\n'",
+      "action": "leave unchanged"
+    }
+  ],
+  "minimal_scope": "Modify exactly the three-byte digits field program SW_VER123→139 and outer SW_VER123→139; actual change is2ASCII bytes each. Recompute inner CRC and repack18streams; update outer CRC and derive new outer metadata offset after repacking. Do not globally replace123/010203/binary123.",
+  "CRC_nuance": "Inner program SW_VER is before inner CRC marker and is covered. Outer SW_VER is after the stored outer CRC digits and is outside that CRC coverage; outer CRC still changes because the compressed inner program/CRC bytes change.",
+  "preserve": [
+    "B ANC3instruction patches",
+    "all other code/data",
+    "SW_VER search-key literal atprogram raw0x1ae2bc",
+    "hex digit tables at0x26532,0x26543,0x26879,0x2688d",
+    "HW_VER002",
+    "PID068C10",
+    "CHIPbest1502p",
+    "MFR_ID0",
+    "NV_REC_DEV_VER2",
+    "embedded sensor_hub/NUTTX metadata",
+    "all boot/entrypoint/header words"
+  ],
+  "secondary_copy": "Only2SW_VER= keys inexpanded program: search literal and real trailing metadata. The other CHIP header at0x1f9849 is explicitly sensor_hub/NUTTX without SW_VER. No secondary SW_VER123 metadata copy located; no justification to edit a guessed boot copy or runtime binary constant.",
+  "native_SW_decision": {
+    "running_reader": "0x2c0c744c searches SW_VER= in current image tail at0x2c2501ec, length512, reads3digits using0x2c0fc74c. Changing program metadata changes what this123 reader reports; it does not change the underlying code lineage.",
+    "staged_reader": "0x2c0c749c requiresstage magicBE57EC1C; reads tailSW_VER at0x28253e00+record length, validates3digitvalues<=9. Outer metadata must agree with program metadata to avoid staged/running disagreement after installation.",
+    "install_checks": "0x2c0e2774 checksmagic/PID/CHIP/MFR/HW beforeSW.0x2c0e2892 cmp first2digits,0x2c0e291c cmp third digit, use equality. If same goes2920→28ec returns0 withoutOTAshutdown. Ifdifferent and stageddigitsnotFF goes28ae..28e8 toOTA reason/deferredshutdown.",
+    "relation_to139": "139 differs from138 and is valid3ASCIIdecimaldigits. The123 native function establishes different/not-different, notnew>old. It therefore cannot confirm thatnumeric139>138 is sufficient. Device currently running138 and bootloader implementation are unavailable; no claim abouttheir policy."
+  },
+  "risk_boundary": "This is relabeling a123-derived B candidate to139, not official139 firmware. Even successfulCRC/transfer/ACK do not proveacceptedboot,installability,compatibility,recovery,orimprovedspeed."
+}
