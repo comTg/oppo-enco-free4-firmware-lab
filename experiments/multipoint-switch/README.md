@@ -101,3 +101,5 @@ python3 experiments/multipoint-switch/tools/verify_wire.py experiments/multipoin
 | `b141/firmware/` | `EXPERIMENTAL_B141.{ota,program}.bin` 与构建收据 |
 | `b141/android-helper/`、`b141/prebuilt/` | B141 专用手机工具（包名 `cn.local.free4trial.b141`，前置条件双耳 running140） |
 | `b141/checks/`、`b141/trial/` | 校验结果与真机记录 |
+
+B141 之后的版本不再新建专用手机工具：离线构建出 `.ota.bin` 和 `build-receipt.json` 后，用 `tools/free4-flasher/make_bundle.py` 生成签名固件包、`push_bundle.py` 推进已安装的通用刷写器（见 `docs/操作与复用.md` 4.1）。在双耳 running141 的设备上，`--require-running` 填 141。

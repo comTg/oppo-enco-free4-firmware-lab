@@ -12,6 +12,9 @@ tools/android-helper/build/
 tools/android-helper/.local/
 experiments/*/android-helper/build/
 experiments/*/android-helper/.local/
+# 通用刷写器：构建产物；签名密钥和固件包在根 .local/free4-flasher/
+tools/free4-flasher/android/build/
+*.pk8
 
 # 第三方 App 安装包（OPPO 欢律）不随仓库分发，见 reference/apps/README.md
 reference/apps/*.apk

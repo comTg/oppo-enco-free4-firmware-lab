@@ -77,6 +77,9 @@ python3 experiments/multipoint-switch/tools/gen_patch_spec.py --check
 # 单击降噪实验：反汇编摘录核对（需要 capstone）与按键工具的 Java 模拟（需要 JDK 17）
 python3 experiments/single-tap-anc/tools/dump_evidence.py --check
 python3 experiments/single-tap-anc/android-helper/run_tests.py
+
+# 通用刷写器：签名固件包 + 协议模拟测试，用临时测试密钥（需要 JDK 17）
+python3 tools/free4-flasher/run_tests.py
 ```
 
 环境：Python 3.9+（需带 `lzma` 模块）；JDK 17 只用于 Java 测试；重新构建手机工具 APK 还需要 Android SDK，见 [操作与复用](docs/操作与复用.md)。
@@ -92,7 +95,8 @@ python3 experiments/single-tap-anc/android-helper/run_tests.py
 | `experiments/single-tap-anc/` | 右耳单击 → 噪声控制的按键设置：分析、证据、手机工具、上机记录（不改固件） |
 | `config/` | B139 补丁定义、`verify_project.py` 校验的固件清单 |
 | `tools/` | A/B 与 B139 构建脚本，完整性、重建和协议测试工具 |
-| `tools/android-helper/` | B139 手机刷写工具源码、Java 测试与资产 |
+| `tools/free4-flasher/` | **通用刷写器**：手机上只装一次的 App（不含固件），加上 Mac 端的签名固件包生成（`make_bundle.py`）和推送（`push_bundle.py`）脚本；以后的新固件都走它。`prebuilt/` 是实际安装的 APK 与安装收据 |
+| `tools/android-helper/` | B139 手机刷写工具源码、Java 测试与资产（单版本工具，历史证据） |
 | `tools/mac/` | 试刷时临时切换 Mac 音频输出的 Swift 代码（会改变系统输出，不是离线脚本） |
 | `prebuilt/` | 实际安装过的 B139 工具 APK（自签名）及其源码身份收据 |
 | `analysis/` | 降噪原生代码、OTA、协议、版本字段、App 定点反编译分析 |

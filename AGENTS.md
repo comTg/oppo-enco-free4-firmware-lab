@@ -10,7 +10,8 @@
 - B139程序SHA256=`64c622c10a174120219abdacf787e03511b344de46ffa2a036cf2605852e0b18`。
 - 保留固件基线和历史记录。新实验使用新目录/文件，不覆盖成功包、源码快照或原始日志。
 - 优先离线构建和比对。现有工具的入口是 `tools/verify_project.py`、`rebuild_and_verify.py`、`run_helper_tests.py`。
-- 所有真机工作按用户请求范围执行；先读取当前PID、running/backup、电量与盒内状态。`tools/android-helper` 是B139工具（前置条件运行138），`experiments/multipoint-switch/android-helper` 是B140工具（前置条件运行139），`experiments/multipoint-switch/b141/android-helper` 是B141工具（前置条件运行140）；对已运行141的设备它们都只读后停止，新实验要另建工具版本，不能通过删除保护条件来绕过未知状态。
+- 所有真机工作按用户请求范围执行；先读取当前PID、running/backup、电量与盒内状态。`tools/android-helper` 是B139工具（前置条件运行138），`experiments/multipoint-switch/android-helper` 是B140工具（前置条件运行139），`experiments/multipoint-switch/b141/android-helper` 是B141工具（前置条件运行140）；对已运行141的设备它们都只读后停止。这些单版本工具只作历史证据保留。
+- 以后的固件刷写统一用 `tools/free4-flasher`（包名 `cn.local.free4flasher`，手机上只装一次），不再为每个版本新建APK。新固件 = 新的签名固件包：只能由 `tools/free4-flasher/make_bundle.py` 在容器/CRC/版本/PID校验和构建收据SHA比对都通过后生成并签名，再用 `push_bundle.py` 推入App。前置running版本和允许的backup写在签名的manifest里。不要手写或改manifest，不要改App去掉验签、SHA或前置条件，也不能通过删除保护条件来绕过未知状态。签名私钥只在 `.local/free4-flasher/`。
 - `experiments/single-tap-anc/android-helper` 是按键设置工具，不碰固件：前置条件双耳同为running140或同为running141且无backup（141放行的依据是B141程序与B140在全部按键相关摘录区逐字节一致，`dump_evidence.py --check`复核；B141重建后须重跑）、能力位含按键命令组、`0x0108`读到唯一的右耳单击项；只写右耳单击一项（`0x0401`，功能码只允许8噪声控制/0无），写后必须`0x0108`读回且其余项不变。2026-11-05 在双耳running141上写入右耳单击=8，`0x8401`=00，读回18项只变这一项（`experiments/single-tap-anc/trial/result.json`）；用户实测单击右耳反馈“能切换”（未测延迟/误触）。设备当前右耳单击=噪声控制，恢复用该工具写0。
 - versionType2是running、3是backup；backup和commit成功均不能证明新固件已运行。
 - `0109`原始状态bit0为反向：`&1==0`才在盒；缺项/失败不能默认在盒。充电标记不能代替盒内查询。

@@ -1,0 +1,71 @@
+{
+  "scope": "one-time App install plus a read-only list check; no Bluetooth connection, no earbud command, nothing flashed",
+  "installed_utc": "2026-11-05T11:47:56Z (phone lastUpdateTime 19:47:56 at UTC+0800 by the phone clock; Mac clock read 11:47:53Z right after adb install returned)",
+  "phone": {
+    "model": "V2324HA",
+    "product": "PD2324M",
+    "android_release": "15",
+    "sdk": 35,
+    "transport": "wireless adb (adb-tls-connect)"
+  },
+  "package": "cn.local.free4flasher",
+  "version_code": 1,
+  "version_name": "1.0",
+  "package_flags": "DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA",
+  "apk": {
+    "path": "tools/free4-flasher/prebuilt/free4-flasher-v1.apk",
+    "size": 53724,
+    "sha256": "245e7c514993e8f7168b6cfc9861beb96f13416ac71afe4f79cf83144e9ecc87",
+    "phone_base_apk_sha256": "245e7c514993e8f7168b6cfc9861beb96f13416ac71afe4f79cf83144e9ecc87",
+    "signer_dn": "CN=Local Free4 Flasher",
+    "signer_cert_sha256": "5609ddc2630830f070b4383f920fe082d7cdb57643e3ce0149432048cddf0af4",
+    "firmware_in_apk": false
+  },
+  "bundle_public_key_sha256": "435ae3a576f7d77b9901033e5c2cf9bf90b062c63c01a0929807f62449228ed9",
+  "source_identity": {
+    "method": "python3 tools/free4-flasher/build.py --unsigned from the sources below; AndroidManifest.xml, resources.arsc, assets/bundle-signing.pub.der and classes.dex inside the installed APK are byte-identical to the rebuild",
+    "classes_dex_sha256": "6d770ecc37872fc015a19a55ff55163f99577e327d5eb13de5d00860ad1ec452",
+    "files": [
+      {
+        "path": "tools/free4-flasher/android/AndroidManifest.xml",
+        "size": 1371,
+        "sha256": "eb48321657f86f6766a9774a35e131e847d3ccebfc86dc6277246e4987b977d4"
+      },
+      {
+        "path": "tools/free4-flasher/android/src/cn/local/free4flasher/FirmwareBundle.java",
+        "size": 6560,
+        "sha256": "ba782775db2866aeabcfeeeffded4b142523f1c221ee59e8ac99b0198cca823f"
+      },
+      {
+        "path": "tools/free4-flasher/android/src/cn/local/free4flasher/MainActivity.java",
+        "size": 13403,
+        "sha256": "8173665c0b8492737c06ea95502cc467e40815f291881cce9eefc8c6d109eea6"
+      },
+      {
+        "path": "tools/free4-flasher/android/src/cn/local/free4flasher/OpoCodec.java",
+        "size": 9907,
+        "sha256": "e0dd15743d4c33c2879d07846d67c7da6f2e21b7504f12b54d52b5c06f4368d8"
+      },
+      {
+        "path": "tools/free4-flasher/android/src/cn/local/free4flasher/TrialEngine.java",
+        "size": 15867,
+        "sha256": "0ef2ecfd10ed04507ab76443b84d9e5af3758fb621b9bf11e03a04674184351e"
+      }
+    ]
+  },
+  "post_install_check": {
+    "bundle": "B141 check bundle (require_running=140); the earbuds already run 141, so a probe with it would stop after reading versions. It was pushed only to prove signature verification on the phone.",
+    "manifest_sha256": "742f84fba17abca59253d663a4517c08898cfb860c666a5cad9220cbeb7ee544",
+    "phone_readback_sha256": {
+      "manifest.txt": "742f84fba17abca59253d663a4517c08898cfb860c666a5cad9220cbeb7ee544",
+      "manifest.sig": "fc142173c96d1f8264ddf9f0d3f47fce480c224e9964462e2a6a83b0f2642833",
+      "firmware.ota.bin": "3f1a24e1930f33633ec15ce4704eff8fcac82f5a1712431051c8d9ae9e1582f6"
+    },
+    "app_list_text": "B141：B140 + 后播放优先（离线核对用） / 需双耳 running140 → 标记141，不允许backup / 验签通过 · OTA 3f1a24e1930f…",
+    "app_status_text": "等待选择固件包；尚未发送升级命令。找到 1 个可用固件包，请选择。",
+    "buttons": "连接并读取耳机 / 刷入所选固件包 both disabled (nothing selected); nothing was tapped",
+    "ui_dump": "tools/free4-flasher/prebuilt/install-ui-v1.xml",
+    "phone_side_leftovers": "files/bundles/B141 stays in App storage; /sdcard/free4flasher-ui.xml (uiautomator dump) left on the phone"
+  },
+  "untouched": "com.heytap.headset still installed (pm path checked after install); cn.local.free4trial.b141 and cn.local.free4trial.singletap still installed; no uninstall"
+}
