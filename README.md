@@ -33,6 +33,8 @@ OPPO Enco Free4 有两个用着别扭的地方：
 
 最新的机器可读状态见 [CURRENT_STATE.json](CURRENT_STATE.json)。
 
+另有一个**不改固件**的按键设置实验：[experiments/single-tap-anc](experiments/single-tap-anc/README.md) 用 `0x0401` 把右耳单击设成「噪声控制」，让单击右耳在降噪和通透之间切换。2026-11-05 已在双耳 running141 上写入，读回证实只改了右耳单击这一项；用户实测单击右耳反馈「能切换」。
+
 ### 还没验证的
 
 - 切换延迟的毫秒数：两个补丁都只有主观试听反馈，没有测量；
@@ -71,6 +73,10 @@ python3 experiments/multipoint-switch/android-helper/run_tests.py
 
 # 核对 B140 补丁定义与镜像一致（需要 capstone：pip install -r requirements-analysis.txt）
 python3 experiments/multipoint-switch/tools/gen_patch_spec.py --check
+
+# 单击降噪实验：反汇编摘录核对（需要 capstone）与按键工具的 Java 模拟（需要 JDK 17）
+python3 experiments/single-tap-anc/tools/dump_evidence.py --check
+python3 experiments/single-tap-anc/android-helper/run_tests.py
 ```
 
 环境：Python 3.9+（需带 `lzma` 模块）；JDK 17 只用于 Java 测试；重新构建手机工具 APK 还需要 Android SDK，见 [操作与复用](docs/操作与复用.md)。
@@ -83,6 +89,7 @@ python3 experiments/multipoint-switch/tools/gen_patch_spec.py --check
 | `firmware/B123/` | 最早的 A/B 候选（A 未上机，B 只进入 backup） |
 | `firmware/B139/` | B139 包与程序镜像，也是 B140 的构建输入 |
 | `experiments/multipoint-switch/` | **当前的 B140**：补丁定义、构建脚本、分析、手机工具、试刷记录 |
+| `experiments/single-tap-anc/` | 右耳单击 → 噪声控制的按键设置：分析、证据、手机工具、上机记录（不改固件） |
 | `config/` | B139 补丁定义、`verify_project.py` 校验的固件清单 |
 | `tools/` | A/B 与 B139 构建脚本，完整性、重建和协议测试工具 |
 | `tools/android-helper/` | B139 手机刷写工具源码、Java 测试与资产 |

@@ -1,0 +1,131 @@
+# 0x0401 item handler: [deviceType 1/2/4 -> 2/3/5, button, action, function]. action 1->0 click, 2->1 double, 3->2 triple, 4->5 long, 5 slide (two calls), 6->6; function via proto->internal table 0x2C22066C (8 -> 0x0B)
+# source program sha256 f01e7b96ae14ec3da190bee6ad7c7cd36df23a75093f4b9e1dfd57d2da977c9a (B140; identical to official 123 here except noted)
+
+## 2c0bbb80-2c0bbc98
+2c0bbb80 30b5       push {r4, r5, lr}
+2c0bbb82 0378       ldrb r3, [r0]
+2c0bbb84 83b0       sub sp, #0xc
+2c0bbb86 012b       cmp r3, #1
+2c0bbb88 1dd0       beq #0x2c0bbbc6
+2c0bbb8a 022b       cmp r3, #2
+2c0bbb8c 16d0       beq #0x2c0bbbbc
+2c0bbb8e 042b       cmp r3, #4
+2c0bbb90 1ed1       bne #0x2c0bbbd0
+2c0bbb92 4378       ldrb r3, [r0, #1]
+2c0bbb94 062b       cmp r3, #6
+2c0bbb96 7dd0       beq #0x2c0bbc94
+2c0bbb98 0525       movs r5, #5
+2c0bbb9a c478       ldrb r4, [r0, #3]
+2c0bbb9c 631e       subs r3, r4, #1
+2c0bbb9e dbb2       uxtb r3, r3
+2c0bbba0 1c2b       cmp r3, #0x1c
+2c0bbba2 96bf       itet ls
+2c0bbba4 3c4a       ldr r2, [pc, #0xf0] ; [2c0bbc98]=2c22066c
+2c0bbba6 0022       movs r2, #0
+2c0bbba8 d25c       ldrb r2, [r2, r3]
+2c0bbbaa 8378       ldrb r3, [r0, #2]
+2c0bbbac 013b       subs r3, #1
+2c0bbbae 052b       cmp r3, #5
+2c0bbbb0 0ed8       bhi #0x2c0bbbd0
+2c0bbbb2 dfe803f0   tbb [pc, r3]
+          case 0: -> 2c0bbbfc
+          case 1: -> 2c0bbc04
+          case 2: -> 2c0bbc00
+          case 3: -> 2c0bbc08
+          case 4: -> 2c0bbbe4
+          case 5: -> 2c0bbbd6
+2c0bbbbc 4378       ldrb r3, [r0, #1]
+2c0bbbbe 062b       cmp r3, #6
+2c0bbbc0 66d0       beq #0x2c0bbc90
+2c0bbbc2 0325       movs r5, #3
+2c0bbbc4 e9e7       b #0x2c0bbb9a
+2c0bbbc6 4378       ldrb r3, [r0, #1]
+2c0bbbc8 062b       cmp r3, #6
+2c0bbbca 2fd0       beq #0x2c0bbc2c
+2c0bbbcc 0225       movs r5, #2
+2c0bbbce e4e7       b #0x2c0bbb9a
+2c0bbbd0 0020       movs r0, #0
+2c0bbbd2 03b0       add sp, #0xc
+2c0bbbd4 30bd       pop {r4, r5, pc}
+2c0bbbd6 0621       movs r1, #6
+2c0bbbd8 2846       mov r0, r5
+2c0bbbda 03b0       add sp, #0xc
+2c0bbbdc bde83040   pop.w {r4, r5, lr}
+2c0bbbe0 fdf7f8ba   b.w #0x2c0b91d4
+2c0bbbe4 072c       cmp r4, #7
+2c0bbbe6 1ad0       beq #0x2c0bbc1e
+2c0bbbe8 0a2c       cmp r4, #0xa
+2c0bbbea 0fd0       beq #0x2c0bbc0c
+2c0bbbec 0321       movs r1, #3
+2c0bbbee 2846       mov r0, r5
+2c0bbbf0 0192       str r2, [sp, #4]
+2c0bbbf2 fdf7effa   bl #0x2c0b91d4
+2c0bbbf6 019a       ldr r2, [sp, #4]
+2c0bbbf8 0421       movs r1, #4
+2c0bbbfa ede7       b #0x2c0bbbd8
+2c0bbbfc 0021       movs r1, #0
+2c0bbbfe ebe7       b #0x2c0bbbd8
+2c0bbc00 0221       movs r1, #2
+2c0bbc02 e9e7       b #0x2c0bbbd8
+2c0bbc04 0121       movs r1, #1
+2c0bbc06 e7e7       b #0x2c0bbbd8
+2c0bbc08 0521       movs r1, #5
+2c0bbc0a e5e7       b #0x2c0bbbd8
+2c0bbc0c 0522       movs r2, #5
+2c0bbc0e 0321       movs r1, #3
+2c0bbc10 2846       mov r0, r5
+2c0bbc12 fdf7dffa   bl #0x2c0b91d4
+2c0bbc16 0422       movs r2, #4
+2c0bbc18 2846       mov r0, r5
+2c0bbc1a 1146       mov r1, r2
+2c0bbc1c dde7       b #0x2c0bbbda
+2c0bbc1e 0622       movs r2, #6
+2c0bbc20 0321       movs r1, #3
+2c0bbc22 2846       mov r0, r5
+2c0bbc24 fdf7d6fa   bl #0x2c0b91d4
+2c0bbc28 2246       mov r2, r4
+2c0bbc2a e5e7       b #0x2c0bbbf8
+2c0bbc2c 0224       movs r4, #2
+2c0bbc2e c378       ldrb r3, [r0, #3]
+2c0bbc30 013b       subs r3, #1
+2c0bbc32 dbb2       uxtb r3, r3
+2c0bbc34 1c2b       cmp r3, #0x1c
+2c0bbc36 96bf       itet ls
+2c0bbc38 174a       ldr r2, [pc, #0x5c] ; [2c0bbc98]=2c22066c
+2c0bbc3a 0022       movs r2, #0
+2c0bbc3c d25c       ldrb r2, [r2, r3]
+2c0bbc3e 8378       ldrb r3, [r0, #2]
+2c0bbc40 013b       subs r3, #1
+2c0bbc42 052b       cmp r3, #5
+2c0bbc44 c4d8       bhi #0x2c0bbbd0
+2c0bbc46 01a1       adr r1, #4
+2c0bbc48 51f823f0   ldr.w pc, [r1, r3, lsl #2]
+          case 0: -> 0c0bbc8c
+          case 1: -> 0c0bbc88
+          case 2: -> 0c0bbc76
+          case 3: -> 0c0bbc72
+          case 4: -> 0c0bbbd0
+          case 5: -> 0c0bbc64
+2c0bbc64 0621       movs r1, #6
+2c0bbc66 2046       mov r0, r4
+2c0bbc68 03b0       add sp, #0xc
+2c0bbc6a bde83040   pop.w {r4, r5, lr}
+2c0bbc6e fdf7d1bb   b.w #0x2c0b9414
+2c0bbc72 0521       movs r1, #5
+2c0bbc74 f7e7       b #0x2c0bbc66
+2c0bbc76 0221       movs r1, #2
+2c0bbc78 2046       mov r0, r4
+2c0bbc7a fdf7cbfb   bl #0x2c0b9414
+2c0bbc7e 0190       str r0, [sp, #4]
+2c0bbc80 f8f79af8   bl #0x2c0b3db8
+2c0bbc84 0198       ldr r0, [sp, #4]
+2c0bbc86 a4e7       b #0x2c0bbbd2
+2c0bbc88 0121       movs r1, #1
+2c0bbc8a ece7       b #0x2c0bbc66
+2c0bbc8c 0021       movs r1, #0
+2c0bbc8e eae7       b #0x2c0bbc66
+2c0bbc90 0324       movs r4, #3
+2c0bbc92 cce7       b #0x2c0bbc2e
+2c0bbc94 0524       movs r4, #5
+2c0bbc96 cae7       b #0x2c0bbc2e
+

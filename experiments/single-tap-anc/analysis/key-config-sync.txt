@@ -1,0 +1,29 @@
+# 0x2C0B18C0: after a set, (re)start a 500ms timer whose callback syncs key configuration to the peer
+# source program sha256 f01e7b96ae14ec3da190bee6ad7c7cd36df23a75093f4b9e1dfd57d2da977c9a (B140; identical to official 123 here except noted)
+
+## 2c0b18c0-2c0b1900
+2c0b18c0 10b5       push {r4, lr}
+2c0b18c2 0f49       ldr r1, [pc, #0x3c] ; [2c0b1900]=ffc066ac
+2c0b18c4 4120       movs r0, #0x41
+2c0b18c6 06f123fa   bl #0x2c1b7d10
+2c0b18ca 47f0adfe   bl #0x2c0f9628
+2c0b18ce 00b1       cbz r0, #0x2c0b18d2
+2c0b18d0 10bd       pop {r4, pc}
+2c0b18d2 0c4c       ldr r4, [pc, #0x30] ; [2c0b1904]=200b2810
+2c0b18d4 2068       ldr r0, [r4]
+2c0b18d6 28b1       cbz r0, #0x2c0b18e4
+2c0b18d8 bde81040   pop.w {r4, lr}
+2c0b18dc 4ff4fa71   mov.w r1, #0x1f4
+2c0b18e0 f4f720be   b.w #0x2c0a6524
+2c0b18e4 0146       mov r1, r0
+2c0b18e6 0848       ldr r0, [pc, #0x20] ; [2c0b1908]=0c0b059d
+2c0b18e8 f4f7befd   bl #0x2c0a6468
+2c0b18ec 2060       str r0, [r4]
+2c0b18ee 0028       cmp r0, #0
+2c0b18f0 f2d1       bne #0x2c0b18d8
+2c0b18f2 bde81040   pop.w {r4, lr}
+2c0b18f6 4220       movs r0, #0x42
+2c0b18f8 044a       ldr r2, [pc, #0x10] ; [2c0b190c]=2c1ba3fc 'app_enco_link_sync_info_timer_start'
+2c0b18fa 0549       ldr r1, [pc, #0x14] ; [2c0b1910]=ffc06690
+2c0b18fc 06f108ba   b.w #0x2c1b7d10
+

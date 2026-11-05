@@ -1,0 +1,46 @@
+# executor 0x2C0B3EEC: after reporting the event, switch on event-1; click (case 0), triple, long press and event 7 go to 0x2C0B42AE -> func=lookup(side,event) -> 0x2C0B3A58(func,0,0), the same call for click and long press
+# source program sha256 f01e7b96ae14ec3da190bee6ad7c7cd36df23a75093f4b9e1dfd57d2da977c9a (B140; identical to official 123 here except noted)
+
+## 2c0b402e-2c0b4070
+2c0b402e 46f08fff   bl #0x2c0faf50
+2c0b4032 0028       cmp r0, #0
+2c0b4034 5cd1       bne #0x2c0b40f0
+2c0b4036 631e       subs r3, r4, #1
+2c0b4038 162b       cmp r3, #0x16
+2c0b403a 00f23381   bhi.w #0x2c0b42a4
+2c0b403e dfe813f0   tbh [pc, r3, lsl #1]
+          case 0: -> 2c0b42ae
+          case 1: -> 2c0b42e2
+          case 2: -> 2c0b42ae
+          case 3: -> 2c0b42a4
+          case 4: -> 2c0b42a4
+          case 5: -> 2c0b42ae
+          case 6: -> 2c0b42ae
+          case 7: -> 2c0b4128
+          case 8: -> 2c0b4128
+          case 9: -> 2c0b42a4
+          case 10: -> 2c0b42a4
+          case 11: -> 2c0b42a4
+          case 12: -> 2c0b42a4
+          case 13: -> 2c0b42a4
+          case 14: -> 2c0b42a4
+          case 15: -> 2c0b42a4
+          case 16: -> 2c0b42a4
+          case 17: -> 2c0b42a4
+          case 18: -> 2c0b42da
+          case 19: -> 2c0b42d2
+          case 20: -> 2c0b42b2
+          case 21: -> 2c0b42b2
+          case 22: -> 2c0b432a
+
+## 2c0b42ae-2c0b42c4
+2c0b42ae 032c       cmp r4, #3
+2c0b42b0 c9d0       beq #0x2c0b4246
+2c0b42b2 2146       mov r1, r4
+2c0b42b4 2846       mov r0, r5
+2c0b42b6 fbf797ff   bl #0x2c0b01e8
+2c0b42ba 0022       movs r2, #0
+2c0b42bc 1146       mov r1, r2
+2c0b42be fff7cbfb   bl #0x2c0b3a58
+2c0b42c2 3de7       b #0x2c0b4140
+

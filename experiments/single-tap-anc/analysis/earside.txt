@@ -1,0 +1,98 @@
+# debug command parser: "earside L" stores 0, "earside R" stores 1 at 0x200B286C+0 (local ear side)
+# source program sha256 f01e7b96ae14ec3da190bee6ad7c7cd36df23a75093f4b9e1dfd57d2da977c9a (B140; identical to official 123 here except noted)
+
+## 2c0b5640-2c0b5722
+2c0b5640 f0b5       push {r4, r5, r6, r7, lr}
+2c0b5642 384b       ldr r3, [pc, #0xe0] ; [2c0b5724]=20074610
+2c0b5644 89b0       sub sp, #0x24
+2c0b5646 1b68       ldr r3, [r3]
+2c0b5648 0793       str r3, [sp, #0x1c]
+2c0b564a 4ff00003   mov.w r3, #0
+2c0b564e 0028       cmp r0, #0
+2c0b5650 4dd0       beq #0x2c0b56ee
+2c0b5652 0d46       mov r5, r1
+2c0b5654 3449       ldr r1, [pc, #0xd0] ; [2c0b5728]=2c1c5ae0 'earside L'
+2c0b5656 0df1040c   add.w ip, sp, #4
+2c0b565a 0446       mov r4, r0
+2c0b565c 1746       mov r7, r2
+2c0b565e 07c9       ldm r1, {r0, r1, r2}
+2c0b5660 ace80300   stm.w ip!, {r0, r1}
+2c0b5664 314e       ldr r6, [pc, #0xc4] ; [2c0b572c]=2c1c5aec 'earside R'
+2c0b5666 04ab       add r3, sp, #0x10
+2c0b5668 acf80020   strh.w r2, [ip]
+2c0b566c 96e80700   ldm.w r6, {r0, r1, r2}
+2c0b5670 03c3       stm r3!, {r0, r1}
+2c0b5672 092d       cmp r5, #9
+2c0b5674 1a80       strh r2, [r3]
+2c0b5676 16d0       beq #0x2c0b56a6
+2c0b5678 012d       cmp r5, #1
+2c0b567a 02d9       bls #0x2c0b5682
+2c0b567c 2378       ldrb r3, [r4]
+2c0b567e aa2b       cmp r3, #0xaa
+2c0b5680 27d0       beq #0x2c0b56d2
+2c0b5682 2a46       mov r2, r5
+2c0b5684 4220       movs r0, #0x42
+2c0b5686 2a49       ldr r1, [pc, #0xa8] ; [2c0b5730]=ffc081dc
+2c0b5688 02f142fb   bl #0x2c1b7d10
+2c0b568c 254b       ldr r3, [pc, #0x94] ; [2c0b5724]=20074610
+2c0b568e 1a68       ldr r2, [r3]
+2c0b5690 079b       ldr r3, [sp, #0x1c]
+2c0b5692 5a40       eors r2, r3
+2c0b5694 4ff00003   mov.w r3, #0
+2c0b5698 41d1       bne #0x2c0b571e
+2c0b569a 2046       mov r0, r4
+2c0b569c 09b0       add sp, #0x24
+2c0b569e bde8f040   pop.w {r4, r5, r6, r7, lr}
+2c0b56a2 f0f79dbf   b.w #0x2c0a65e0
+2c0b56a6 2a46       mov r2, r5
+2c0b56a8 2046       mov r0, r4
+2c0b56aa 01a9       add r1, sp, #4
+2c0b56ac 03f108fb   bl #0x2c1b8cc0
+2c0b56b0 0346       mov r3, r0
+2c0b56b2 a8b1       cbz r0, #0x2c0b56e0
+2c0b56b4 2a46       mov r2, r5
+2c0b56b6 2046       mov r0, r4
+2c0b56b8 04a9       add r1, sp, #0x10
+2c0b56ba 03f101fb   bl #0x2c1b8cc0
+2c0b56be 0028       cmp r0, #0
+2c0b56c0 dcd1       bne #0x2c0b567c
+2c0b56c2 0122       movs r2, #1
+2c0b56c4 1b4b       ldr r3, [pc, #0x6c] ; [2c0b5734]=200b286c
+2c0b56c6 1c49       ldr r1, [pc, #0x70] ; [2c0b5738]=ffc08198
+2c0b56c8 4120       movs r0, #0x41
+2c0b56ca 1a70       strb r2, [r3]
+2c0b56cc 02f120fb   bl #0x2c1b7d10
+2c0b56d0 dce7       b #0x2c0b568c
+2c0b56d2 012f       cmp r7, #1
+2c0b56d4 19d0       beq #0x2c0b570a
+2c0b56d6 1949       ldr r1, [pc, #0x64] ; [2c0b573c]=ffc081c4
+2c0b56d8 4120       movs r0, #0x41
+2c0b56da 02f119fb   bl #0x2c1b7d10
+2c0b56de d5e7       b #0x2c0b568c
+2c0b56e0 144a       ldr r2, [pc, #0x50] ; [2c0b5734]=200b286c
+2c0b56e2 1749       ldr r1, [pc, #0x5c] ; [2c0b5740]=ffc08184
+2c0b56e4 4120       movs r0, #0x41
+2c0b56e6 1370       strb r3, [r2]
+2c0b56e8 02f112fb   bl #0x2c1b7d10
+2c0b56ec cee7       b #0x2c0b568c
+2c0b56ee 0d4b       ldr r3, [pc, #0x34] ; [2c0b5724]=20074610
+2c0b56f0 1a68       ldr r2, [r3]
+2c0b56f2 079b       ldr r3, [sp, #0x1c]
+2c0b56f4 5a40       eors r2, r3
+2c0b56f6 4ff00003   mov.w r3, #0
+2c0b56fa 10d1       bne #0x2c0b571e
+2c0b56fc 4120       movs r0, #0x41
+2c0b56fe 1149       ldr r1, [pc, #0x44] ; [2c0b5744]=ffc08178
+2c0b5700 09b0       add sp, #0x24
+2c0b5702 bde8f040   pop.w {r4, r5, r6, r7, lr}
+2c0b5706 02f103bb   b.w #0x2c1b7d10
+2c0b570a 2946       mov r1, r5
+2c0b570c 2046       mov r0, r4
+2c0b570e 0e4a       ldr r2, [pc, #0x38] ; [2c0b5748]=0c0ccc09
+2c0b5710 40f04efc   bl #0x2c0f5fb0
+2c0b5714 0d49       ldr r1, [pc, #0x34] ; [2c0b574c]=ffc081ac
+2c0b5716 4120       movs r0, #0x41
+2c0b5718 02f1fafa   bl #0x2c1b7d10
+2c0b571c b6e7       b #0x2c0b568c
+2c0b571e dff733f8   bl #0x2c094788
+

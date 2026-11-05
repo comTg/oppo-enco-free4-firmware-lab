@@ -1,0 +1,148 @@
+# app_manage_anc_status_change: walk next-mode table 0x2C2255E4 from current mode (0x2009DBD3) until a mode allowed by cycle mask 0x2009DBD4 (OFF bit0, TRANSPARENCY bit1, ANC bit2 ...); apply timer at 0x2C0EB724 is the B139 500-tick edit
+# source program sha256 f01e7b96ae14ec3da190bee6ad7c7cd36df23a75093f4b9e1dfd57d2da977c9a (B140; identical to official 123 here except noted)
+
+## 2c0eb61c-2c0eb740
+2c0eb61c 2de9f04f   push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+2c0eb620 83b0       sub sp, #0xc
+2c0eb622 0df07dff   bl #0x2c0f9520
+2c0eb626 20b1       cbz r0, #0x2c0eb632
+2c0eb628 0ef05cf8   bl #0x2c0f96e4
+2c0eb62c 0128       cmp r0, #1
+2c0eb62e 00f0a680   beq.w #0x2c0eb77e
+2c0eb632 dff8f881   ldr.w r8, [pc, #0x1f8] ; [2c0eb82c]=2009dbd3
+2c0eb636 0120       movs r0, #1
+2c0eb638 98f800a0   ldrb.w sl, [r8]
+2c0eb63c 0025       movs r5, #0
+2c0eb63e cef729fe   bl #0x2c0ba294
+2c0eb642 5446       mov r4, sl
+2c0eb644 694e       ldr r6, [pc, #0x1a4] ; [2c0eb7ec]=2009dbd4
+2c0eb646 dff8acb1   ldr.w fp, [pc, #0x1ac] ; [2c0eb7f4]=2c1bc1e0 'app_manage_anc_status_change'
+2c0eb64a 694f       ldr r7, [pc, #0x1a4] ; [2c0eb7f0]=ffc14b10
+2c0eb64c dff8e091   ldr.w sb, [pc, #0x1e0] ; [2c0eb830]=2c2255e4
+2c0eb650 082c       cmp r4, #8
+2c0eb652 10d9       bls #0x2c0eb676
+2c0eb654 0524       movs r4, #5
+2c0eb656 3378       ldrb r3, [r6]
+2c0eb658 5a46       mov r2, fp
+2c0eb65a 0193       str r3, [sp, #4]
+2c0eb65c 3946       mov r1, r7
+2c0eb65e 2b46       mov r3, r5
+2c0eb660 4520       movs r0, #0x45
+2c0eb662 0094       str r4, [sp]
+2c0eb664 ccf054fb   bl #0x2c1b7d10
+2c0eb668 3378       ldrb r3, [r6]
+2c0eb66a db07       lsls r3, r3, #0x1f
+2c0eb66c 00f19680   bmi.w #0x2c0eb79c
+2c0eb670 0135       adds r5, #1
+2c0eb672 092d       cmp r5, #9
+2c0eb674 1ed0       beq #0x2c0eb6b4
+2c0eb676 19f80440   ldrb.w r4, [sb, r4]
+2c0eb67a 3178       ldrb r1, [r6]
+2c0eb67c 2b46       mov r3, r5
+2c0eb67e cde90041   strd r4, r1, [sp]
+2c0eb682 5a46       mov r2, fp
+2c0eb684 3946       mov r1, r7
+2c0eb686 4520       movs r0, #0x45
+2c0eb688 ccf042fb   bl #0x2c1b7d10
+2c0eb68c 052c       cmp r4, #5
+2c0eb68e 00f09680   beq.w #0x2c0eb7be
+2c0eb692 032c       cmp r4, #3
+2c0eb694 06d1       bne #0x2c0eb6a4
+2c0eb696 3378       ldrb r3, [r6]
+2c0eb698 9a07       lsls r2, r3, #0x1e
+2c0eb69a e9d5       bpl #0x2c0eb670
+2c0eb69c 2146       mov r1, r4
+2c0eb69e 88f80040   strb.w r4, [r8]
+2c0eb6a2 09e0       b #0x2c0eb6b8
+2c0eb6a4 022c       cmp r4, #2
+2c0eb6a6 4bd1       bne #0x2c0eb740
+2c0eb6a8 3378       ldrb r3, [r6]
+2c0eb6aa 5b07       lsls r3, r3, #0x1d
+2c0eb6ac f6d4       bmi #0x2c0eb69c
+2c0eb6ae 0135       adds r5, #1
+2c0eb6b0 092d       cmp r5, #9
+2c0eb6b2 e0d1       bne #0x2c0eb676
+2c0eb6b4 98f80010   ldrb.w r1, [r8]
+2c0eb6b8 0124       movs r4, #1
+2c0eb6ba 5346       mov r3, sl
+2c0eb6bc 4d4a       ldr r2, [pc, #0x134] ; [2c0eb7f4]=2c1bc1e0 'app_manage_anc_status_change'
+2c0eb6be 0091       str r1, [sp]
+2c0eb6c0 4420       movs r0, #0x44
+2c0eb6c2 4d49       ldr r1, [pc, #0x134] ; [2c0eb7f8]=ffc14b4c
+2c0eb6c4 ccf024fb   bl #0x2c1b7d10
+2c0eb6c8 fff704fc   bl #0x2c0eaed4
+2c0eb6cc 98f80010   ldrb.w r1, [r8]
+2c0eb6d0 4a4a       ldr r2, [pc, #0x128] ; [2c0eb7fc]=2009dbd5
+2c0eb6d2 4b4b       ldr r3, [pc, #0x12c] ; [2c0eb800]=2009dbd6
+2c0eb6d4 1170       strb r1, [r2]
+2c0eb6d6 0020       movs r0, #0
+2c0eb6d8 0421       movs r1, #4
+2c0eb6da 1c70       strb r4, [r3]
+2c0eb6dc cdf726fc   bl #0x2c0b8f2c
+2c0eb6e0 0028       cmp r0, #0
+2c0eb6e2 3dd1       bne #0x2c0eb760
+2c0eb6e4 474a       ldr r2, [pc, #0x11c] ; [2c0eb804]=200c0e8e
+2c0eb6e6 484b       ldr r3, [pc, #0x120] ; [2c0eb808]=2009dbd1
+2c0eb6e8 98f80010   ldrb.w r1, [r8]
+2c0eb6ec 1970       strb r1, [r3]
+2c0eb6ee 1378       ldrb r3, [r2]
+2c0eb6f0 0133       adds r3, #1
+2c0eb6f2 1370       strb r3, [r2]
+2c0eb6f4 0124       movs r4, #1
+2c0eb6f6 fff7cffc   bl #0x2c0eb098
+2c0eb6fa 444b       ldr r3, [pc, #0x110] ; [2c0eb80c]=2009dbce
+2c0eb6fc 98f80000   ldrb.w r0, [r8]
+2c0eb700 1978       ldrb r1, [r3]
+2c0eb702 3c4a       ldr r2, [pc, #0xf0] ; [2c0eb7f4]=2c1bc1e0 'app_manage_anc_status_change'
+2c0eb704 cde90010   strd r1, r0, [sp]
+2c0eb708 5346       mov r3, sl
+2c0eb70a 4149       ldr r1, [pc, #0x104] ; [2c0eb810]=ffc14b70
+2c0eb70c 4520       movs r0, #0x45
+2c0eb70e ccf0fffa   bl #0x2c1b7d10
+2c0eb712 404a       ldr r2, [pc, #0x100] ; [2c0eb814]=2c1bc200 'app_manage_anc_set'
+2c0eb714 4049       ldr r1, [pc, #0x100] ; [2c0eb818]=ffc14a50
+2c0eb716 40f2dc53   movw r3, #0x5dc
+2c0eb71a 4420       movs r0, #0x44
+2c0eb71c 0094       str r4, [sp]
+2c0eb71e ccf0f7fa   bl #0x2c1b7d10
+2c0eb722 3e4b       ldr r3, [pc, #0xf8] ; [2c0eb81c]=2009dbcc
+2c0eb724 4ff4fa70   mov.w r0, #0x1f4
+2c0eb728 1c70       strb r4, [r3]
+2c0eb72a fff7affa   bl #0x2c0eac8c
+2c0eb72e c6f7cffd   bl #0x2c0b22d0
+2c0eb732 98f80030   ldrb.w r3, [r8]
+2c0eb736 062b       cmp r3, #6
+2c0eb738 2bd0       beq #0x2c0eb792
+2c0eb73a 03b0       add sp, #0xc
+2c0eb73c bde8f08f   pop.w {r4, r5, r6, r7, r8, sb, sl, fp, pc}
+
+## 2c0eb79c-2c0eb7e0
+2c0eb79c 0523       movs r3, #5
+2c0eb79e 1946       mov r1, r3
+2c0eb7a0 88f80030   strb.w r3, [r8]
+2c0eb7a4 88e7       b #0x2c0eb6b8
+2c0eb7a6 03b0       add sp, #0xc
+2c0eb7a8 bde8f04f   pop.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+2c0eb7ac fff7f8be   b.w #0x2c0eb5a0
+2c0eb7b0 042c       cmp r4, #4
+2c0eb7b2 0cd1       bne #0x2c0eb7ce
+2c0eb7b4 3378       ldrb r3, [r6]
+2c0eb7b6 9906       lsls r1, r3, #0x1a
+2c0eb7b8 7ff55aaf   bpl.w #0x2c0eb670
+2c0eb7bc 6ee7       b #0x2c0eb69c
+2c0eb7be 3378       ldrb r3, [r6]
+2c0eb7c0 d907       lsls r1, r3, #0x1f
+2c0eb7c2 ebd4       bmi #0x2c0eb79c
+2c0eb7c4 0135       adds r5, #1
+2c0eb7c6 092d       cmp r5, #9
+2c0eb7c8 7ff442af   bne.w #0x2c0eb650
+2c0eb7cc 72e7       b #0x2c0eb6b4
+2c0eb7ce 062c       cmp r4, #6
+2c0eb7d0 04d1       bne #0x2c0eb7dc
+2c0eb7d2 3378       ldrb r3, [r6]
+2c0eb7d4 5a06       lsls r2, r3, #0x19
+2c0eb7d6 7ff54baf   bpl.w #0x2c0eb670
+2c0eb7da 5fe7       b #0x2c0eb69c
+2c0eb7dc 082c       cmp r4, #8
+2c0eb7de f1d1       bne #0x2c0eb7c4
+

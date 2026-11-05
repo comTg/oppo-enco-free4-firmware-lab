@@ -1,0 +1,27 @@
+{
+  "scope": "offline build only; APK not installed, no ADB/Bluetooth operations",
+  "apk_path_not_archived": "experiments/single-tap-anc/android-helper/build/free4-singletap.apk",
+  "apk_sha256": "23838b2ffbe9d943587b4044fdb7bf4d092ed19d0040b22ea4c19c592fb60fb8",
+  "apk_bytes": 41357,
+  "classes_dex_sha256": "03d4b893006ccaa52ae4a5dabee53947c9e99e06b6f493f8cd5b3b9f69151881",
+  "package": "cn.local.free4trial.singletap",
+  "version_code": 1,
+  "version_name": "1.0-singletap",
+  "signing": "new local key in android-helper/.local/ (not archived); not the B139/B140 tool keys",
+  "sources_sha256": {
+    "src/cn/local/free4trial/KeyFunctionEngine.java": "8db1a6c7851c43051e9a5e87f47881c862637593f471558d75ed016c808e9d22",
+    "src/cn/local/free4trial/MainActivity.java": "441d1f0c74e7f7f244dd00db2ad7743e6934f19ac7538610f77597cd296e0c01",
+    "src/cn/local/free4trial/OpoCodec.java": "357c0d68a4a8115cb8c46f1dc646de36df474b11f70d73e754b35ef5125cc612",
+    "AndroidManifest.xml": "59dd4d2abd12dca1f5d674f9274fa24b68751cb46ef8c5e7dec284d15a0873b6"
+  },
+  "toolchain": {
+    "jdk": "openjdk@17 (Homebrew)",
+    "android_build_tools": "35.0.0",
+    "android_platform": "android-35"
+  },
+  "note": "Re-signing with a different local key changes apk_sha256 but not classes_dex_sha256; when installed, copy the exact APK into prebuilt/ and record its SHA in trial/.",
+  "accepted_running_versions": [
+    140,
+    141
+  ]
+}

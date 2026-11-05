@@ -1,0 +1,69 @@
+{
+  "status": "RIGHT_SINGLE_TAP_NOISE_CONTROL_SET_VERIFIED_AND_USER_REPORTS_SWITCHING",
+  "utc": {
+    "probe": "2026-11-05T10:15:24.432Z",
+    "write": "2026-11-05T10:15:48.297Z",
+    "verified": "2026-11-05T10:15:48.453Z"
+  },
+  "device": {
+    "pid": "068C10",
+    "raw_version_string": "1,2,141,2,2,141,3,1,01,3,2,105",
+    "running": 141,
+    "backup_reported": {},
+    "battery": {
+      "1": 40,
+      "2": 40
+    },
+    "ear_status_raw": {
+      "1": 7,
+      "2": 7,
+      "3": 4
+    },
+    "note": "both earbuds in ear (raw 7), case open; case battery not reported while earbuds out"
+  },
+  "firmware_identity_basis": "running141 = B141 program dd3f21bc...cd1c per CURRENT_STATE.json; key-path ranges identical to B140 (checks/evidence-check.json)",
+  "tool": {
+    "package": "cn.local.free4trial.singletap",
+    "version_code": 1,
+    "apk": "prebuilt/free4-singletap.apk",
+    "apk_sha256": "23838b2ffbe9d943587b4044fdb7bf4d092ed19d0040b22ea4c19c592fb60fb8"
+  },
+  "write": {
+    "command": "0401",
+    "payload_hex": "0102010108",
+    "ack_8401_hex": "00"
+  },
+  "readback": {
+    "request_0108_hex": "020301",
+    "entries_before": "[1/1/1/1, 1/1/2/6, 1/1/3/5, 1/1/4/8, 1/1/6/0, 1/1/5/7, 2/1/1/0, 2/1/2/6, 2/1/3/5, 2/1/4/8, 2/1/6/0, 2/1/5/7, 1/6/2/29, 1/6/3/25, 1/6/6/28, 2/6/2/29, 2/6/3/25, 2/6/6/28]",
+    "entries_after": "[1/1/1/1, 1/1/2/6, 1/1/3/5, 1/1/4/8, 1/1/6/0, 1/1/5/7, 2/1/1/8, 2/1/2/6, 2/1/3/5, 2/1/4/8, 2/1/6/0, 2/1/5/7, 1/6/2/29, 1/6/3/25, 1/6/6/28, 2/6/2/29, 2/6/3/25, 2/6/6/28]",
+    "changed": [
+      "2/1/1: 0 -> 8 (right, button 1, single tap: none -> noise control)"
+    ],
+    "other_entries_unchanged": true,
+    "entry_count": 18
+  },
+  "observations": [
+    "left single tap already reads 1/1/1/1 (protocol function 1 = play/pause in HeyMelody mapping), so single tap is an active, configured gesture on this device",
+    "entries with button 6 also present (1/6/2/29, 1/6/3/25, 1/6/6/28 and right counterparts); not interpreted",
+    "unsolicited 0x0204 indications after the write, including payload f10201010803 (contains 02 01 01 08 = right/button1/single-tap/function 8); logged, not acknowledged, meaning not analysed"
+  ],
+  "wire": {
+    "tx_sha256": "311dc3c03d90c46befe4195900db1f21f6184a5207426c7acae5383aa82f9ce9",
+    "rx_sha256": "8343205582f2650c1741d3e80009cd63acd630b8660cfc85509d06abc8d3c92a",
+    "events_sha256": "cacb928dda1d15a8e06358d42fbbb730db76256bdb4749b24fb4750d5a07794c",
+    "independent_decode": "TX 8 packets: 0100,0103,0105,0106,0109,0108,0401,0108; one 0401 write; ack 00; only right single tap changed"
+  },
+  "heymelody": "force-stopped (process only, data kept) before the session; relaunched after the tool was force-stopped",
+  "acoustic_test": {
+    "feedback_verbatim": "能切换",
+    "record": "trial/listening-feedback.json",
+    "scope": "User subjective report that a right single tap switches between ANC and transparency; number of taps, latency, accidental touches, long-press cycle mask contents, calls, peer-role cases and persistence across reboot/case close not reported"
+  },
+  "not_verified": [
+    "tap recognition latency and accidental-touch rate",
+    "which modes the long-press cycle mask includes on this device",
+    "behaviour during calls and when the right earbud is the secondary",
+    "persistence across reboot / case close / HeyMelody reconnect"
+  ]
+}

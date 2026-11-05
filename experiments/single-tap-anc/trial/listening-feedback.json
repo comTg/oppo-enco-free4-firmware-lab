@@ -1,0 +1,8 @@
+{
+  "recorded_utc": "2026-11-05T10:18:37Z",
+  "firmware": "B141 (running141)",
+  "setting": "right single tap = protocol function 8 (noise control)",
+  "feedback_verbatim": "能切换",
+  "question_asked": "戴上耳机单击右耳，能在降噪和通透之间切换吗？",
+  "scope": "User subjective report that a right single tap switches between ANC and transparency; number of taps, latency, accidental touches, long-press cycle mask contents, calls, peer-role cases and persistence across reboot/case close not reported"
+}

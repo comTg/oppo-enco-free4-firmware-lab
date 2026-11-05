@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "scope": "offline static excerpts; no device operations",
+  "b140_program_sha256": "f01e7b96ae14ec3da190bee6ad7c7cd36df23a75093f4b9e1dfd57d2da977c9a",
+  "official_123_program_sha256": "6b4b4a616f2b39ec2ce24640bd969009a54b8d61a2bd69d08e7fa715fb92bb69",
+  "b141_program_sha256": "dd3f21bcb231f169e491e10b5a20556ea22d17d53f4dda00185d17010ea9cd1c",
+  "excerpts_checked": [
+    "anc-cycle-guard.txt",
+    "anc-cycle.txt",
+    "capsensor-click-event.txt",
+    "earside.txt",
+    "key-config-sync.txt",
+    "key-defaults.txt",
+    "key-dispatch.txt",
+    "key-executor.txt",
+    "key-function-exec.txt",
+    "key-get-set.txt",
+    "key-handler-registration.txt",
+    "key-lookup.txt",
+    "protocol-key-item.txt",
+    "tables.txt"
+  ],
+  "mismatched_excerpts": [],
+  "differences_vs_official_123": {
+    "2c0eb724": {
+      "official_123": "40f2dc50",
+      "b140": "4ff4fa70"
+    }
+  },
+  "b141_excerpted_ranges_differing_from_b140": [],
+  "b141_all_differences_from_b140": [
+    {
+      "va": "2c15bd52",
+      "bytes": 1
+    },
+    {
+      "va": "2c15bd54",
+      "bytes": 36
+    },
+    {
+      "va": "2c15bdd4",
+      "bytes": 18
+    },
+    {
+      "va": "2c15c5a2",
+      "bytes": 48
+    },
+    {
+      "va": "2c250211",
+      "bytes": 1
+    },
+    {
+      "va": "2c25035e",
+      "bytes": 6
+    },
+    {
+      "va": "2c250365",
+      "bytes": 1
+    }
+  ],
+  "note": "only the B139 cycle-path apply timer (1500->500 ticks) differs from official 123 inside the excerpted ranges; B141 differs from B140 only in the multipoint event handler and the version/CRC fields"
+}
