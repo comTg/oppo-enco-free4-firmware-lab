@@ -29,10 +29,10 @@ def packets(blob):
         result.append((cmd,seq,body[5:]))
     assert fragments is None
     return result
-def main(root,output):
+def main(root,output,image_path=EXP/'firmware/EXPERIMENTAL_B140.ota.bin',tag='b140'):
     root=pathlib.Path(root)
-    image=(EXP/'firmware/EXPERIMENTAL_B140.ota.bin').read_bytes()
-    tx=packets((root/'wire-b140-tx.bin').read_bytes());rx=packets((root/'wire-b140-rx.bin').read_bytes())
+    image=pathlib.Path(image_path).read_bytes()
+    tx=packets((root/f'wire-{tag}-tx.bin').read_bytes());rx=packets((root/f'wire-{tag}-rx.bin').read_bytes())
     data=[p for p in tx if p[0]==0x302];blocks=[p for p in tx if p[0]==0x303]
     offset=0;reconstructed=bytearray()
     for _,seq,p in data:
@@ -60,7 +60,7 @@ def main(root,output):
     result={'scope':'independent audit of captured wire bytes; does not establish boot or acoustic behavior',
       'tx_packets':len(tx),'rx_packets':len(rx),'data_packets':len(data),'data_bytes':offset,
       'expected_image_bytes':len(image),'reconstructed_data_sha256':hashlib.sha256(reconstructed).hexdigest(),
-      'expected_image_sha256':hashlib.sha256(image).hexdigest(),'entire_B140_transmitted':bytes(reconstructed)==image,
+      'expected_image_sha256':hashlib.sha256(image).hexdigest(),f'entire_{tag.upper()}_transmitted':bytes(reconstructed)==image,
       'block_verify_requests':len(blocks),'all_block_request_crcs_match':True,
       'ota_control_confirmations':[x for x in ota if x['command']!='0302' and x['command']!='0303'],
       'data_confirmation_status_counts':{str(s):sum(x['status']==s for x in ota if x['command']=='0302') for s in set(x['status'] for x in ota if x['command']=='0302')},
@@ -70,4 +70,4 @@ def main(root,output):
     output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(result,ensure_ascii=False,indent=2))
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('evidence',type=pathlib.Path);p.add_argument('--output',type=pathlib.Path,default=EXP/'checks/wire-audit.json');a=p.parse_args();main(a.evidence,a.output)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('evidence',type=pathlib.Path);p.add_argument('--output',type=pathlib.Path,default=EXP/'checks/wire-audit.json');p.add_argument('--image',type=pathlib.Path,default=EXP/'firmware/EXPERIMENTAL_B140.ota.bin');p.add_argument('--tag',default='b140');a=p.parse_args();main(a.evidence,a.output,a.image,a.tag)

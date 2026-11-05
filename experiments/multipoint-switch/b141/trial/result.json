@@ -1,0 +1,44 @@
+{
+  "status": "B141_LATEST_PLAY_RUNNING_BOTH_EARBUDS",
+  "running": {
+    "left": "141",
+    "right": "141"
+  },
+  "backup_reported": {},
+  "case_software": "105",
+  "case_hardware": "01",
+  "pid": "068C10",
+  "query": "0105",
+  "raw_version_string": "1,2,141,2,2,141,3,1,01,3,2,105",
+  "consistent_fresh_readbacks": 2,
+  "readback_utc": [
+    "2026-11-05T10:03:00.888Z",
+    "2026-11-05T10:03:20.082Z"
+  ],
+  "code_base": 123,
+  "advertised_version": 141,
+  "official_firmware": false,
+  "previous_running_version": "140",
+  "candidate_sha256": "3f1a24e1930f33633ec15ce4704eff8fcac82f5a1712431051c8d9ae9e1582f6",
+  "program_sha256": "dd3f21bcb231f169e491e10b5a20556ea22d17d53f4dda00185d17010ea9cd1c",
+  "experiment": "experiments/multipoint-switch/b141",
+  "contains": [
+    "B139 ANC timing edits",
+    "B140 paused-current quick-switch trigger (1000ms)",
+    "B141 latest-play switch with call guard 0x2C158594"
+  ],
+  "whole_transmitted_file_hash_verified": true,
+  "all_data_confirmed": 2626,
+  "all_block_checks_confirmed": 36,
+  "validation_status": 0,
+  "commit_status": 0,
+  "commit_utc": "2026-11-05T10:00:57.527Z",
+  "earbud_battery_before_flash": {
+    "left": 50,
+    "right": 50,
+    "case": 90
+  },
+  "listening_feedback": "都正常",
+  "feedback_scope": "User subjective report after the B141 scenario list (latest play while A plays, background game, return to A after B pauses, incoming calls incl. both devices, pause-A-then-play-B); which scenarios were actually exercised was not itemised; switch delay not measured; long-run, battery and stale-PLAYING notification cases not reported",
+  "recovery_verified": false
+}

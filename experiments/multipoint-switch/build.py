@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build EXPERIMENTAL_B140 (B139 + multipoint quick-switch trigger) from the archived B139 OTA. Offline only; no device IO."""
+"""Build EXPERIMENTAL_B<target> from the archived B139 OTA using a patch-spec (default B140). Offline only; no device IO."""
 import argparse, hashlib, json, lzma, pathlib, re, struct, zlib
 
 EXP = pathlib.Path(__file__).resolve().parent
@@ -57,8 +57,8 @@ def check_anc(raw):
         start, end = int(r['start_raw'], 16), int(r['end_raw_exclusive'], 16)
         if sha(raw[start:end]) != r['sha256']: raise ValueError('ANC protected region changed: ' + name)
 
-def build(destination):
-    spec = json.loads((EXP / 'patch-spec.json').read_text()); src = spec['source']
+def build(destination, spec_path=EXP / 'patch-spec.json'):
+    spec = json.loads(spec_path.read_text()); src = spec['source']
     data = (ROOT / src['ota']).read_bytes()
     if sha(data) != src['ota_sha256']: raise ValueError('Input is not the verified B139 OTA')
     raw, records, trailer = decode(data)
@@ -107,7 +107,7 @@ def build(destination):
     result = {'status': 'OFFLINE_VERIFIED_NOT_RUNTIME_VERIFIED', 'code_base_version': src['code_base_version'],
               'source_version': src['source_version'], 'advertised_version': spec['target_version'],
               'official_firmware': False, 'source_ota_sha256': src['ota_sha256'], 'source_program_sha256': src['program_sha256'],
-              'patch_spec_sha256': sha((EXP / 'patch-spec.json').read_bytes()),
+              'patch_spec_sha256': sha(spec_path.read_bytes()),
               'program_bytes': len(modified), 'program_sha256': sha(modified),
               'ota_bytes': len(packed), 'ota_sha256': sha(packed), 'ota_md5': hashlib.md5(packed).hexdigest(),
               'sync_md5_tail4': hashlib.md5(packed).digest()[-4:].hex(),
@@ -123,4 +123,5 @@ def build(destination):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('new_destination', type=pathlib.Path)
-    build(parser.parse_args().new_destination)
+    parser.add_argument('--spec', type=pathlib.Path, default=EXP / 'patch-spec.json', help='patch definition (default: B140)')
+    a = parser.parse_args(); build(a.new_destination, a.spec.resolve())

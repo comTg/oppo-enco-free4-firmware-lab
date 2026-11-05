@@ -1,6 +1,6 @@
 # OPPO Enco Free4 固件分析与补丁实验
 
-> **English summary:** Analysis notes, offline build/verification tools and real-device trial records for the OPPO Enco Free4 (PID `068C10`) earbud firmware. Two unofficial patches on top of official firmware 123: faster ANC/transparency switching (B139) and a multipoint music-switch fix (B140). Research only, no warranty — see the disclaimer at the bottom.
+> **English summary:** Analysis notes, offline build/verification tools and real-device trial records for the OPPO Enco Free4 (PID `068C10`) earbud firmware. Unofficial patches on top of official firmware 123: faster ANC/transparency switching (B139), a multipoint music-switch fix (B140) and latest-play-wins multipoint switching that stays out of every call path (B141). Research only, no warranty — see the disclaimer at the bottom.
 
 > [!WARNING]
 > 这里的固件都是**非官方修改版**。刷写可能让耳机工作异常甚至无法使用，本项目**没有验证过可靠的恢复/回滚方法**。仓库里的手机刷写工具写死了作者设备的蓝牙地址，不能直接用于其他耳机。本仓库是研究记录，不是给普通用户的刷机包。
@@ -19,22 +19,24 @@ OPPO Enco Free4 有两个用着别扭的地方：
 | 版本 | 改了什么 | 基于 | 真机结果 |
 | --- | --- | --- | --- |
 | B139 | 降噪/通透切换的初始计时 1500 ms → 500 ms；去掉提示音 7/12 的等待分支 | 官方 123 | 双耳读回 running139；试听反馈“无异常，明显变快” |
-| **B140**（当前） | B139 + 多点切换：B 开始播放时，若 A 已是 AVRCP 暂停状态且两台都在推流，以 1000 ms 启动原厂快速切换定时器 | B139 | 2026-11-05 双耳两次读回 running140；“先暂停 A 再播放 B”反馈“切换正常” |
+| B140 | B139 + 多点切换：B 开始播放时，若 A 已是 AVRCP 暂停状态且两台都在推流，以 1000 ms 启动原厂快速切换定时器 | B139 | 2026-11-05 双耳两次读回 running140；“先暂停 A 再播放 B”反馈“切换正常” |
+| **B141**（当前） | B140 + 后播放者优先：B 报告 AVRCP 播放时直接走原厂同步切换入口；任一设备有来电、通话或通话音频时完全不介入 | B140 | 2026-11-05 双耳两次读回 running141；切换与来电实听反馈“都正常” |
 
-139、140 只是版本标签，执行代码都来自官方 123。设备原先运行 138，而官方服务器只提供 123：版本号仍为 123 的补丁包（B123）传输和提交都成功，但只进入 backup，仍运行 138；把版本号改为 139、并补齐双耳在盒和音频空闲条件后才真正运行。两次之间不止一个条件不同，不能断言唯一原因是防降级。
+139、140、141 只是版本标签，执行代码都来自官方 123。设备原先运行 138，而官方服务器只提供 123：版本号仍为 123 的补丁包（B123）传输和提交都成功，但只进入 backup，仍运行 138；把版本号改为 139、并补齐双耳在盒和音频空闲条件后才真正运行。两次之间不止一个条件不同，不能断言唯一原因是防降级。
 
 | 文件 | SHA256 |
 | --- | --- |
 | 官方 123 OTA `firmware/official-123/1_all_123_0.bin` | `d734479e28d6a7cb040dd3e464c778debd5833fc28ea313f28b228ca1db14197` |
 | B139 OTA `firmware/B139/EXPERIMENTAL_B139.ota.bin` | `ac099061b9342f7a23dc755f7ef959072910a4c8f05f22910998aa169d9e2fe9` |
 | B140 OTA `experiments/multipoint-switch/firmware/EXPERIMENTAL_B140.ota.bin` | `7c7c43453325b0559935aca7fc12e6fec97bc01633c7bb239aff6357da7190d9` |
+| B141 OTA `experiments/multipoint-switch/b141/firmware/EXPERIMENTAL_B141.ota.bin` | `3f1a24e1930f33633ec15ce4704eff8fcac82f5a1712431051c8d9ae9e1582f6` |
 
 最新的机器可读状态见 [CURRENT_STATE.json](CURRENT_STATE.json)。
 
 ### 还没验证的
 
 - 切换延迟的毫秒数：两个补丁都只有主观试听反馈，没有测量；
-- 多点切换的其他场景：A 播放中 B 播放、A 暂停后 1 秒内恢复、通话中、单设备连接；
+- B141 只有一句总体反馈“都正常”，没有逐项记录测了哪些场景；A 暂停后 1 秒内恢复、单设备连接、B 残留“播放中”状态时的通知音误切换未单独验证；
 - 长按识别、左右耳同步、误切换率、长期稳定性、耗电；
 - **可靠恢复**：手上没有 138 完整镜像和包外 bootloader，backup 项不等于能回滚到可启动的旧固件。
 

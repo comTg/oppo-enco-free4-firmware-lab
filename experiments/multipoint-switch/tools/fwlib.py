@@ -34,10 +34,12 @@ def bcond_n(pc, target, cond):
     if off % 2 or not -256 <= off <= 254: raise ValueError('b<cond>.n out of range')
     return h(0xD000 | (cond << 8) | ((off >> 1) & 0xFF))
 
-def cbnz(pc, target, rn):
+def cbnz(pc, target, rn, nonzero=True):
     off = target - (pc + 4)
-    if off % 2 or not 0 <= off <= 126: raise ValueError('cbnz out of range')
-    return h(0xB900 | (((off >> 6) & 1) << 9) | (((off >> 1) & 0x1F) << 3) | rn)
+    if off % 2 or not 0 <= off <= 126: raise ValueError('cbz/cbnz out of range')
+    return h((0xB900 if nonzero else 0xB100) | (((off >> 6) & 1) << 9) | (((off >> 1) & 0x1F) << 3) | rn)
+
+def cbz(pc, target, rn): return cbnz(pc, target, rn, nonzero=False)
 
 def bl(pc, target):
     off = target - (pc + 4)
@@ -45,6 +47,19 @@ def bl(pc, target):
     s = (off >> 24) & 1; i1 = (off >> 23) & 1; i2 = (off >> 22) & 1
     j1 = (1 ^ i1) ^ s; j2 = (1 ^ i2) ^ s
     return h(0xF000 | (s << 10) | ((off >> 12) & 0x3FF)) + h(0xD000 | (j1 << 13) | (j2 << 11) | ((off >> 1) & 0x7FF))
+
+def b_w(pc, target):
+    off = target - (pc + 4)
+    if off % 2 or not -(1 << 24) <= off < (1 << 24): raise ValueError('b.w out of range')
+    s = (off >> 24) & 1; i1 = (off >> 23) & 1; i2 = (off >> 22) & 1
+    j1 = (1 ^ i1) ^ s; j2 = (1 ^ i2) ^ s
+    return h(0xF000 | (s << 10) | ((off >> 12) & 0x3FF)) + h(0x9000 | (j1 << 13) | (j2 << 11) | ((off >> 1) & 0x7FF))
+
+def bcond_w(pc, target, cond):
+    off = target - (pc + 4)
+    if off % 2 or not -(1 << 20) <= off < (1 << 20): raise ValueError('b<cond>.w out of range')
+    s = (off >> 20) & 1; j2 = (off >> 19) & 1; j1 = (off >> 18) & 1
+    return h(0xF000 | (s << 10) | (cond << 6) | ((off >> 12) & 0x3F)) + h(0x8000 | (j1 << 13) | (j2 << 11) | ((off >> 1) & 0x7FF))
 
 EQ, NE = 0, 1
 

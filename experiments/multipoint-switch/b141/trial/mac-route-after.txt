@@ -1,0 +1,4 @@
+DELL D2720DS 10ACAD41-0000-0000-241E-0104C53C2278 running= 0
+OPPO Enco Free4 88-92-CC-E5-A3-C9:input running= 0
+OPPO Enco Free4 88-92-CC-E5-A3-C9:output running= 0
+Mac mini扬声器 BuiltInSpeakerDevice running= 0

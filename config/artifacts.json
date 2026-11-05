@@ -21,9 +21,14 @@
       "program": "firmware/B139/EXPERIMENTAL_B139.program.bin"
     },
     {
-      "name": "B140-multipoint-running",
+      "name": "B140-multipoint",
       "ota": "experiments/multipoint-switch/firmware/EXPERIMENTAL_B140.ota.bin",
       "program": "experiments/multipoint-switch/firmware/EXPERIMENTAL_B140.program.bin"
+    },
+    {
+      "name": "B141-latest-play-running",
+      "ota": "experiments/multipoint-switch/b141/firmware/EXPERIMENTAL_B141.ota.bin",
+      "program": "experiments/multipoint-switch/b141/firmware/EXPERIMENTAL_B141.program.bin"
     }
   ]
 }

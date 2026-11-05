@@ -1,0 +1,7 @@
+{
+  "recorded_utc": "2026-11-05T10:12:23Z",
+  "firmware": "B141",
+  "feedback_verbatim": "都正常",
+  "question_asked": "实听 B141 后，切换和来电表现如何？",
+  "scope": "User subjective report after the B141 scenario list (latest play while A plays, background game, return to A after B pauses, incoming calls incl. both devices, pause-A-then-play-B); which scenarios were actually exercised was not itemised; switch delay not measured; long-run, battery and stale-PLAYING notification cases not reported"
+}

@@ -15,3 +15,5 @@ experiments/*/android-helper/.local/
 
 # 第三方 App 安装包（OPPO 欢律）不随仓库分发，见 reference/apps/README.md
 reference/apps/*.apk
+experiments/**/android-helper/build/
+experiments/**/android-helper/.local/
