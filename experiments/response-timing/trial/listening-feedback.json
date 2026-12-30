@@ -1,0 +1,7 @@
+{
+  "recorded_utc": "2026-12-30T08:50:32Z",
+  "firmware": "B142",
+  "feedback_verbatim": "B142 都正常",
+  "question_asked": "单击切换是否更快且无爆音/突兀感；双击三击是否仍能识别；双耳戴上降噪是否更早且不忽开忽关；来电和双设备切换是否和之前一样",
+  "scope": "User subjective report after the B142 checklist (right single tap ANC/transparency speed and pops, double/triple tap at normal speed, both-worn ANC start, incoming calls and two-device switching); which items were actually exercised was not itemised; no latency measured; long-run stability and battery not reported"
+}

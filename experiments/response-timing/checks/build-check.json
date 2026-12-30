@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "scope": "offline; shares no code with build.py",
+  "ota_sha256": "69777e72b00b7bece464b941a7ed2d6ea1821bd23c056bc34dea8e44a979bfe1",
+  "program_sha256": "943dfd384a59073bb91f347051f78841d51ee201fe7e68b619d0cd673db6e3a4",
+  "changed_bytes": 20,
+  "changed_va": [
+    "0x2c0eb725",
+    "0x2c0eb726",
+    "0x2c0eb727",
+    "0x2c0ebd8b",
+    "0x2c0ebd8c",
+    "0x2c0ebd8d",
+    "0x2c0ebecd",
+    "0x2c0ebece",
+    "0x2c0ebecf",
+    "0x2c107176",
+    "0x2c236a00",
+    "0x2c250211",
+    "0x2c25035e",
+    "0x2c25035f",
+    "0x2c250360",
+    "0x2c250361",
+    "0x2c250362",
+    "0x2c250363",
+    "0x2c250364",
+    "0x2c250365"
+  ],
+  "instructions": {
+    "0x2c0eb724": {
+      "B141": "mov.w r0, #0x1f4",
+      "B142": "mov.w r0, #0xc8"
+    },
+    "0x2c0ebecc": {
+      "B141": "mov.w r0, #0x1f4",
+      "B142": "mov.w r0, #0xc8"
+    },
+    "0x2c0ebd8a": {
+      "B141": "mov.w r3, #0x320",
+      "B142": "mov.w r3, #0xc8"
+    },
+    "0x2c107176": {
+      "B141": "movs r0, #0x2d",
+      "B142": "movs r0, #0x19"
+    }
+  },
+  "touch_table_halfwords": {
+    "B141": [
+      -3500,
+      -1,
+      -2400,
+      -1,
+      512,
+      1,
+      450,
+      40,
+      400,
+      400,
+      0,
+      0,
+      5,
+      1500,
+      3000,
+      20000
+    ],
+    "B142": [
+      -3500,
+      -1,
+      -2400,
+      -1,
+      512,
+      1,
+      450,
+      40,
+      300,
+      400,
+      0,
+      0,
+      5,
+      1500,
+      3000,
+      20000
+    ]
+  },
+  "identical_ranges": [
+    "anc_mode_switch_impl",
+    "audio_manager_and_hfp_2c151000_2c15e000",
+    "call_media_2c0b8aa4_2c0b8ccc",
+    "fadein",
+    "gesture_state_machine",
+    "ibrt_switch_entry_2c11df00_2c11e100",
+    "key_executor_and_call_media_2c0b3a58_2c0b4a00"
+  ]
+}

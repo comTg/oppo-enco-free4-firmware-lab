@@ -20,9 +20,10 @@ OPPO Enco Free4 有两个用着别扭的地方：
 | --- | --- | --- | --- |
 | B139 | 降噪/通透切换的初始计时 1500 ms → 500 ms；去掉提示音 7/12 的等待分支 | 官方 123 | 双耳读回 running139；试听反馈“无异常，明显变快” |
 | B140 | B139 + 多点切换：B 开始播放时，若 A 已是 AVRCP 暂停状态且两台都在推流，以 1000 ms 启动原厂快速切换定时器 | B139 | 2026-11-05 双耳两次读回 running140；“先暂停 A 再播放 B”反馈“切换正常” |
-| **B141**（当前） | B140 + 后播放者优先：B 报告 AVRCP 播放时直接走原厂同步切换入口；任一设备有来电、通话或通话音频时完全不介入 | B140 | 2026-11-05 双耳两次读回 running141；切换与来电实听反馈“都正常” |
+| B141 | B140 + 后播放者优先：B 报告 AVRCP 播放时直接走原厂同步切换入口；任一设备有来电、通话或通话音频时完全不介入 | B140 | 2026-11-05 双耳两次读回 running141；切换与来电实听反馈“都正常” |
+| **B142**（当前） | B141 + 响应速度：单击确认 400 → 300 ms、降噪应用计时 500 → 200 ms、双耳戴好后开降噪 800 → 200 ms、降噪淡出 450 → 250 ms；只改 5 个常量 | B141 | 2026-12-30 双耳两次读回 running142；实听反馈“都正常” |
 
-139、140、141 只是版本标签，执行代码都来自官方 123。设备原先运行 138，而官方服务器只提供 123：版本号仍为 123 的补丁包（B123）传输和提交都成功，但只进入 backup，仍运行 138；把版本号改为 139、并补齐双耳在盒和音频空闲条件后才真正运行。两次之间不止一个条件不同，不能断言唯一原因是防降级。
+139～142 只是版本标签，执行代码都来自官方 123。设备原先运行 138，而官方服务器只提供 123：版本号仍为 123 的补丁包（B123）传输和提交都成功，但只进入 backup，仍运行 138；把版本号改为 139、并补齐双耳在盒和音频空闲条件后才真正运行。两次之间不止一个条件不同，不能断言唯一原因是防降级。
 
 | 文件 | SHA256 |
 | --- | --- |
@@ -30,6 +31,7 @@ OPPO Enco Free4 有两个用着别扭的地方：
 | B139 OTA `firmware/B139/EXPERIMENTAL_B139.ota.bin` | `ac099061b9342f7a23dc755f7ef959072910a4c8f05f22910998aa169d9e2fe9` |
 | B140 OTA `experiments/multipoint-switch/firmware/EXPERIMENTAL_B140.ota.bin` | `7c7c43453325b0559935aca7fc12e6fec97bc01633c7bb239aff6357da7190d9` |
 | B141 OTA `experiments/multipoint-switch/b141/firmware/EXPERIMENTAL_B141.ota.bin` | `3f1a24e1930f33633ec15ce4704eff8fcac82f5a1712431051c8d9ae9e1582f6` |
+| B142 OTA `experiments/response-timing/firmware/EXPERIMENTAL_B142.ota.bin` | `69777e72b00b7bece464b941a7ed2d6ea1821bd23c056bc34dea8e44a979bfe1` |
 
 最新的机器可读状态见 [CURRENT_STATE.json](CURRENT_STATE.json)。
 
@@ -37,6 +39,7 @@ OPPO Enco Free4 有两个用着别扭的地方：
 
 ### 还没验证的
 
+- B142 也只有一句总体反馈“都正常”，没有逐项记录，单击和入耳降噪快了多少没有测量；
 - 切换延迟的毫秒数：两个补丁都只有主观试听反馈，没有测量；
 - B141 只有一句总体反馈“都正常”，没有逐项记录测了哪些场景；A 暂停后 1 秒内恢复、单设备连接、B 残留“播放中”状态时的通知音误切换未单独验证；
 - 长按识别、左右耳同步、误切换率、长期稳定性、耗电；
@@ -58,7 +61,7 @@ OPPO Enco Free4 有两个用着别扭的地方：
 下面的命令都不连接手机或耳机，在仓库根目录执行：
 
 ```bash
-# 全仓 SHA256 清单 + 5 个固件镜像的容器、CRC、版本校验（Python 标准库）
+# 全仓 SHA256 清单 + 全部归档固件镜像的容器、CRC、版本校验（Python 标准库）
 python3 tools/verify_project.py
 
 # 从官方 123 重建 A/B 候选与 B139，逐字节比对（Python 标准库）
@@ -66,6 +69,9 @@ python3 tools/rebuild_and_verify.py
 
 # 从 B139 构建 B140 并核对，输出目录必须不存在（Python 标准库）
 python3 experiments/multipoint-switch/build.py .local/b140-rebuild
+
+# 从 B141 构建 B142，输出目录必须不存在（Python 标准库）
+python3 experiments/response-timing/build.py .local/b142-rebuild
 
 # 两个手机工具的 Java 协议模拟测试（需要 JDK 17）
 python3 tools/run_helper_tests.py
@@ -92,6 +98,7 @@ python3 tools/free4-flasher/run_tests.py
 | `firmware/B123/` | 最早的 A/B 候选（A 未上机，B 只进入 backup） |
 | `firmware/B139/` | B139 包与程序镜像，也是 B140 的构建输入 |
 | `experiments/multipoint-switch/` | **当前的 B140**：补丁定义、构建脚本、分析、手机工具、试刷记录 |
+| `experiments/response-timing/` | B142 响应速度候选：补丁定义、构建与独立核对脚本、固件、上机记录 |
 | `experiments/single-tap-anc/` | 右耳单击 → 噪声控制的按键设置：分析、证据、手机工具、上机记录（不改固件） |
 | `config/` | B139 补丁定义、`verify_project.py` 校验的固件清单 |
 | `tools/` | A/B 与 B139 构建脚本，完整性、重建和协议测试工具 |

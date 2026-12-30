@@ -1,0 +1,46 @@
+{
+  "status": "B142_RESPONSE_TIMING_RUNNING_BOTH_EARBUDS",
+  "running": {
+    "left": "142",
+    "right": "142"
+  },
+  "backup_reported": {},
+  "case_software": "105",
+  "case_hardware": "01",
+  "pid": "068C10",
+  "query": "0105",
+  "raw_version_string": "1,2,142,2,2,142,3,1,01,3,2,105",
+  "consistent_fresh_readbacks": 2,
+  "readback_utc": [
+    "2026-12-30T07:10:27.830Z",
+    "2026-12-30T07:10:46.364Z"
+  ],
+  "code_base": 123,
+  "advertised_version": 142,
+  "official_firmware": false,
+  "previous_running_version": "141",
+  "candidate_sha256": "69777e72b00b7bece464b941a7ed2d6ea1821bd23c056bc34dea8e44a979bfe1",
+  "program_sha256": "943dfd384a59073bb91f347051f78841d51ee201fe7e68b619d0cd673db6e3a4",
+  "experiment": "experiments/response-timing",
+  "contains": [
+    "B139 ANC prompt gate",
+    "B140 paused-current quick-switch trigger (1000ms)",
+    "B141 latest-play switch with call guard 0x2C158594",
+    "B142 waits: single tap 300ms, ANC apply 200ms, both-worn 200ms, fade-out 250ms"
+  ],
+  "whole_transmitted_file_hash_verified": true,
+  "all_data_confirmed": 2626,
+  "all_block_checks_confirmed": 36,
+  "validation_status": 0,
+  "commit_status": 0,
+  "commit_utc": "2026-12-30T07:08:54.745Z",
+  "earbud_battery_before_flash": {
+    "left": 90,
+    "right": 90,
+    "case": 30
+  },
+  "flashed_with": "tools/free4-flasher v1, operated by the user",
+  "listening_feedback": "都正常",
+  "feedback_scope": "User subjective report after the B142 checklist (right single tap ANC/transparency speed and pops, double/triple tap at normal speed, both-worn ANC start, incoming calls and two-device switching); which items were actually exercised was not itemised; no latency measured; long-run stability and battery not reported",
+  "recovery_verified": false
+}

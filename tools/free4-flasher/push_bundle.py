@@ -5,7 +5,7 @@ File transfer only: does not launch the App, connect Bluetooth or send any earbu
 Needs the flasher (cn.local.free4flasher, debuggable) installed and an ADB connection.
 """
 from pathlib import Path
-import argparse,hashlib,json,os,re,shutil,subprocess,tempfile
+import argparse,hashlib,json,os,re,shutil,subprocess,tempfile,time
 import common
 def adb_path():
     found=shutil.which('adb')
@@ -42,6 +42,11 @@ def main():
     readback={}
     for name in common.BUNDLE_FILES:
         with open(bundle/name,'rb') as f:run(['exec-in',f"run-as {common.PACKAGE} sh -c 'cat > {staging}/{name}'"],stdin=f)
+        # exec-in returns once the data is sent; over slow Wi-Fi the phone may still be writing. Wait for the full size, then hash.
+        size=(bundle/name).stat().st_size;deadline=time.monotonic()+120
+        while (written:=int(app(f'stat -c %s {staging}/{name}')))<size:
+            if time.monotonic()>deadline:raise SystemExit(f'{name}: phone wrote only {written} of {size} bytes in 120s; staging left at {staging}')
+            time.sleep(0.5)
         local=hashlib.sha256((bundle/name).read_bytes()).hexdigest()
         remote=app(f'sha256sum {staging}/{name}').split()[0]
         if remote!=local:raise SystemExit(f'{name}: phone copy {remote} differs from local {local}; staging left at {staging}')

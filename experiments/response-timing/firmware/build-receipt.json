@@ -1,0 +1,70 @@
+{
+  "status": "OFFLINE_VERIFIED_NOT_RUNTIME_VERIFIED",
+  "code_base_version": 123,
+  "source_version": "141",
+  "advertised_version": "142",
+  "official_firmware": false,
+  "source_ota_sha256": "3f1a24e1930f33633ec15ce4704eff8fcac82f5a1712431051c8d9ae9e1582f6",
+  "source_program_sha256": "dd3f21bcb231f169e491e10b5a20556ea22d17d53f4dda00185d17010ea9cd1c",
+  "patch_spec_sha256": "a82f8b3677e754e0ed378fde1274174358009e5d6667cc6f2a2bfbf7f17f294f",
+  "program_bytes": 2327508,
+  "program_sha256": "943dfd384a59073bb91f347051f78841d51ee201fe7e68b619d0cd673db6e3a4",
+  "ota_bytes": 1312166,
+  "ota_sha256": "69777e72b00b7bece464b941a7ed2d6ea1821bd23c056bc34dea8e44a979bfe1",
+  "ota_md5": "c1507ea00664ada310cd4622dea11b93",
+  "sync_md5_tail4": "dea11b93",
+  "program_changed_offsets_from_B141": [
+    866085,
+    866086,
+    866087,
+    867723,
+    867724,
+    867725,
+    868045,
+    868046,
+    868047,
+    979318,
+    2222592,
+    2327057,
+    2327390,
+    2327391,
+    2327392,
+    2327393,
+    2327394,
+    2327395,
+    2327396,
+    2327397
+  ],
+  "changed_byte_count": 20,
+  "edits": [
+    "single_tap_confirm_300",
+    "cycle_status_initial_timer_200",
+    "specified_mode_initial_timer_200",
+    "both_worn_anc_timer_200",
+    "fadeout_step_25"
+  ],
+  "program_crc": {
+    "offset": 2327390,
+    "stored": 4116691932,
+    "calculated": 4116691932
+  },
+  "ota_crc": {
+    "offset": 1311936,
+    "stored": 425691461,
+    "calculated": 425691461
+  },
+  "recompressed_streams": [
+    6,
+    7,
+    16,
+    17
+  ],
+  "unchanged_streams_identical": true,
+  "protected_regions": "unchanged except approved exceptions",
+  "protected_region_exceptions": {
+    "app_anc_fadeout": "fadeout_step_25"
+  },
+  "pid_unchanged": "068C10",
+  "recovery_verified": false,
+  "device_IO_performed_by_builder": false
+}
